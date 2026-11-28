@@ -2,23 +2,26 @@
 
 # Commands
 
-`machine --help` lists these commands, in this order. The options apply to every
-command. Add `--help` after a command to list its own options. Where a command
-takes further commands, those follow it, so each one has a heading.
+`machine --help` lists these commands, in this order. Add `--help` after a
+command to list its own options. Where a command takes further commands, those
+follow it, so each one has a heading.
 
 ## Options
 
+Each goes before the command. `--version` and `--manual` take no command.
+
 | Option | Does |
 |---|---|
-| `-o`, `--format` | Output format: text, raw, or json. The default is text. JSON carries every field. |
-| `--version` | Show version and license. |
-| `--no-colors` | Disable terminal color highlighting. |
-| `--signatures` | Name functions by their whole signature, parameters included. Without it a C++ function is named short, as GDB names it: `DB::executeQuery`. |
-| `--debug` | Show the messages exchanged with the service. |
-| `--api-url` | Cloud API base URL. Overrides `TESTFLOWS_MACHINE_API_URL` and the default. |
-| `-s`, `--session` | Target session, by name, id, or unique prefix. Goes before the command, as every option here does. Commands that need no session ignore it. |
-| `--timeout` | Give up after S seconds, for commands that wait. The default is no limit. 0 means check once. |
-| `-q`, `--quiet` | No progress or spinners. |
+| `-o, --format {text,raw,json}` | Format of what is printed: text, raw, or json, which carries every field (default: text) |
+| `--version` | Show version and license |
+| `--manual` | Show the manual, a guide and every command's help: Markdown into a pipe or file, paged on a terminal |
+| `--no-colors` | Disable terminal color highlighting |
+| `--signatures` | Name functions by their whole signature, parameters included, not short as GDB names them |
+| `--debug` | Show the messages exchanged with the service |
+| `--api-url url` | Cloud API base URL, before $TESTFLOWS_MACHINE_API_URL |
+| `-s, --session session` | Target session (name, id, or unique prefix), for the commands that need one |
+| `--timeout s` | Seconds a command that waits gives up after, 0 to check once (default: no limit) |
+| `-q, --quiet` | Quiet: no progress or spinners |
 
 ## machine login
 
@@ -816,7 +819,7 @@ See also:
 - [`machine account invoices download`](#machine-account-invoices-download)
 - [`machine account activity`](#machine-account-activity)
 
-### machine account invoices list
+#### machine account invoices list
 
 List invoices.
 
@@ -849,7 +852,7 @@ See also:
 - [`machine account invoices download`](#machine-account-invoices-download)
 - [`machine account activity`](#machine-account-activity)
 
-### machine account invoices download
+#### machine account invoices download
 
 Open an invoice.
 
@@ -955,7 +958,7 @@ See also:
 - [`machine account products list`](#machine-account-products-list)
 - [`machine account buy-usage`](#machine-account-buy-usage)
 
-### machine account products list
+#### machine account products list
 
 List products for sale.
 
@@ -1093,7 +1096,7 @@ See also:
 - [`machine account buy-usage`](#machine-account-buy-usage)
 - [`machine account activity`](#machine-account-activity)
 
-### machine account orders list
+#### machine account orders list
 
 List orders.
 
@@ -1122,7 +1125,7 @@ See also:
 - [`machine account orders resume`](#machine-account-orders-resume)
 - [`machine account orders cancel`](#machine-account-orders-cancel)
 
-### machine account orders resume
+#### machine account orders resume
 
 Resume a pending checkout.
 
@@ -1149,7 +1152,7 @@ See also:
 - [`machine account orders list`](#machine-account-orders-list)
 - [`machine account orders cancel`](#machine-account-orders-cancel)
 
-### machine account orders cancel
+#### machine account orders cancel
 
 Cancel a pending order so another buy can start.
 
@@ -1196,7 +1199,7 @@ See also:
 - [`machine account api-keys create`](#machine-account-api-keys-create)
 - [`machine login`](#machine-login)
 
-### machine account api-keys list
+#### machine account api-keys list
 
 List API keys.
 
@@ -1215,7 +1218,7 @@ See also:
 - [`machine account api-keys create`](#machine-account-api-keys-create)
 - [`machine account api-keys delete`](#machine-account-api-keys-delete)
 
-### machine account api-keys create
+#### machine account api-keys create
 
 Create an API key.
 
@@ -1257,7 +1260,7 @@ See also:
 - [`machine account whoami`](#machine-account-whoami)
 - [`machine account api-keys update`](#machine-account-api-keys-update)
 
-### machine account api-keys save
+#### machine account api-keys save
 
 Save an API key for this client.
 
@@ -1284,7 +1287,7 @@ See also:
 - [`machine account whoami`](#machine-account-whoami)
 - [`machine login`](#machine-login)
 
-### machine account api-keys delete
+#### machine account api-keys delete
 
 Delete an API key.
 
@@ -1309,7 +1312,7 @@ See also:
 - [`machine account api-keys list`](#machine-account-api-keys-list)
 - [`machine account api-keys create`](#machine-account-api-keys-create)
 
-### machine account api-keys update
+#### machine account api-keys update
 
 Set the expiry of an API key.
 
@@ -7645,7 +7648,7 @@ See also:
 - [`machine net`](#machine-net)
 - [`machine containers`](#machine-containers)
 
-### machine net arp show
+#### machine net arp show
 
 List a container's neighbour table.
 
@@ -7672,7 +7675,7 @@ See also:
 - [`machine net arp`](#machine-net-arp)
 - [`machine net`](#machine-net)
 
-### machine net arp set
+#### machine net arp set
 
 Map a peer's address to a MAC.
 
@@ -7701,7 +7704,7 @@ See also:
 - [`machine net arp`](#machine-net-arp)
 - [`machine net`](#machine-net)
 
-### machine net arp stale
+#### machine net arp stale
 
 Mark a peer's entry stale.
 
@@ -7728,7 +7731,7 @@ See also:
 - [`machine net arp`](#machine-net-arp)
 - [`machine net`](#machine-net)
 
-### machine net arp delete
+#### machine net arp delete
 
 Delete a peer's entry.
 
@@ -7755,7 +7758,7 @@ See also:
 - [`machine net arp`](#machine-net-arp)
 - [`machine net`](#machine-net)
 
-### machine net arp flush
+#### machine net arp flush
 
 Delete every entry of the table.
 
@@ -7781,7 +7784,7 @@ See also:
 - [`machine net arp`](#machine-net-arp)
 - [`machine net`](#machine-net)
 
-### machine net arp reachable
+#### machine net arp reachable
 
 Set how long an entry stays reachable.
 
@@ -8190,7 +8193,7 @@ See also:
 - [`machine inject add disk`](#machine-inject-add-disk)
 - [`machine catch add`](#machine-catch-add)
 
-### machine inject add syscall
+#### machine inject add syscall
 
 Fail calls of system calls with errors, or hold them.
 
@@ -8258,7 +8261,7 @@ See also:
 - [`machine syscalls`](#machine-syscalls)
 - [`machine catch add`](#machine-catch-add)
 
-### machine inject add function
+#### machine inject add function
 
 Make a function of a program return a value without running.
 
@@ -8312,7 +8315,7 @@ See also:
 - [`machine symbols`](#machine-symbols)
 - [`machine tasks exist`](#machine-tasks-exist)
 
-### machine inject add disk
+#### machine inject add disk
 
 Fail block requests of the guest's disks with EIO.
 
@@ -8372,7 +8375,7 @@ See also:
 - [`machine inject add disk-timeout`](#machine-inject-add-disk-timeout)
 - [`machine inject add disk-corrupt`](#machine-inject-add-disk-corrupt)
 
-### machine inject add disk-timeout
+#### machine inject add disk-timeout
 
 Drop the completions of block requests.
 
@@ -8422,7 +8425,7 @@ See also:
 - [`machine inject`](#machine-inject)
 - [`machine inject add disk`](#machine-inject-add-disk)
 
-### machine inject add slab
+#### machine inject add slab
 
 Fail slab allocations of the guest kernel.
 
@@ -8460,7 +8463,7 @@ See also:
 - [`machine inject`](#machine-inject)
 - [`machine inject add pages`](#machine-inject-add-pages)
 
-### machine inject add pages
+#### machine inject add pages
 
 Fail page allocations of the guest kernel.
 
@@ -8498,7 +8501,7 @@ See also:
 - [`machine inject`](#machine-inject)
 - [`machine inject add slab`](#machine-inject-add-slab)
 
-### machine inject add usercopy
+#### machine inject add usercopy
 
 Fail copies between the kernel and a program's memory.
 
@@ -8536,7 +8539,7 @@ See also:
 - [`machine inject`](#machine-inject)
 - [`machine inject add syscall`](#machine-inject-add-syscall)
 
-### machine inject add futex-access
+#### machine inject add futex-access
 
 Fail a futex's access to a program's memory.
 
@@ -8573,7 +8576,7 @@ See also:
 - [`machine inject`](#machine-inject)
 - [`machine inject add syscall`](#machine-inject-add-syscall)
 
-### machine inject add disk-corrupt
+#### machine inject add disk-corrupt
 
 Change bytes of reads and writes of the guest's disks.
 
@@ -8629,7 +8632,7 @@ See also:
 - [`machine inject add disk-torn`](#machine-inject-add-disk-torn)
 - [`machine catch add`](#machine-catch-add)
 
-### machine inject add disk-torn
+#### machine inject add disk-torn
 
 Store part of a write of the guest's disks.
 
@@ -8678,7 +8681,7 @@ See also:
 - [`machine inject`](#machine-inject)
 - [`machine inject add disk-lost`](#machine-inject-add-disk-lost)
 
-### machine inject add disk-lost
+#### machine inject add disk-lost
 
 Lose writes of the guest's disks.
 
