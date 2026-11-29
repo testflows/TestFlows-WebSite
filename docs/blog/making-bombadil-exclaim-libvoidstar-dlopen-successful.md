@@ -4,9 +4,9 @@
 
 Published 2026-12-03 by Vitaliy Zakaznikov.
 
-Did you know that [Bombadil](https://github.com/antithesishq/bombadil) tries to reach for the star? Given the wizard he is, one would expect so. A voidstar, to be exact, and whether he reaches it depends on where he runs. When Bombadil starts, it tries to load a library, `/usr/lib/libvoidstar.so`. If the library is not there, Bombadil runs as it would locally on your laptop and makes every decision itself. If it is there, Bombadil draws its random values from the library, and tells it the moments when the program it tests reaches a new state and the results of the properties it checks. When it finds the library, Bombadil says so on its standard error with one line: `libvoidstar dlopen successful!` In [Why Run Bombadil in a Deterministic Hypervisor?](/blog/why-run-bombadil-in-a-deterministic-hypervisor.md), it never printed that line. In this post, we look at what Bombadil does with the library, and how we got it to exclaim that line inside [TestFlows Machine](/machine.md).<!-- more -->
+Did you know that [Bombadil](https://github.com/antithesishq/bombadil) tries to reach for the star? Given the mysterious fellow he is, one would expect so. A voidstar, to be exact, and whether he reaches it depends on where he runs. When Bombadil starts, it tries to load a library, `/usr/lib/libvoidstar.so`. If the library is not there, Bombadil runs as it would locally on your laptop and makes every decision itself. If it is there, Bombadil draws its random values from the library, and tells it the moments when the program it tests reaches a new state and the results of the properties it checks. When it finds the library, Bombadil says so on its standard error with one line: `libvoidstar dlopen successful!` In [Why Run Bombadil in a Deterministic Hypervisor?](/blog/why-run-bombadil-in-a-deterministic-hypervisor.md), it never printed that line. In this post, we look at what Bombadil does with the library, and how we got it to exclaim that line inside [TestFlows Machine](/machine.md).<!-- more -->
 
-If you want to jump into the code before reading, see the complete example in our public repository under [examples/compose/bombadil-antithesis](https://github.com/testflows/Machine/tree/main/examples/compose/bombadil-antithesis). Now, let's see what the wizard has in store for us.
+If you want to jump into the code before reading, see the complete example in our public repository under [examples/compose/bombadil-antithesis](https://github.com/testflows/Machine/tree/main/examples/compose/bombadil-antithesis). Now, let's see what Bombadil has in store for us.
 
 ## How Bombadil knows where it is
 
@@ -71,7 +71,7 @@ The random values are the obvious part. In a terminal test, `AntithesisRng` pick
 
 The properties are reported at every step. After each new state, Bombadil evaluates its properties and [calls `assert_raw`](https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/bombadil/src/runner.rs#L188-L221) for each one, as an `Always` assertion that must be hit. A property that holds, or is not decided yet, is reported with its condition true. A violated one is reported with its condition false and the violation in its details. The SDK [passes on only the first of each](https://docs.rs/crate/antithesis_sdk/0.2.9/source/src/assert/mod.rs#195-219): a property's first pass and its first violation reach the library, and the rest are counted and dropped.
 
-> The checks stay Bombadil's own: the call returns nothing, so the library can only receive the results, never skip or change a check, and Bombadil reports its violations and exits with its own code as it does locally.
+> The checks stay Bombadil's own: Bombadil decides whether a property holds before it makes the call, and the assertion only reports that result. Bombadil reports its violations and exits with its own code, as it does locally.
 
 ### State boundary
 
@@ -129,7 +129,7 @@ Everything else stays the same. Even inside Antithesis, Bombadil picks actions w
 
 Antithesis publishes a stub of the `libvoidstar` library, [antithesis_stub](https://github.com/antithesishq/antithesis_stub), MIT-licensed. Outside Antithesis, the stub answers `fuzz_get_random` from `getrandom`, and every output and coverage call does nothing. It is what an SDK is meant to find outside Antithesis.
 
-But look at the [list of symbols the shim requires](https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/antithesis-fuzzer/src/libvoidstar_shim.c#L42-L55). The stub's [libvoidstar.c](https://github.com/antithesishq/antithesis_stub/blob/v2.0.0/libvoidstar.c) exports `init_coverage_module` and `notify_coverage`, but not `fuzz_getchar`. So if you copy the stub to `/usr/lib/libvoidstar.so` and set `ANTITHESIS_OUTPUT_DIR`, Bombadil ends up only half of the way to its desired star. The SDK finds its three calls and uses the stub for random values and assertions. But the shim finds two of its three calls and gives up with the `libvoidstar missing expected symbols; coverage calls will no-op` message.
+But look at the [list of symbols the shim requires](https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/antithesis-fuzzer/src/libvoidstar_shim.c#L42-L55). The stub's [libvoidstar.c](https://github.com/antithesishq/antithesis_stub/blob/v2.0.0/libvoidstar.c) exports `init_coverage_module` and `notify_coverage`, but not `fuzz_getchar`. So if you copy the stub to `/usr/lib/libvoidstar.so` and set `ANTITHESIS_OUTPUT_DIR`, Bombadil ends up only halfway to his desired star. The SDK finds its three calls and uses the stub for random values and assertions. But the shim finds two of its three calls and gives up with the `libvoidstar missing expected symbols; coverage calls will no-op` message.
 
 > It never exclaims, because the stub has no `fuzz_getchar`.
 
