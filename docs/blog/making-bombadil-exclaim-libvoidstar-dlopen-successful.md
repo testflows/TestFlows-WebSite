@@ -182,4 +182,9 @@ And there it is, on the very first line! That line is Bombadil's own, printed by
 
 Bombadil now believes it is in Antithesis. It draws its random values from the library, and tells it its state boundaries and the results of its properties. Making it exclaim was the first step, and in our run these calls already mean something in the machine. Each of the 5,544 random values Bombadil drew is a decision the machine recorded. The first pass and the first violation of `hasStandardBindings` are events in the run, and so is each of the 2,210 state boundaries. The next step is to use them: answer a decision differently on a branch, and fork at a state boundary, which is exactly what Bombadil's comment asks the fuzzer to do. While Antithesis will always be his original home, it can be just one of many.
 
+<div style="text-align: center; margin-bottom: 1.5rem">
+<img alt="Bombadil laughing on the path to a cottage in a hillside, under a swirling sky with a bright star" style="width: 60%; display: block; margin: 0 auto 0.5rem" src="/images/making-bombadil-exclaim-libvoidstar-dlopen-successful-home.jpg">
+<em>And Bombadil laughed. His road was long, and he did miss his home, but the voidstar had led him to another, and he knew it would not be his last.</em>
+</div>
+
 > If you have Bombadil specifications, or any program built with an Antithesis SDK, we'd love to work with you to get it running in Machine. You can [sign up](/machine/portal/signup/) for free, and for a bigger session, just drop us a note at [contact@testflows.com](mailto:contact@testflows.com).
