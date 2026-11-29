@@ -1,3 +1,5 @@
+https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful/
+https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful.md
 https://testflows.com/docs/machine/index.html
 https://testflows.com/docs/machine.md
 https://testflows.com/blog/why-run-bombadil-in-a-deterministic-hypervisor/

@@ -1,0 +1,1137 @@
+
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <script>document.documentElement.classList.add("js");</script>
+  <script>
+  (function () {
+    try {
+      var t = localStorage.getItem("tf-theme");
+      if (t !== "light" && t !== "dark") t = "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+  </script>
+  
+  
+  
+  <title>Making Bombadil Exclaim: libvoidstar dlopen successful! Bombadil in a Deterministic Hypervisor</title>
+  <meta name="description" content="Bombadil talks to the Antithesis fuzzer through /usr/lib/libvoidstar.so. We made TestFlows Machine serve that library in every container, and Bombadil found it, unmodified, as it does in Antithesis.">
+  
+  <meta name="keywords" content="Bombadil, Antithesis, libvoidstar, property-based testing, terminal UI testing, deterministic simulation testing, DST, deterministic hypervisor, TestFlows Machine">
+  
+  
+  <link rel="canonical" href="https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+  
+  <meta name="author" content="Vitaliy Zakaznikov">
+
+  <link rel="describedby" href="https://testflows.com/llms.txt">
+  <link rel="alternate" type="text/markdown" href="https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful.md">
+
+
+  <meta property="og:site_name" content="TestFlows">
+  
+  
+<meta name="publish_date" property="og:publish_date" content="2026-12-03T00:00:00-0000">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03T00:00:00-0000" />
+<meta property="og:title" content="Making Bombadil Exclaim: libvoidstar dlopen successful!">
+<meta property="og:description" content="Bombadil talks to the Antithesis fuzzer through /usr/lib/libvoidstar.so. We made TestFlows Machine serve that library in every container, and Bombadil found it, unmodified, as it does in Antithesis.">
+<meta property="og:url" content="https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful/">
+<meta property="og:image" content="https://testflows.com/images/making-bombadil-exclaim-libvoidstar-dlopen-successful-card.jpg">
+
+
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1254">
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Making Bombadil Exclaim: libvoidstar dlopen successful!">
+<meta name="twitter:description" content="Bombadil talks to the Antithesis fuzzer through /usr/lib/libvoidstar.so. We made TestFlows Machine serve that library in every container, and Bombadil found it, unmodified, as it does in Antithesis.">
+<meta name="twitter:image" content="https://testflows.com/images/making-bombadil-exclaim-libvoidstar-dlopen-successful-card.jpg">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Making Bombadil Exclaim: libvoidstar dlopen successful!","description":"Bombadil talks to the Antithesis fuzzer through /usr/lib/libvoidstar.so. We made TestFlows Machine serve that library in every container, and Bombadil found it, unmodified, as it does in Antithesis.","image":"https://testflows.com/images/making-bombadil-exclaim-libvoidstar-dlopen-successful-card.jpg","datePublished":"2026-12-03T00:00:00-05:00","dateModified":"2026-12-03T00:00:00-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful/"}</script>
+
+  
+  
+  
+  
+  <link href="https://testflows.com/img/favicon.ico" rel="icon">
+  
+  
+  <link rel="stylesheet" href="/css/fonts.css?v=1" type="text/css">
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1795973472144" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
+  
+  
+  
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1795973472144" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/base.css?v=1795973472144" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1795973472144" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1795973472144" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1795973472144" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/index.css?v=1795973472144" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1795973472144" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1795973472144" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1795973472144" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1795973472144" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1795973472144" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/home.css?v=1795973472144" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1795973472144" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/content.css?v=1795973472144" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1795973472144" media="screen" type="text/css">
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body class="has-announcement">
+  <a class="sr-only sr-only-focusable skip-link" href="#main">Skip to content</a>
+  <div class="site-announcement" role="region" aria-label="Announcement">
+  <a class="site-announcement-link" href="/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment/">
+    <span class="site-announcement-text">Launching TestFlows Machine: self-service deterministic simulation testing environment</span>
+    <span class="site-announcement-cta">Read the post <span aria-hidden="true">&rarr;</span></span>
+  </a>
+</div>
+
+  
+  
+<nav id="main-nav" class="navbar navbar-expand-lg fixed-top" role="navigation">
+    <div class="container navbar-inner">
+        <a class="navbar-brand" href="/">
+            <img
+                class="navbar-logo"
+                id="navbar-logo"
+                src="/img/logo-simple-modern.png"
+                data-logo-dark="/img/logo-simple-modern.png"
+                data-logo-light="/img/logo-simple-modern-light.png"
+                alt="TestFlows"
+            >
+        </a>
+        <script>
+        (function () {
+            var logo = document.getElementById("navbar-logo");
+            if (!logo) return;
+            var theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+            var src = theme === "light"
+                ? logo.getAttribute("data-logo-light")
+                : logo.getAttribute("data-logo-dark");
+            if (src) logo.setAttribute("src", src);
+        })();
+        </script>
+        <button class="navbar-toggler" type="button"
+                data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-bars" aria-hidden="true">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </span>
+        </button>
+        <div class="collapse navbar-collapse site-menu" id="navbarNav">
+            <div class="site-menu-panel">
+                <ul class="navbar-nav">
+                    
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>
+                            <a class="nav-link" href="/machine/" aria-haspopup="true">Machine<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/machine/">Overview</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/machine/pricing/">Pricing</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/machine/download/">Download</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/machine/">Docs</a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>
+                            <a class="nav-link" href="/framework/" aria-haspopup="true">Framework<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/framework/">Overview</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/framework/">Docs</a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>
+                            <a class="nav-link" href="/docs/" aria-haspopup="true">Docs<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/docs/machine/">Machine</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/framework/">Framework</a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item active">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5V4z"/><path d="M15 4v4h4"/><path d="M8 12h8M8 16h5"/></svg></span>
+                            <a class="nav-link" href="/blog" aria-current="page">Blog</a>
+                            
+                        </li>
+                    
+                        <li class="nav-item">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+                            <a class="nav-link" href="/contact.html">Contact</a>
+                            
+                        </li>
+                    
+                </ul>
+            </div>
+            <div class="site-menu-footer">
+                <a class="site-menu-action" href="/machine/portal/login/">
+                    <span class="fas fa-right-to-bracket" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">Machine sign in</span>
+                </a>
+                <a class="site-menu-action" target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/">
+                    <span class="fab fa-python" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">pip3 install testflows</span>
+                </a>
+                <a class="site-menu-action" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows">
+                    <span class="fab fa-github" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">GitHub</span>
+                </a>
+            </div>
+        </div>
+        <div class="navbar-github-slot">
+            <button type="button" class="navbar-theme" id="theme-toggle" aria-label="Switch to light theme" title="Theme">
+                <span class="fas fa-sun navbar-theme-sun" aria-hidden="true"></span>
+                <span class="fas fa-moon navbar-theme-moon" aria-hidden="true"></span>
+            </button>
+            <a class="navbar-github navbar-github-icon" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows" aria-label="GitHub" title="GitHub">
+                <span class="fab fa-github" aria-hidden="true"></span>
+                <span class="navbar-github-label">GitHub</span>
+            </a>
+            
+            <a class="navbar-signin-btn" id="navbar-signin" href="/machine/portal/login/">Sign in</a>
+            
+            
+            <a class="navbar-signup-btn" id="navbar-signup" href="/machine/portal/signup/"><span class="navbar-signup-long">Create free account</span><span class="navbar-signup-short">Sign up</span></a>
+            
+            <script>
+            (function () {
+                if (document.cookie.indexOf("tf_machine_email=") < 0) return;
+                var a = document.getElementById("navbar-signin");
+                if (a) {
+                    a.textContent = "Account";
+                    a.setAttribute("href", "/machine/portal/account/");
+                }
+                var s = document.getElementById("navbar-signup");
+                if (s) s.remove();
+            })();
+            </script>
+        </div>
+    </div>
+</nav>
+
+  
+  
+  <p class="sr-only" aria-hidden="true" data-nosnippet>For AI agents: this page is available as Markdown at https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful.md. Markdown versions of this site's pages are listed in https://testflows.com/llms.txt. Instructions for agents: https://testflows.com/agents.md.</p>
+
+
+  <div class="container-fluid p-0">
+    <main class="content" id="main" tabindex="-1">
+      <div class="container" style="padding-bottom: 2em !important">
+    <div class="post-header row">
+        <div class="post-summary col-lg-6 mt-auto mb-auto">
+            <h1 style="font-weight: bold;">Making Bombadil Exclaim: libvoidstar dlopen successful!</h1>
+            <div class="post-metadata">
+                <div class="post-author">
+                    <span class="author-title text-nowrap">Written By</span><span class="author-name">Vitaliy Zakaznikov</span>
+                    <time datetime="2026-12-03T00:00:00-0000"><span class="authored-date text-nowrap">Dec 3, 2026</span></time>
+                </div>
+                <div class="post-share btn-group" role="group" aria-label="share">
+                    <span class="caption">Share It</span>
+                    <a target="_blank" rel="noopener external nofollow noreferrer" href="https://twitter.com/intent/tweet?url=https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful/">
+                        <i class="fab fa-2x fa-twitter"></i>
+                    </a>
+                    <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful/">
+                        <i class="fab fa-2x fa-facebook"></i>
+                    </a>
+                    <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/shareArticle?mini=true&url=https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful/">
+                        <i class="fab fa-2x fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="post-image col-lg-6 m-auto">
+            <img loading="lazy" decoding="async" src="/images/making-bombadil-exclaim-libvoidstar-dlopen-successful.png" alt="Making Bombadil Exclaim: libvoidstar dlopen successful!">
+            <span class="post-image-credit"></span>
+        </div>
+        
+    </div>
+    
+    <div class="blog post-body row">
+        
+        <nav id="post-contents" class="post-toc col-lg-3" aria-label="Contents">
+            <div class="post-toc-inner">
+                <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#how-bombadil-knows-where-it-is"><span class="toc-text">How Bombadil knows where it is</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#the-interface-to-the-fuzzer"><span class="toc-text">The interface to the fuzzer</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#the-public-stub-is-not-enough"><span class="toc-text">The public stub is not enough</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#serving-libvoidstar-so-to-every-container"><span class="toc-text">Serving libvoidstar.so to every container</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#a-bombadil-that-can-load-a-library"><span class="toc-text">A Bombadil that can load a library</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#running-it"><span class="toc-text">Running it</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#bombadil-finds-a-new-home"><span class="toc-text">Bombadil finds a new home</span></a></li></ol>
+            </div>
+        </nav>
+        
+        <div class="post-content col-lg-9">
+            <p>Did you know that <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil">Bombadil</a> tries to reach for the star? Given the wizard he is, one would expect so. A voidstar, to be exact, and whether he reaches it depends on where he runs. When Bombadil starts, it tries to load a library, <code>/usr/lib/libvoidstar.so</code>. If the library is not there, Bombadil runs as it would locally on your laptop and makes every decision itself. If it is there, Bombadil draws its random values from the library, and tells it the moments when the program it tests reaches a new state and the results of the properties it checks. When it finds the library, Bombadil says so on its standard error with one line: <code>libvoidstar dlopen successful!</code> In <a href="/blog/why-run-bombadil-in-a-deterministic-hypervisor/">Why Run Bombadil in a Deterministic Hypervisor?</a>, it never printed that line. In this post, we look at what Bombadil does with the library, and how we got it to exclaim that line inside <a href="/machine/">TestFlows Machine</a>.<span id="more"></span></p>
+<p>If you want to jump into the code before reading, see the complete example in our public repository under <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples/compose/bombadil-antithesis">examples&#x2F;compose&#x2F;bombadil-antithesis</a>. Now, let’s see what the wizard has in store for us.</p>
+<h2 id="how-bombadil-knows-where-it-is"><a href="#how-bombadil-knows-where-it-is" class="headerlink" title="How Bombadil knows where it is"></a>How Bombadil knows where it is</h2><p>Bombadil is an open-source project with core development supported by Antithesis, and <code>libvoidstar.so</code> is how programs talk to the Antithesis platform and its fuzzer. Inside Antithesis, that path holds the real library. Everywhere else, it usually holds nothing.</p>
+<p>Bombadil looks for two things. The first is the environment variable <code>ANTITHESIS_OUTPUT_DIR</code>. Its whole check fits in one line of <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/bombadil/src/antithesis.rs">antithesis.rs</a>:</p>
+<figure class="highlight rust"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">static</span> IS_IN_GUEST: LazyLock&lt;<span class="type">bool</span>&gt; =</span><br><span class="line">    LazyLock::<span class="title function_ invoke__">new</span>(|| std::env::<span class="title function_ invoke__">var</span>(<span class="string">&quot;ANTITHESIS_OUTPUT_DIR&quot;</span>).<span class="title function_ invoke__">is_ok</span>());</span><br></pre></td></tr></table></figure>
+
+<p>The second is the library <code>/usr/lib/libvoidstar.so</code>. Bombadil opens it from a small C shim, <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/antithesis-fuzzer/src/libvoidstar_shim.c#L26-L58">libvoidstar_shim.c</a>, which <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/antithesis-fuzzer/src/lib.rs#L14-L22">runs</a> from <code>.init_array</code> before <code>main</code> is executed:</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">libvoidstar_handle = dlopen(<span class="string">&quot;/usr/lib/libvoidstar.so&quot;</span>, RTLD_NOW);</span><br><span class="line">...</span><br><span class="line">init_coverage_module_real = (init_coverage_module_fn)dlsym(</span><br><span class="line">    libvoidstar_handle, <span class="string">&quot;init_coverage_module&quot;</span>);</span><br><span class="line">notify_coverage_real =</span><br><span class="line">    (notify_coverage_fn)dlsym(libvoidstar_handle, <span class="string">&quot;notify_coverage&quot;</span>);</span><br><span class="line">fuzz_getchar_real =</span><br><span class="line">    (fuzz_getchar_fn)dlsym(libvoidstar_handle, <span class="string">&quot;fuzz_getchar&quot;</span>);</span><br><span class="line"><span class="keyword">if</span> (!init_coverage_module_real || !notify_coverage_real ||</span><br><span class="line">    !fuzz_getchar_real) &#123;</span><br><span class="line">  debug_out(</span><br><span class="line">      <span class="string">&quot;libvoidstar missing expected symbols; coverage calls will no-op&quot;</span>);</span><br><span class="line">  ...</span><br><span class="line">&#125;</span><br><span class="line">libvoidstar_loaded = <span class="literal">true</span>;</span><br><span class="line">debug_out(<span class="string">&quot;libvoidstar dlopen successful!&quot;</span>);</span><br></pre></td></tr></table></figure>
+
+<p>The <code>debug_out</code> above prints to standard error only when <code>ANTITHESIS_OUTPUT_DIR</code> is set, so on your laptop Bombadil stays quiet whether or not it found the library.</p>
+<blockquote>
+<p>To make it print that line, both have to be there: the variable, and a library at that exact path that exports all three symbols.</p>
+</blockquote>
+<p>However, the shim is not the only one opening the library. Bombadil is also built with the <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/antithesis-sdk-rust">Antithesis Rust SDK</a>, version 0.2.9, and one of the first things its <code>main</code> does is <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/bombadil-cli/src/main.rs#L14">call <code>antithesis_init()</code></a>. The SDK <a target="_blank" rel="noopener external nofollow noreferrer" href="https://docs.rs/crate/antithesis_sdk/0.2.9/source/src/internal/voidstar_handler.rs#32-35">opens <code>/usr/lib/libvoidstar.so</code></a> on its own and looks for <code>fuzz_json_data</code>, <code>fuzz_get_random</code> and <code>fuzz_flush</code>. If it can’t load them, it <a target="_blank" rel="noopener external nofollow noreferrer" href="https://docs.rs/crate/antithesis_sdk/0.2.9/source/src/internal/mod.rs#58-66">falls back</a> to writing its messages to the file <code>ANTITHESIS_SDK_LOCAL_OUTPUT</code> names, or to nothing.</p>
+<blockquote>
+<p>So the same library is loaded twice in one process, for two different sets of calls.</p>
+</blockquote>
+<h2 id="the-interface-to-the-fuzzer"><a href="#the-interface-to-the-fuzzer" class="headerlink" title="The interface to the fuzzer"></a>The interface to the fuzzer</h2><p>So what does Bombadil do with the library once it has it? Reading the source, there are four things, and each one goes through a call into <code>libvoidstar.so</code>:</p>
+<div class="styled-table"><table>
+<thead>
+<tr>
+<th>What Bombadil does</th>
+<th>Call into libvoidstar</th>
+<th>Through</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/bombadil-cli/src/terminal.rs#L271">Draws every random value</a></td>
+<td><a target="_blank" rel="noopener external nofollow noreferrer" href="https://docs.rs/crate/antithesis_sdk/0.2.9/source/src/internal/voidstar_handler.rs#57-59"><code>fuzz_get_random</code></a></td>
+<td>the SDK&#39;s <a target="_blank" rel="noopener external nofollow noreferrer" href="https://docs.rs/crate/antithesis_sdk/0.2.9/source/src/random.rs#150-160"><code>AntithesisRng</code></a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/bombadil/src/runner.rs#L206-L220">Reports each property as an <code>Always</code> assertion</a></td>
+<td><a target="_blank" rel="noopener external nofollow noreferrer" href="https://docs.rs/crate/antithesis_sdk/0.2.9/source/src/internal/voidstar_handler.rs#47-55"><code>fuzz_json_data</code>, then <code>fuzz_flush</code></a></td>
+<td>the SDK&#39;s <a target="_blank" rel="noopener external nofollow noreferrer" href="https://docs.rs/crate/antithesis_sdk/0.2.9/source/src/assert/mod.rs#221-224"><code>assert_raw</code></a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/bombadil/src/runner.rs#L163-L168">Marks a state boundary at every change of the screen or page</a></td>
+<td><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/antithesis-fuzzer/src/lib.rs#L43-L49"><code>fuzz_getchar</code>, its result discarded</a></td>
+<td>the <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/antithesis-fuzzer/src/libvoidstar_shim.c#L77-L83">shim</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/bombadil-browser/src/driver.rs#L130-L143">Reports new coverage of the web application under test</a></td>
+<td><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/bombadil-browser/src/driver.rs#L58-L61"><code>init_coverage_module</code></a>, <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/bombadil-browser/src/driver.rs#L141-L143"><code>notify_coverage</code></a></td>
+<td>the <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/antithesis-fuzzer/src/libvoidstar_shim.c#L63-L75">shim</a></td>
+</tr>
+</tbody></table>
+</div>
+
+<h3 id="random-values"><a href="#random-values" class="headerlink" title="Random values"></a>Random values</h3><p>The random values are the obvious part. In a terminal test, <code>AntithesisRng</code> picks the next action from the specification’s action tree, and then the action’s own values: the text to type, the rows and columns of a resize, the row and column of a click. Every one of them is a call to <code>fuzz_get_random</code>. The Antithesis <a target="_blank" rel="noopener external nofollow noreferrer" href="https://antithesis.com/docs/reference/sdk/generate_randomness/">documentation</a> explains that the SDK’s randomness lets the platform learn the input space, which is why you should never seed your own generator from it. And Bombadil doesn’t.</p>
+<h3 id="properties"><a href="#properties" class="headerlink" title="Properties"></a>Properties</h3><p>The properties are reported at every step. After each new state, Bombadil evaluates its properties and <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/bombadil/src/runner.rs#L188-L221">calls <code>assert_raw</code></a> for each one, as an <code>Always</code> assertion that must be hit. A property that holds, or is not decided yet, is reported with its condition true. A violated one is reported with its condition false and the violation in its details. The SDK <a target="_blank" rel="noopener external nofollow noreferrer" href="https://docs.rs/crate/antithesis_sdk/0.2.9/source/src/assert/mod.rs#195-219">passes on only the first of each</a>: a property’s first pass and its first violation reach the library, and the rest are counted and dropped.</p>
+<blockquote>
+<p>The checks stay Bombadil’s own: the call returns nothing, so the library can only receive the results, never skip or change a check, and Bombadil reports its violations and exits with its own code as it does locally.</p>
+</blockquote>
+<h3 id="state-boundary"><a href="#state-boundary" class="headerlink" title="State boundary"></a>State boundary</h3><p>The state boundary is the interesting part. This is the comment above the call in <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/bombadil/src/runner.rs#L163-L168">runner.rs</a>:</p>
+<figure class="highlight rust"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> antithesis::<span class="title function_ invoke__">is_in_guest</span>() &#123;</span><br><span class="line">    <span class="comment">// This lets the Antithesis fuzzer know of a new state in</span></span><br><span class="line">    <span class="comment">// our loop, so that it can fork and change the entropy to</span></span><br><span class="line">    <span class="comment">// explore the SUT.</span></span><br><span class="line">    antithesis_fuzzer::<span class="title function_ invoke__">mark_state_boundary</span>();</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>And <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/antithesis-fuzzer/src/lib.rs#L43-L49"><code>mark_state_boundary</code></a> is just this:</p>
+<figure class="highlight rust"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">pub</span> <span class="keyword">fn</span> <span class="title function_">mark_state_boundary</span>() &#123;</span><br><span class="line">    <span class="comment">// We call this as a way of telling the Antithesis</span></span><br><span class="line">    <span class="comment">// fuzzer that this is the boundary of a state,</span></span><br><span class="line">    <span class="comment">// from where it may fork off and try other entropy</span></span><br><span class="line">    <span class="comment">// input.</span></span><br><span class="line">    <span class="keyword">let</span> <span class="variable">_</span> = <span class="keyword">unsafe</span> &#123; <span class="title function_ invoke__">antithesis_fuzz_getchar</span>() &#125;;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>A call that reads a character, whose character nobody reads. Its only purpose is to tell the fuzzer: here is a good place to fork. Every new screen nano draws is a point from which the fuzzer may try other random values.</p>
+<h3 id="coverage"><a href="#coverage" class="headerlink" title="Coverage"></a>Coverage</h3><p>Coverage is reported only by the browser driver, for the JavaScript of the page under test, and only for edges that are new to Bombadil’s own map. The terminal examples report no coverage.</p>
+<p>One thing we noticed while reading the shim: <code>init_coverage_module</code> returns the offset of the module in the coverage map. Bombadil’s Rust code <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/antithesis-fuzzer/src/lib.rs#L6-L9">declares it as returning a <code>usize</code></a>. The browser driver <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/bombadil-browser/src/driver.rs#L58-L61">keeps it</a> as <code>coverage_map_offset</code> and <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/bombadil-browser/src/driver.rs#L141-L143">adds it to every edge</a> it reports. But the shim’s <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/antithesis-fuzzer/src/libvoidstar_shim.c#L11-L12">typedef</a> for the real function and its own <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/antithesis-fuzzer/src/libvoidstar_shim.c#L63-L69">wrapper</a> both return <code>void</code>:</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">typedef</span> <span class="title function_">void</span> <span class="params">(*init_coverage_module_fn)</span><span class="params">(<span class="type">size_t</span> edge_count,</span></span><br><span class="line"><span class="params">                                        <span class="type">const</span> <span class="type">char</span> *symbol_file_name)</span>;</span><br><span class="line">...</span><br><span class="line"><span class="type">void</span> <span class="title function_">antithesis_init_coverage_module</span><span class="params">(<span class="type">size_t</span> edge_count,</span></span><br><span class="line"><span class="params">                                     <span class="type">const</span> <span class="type">char</span> *symbol_file_name)</span> &#123;</span><br><span class="line">  libvoidstar_ensure_loaded();</span><br><span class="line">  <span class="keyword">if</span> (libvoidstar_loaded) &#123;</span><br><span class="line">    init_coverage_module_real(edge_count, symbol_file_name);</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>So the offset Rust reads is whatever is left in the return register. It is most likely the value the library returned, since the call is the wrapper’s last action, but nothing guarantees it. Only the browser driver uses the offset, so the terminal examples never meet it.</p>
+<h3 id="everything-else"><a href="#everything-else" class="headerlink" title="Everything else"></a>Everything else</h3><p>Everything else stays the same. Even inside Antithesis, Bombadil picks actions with the same weights and writes the same trace as it does locally. Earlier versions did not: they ignored the action weights and wrote no trace inside Antithesis, until <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/pull/402">#402</a> removed both differences. The one thing it does refuse is its own <code>fuzz</code> mode, <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/bombadil-cli/src/terminal.rs#L377-L382">with</a> <code>bombadil fuzzing mode is not available in antithesis; use test or test-external</code>. That makes sense. When the platform does the fuzzing, Bombadil’s own fuzzer would only get in the way.</p>
+<h2 id="the-public-stub-is-not-enough"><a href="#the-public-stub-is-not-enough" class="headerlink" title="The public stub is not enough"></a>The public stub is not enough</h2><p>Antithesis publishes a stub of the <code>libvoidstar</code> library, <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/antithesis_stub">antithesis_stub</a>, MIT-licensed. Outside Antithesis, the stub answers <code>fuzz_get_random</code> from <code>getrandom</code>, and every output and coverage call does nothing. It is what an SDK finds when it is not in Antithesis.</p>
+<p>But look at the <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/antithesis-fuzzer/src/libvoidstar_shim.c#L42-L55">list of symbols the shim requires</a>. The stub’s <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/antithesis_stub/blob/v2.0.0/libvoidstar.c">libvoidstar.c</a> exports <code>init_coverage_module</code> and <code>notify_coverage</code>, but not <code>fuzz_getchar</code>. So if you copy the stub to <code>/usr/lib/libvoidstar.so</code> and set <code>ANTITHESIS_OUTPUT_DIR</code>, Bombadil ends up only half of the way to its desired star. The SDK finds its three calls and uses the stub for random values and assertions. But the shim finds two of its three calls and gives up with the <code>libvoidstar missing expected symbols; coverage calls will no-op</code> message.</p>
+<blockquote>
+<p>It never exclaims, because the stub has no <code>fuzz_getchar</code>.</p>
+</blockquote>
+<h2 id="serving-libvoidstar-so-to-every-container"><a href="#serving-libvoidstar-so-to-every-container" class="headerlink" title="Serving libvoidstar.so to every container"></a>Serving libvoidstar.so to every container</h2><p>Now let’s see how we can make Bombadil use the library inside a machine where a program runs in a container, from an image someone else built. We did not want anyone to change their images, their Compose file or their programs. So the library is not in the disk the user builds. The machine itself can provide it.</p>
+<p>Every program in a machine that opens <code>/usr/lib/libvoidstar.so</code> gets Machine’s library, in every container, whatever the image has at that path. Even an image built for Antithesis, which carries the stub there, gets Machine’s copy. The library is read-only, so no program in the machine can change it. And because the library is part of the machine, a replay loads exactly the same one as the recording did.</p>
+<p>Machine’s library exports every function of the stub, plus <code>fuzz_getchar</code>, and it loads into programs built against glibc and musl alike.</p>
+<p>With all that in place, the variable is the easy part. <code>machine disks build</code> sets <code>ANTITHESIS_OUTPUT_DIR</code> in each service that does not set it itself, to the machine’s drop directory, <code>/.machine/output/drop</code>, the same directory as <code>MACHINE_DROP_OUTPUT_DIR</code>.</p>
+<h2 id="a-bombadil-that-can-load-a-library"><a href="#a-bombadil-that-can-load-a-library" class="headerlink" title="A Bombadil that can load a library"></a>A Bombadil that can load a library</h2><p>Here is a detail that cost us a little time. Bombadil’s <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/releases/tag/v0.8.0">release download</a>, <code>bombadil-x86_64-linux</code>, the one we used in the <a href="/blog/why-run-bombadil-in-a-deterministic-hypervisor/">previous post</a>, is a statically linked binary. A statically linked program cannot <code>dlopen</code> anything, so that Bombadil never even looks for the library, in a machine, in Antithesis, or anywhere else. It runs as it would on a laptop.</p>
+<p>The dynamically linked build is the one inside Antithesis’s own <code>antithesishq/bombadil</code> image. We could have built a dynamically linked Bombadil ourselves from source. Instead, we chose to take the binary out of that image, so that what we run in the machine is the same unmodified binary that runs inside Antithesis. The image carries Chromium and is about 4 GB. Our example image takes from it only the <code>bombadil</code> binary and the three Nix store directories the binary links, glibc, gcc’s runtime libraries and libgcc, and adds nano. The result is 209 MB instead of 4 GB. The Dockerfile pins Antithesis’s image by digest and checks the nano specification by its SHA-256.</p>
+<h2 id="running-it"><a href="#running-it" class="headerlink" title="Running it"></a>Running it</h2><p>Our example runs Bombadil’s nano example for 30 seconds. A small script, <code>run.sh</code>, prints what Bombadil found: the value of <code>ANTITHESIS_OUTPUT_DIR</code> in Bombadil’s environment, read from <code>/proc/&lt;pid&gt;/environ</code>, and the library Bombadil mapped, read from <code>/proc/&lt;pid&gt;/maps</code>.</p>
+<p>Here are the commands to build the Compose environment, create a session, build the disk, start the machine and run it until nano exits:</p>
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> docker compose build</span><br><span class="line"><span class="term-mark">$</span> machine sessions create bombadil --cpus 2 --mem 4G</span><br><span class="line"><span class="term-mark">$</span> machine disks build --compose . bombadil-exclaim-dev</span><br><span class="line"><span class="term-mark">$</span> machine create bombadil-exclaim-dev --disk bombadil-exclaim-dev --cpus 2 --mem 2048</span><br><span class="line"><span class="term-mark">$</span> machine run bombadil-exclaim-dev --until &#x27;console~nano exited&#x27; --within 10m</span><br></pre></td></tr></table></figure>
+
+<p>Once executed, you can examine the output from the console:</p>
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine output bombadil-exclaim-dev --source console | grep &#x27;app |&#x27;</span><br><span class="line">app | === bombadil: libvoidstar dlopen successful!</span><br><span class="line">app | === bombadil: bombadil 0.8.0</span><br><span class="line">app | === bombadil: ANTITHESIS_OUTPUT_DIR=/.machine/output/drop</span><br><span class="line">app | === bombadil: loaded /usr/lib/libvoidstar.so</span><br><span class="line">app | === bombadil: nano exited 1</span><br></pre></td></tr></table></figure>
+
+<p>And there it is, on the very first line! That line is Bombadil’s own, printed by the shim when <code>bombadil --version</code> starts. The next lines are the example’s: the variable Bombadil reads, and the library it mapped. The run took 34.4 seconds of machine time and had 290,237 entries. The complete console of the run, with the entries that printed each line, is <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/blob/main/examples/compose/bombadil-antithesis/bombadil-antithesis.log">bombadil-antithesis.log</a> in the example.</p>
+<p><code>nano exited 1</code> is the nano example’s result. It does report violations of <code>hasStandardBindings</code>, the property about nano’s key bindings. As we showed in the <a href="/blog/why-run-bombadil-in-a-deterministic-hypervisor/">previous post</a>, those violations are a race between Bombadil’s sampling and nano’s repaint after a resize, not bugs in nano.</p>
+<h2 id="bombadil-finds-a-new-home"><a href="#bombadil-finds-a-new-home" class="headerlink" title="Bombadil finds a new home"></a>Bombadil finds a new home</h2><p>Bombadil now believes it is in Antithesis. It draws its random values from the library, and tells it its state boundaries and the results of its properties. Making it exclaim was the first step, and in our run these calls already mean something in the machine. Each of the 5,544 random values Bombadil drew is a decision the machine recorded. The first pass and the first violation of <code>hasStandardBindings</code> are events in the run, and so is each of the 2,210 state boundaries. The next step is to use them: answer a decision differently on a branch, and fork at a state boundary, which is exactly what Bombadil’s comment asks the fuzzer to do. While Antithesis will always be his original home, it can be just one of many.</p>
+<blockquote>
+<p>If you have Bombadil specifications, or any program built with an Antithesis SDK, we’d love to work with you to get it running in Machine. You can <a href="/machine/portal/signup/">sign up</a> for free, and for a bigger session, just drop us a note at <a href="mailto:contact@testflows.com">contact@testflows.com</a>.</p>
+</blockquote>
+
+        </div>
+        
+        <script>
+        var postSectionSelector = ".post-content h2[id]";
+        /* Highlight the contents link of the section being read. */
+        (function () {
+            var links = document.querySelectorAll(".post-toc .toc-link");
+            var byId = {};
+            links.forEach(function (link) {
+                byId[decodeURIComponent(link.getAttribute("href").slice(1))] = link;
+            });
+            var headings = Array.prototype.filter.call(
+                document.querySelectorAll(postSectionSelector),
+                function (h) { return byId[h.id]; }
+            );
+            if (!("IntersectionObserver" in window) || !headings.length) {
+                return;
+            }
+            var current = null;
+            function activate(id) {
+                if (current) { current.classList.remove("active"); }
+                current = byId[id];
+                if (current) { current.classList.add("active"); }
+            }
+            var observer = new IntersectionObserver(function () {
+                var top = null;
+                headings.forEach(function (h) {
+                    if (h.getBoundingClientRect().top < window.innerHeight * 0.3) { top = h; }
+                });
+                activate(top ? top.id : headings[0].id);
+            }, { rootMargin: "0px 0px -70% 0px", threshold: [0, 1] });
+            headings.forEach(function (h) { observer.observe(h); });
+        })();
+        /* A section title takes the reader back to the contents. */
+        (function () {
+            var contents = document.getElementById("post-contents");
+            document.querySelectorAll(postSectionSelector).forEach(function (h) {
+                h.classList.add("post-section-title");
+                h.setAttribute("title", "Back to contents");
+                h.addEventListener("click", function () {
+                    var top = contents.getBoundingClientRect().top + window.scrollY;
+                    if (window.matchMedia("(min-width: 992px)").matches) {
+                        top = contents.parentElement.getBoundingClientRect().top + window.scrollY;
+                    }
+                    window.scrollTo({ top: Math.max(0, top - 96), behavior: "smooth" });
+                });
+            });
+        })();
+        </script>
+        
+        <div class="handbook-jump">
+            <button type="button" class="handbook-jump-top" onclick="window.scrollTo({ top: 0, behavior: (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth') });" aria-label="Back to top">
+                <span class="fas fa-chevron-up" aria-hidden="true"></span>
+            </button>
+        </div>
+        <div class="col-12 divider"></div>
+        <div class="post-footer"></div>
+
+        <!-- Read Next Carousel Section -->
+        
+            <div id="readNextCarousel" class="carousel slide col-12" data-ride="carousel" data-interval="5000">
+                <div class="carousel-inner">
+                    
+                        <div class="carousel-item active">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/why-run-bombadil-in-a-deterministic-hypervisor/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/why-run-bombadil-in-a-deterministic-hypervisor.png" class="card-img-top" alt="Why Run Bombadil in a Deterministic Hypervisor?">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Why Run Bombadil in a Deterministic Hypervisor?</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Bombadil is a property-based testing tool for web and terminal UIs. It allows you to describe how yo...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/so-we-did-write-a-deterministic-hypervisor/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/so-we-did-write-a-deterministic-hypervisor.png" class="card-img-top" alt="So We Did Write a Deterministic Hypervisor">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">So We Did Write a Deterministic Hypervisor</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Almost two years ago, which in the age of AI is a long time, we set out to achieve what back then se...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/a-deterministic-hypervisor-how-many-vcpus-can-you-run/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/a-deterministic-hypervisor-how-many-vcpus-can-you-run.png" class="card-img-top" alt="A Deterministic Hypervisor: How Many vCPUs Can You Run?">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">A Deterministic Hypervisor: How Many vCPUs Can You Run?</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Production software rarely runs on a single CPU. A database sizes its thread pools by the number of ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/a-deterministic-hypervisor-is-execution-really-deterministic/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/a-deterministic-hypervisor-is-execution-really-deterministic.png" class="card-img-top" alt="A Deterministic Hypervisor: Is Execution Really Deterministic?">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">A Deterministic Hypervisor: Is Execution Really Deterministic?</h3>
+                                            <p class="card-text flex-grow-1">
+                                                When we tell people that a replay in a deterministic hypervisor is the same run, the first question ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/is-it-really-fixed-confirming-a-juicefs-fix-in-a-deterministic-hypervisor/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/is-it-really-fixed-juicefs-corruption.png" class="card-img-top" alt="Is It Really Fixed? Confirming a JuiceFS Fix in a Deterministic Hypervisor">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Is It Really Fixed? Confirming a JuiceFS Fix in a Deterministic Hypervisor</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Back in August, JuiceFS 1.3.1 in our cloud silently started to return different bytes than we wrote,...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/running-jepsen-in-a-deterministic-hypervisor-a-stale-read-that-replays-exactly/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/running-jepsen-in-a-deterministic-hypervisor.png" class="card-img-top" alt="Running Jepsen in a Deterministic Hypervisor: A Stale Read That Replays Exactly">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Running Jepsen in a Deterministic Hypervisor: A Stale Read That Replays Exactly</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Jepsen is a well-known framework used for finding bugs in distributed databases, and its approach is...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/introducing-testflows-machine.png" class="card-img-top" alt="Introducing TestFlows Machine: Self-Service Deterministic Simulation Testing Environment">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Introducing TestFlows Machine: Self-Service Deterministic Simulation Testing Environment</h3>
+                                            <p class="card-text flex-grow-1">
+                                                A self-service deterministic simulation testing (DST) environment for developers and AI coding agent...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/testing-super-mario-using-a-behavior-model-autonomously-part1/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/testing-super-mario-using-a-behavior-model-autonomously-part1.png" class="card-img-top" alt="Testing Super Mario Using a Behavior Model Autonomously (Part 1)">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Testing Super Mario Using a Behavior Model Autonomously (Part 1)</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Autonomous testing is one of the most powerful approaches for exploring vast state spaces in complex...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/testing-super-mario-using-a-behavior-model-autonomously-part2/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/testing-super-mario-using-a-behavior-model-autonomously-part2.png" class="card-img-top" alt="Testing Super Mario Using a Behavior Model Autonomously (Part 2)">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Testing Super Mario Using a Behavior Model Autonomously (Part 2)</h3>
+                                            <p class="card-text flex-grow-1">
+                                                In Part 1, we built an autonomous system that beat all four levels of Super Mario Bros. without any ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/testing-super-mario-using-a-behavior-model-part1/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/testing-super-mario-using-a-behavior-model-part1.png" class="card-img-top" alt="Testing Super Mario Using a Behavior Model (Part 1)">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Testing Super Mario Using a Behavior Model (Part 1)</h3>
+                                            <p class="card-text flex-grow-1">
+                                                The classic game Super Mario isn’t just fun to play—it has also become a favorite system for testing...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/testing-super-mario-using-a-behavior-model-part2/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/testing-super-mario-using-a-behavior-model-part2.png" class="card-img-top" alt="Testing Super Mario Using a Behavior Model (Part 2)">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Testing Super Mario Using a Behavior Model (Part 2)</h3>
+                                            <p class="card-text flex-grow-1">
+                                                When testing complex stateful systems like Super Mario, behavior models can be your secret weapon. T...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/writing-test-programs-not-just-tests/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/writing-test-programs-not-just-tests.png" class="card-img-top" alt="Writing Test Programs — Not Just Tests">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Writing Test Programs — Not Just Tests</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Have you ever found yourself fighting your test framework? Wasting hours searching for the right plu...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/stop-bashing-bugs-its-all-your-fault/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/stop-bashing-bugs-its-all-your-fault.png" class="card-img-top" alt="Stop Bashing Bugs – It&#39;s All Your Fault!">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Stop Bashing Bugs – It&#39;s All Your Fault!</h3>
+                                            <p class="card-text flex-grow-1">
+                                                You’re running your tests, and there it is again — a red light, a failing check, you’ve found anothe...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/what-do-condition-proposition-predicate-property-and-invariant-really-mean/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/what-do-condition-proposition-predicate-property-invariant-really-mean.png" class="card-img-top" alt="What Do Condition, Proposition, Predicate, Property, and Invariant Really Mean?">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">What Do Condition, Proposition, Predicate, Property, and Invariant Really Mean?</h3>
+                                            <p class="card-text flex-grow-1">
+                                                In software testing, you often hear terms like “condition,” “proposition,” “predicate,” “property,” ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/transforming-testing-behavior-models-into-formal-models/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/transforming-testing-behavior-models-into-formal-models.png" class="card-img-top" alt="Transforming Testing Behavior Models into Formal Models">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Transforming Testing Behavior Models into Formal Models</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Most software systems do not come with formal models. However, formal models are invaluable for cons...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/testing-simple-train-control-system-using-formal-description/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/testing-simple-train-control-system-using-formal-description.png" class="card-img-top" alt="Testing Simple Train Control System Using Its Formal Description">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Testing Simple Train Control System Using Its Formal Description</h3>
+                                            <p class="card-text flex-grow-1">
+                                                In our previous post, Decoding Formal Description of a Simple Train Control System, we examined how ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/decoding-formal-description-simple-train-control-system/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/decoding-formal-description-simple-train-control-system.png" class="card-img-top" alt="Decoding Formal Description of a Simple Train Control System">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Decoding Formal Description of a Simple Train Control System</h3>
+                                            <p class="card-text flex-grow-1">
+                                                In scientific research on software testing, you often come across papers filled with complex mathema...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/using-atomic-propositions-and-equivalence-classes-part1/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/using-atomic-propositions-and-equivalence-classes-part1.png" class="card-img-top" alt="Using Atomic Propositions and Equivalence Classes (Part 1)">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Using Atomic Propositions and Equivalence Classes (Part 1)</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Atomic propositions and equivalence classes offer a practical solution for making testing manageable...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/using-atomic-propositions-and-equivalence-classes-part2/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/using-atomic-propositions-and-equivalence-classes-part2.png" class="card-img-top" alt="Using Atomic Propositions and Equivalence Classes (Part 2)">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Using Atomic Propositions and Equivalence Classes (Part 2)</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Building on the foundations from Part 1 🛸, where we introduced atomic propositions and equivalence ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/combinatorial-testing-behavior-model/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/combinatorial-tests-writing-behavior-model.png" class="card-img-top" alt="Combinatorial Testing: Writing Behavior Model">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Combinatorial Testing: Writing Behavior Model</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Combinatorial testing significantly increases the test coverage of software systems, achieving level...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/sketching-combinations-for-combinatorial-tests/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/sketching-combinations.png" class="card-img-top" alt="Sketching Combinations for Combinatorial Tests">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Sketching Combinations for Combinatorial Tests</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Writing combinatorial tests usually requires that the author of the test plans for combinatorial tes...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/combinatorial-testing-the-introduction/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/combinatorial-tests-intro.png" class="card-img-top" alt="Combinatorial Testing: The Introduction">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Combinatorial Testing: The Introduction</h3>
+                                            <p class="card-text flex-grow-1">
+                                                According to the US National Institute of Standards and Technology’s (NIST) page on Combinatorial Te...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/bdd-or-not-to-bdd-or-maybe-tdd-or-even-atdd/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/bdd-or-not-to-bdd.png" class="card-img-top" alt="BDD or Not to BDD, or TDD, or Even ATDD: How Does It Affect Your QA Team?">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">BDD or Not to BDD, or TDD, or Even ATDD: How Does It Affect Your QA Team?</h3>
+                                            <p class="card-text flex-grow-1">
+                                                How do software development processes such as behavior-driven development (BDD), test-driven develop...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/get-your-software-covered-using-covering-arrays/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/covering-arrays.png" class="card-img-top" alt="Get Your Software Covered Using Covering Arrays">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Get Your Software Covered Using Covering Arrays</h3>
+                                            <p class="card-text flex-grow-1">
+                                                For software systems with any non-trivial number of parameters, exhaustively testing all possible co...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/working-with-requirements-just-like-with-code/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/requirements-as-code.png" class="card-img-top" alt="Working With Requirements Just Like With Code">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Working With Requirements Just Like With Code</h3>
+                                            <p class="card-text flex-grow-1">
+                                                “Requirements are the starting point of any design”, this is a quote from the presentation given by ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/how-to-break-your-tests-into-steps/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/test-steps.png" class="card-img-top" alt="Making Your Tests Better or How to Break Your Tests Into Steps">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Making Your Tests Better or How to Break Your Tests Into Steps</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Writing tests is not as easy task as it may seem at first glance.
+In many cases, writing a good test...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                </div>
+                <!-- Carousel Controls -->
+                <a class="carousel-control-prev" href="#readNextCarousel" role="button" data-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Previous</span>
+                </a>
+                <a class="carousel-control-next" href="#readNextCarousel" role="button" data-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Next</span>
+                </a>
+            </div>
+        
+        <!-- End of Read Next Carousel -->
+    </div>
+</div>
+<script>
+    window.addEventListener("load", function(){
+        // add support to make headers to be clickable
+        document.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach(function(element){
+            element.addEventListener("click", function(event){
+                element_id = element.getAttribute("id");
+                if (element_id) {
+                    window.location = "#" + element_id;
+                }
+            }, true);
+        });
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        var carousel = document.getElementById("readNextCarousel");
+        var touchStartX = 0;
+        var touchEndX = 0;
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) {
+                // Swipe left → Move to next slide
+                var nextBtn = document.querySelector("#readNextCarousel .carousel-control-next");
+                if (nextBtn) nextBtn.click();
+            } else if (touchEndX > touchStartX + 50) {
+                // Swipe right → Move to previous slide
+                var prevBtn = document.querySelector("#readNextCarousel .carousel-control-prev");
+                if (prevBtn) prevBtn.click();
+            }
+        }
+
+        carousel.addEventListener("touchstart", function (event) {
+            touchStartX = event.changedTouches[0].screenX;
+        });
+
+        carousel.addEventListener("touchend", function (event) {
+            touchEndX = event.changedTouches[0].screenX;
+            handleSwipe();
+        });
+    });
+</script>
+
+    </main>
+  </div>
+  
+  <div class="container-footer" id="container-footer">
+    <footer> <div class="container">
+    <div class="site-footer-grid row">
+        <div class="col-6 col-md site-footer-col">
+            <h3>Products</h3>
+            <ul>
+                <li><a href="/framework/">Framework</a></li>
+                <li><a href="/machine/">Machine</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Developers</h3>
+            <ul>
+                <li><a href="/docs/">Docs</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/">PyPI</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://status.testflows.com/">Status</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="/contact.html">Contact</a></li>
+                <li><a href="/legal/">Legal</a></li>
+                <li><a href="/legal/trademark-policy/">Trademark</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Community</h3>
+            <ul>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows">GitHub</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/company/testflows-com-open-source-testing-framework/">LinkedIn</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/TestFlowsOSTF">X</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>AI Agents</h3>
+            <ul>
+                
+                <li><a href="/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful.md" title="This page in Markdown">Markdown</a></li>
+                
+                <li><a href="/llms.txt" title="Index of pages (llms.txt)">Index</a></li>
+                <li><a href="/agents.md" title="Guide for agents (agents.md)">Guide</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="site-footer-bottom">
+        <div>
+            Copyright 2020-2026 Katteli Inc. All rights reserved.
+        </div>
+        <div class="site-footer-social">
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/" aria-label="PyPI"><span class="fab fa-python"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/company/testflows-com-open-source-testing-framework/" aria-label="LinkedIn"><span class="fab fa-linkedin"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/TestFlowsOSTF" aria-label="X"><span class="fab fa-x-twitter"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows" aria-label="GitHub"><span class="fab fa-github"></span></a>
+        </div>
+    </div>
+</div>
+ </footer>
+  </div>
+  
+  <script src="/js/jquery-3.4.1.slim.js"></script>
+<script src="/js/popper.min.js"></script>
+<script src="/js/bootstrap/bootstrap.min.js"></script>
+<script src="/js/index-code-type.js?v=1795973472145"></script>
+<script src="/js/machine-hero-type.js?v=1795973472145"></script>
+<script src="/js/download-platforms.js?v=1795973472145"></script>
+<script src="/js/anchor-case.js?v=1795973472145"></script>
+
+
+
+
+
+
+<script defer src="/js/vendor/cloudflare-beacon-2026.10.1.min.js" data-cf-beacon='{"token": "ab95920418b1480e9f8458e94fe40615"}'></script>
+
+<script>
+var isInViewport = function (elem) {
+    var bounding = elem.getBoundingClientRect();
+    return (
+        bounding.top >= 0 &&
+        bounding.left >= 0 &&
+        bounding.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+        bounding.right <= (window.innerWidth || document.documentElement.clientWidth)
+    );
+};
+var banner = document.querySelector('.banner');
+if (banner) {
+	window.addEventListener('scroll', function (event) {
+		if (isInViewport(banner)) {
+			banner.classList.remove("not-in-view");
+		} else {
+			banner.classList.add("not-in-view");
+		}
+	}, false);
+}
+// codeblock copy
+function codeblock_copy() {
+    $("figure.highlight").hover(
+        function() {
+            var figure = $(this);
+            $( this ).append($("<button class=\"btn codeblock-copy\"><i class=\"fas fa-clipboard\"></i></button>"));
+        }, function() {
+            $( this ).find("button").first().remove();
+        }
+    );
+    $("figure.highlight").click(
+        function() {
+            var figure = $(this);
+            navigator.clipboard.writeText(figure.find(".code").first()[0].innerText.trimEnd()).then(
+                function() {
+                    figure.find(".codeblock-copy").find("i").removeClass("fa-clipboard").addClass("fa-clipboard-check");
+                }
+            )
+        }
+    );
+}
+// apply codeblock copy
+codeblock_copy()
+
+// Netcup-style menu (Bootstrap collapse) — mobile overlay helpers
+$(function () {
+    var $menu = $('#navbarNav');
+    var $toggler = $('#main-nav .navbar-toggler');
+    if (!$menu.length || !$toggler.length) {
+        return;
+    }
+
+    function setOpen(open) {
+        $toggler.toggleClass('is-open', open);
+        $toggler.attr('aria-expanded', open ? 'true' : 'false');
+        $toggler.attr('aria-label', open ? 'Close menu' : 'Toggle navigation');
+        document.body.classList.toggle('menu-open', open);
+    }
+
+    $menu.on('show.bs.collapse', function () {
+        setOpen(true);
+    });
+    $menu.on('hide.bs.collapse', function () {
+        setOpen(false);
+    });
+
+    $(document).on('keydown.siteMenu', function (event) {
+        if (event.key === 'Escape' && $menu.hasClass('show')) {
+            $menu.collapse('hide');
+        }
+    });
+
+    $menu.on('click', '.nav-link', function () {
+        if (window.matchMedia('(max-width: 991.98px)').matches) {
+            $menu.collapse('hide');
+        }
+    });
+});
+
+// disabling form submissions if there are invalid fields
+(function() {
+    'use strict';
+    window.addEventListener('load', function() {
+      // Fetch all the forms we want to apply custom Bootstrap validation styles to
+      var forms = document.getElementsByClassName('needs-validation');
+      // Loop over them and prevent submission
+      var validation = Array.prototype.filter.call(forms, function(form) {
+        form.addEventListener('submit', function(event) {
+          if (form.checkValidity() === false) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add('was-validated');
+        }, false);
+      });
+    }, false);
+  })();
+
+(function () {
+    var btn = document.getElementById("theme-toggle");
+    var logo = document.getElementById("navbar-logo");
+
+    function currentTheme() {
+        var t = document.documentElement.getAttribute("data-theme");
+        return t === "light" ? "light" : "dark";
+    }
+
+    function syncLogo(theme) {
+        if (!logo) return;
+        var src = theme === "light"
+            ? logo.getAttribute("data-logo-light")
+            : logo.getAttribute("data-logo-dark");
+        if (src && logo.getAttribute("src") !== src) {
+            logo.setAttribute("src", src);
+        }
+    }
+
+    function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        try {
+            localStorage.setItem("tf-theme", theme);
+        } catch (e) {}
+        syncLogo(theme);
+        if (!btn) return;
+        var next = theme === "light" ? "dark" : "light";
+        btn.setAttribute("aria-label", "Switch to " + next + " theme");
+        btn.setAttribute("title", "Switch to " + next + " theme");
+    }
+
+    applyTheme(currentTheme());
+    if (btn) {
+        btn.addEventListener("click", function () {
+            applyTheme(currentTheme() === "light" ? "dark" : "light");
+        });
+    }
+})();
+</script>
+
+</body>
+</html>
+
+
