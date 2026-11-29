@@ -197,6 +197,133 @@
     border-bottom: 1px solid var(--tf-card-border);
 }
 
+/* The heading of a listing: its title and lead, and the view toggle in the bottom corner */
+.blog-hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.blog-view-toggle {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 0.25rem;
+}
+
+.blog-view-toggle[hidden] {
+    display: none;
+}
+
+/* Round icon buttons as the header's theme and GitHub icons are (nav.css .navbar-theme);
+   the view shown keeps the hovered look */
+.blog-view-toggle button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--tf-radius-pill);
+    background: transparent;
+    color: var(--tf-text-muted);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.blog-view-toggle svg {
+    display: block;
+    width: 1.35rem;
+    height: 1.35rem;
+}
+
+.blog-view-toggle button:hover,
+.blog-view-toggle button:focus-visible,
+.blog-view-toggle button[aria-pressed="true"] {
+    background: rgba(var(--tf-fg-rgb), 0.08);
+    border-color: rgba(var(--tf-fg-rgb), 0.22);
+    color: var(--tf-text-strong);
+    outline: none;
+}
+
+/* One view shows at a time; data-view on .blog-views names it */
+.blog-views[data-view="cards"] .blog-view-table,
+.blog-views[data-view="table"] .blog-view-cards {
+    display: none;
+}
+
+/* The list view: one row a post, date and topic, title, author, minutes to read */
+.blog-table {
+    margin: 0;
+    padding: 0.35rem 1.5rem;
+    list-style: none;
+    border: 1px solid var(--tf-card-border);
+    border-radius: var(--tf-radius);
+    background: var(--tf-card-bg);
+}
+
+.blog-table li + li {
+    border-top: 1px solid var(--tf-card-border);
+}
+
+.blog-table-row {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr) 10rem 3rem;
+    gap: 0.25rem 1.5rem;
+    align-items: baseline;
+    padding: 0.95rem 0;
+    color: var(--tf-text-muted);
+    text-decoration: none;
+}
+
+.blog-table-row:hover,
+.blog-table-row:focus {
+    text-decoration: none;
+}
+
+.blog-table-title {
+    color: var(--tf-text-strong);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.blog-table-row:hover .blog-table-title,
+.blog-table-row:focus .blog-table-title {
+    color: var(--tf-accent);
+}
+
+.blog-table-read {
+    text-align: right;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.85rem;
+}
+
+/* The newest post's row, as its card, in green */
+.blog-table li:first-child .blog-table-when {
+    color: var(--tf-cta);
+}
+
+/* On a phone: date and topic over the title; the author and minutes are left out */
+@media (max-width: 767.98px) {
+    .blog-table {
+        padding: 0.25rem 1rem;
+    }
+
+    .blog-table-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .blog-table-when {
+        font-size: 0.85rem;
+    }
+
+    .blog-table-author,
+    .blog-table-read {
+        display: none;
+    }
+}
+
 .blog-topic {
     margin-bottom: -1px;
     padding: 0.6rem 0;
