@@ -46,7 +46,7 @@ The `debug_out` above prints to standard error only when `ANTITHESIS_OUTPUT_DIR`
 
 However, the shim is not the only one opening the library. Bombadil is also built with the [Antithesis Rust SDK](https://github.com/antithesishq/antithesis-sdk-rust), version 0.2.9, and one of the first things its `main` does is [call `antithesis_init()`](https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/bombadil-cli/src/main.rs#L14). The SDK [opens `/usr/lib/libvoidstar.so`](https://docs.rs/crate/antithesis_sdk/0.2.9/source/src/internal/voidstar_handler.rs#32-35) on its own and looks for `fuzz_json_data`, `fuzz_get_random` and `fuzz_flush`. If it can't load them, it [falls back](https://docs.rs/crate/antithesis_sdk/0.2.9/source/src/internal/mod.rs#58-66) to writing its messages to the file `ANTITHESIS_SDK_LOCAL_OUTPUT` names, or to nothing.
 
-> So the same library is loaded twice in one process, for two different sets of calls.
+> So the same library is opened twice in one process, for two different sets of calls.
 
 ## The interface to the fuzzer
 
@@ -119,7 +119,7 @@ void antithesis_init_coverage_module(size_t edge_count,
 }
 ```
 
-So the offset Rust reads is whatever is left in the return register. It is most likely the value the library returned, since the call is the wrapper's last action, but nothing guarantees it. Only the browser driver uses the offset, so the terminal examples never meet it.
+So, by the C source, the offset Rust reads is whatever is left in the return register. In the binary we ran, the compiler turned that call into a tail jump, so with the library loaded, Rust reads exactly the value the library returned. Without the library, the wrapper returns without setting the register, and the offset is whatever was left there. Only the browser driver uses the offset, so the terminal examples never meet it.
 
 ### Everything else
 
@@ -145,7 +145,7 @@ With all that in place, the variable is the easy part. `machine disks build` set
 
 ## A Bombadil that can load a library
 
-Here is a detail that cost us a little time. Bombadil's [release download](https://github.com/antithesishq/bombadil/releases/tag/v0.8.0), `bombadil-x86_64-linux`, the one we used in the [previous post](/blog/why-run-bombadil-in-a-deterministic-hypervisor.md), is a statically linked binary. A statically linked program cannot `dlopen` anything, so that Bombadil never even looks for the library, in a machine, in Antithesis, or anywhere else. It runs as it would on a laptop.
+Here is a detail that cost us a little time. Bombadil's [release download](https://github.com/antithesishq/bombadil/releases/tag/v0.8.0), `bombadil-x86_64-linux`, the one we used in the [previous post](/blog/why-run-bombadil-in-a-deterministic-hypervisor.md), is a statically linked binary, [built against musl](https://github.com/antithesishq/bombadil/blob/v0.8.0/flake.nix#L58-L62). In a statically linked musl program, `dlopen` [fails at once](https://git.musl-libc.org/cgit/musl/tree/src/ldso/dlopen.c?h=v1.2.5) with "Dynamic loading not supported", without opening any file. So that Bombadil never finds the library, in a machine, in Antithesis, or anywhere else. It runs as it would on a laptop.
 
 The dynamically linked build is the one inside Antithesis's own `antithesishq/bombadil` image. We could have built a dynamically linked Bombadil ourselves from source. Instead, we chose to take the binary out of that image, so that what we run in the machine is the same unmodified binary that runs inside Antithesis. The image carries Chromium and is about 4 GB. Our example image takes from it only the `bombadil` binary and the three Nix store directories the binary links, glibc, gcc's runtime libraries and libgcc, and adds nano. The result is 209 MB instead of 4 GB. The Dockerfile pins Antithesis's image by digest and checks the nano specification by its SHA-256.
 
