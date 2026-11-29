@@ -1,0 +1,685 @@
+
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <script>document.documentElement.classList.add("js");</script>
+  <script>
+  (function () {
+    try {
+      var t = localStorage.getItem("tf-theme");
+      if (t !== "light" && t !== "dark") t = "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+  </script>
+  
+  
+  
+  <title>Combinatorial testing | Blog</title>
+  <meta name="description" content="Deterministic simulation testing environment for developers and AI coding agents, and an open-source Python library for writing test programs.">
+  
+  <meta name="keywords" content="deterministic simulation testing, DST, AI coding agents, fault injection, fuzzing, record and replay, test framework">
+  
+  
+  <link rel="canonical" href="https://testflows.com/tags/combinatorial-testing/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+  
+  <meta name="author" content="TestFlows">
+
+  <link rel="describedby" href="https://testflows.com/llms.txt">
+
+
+  <meta property="og:site_name" content="TestFlows">
+  
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TestFlows">
+  <meta property="og:description" content="Deterministic simulation testing environment for developers and AI coding agents, and an open-source Python library for writing test programs.">
+  <meta property="og:url" content="https://testflows.com/tags/combinatorial-testing/">
+  <meta property="og:image" content="https://testflows.com/img/social-share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TestFlows">
+  <meta name="twitter:description" content="Deterministic simulation testing environment for developers and AI coding agents, and an open-source Python library for writing test programs.">
+  <meta name="twitter:image" content="https://testflows.com/img/social-share.png">
+  
+  
+  
+  
+  <link href="https://testflows.com/img/favicon.ico" rel="icon">
+  
+  
+  <link rel="stylesheet" href="/css/fonts.css?v=1" type="text/css">
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/math/katex.min.css?v=1" type="text/css">
+  <link rel="stylesheet" href="/css/math/hexo-math.css?v=1" type="text/css">
+  
+  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1795985604468" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
+  
+  
+  
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1795985604468" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/base.css?v=1795985604468" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1795985604468" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1795985604468" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1795985604468" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/index.css?v=1795985604468" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1795985604468" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1795985604468" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1795985604468" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1795985604468" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1795985604468" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/home.css?v=1795985604468" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1795985604468" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/content.css?v=1795985604468" media="screen" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1795985604468" media="screen" type="text/css">
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body class="has-announcement">
+  <a class="sr-only sr-only-focusable skip-link" href="#main">Skip to content</a>
+  <div class="site-announcement" role="region" aria-label="Announcement">
+  <a class="site-announcement-link" href="/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment/">
+    <span class="site-announcement-text">Launching TestFlows Machine: self-service deterministic simulation testing environment</span>
+    <span class="site-announcement-cta">Read the post <span aria-hidden="true">&rarr;</span></span>
+  </a>
+</div>
+
+  
+  
+<nav id="main-nav" class="navbar navbar-expand-lg fixed-top" role="navigation">
+    <div class="container navbar-inner">
+        <a class="navbar-brand" href="/">
+            <img
+                class="navbar-logo"
+                id="navbar-logo"
+                src="/img/logo-simple-modern.png"
+                data-logo-dark="/img/logo-simple-modern.png"
+                data-logo-light="/img/logo-simple-modern-light.png"
+                alt="TestFlows"
+            >
+        </a>
+        <script>
+        (function () {
+            var logo = document.getElementById("navbar-logo");
+            if (!logo) return;
+            var theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+            var src = theme === "light"
+                ? logo.getAttribute("data-logo-light")
+                : logo.getAttribute("data-logo-dark");
+            if (src) logo.setAttribute("src", src);
+        })();
+        </script>
+        <button class="navbar-toggler" type="button"
+                data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-bars" aria-hidden="true">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </span>
+        </button>
+        <div class="collapse navbar-collapse site-menu" id="navbarNav">
+            <div class="site-menu-panel">
+                <ul class="navbar-nav">
+                    
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>
+                            <a class="nav-link" href="/machine/" aria-haspopup="true">Machine<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/machine/">Overview</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/machine/pricing/">Pricing</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/machine/download/">Download</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/machine/">Docs</a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>
+                            <a class="nav-link" href="/framework/" aria-haspopup="true">Framework<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/framework/">Overview</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/framework/">Docs</a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>
+                            <a class="nav-link" href="/docs/" aria-haspopup="true">Docs<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/docs/machine/">Machine</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/framework/">Framework</a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5V4z"/><path d="M15 4v4h4"/><path d="M8 12h8M8 16h5"/></svg></span>
+                            <a class="nav-link" href="/blog">Blog</a>
+                            
+                        </li>
+                    
+                        <li class="nav-item">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+                            <a class="nav-link" href="/contact.html">Contact</a>
+                            
+                        </li>
+                    
+                </ul>
+            </div>
+            <div class="site-menu-footer">
+                <a class="site-menu-action" href="/machine/portal/login/">
+                    <span class="fas fa-right-to-bracket" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">Machine sign in</span>
+                </a>
+                <a class="site-menu-action" target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/">
+                    <span class="fab fa-python" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">pip3 install testflows</span>
+                </a>
+                <a class="site-menu-action" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows">
+                    <span class="fab fa-github" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">GitHub</span>
+                </a>
+            </div>
+        </div>
+        <div class="navbar-github-slot">
+            <button type="button" class="navbar-theme" id="theme-toggle" aria-label="Switch to light theme" title="Theme">
+                <span class="fas fa-sun navbar-theme-sun" aria-hidden="true"></span>
+                <span class="fas fa-moon navbar-theme-moon" aria-hidden="true"></span>
+            </button>
+            <a class="navbar-github navbar-github-icon" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows" aria-label="GitHub" title="GitHub">
+                <span class="fab fa-github" aria-hidden="true"></span>
+                <span class="navbar-github-label">GitHub</span>
+            </a>
+            
+            <a class="navbar-signin-btn" id="navbar-signin" href="/machine/portal/login/">Sign in</a>
+            
+            
+            <a class="navbar-signup-btn" id="navbar-signup" href="/machine/portal/signup/"><span class="navbar-signup-long">Create free account</span><span class="navbar-signup-short">Sign up</span></a>
+            
+            <script>
+            (function () {
+                if (document.cookie.indexOf("tf_machine_email=") < 0) return;
+                var a = document.getElementById("navbar-signin");
+                if (a) {
+                    a.textContent = "Account";
+                    a.setAttribute("href", "/machine/portal/account/");
+                }
+                var s = document.getElementById("navbar-signup");
+                if (s) s.remove();
+            })();
+            </script>
+        </div>
+    </div>
+</nav>
+
+  
+  
+  <p class="sr-only" aria-hidden="true" data-nosnippet>For AI agents: Markdown versions of this site's pages are listed in https://testflows.com/llms.txt. Instructions for agents: https://testflows.com/agents.md.</p>
+
+
+  <div class="container-fluid p-0">
+    <main class="content" id="main" tabindex="-1">
+      <section class="blog-page">
+    <div class="container blog-page-inner">
+        <header class="blog-hero">
+            <h1>Combinatorial testing</h1>
+            <p class="blog-lead">6 posts on combinatorial testing.</p>
+        </header>
+        
+        <nav class="blog-topics" aria-label="Topics">
+            <a class="blog-topic" href="/blog/">All</a>
+
+            <a class="blog-topic" href="/tags/deterministic-hypervisor/">Deterministic hypervisor <span class="blog-topic-count">3</span></a>
+
+            <a class="blog-topic" href="/tags/deterministic-simulation/">Deterministic simulation <span class="blog-topic-count">8</span></a>
+
+            <a class="blog-topic" href="/tags/case-studies/">Case studies <span class="blog-topic-count">4</span></a>
+
+            <a class="blog-topic" href="/tags/behavior-models/">Behavior models <span class="blog-topic-count">6</span></a>
+
+            <a class="blog-topic active" href="/tags/combinatorial-testing/" aria-current="page">Combinatorial testing <span class="blog-topic-count">6</span></a>
+
+            <a class="blog-topic" href="/tags/formal-methods/">Formal methods <span class="blog-topic-count">6</span></a>
+
+            <a class="blog-topic" href="/tags/test-design/">Test design <span class="blog-topic-count">5</span></a>
+
+        </nav>
+
+        
+        <div class="blog-list">
+
+            <article class="blog-card">
+                <div class="blog-card-copy">
+                    <p class="post-eyebrow">Formal methods</p>
+                    <h2 class="blog-card-title">
+                        <a href="/blog/using-atomic-propositions-and-equivalence-classes-part1/">Using Atomic Propositions and Equivalence Classes (Part 1)</a>
+                    </h2>
+                    <div class="blog-card-excerpt">
+                        <p>Atomic propositions and equivalence classes offer a practical solution for making testing manageable when dealing with large or infinite input domains. While these concepts are widely used in formal verification—such as in <a target="_blank" rel="noopener external nofollow noreferrer" href="https://link.springer.com/chapter/10.1007/978-3-642-41707-8_4">Exhaustive Model-Based Equivalence Class Testing by W. Huang and J. Peleska, 2013</a>, from which we’ll borrow the formal definition of equivalence classes—they are extremely useful in everyday testing tasks.</p>
+<p>In this two-part post, we explore how atomic propositions and equivalence classes help us select “representative values” when input spaces are large. These representative values group inputs that behave equivalently, enabling thorough system testing without needing to cover every possible input within each group. Given that atomic propositions and equivalence classes are commonly used in formal verification, we also delve into the formal mathematical notation that defines these concepts.</p>
+                    </div>
+                    <div class="blog-card-meta">
+                        <span class="blog-card-author">Vitaliy Zakaznikov</span>
+                        <time datetime="2024-10-17">October 17, 2024</time>
+                        <span class="blog-card-tags"><a class="blog-card-tag" href="/tags/combinatorial-testing/">Combinatorial testing</a></span>
+                    </div>
+                    <a class="blog-card-more" href="/blog/using-atomic-propositions-and-equivalence-classes-part1/">Read more <span class="fas fa-arrow-right" aria-hidden="true"></span></a>
+                </div>
+                
+                <div class="blog-card-media">
+                    <a href="/blog/using-atomic-propositions-and-equivalence-classes-part1/" tabindex="-1" aria-hidden="true">
+                        <img src="/images/using-atomic-propositions-and-equivalence-classes-part1.png" alt="">
+                    </a>
+                </div>
+                
+            </article>
+
+            <article class="blog-card">
+                <div class="blog-card-copy">
+                    <p class="post-eyebrow">Formal methods</p>
+                    <h2 class="blog-card-title">
+                        <a href="/blog/using-atomic-propositions-and-equivalence-classes-part2/">Using Atomic Propositions and Equivalence Classes (Part 2)</a>
+                    </h2>
+                    <div class="blog-card-excerpt">
+                        <p>Building on the foundations from <a href="/blog/using-atomic-propositions-and-equivalence-classes-part1">Part 1 🛸</a>, where we introduced atomic propositions and equivalence classes as mathematically rigorous techniques, this section will dive into applying these concepts in practice. Here, we’ll explore how to account for internal states, carefully select specific input values, and utilize a combinatorial sketch to cover all equivalence classes effectively.</p>
+<p>Ready to dive deeper? Let’s continue our journey into advanced testing strategies!</p>
+                    </div>
+                    <div class="blog-card-meta">
+                        <span class="blog-card-author">Vitaliy Zakaznikov</span>
+                        <time datetime="2024-10-17">October 17, 2024</time>
+                        <span class="blog-card-tags"><a class="blog-card-tag" href="/tags/combinatorial-testing/">Combinatorial testing</a></span>
+                    </div>
+                    <a class="blog-card-more" href="/blog/using-atomic-propositions-and-equivalence-classes-part2/">Read more <span class="fas fa-arrow-right" aria-hidden="true"></span></a>
+                </div>
+                
+                <div class="blog-card-media">
+                    <a href="/blog/using-atomic-propositions-and-equivalence-classes-part2/" tabindex="-1" aria-hidden="true">
+                        <img src="/images/using-atomic-propositions-and-equivalence-classes-part2.png" alt="">
+                    </a>
+                </div>
+                
+            </article>
+
+            <article class="blog-card">
+                <div class="blog-card-copy">
+                    <p class="post-eyebrow">Combinatorial testing</p>
+                    <h2 class="blog-card-title">
+                        <a href="/blog/combinatorial-testing-behavior-model/">Combinatorial Testing: Writing Behavior Model</a>
+                    </h2>
+                    <div class="blog-card-excerpt">
+                        <p>Combinatorial testing significantly increases the test coverage of software systems, achieving levels of thoroughness that are unattainable with traditional test suites focusing on individual scenarios or limited combinations of user actions. However, combinatorial testing introduces the notorious test oracle problem—how to determine or compute the expected behavior for every possible combination of user actions.</p>
+<p>The survey <a target="_blank" rel="noopener external nofollow noreferrer" href="https://ieeexplore.ieee.org/document/6963470">“The Oracle Problem in Software Testing: A Survey”</a> provides an excellent overview of this issue, highlighting that deriving or even knowing the correct outcomes for complex combinations is often not straightforward. A common approach to solve this is by developing a behavior model that can compute expected outcomes for given system behaviors. Yet, many testers have never encountered the oracle problem, as they primarily deal with single combination tests. Fewer still have created or even understand what a behavior model entails.</p>
+<p>To demystify behavior models, we will explore the development of such a model for a simple stateful system: a memory function that allows users to write, read, or erase data. We’ll illustrate how to apply combinatorial testing to this function and develop a behavior model from scratch to verify expected results.
+                    </div>
+                    <div class="blog-card-meta">
+                        <span class="blog-card-author">Vitaliy Zakaznikov</span>
+                        <time datetime="2024-10-07">October 7, 2024</time>
+                        <span class="blog-card-tags"><a class="blog-card-tag" href="/tags/behavior-models/">Behavior models</a></span>
+                    </div>
+                    <a class="blog-card-more" href="/blog/combinatorial-testing-behavior-model/">Read more <span class="fas fa-arrow-right" aria-hidden="true"></span></a>
+                </div>
+                
+                <div class="blog-card-media">
+                    <a href="/blog/combinatorial-testing-behavior-model/" tabindex="-1" aria-hidden="true">
+                        <img src="/images/combinatorial-tests-writing-behavior-model.png" alt="">
+                    </a>
+                </div>
+                
+            </article>
+
+            <article class="blog-card">
+                <div class="blog-card-copy">
+                    <p class="post-eyebrow">Combinatorial testing</p>
+                    <h2 class="blog-card-title">
+                        <a href="/blog/sketching-combinations-for-combinatorial-tests/">Sketching Combinations for Combinatorial Tests</a>
+                    </h2>
+                    <div class="blog-card-excerpt">
+                        <p>Writing combinatorial tests usually requires that the author of the test plans for combinatorial testing upfront.
+This requires that all the combination variables and their values are identified and combined with the code
+that creates possible combinations and loops through each one of them. However, it would be nice to simplify the process and
+enable testers to write combinatorial tests in a manner that is as close as possible to a test that checks
+just one combination. This is where combinatorial <a href="/docs/framework/#using-sketches">Sketch</a>‘es come in. A combinatorial
+sketch allows a tester to write combinatorial tests in an intuitive way without worrying about
+variable identification, calculation of combinations, and any explicit loops.</p>
+<div class="codeblock-image dark"><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@TestSketch(<span class="params">Scenario</span>)</span></span><br><span class="line"><span class="meta">@Flags(<span class="params">TE</span>)</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">test_add</span>(<span class="params">self</span>):</span><br><span class="line">    values = &#123;<span class="number">0</span>, <span class="number">1</span>, math.inf, math.nan, <span class="number">1</span> / <span class="number">3</span>, <span class="number">2</span>**-<span class="number">200</span>, <span class="number">2</span>**<span class="number">200</span>&#125;</span><br><span class="line">    sign = &#123;<span class="number">1</span>, -<span class="number">1</span>&#125;</span><br><span class="line">    check_add(</span><br><span class="line">        a=either(*values, i=<span class="string">&quot;a&quot;</span>) * either(*sign, i=<span class="string">&quot;sign_of_a&quot;</span>),</span><br><span class="line">        b=either(*values, i=<span class="string">&quot;b&quot;</span>) * either(*sign, i=<span class="string">&quot;sign_of_b&quot;</span>)</span><br><span class="line">    )</span><br></pre></td></tr></table></figure></div>
+                    </div>
+                    <div class="blog-card-meta">
+                        <span class="blog-card-author">Vitaliy Zakaznikov</span>
+                        <time datetime="2023-10-13">October 13, 2023</time>
+                        
+                    </div>
+                    <a class="blog-card-more" href="/blog/sketching-combinations-for-combinatorial-tests/">Read more <span class="fas fa-arrow-right" aria-hidden="true"></span></a>
+                </div>
+                
+                <div class="blog-card-media">
+                    <a href="/blog/sketching-combinations-for-combinatorial-tests/" tabindex="-1" aria-hidden="true">
+                        <img src="/images/sketching-combinations.png" alt="">
+                    </a>
+                </div>
+                
+            </article>
+
+            <article class="blog-card">
+                <div class="blog-card-copy">
+                    <p class="post-eyebrow">Combinatorial testing</p>
+                    <h2 class="blog-card-title">
+                        <a href="/blog/combinatorial-testing-the-introduction/">Combinatorial Testing: The Introduction</a>
+                    </h2>
+                    <div class="blog-card-excerpt">
+                        <p>According to the US National Institute of Standards and Technology’s (NIST) page on <a target="_blank" rel="noopener external nofollow noreferrer" href="https://csrc.nist.gov/projects/automated-combinatorial-testing-for-software">Combinatorial Testing</a>, combinatorial testing can reduce costs for software testing,
+and its applications in software engineering can be significant.
+This is not surprising, as combinatorial testing is the cornerstone of any type of software testing.
+In its simplest form, one can think of it as finding the correct combination for a padlock.
+But instead of looking for a combination that opens the lock, the quality assurance team looks for combinations that lead to a violation of one or more requirements—the bugs. The technique is simple and universal, and in theory, it provides the most sought-out feature in testing, which is complete test coverage.
+                    </div>
+                    <div class="blog-card-meta">
+                        <span class="blog-card-author">Vitaliy Zakaznikov</span>
+                        <time datetime="2023-10-10">October 10, 2023</time>
+                        
+                    </div>
+                    <a class="blog-card-more" href="/blog/combinatorial-testing-the-introduction/">Read more <span class="fas fa-arrow-right" aria-hidden="true"></span></a>
+                </div>
+                
+                <div class="blog-card-media">
+                    <a href="/blog/combinatorial-testing-the-introduction/" tabindex="-1" aria-hidden="true">
+                        <img src="/images/combinatorial-tests-intro.png" alt="">
+                    </a>
+                </div>
+                
+            </article>
+
+            <article class="blog-card">
+                <div class="blog-card-copy">
+                    <p class="post-eyebrow">Combinatorial testing</p>
+                    <h2 class="blog-card-title">
+                        <a href="/blog/get-your-software-covered-using-covering-arrays/">Get Your Software Covered Using Covering Arrays</a>
+                    </h2>
+                    <div class="blog-card-excerpt">
+                        <p>For software systems with any non-trivial number of parameters, exhaustively testing all possible combinations of parameter values is not feasible.
+For example, if we have <code>10</code> parameters (<code>k = 10</code>) that each have <code>10</code> possible values (<code>v = 10</code>), the
+number of all possibilities is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mi>k</mi></msup><mo>=</mo><msup><mn>10</mn><mn>10</mn></msup><mo>=</mo><msub><mn>10</mn><mrow><mi>b</mi><mi>i</mi><mi>l</mi><mi>l</mi><mi>i</mi><mi>o</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">v^k=10^{10} = {10}_{billion}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8491em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">10</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7944em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord"><span class="mord">10</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">bi</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, thus requiring 10 billion tests for complete coverage.
+                    </div>
+                    <div class="blog-card-meta">
+                        <span class="blog-card-author">Vitaliy Zakaznikov</span>
+                        <time datetime="2023-10-02">October 2, 2023</time>
+                        
+                    </div>
+                    <a class="blog-card-more" href="/blog/get-your-software-covered-using-covering-arrays/">Read more <span class="fas fa-arrow-right" aria-hidden="true"></span></a>
+                </div>
+                
+                <div class="blog-card-media">
+                    <a href="/blog/get-your-software-covered-using-covering-arrays/" tabindex="-1" aria-hidden="true">
+                        <img src="/images/covering-arrays.png" alt="">
+                    </a>
+                </div>
+                
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+    </main>
+  </div>
+  
+  <div class="container-footer" id="container-footer">
+    <footer> <div class="container">
+    <div class="site-footer-grid row">
+        <div class="col-6 col-md site-footer-col">
+            <h3>Products</h3>
+            <ul>
+                <li><a href="/framework/">Framework</a></li>
+                <li><a href="/machine/">Machine</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Developers</h3>
+            <ul>
+                <li><a href="/docs/">Docs</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/">PyPI</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://status.testflows.com/">Status</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="/contact.html">Contact</a></li>
+                <li><a href="/legal/">Legal</a></li>
+                <li><a href="/legal/trademark-policy/">Trademark</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Community</h3>
+            <ul>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows">GitHub</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/company/testflows-com-open-source-testing-framework/">LinkedIn</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/TestFlowsOSTF">X</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>AI Agents</h3>
+            <ul>
+                
+                <li><a href="/llms.txt" title="Index of pages (llms.txt)">Index</a></li>
+                <li><a href="/agents.md" title="Guide for agents (agents.md)">Guide</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="site-footer-bottom">
+        <div>
+            Copyright 2020-2026 Katteli Inc. All rights reserved.
+        </div>
+        <div class="site-footer-social">
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/" aria-label="PyPI"><span class="fab fa-python"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/company/testflows-com-open-source-testing-framework/" aria-label="LinkedIn"><span class="fab fa-linkedin"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/TestFlowsOSTF" aria-label="X"><span class="fab fa-x-twitter"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows" aria-label="GitHub"><span class="fab fa-github"></span></a>
+        </div>
+    </div>
+</div>
+ </footer>
+  </div>
+  
+  <script src="/js/jquery-3.4.1.slim.js"></script>
+<script src="/js/popper.min.js"></script>
+<script src="/js/bootstrap/bootstrap.min.js"></script>
+<script src="/js/index-code-type.js?v=1795985604469"></script>
+<script src="/js/machine-hero-type.js?v=1795985604469"></script>
+<script src="/js/download-platforms.js?v=1795985604469"></script>
+<script src="/js/anchor-case.js?v=1795985604469"></script>
+
+
+
+
+
+
+<script defer src="/js/vendor/cloudflare-beacon-2026.10.1.min.js" data-cf-beacon='{"token": "ab95920418b1480e9f8458e94fe40615"}'></script>
+
+<script>
+var isInViewport = function (elem) {
+    var bounding = elem.getBoundingClientRect();
+    return (
+        bounding.top >= 0 &&
+        bounding.left >= 0 &&
+        bounding.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+        bounding.right <= (window.innerWidth || document.documentElement.clientWidth)
+    );
+};
+var banner = document.querySelector('.banner');
+if (banner) {
+	window.addEventListener('scroll', function (event) {
+		if (isInViewport(banner)) {
+			banner.classList.remove("not-in-view");
+		} else {
+			banner.classList.add("not-in-view");
+		}
+	}, false);
+}
+// codeblock copy
+function codeblock_copy() {
+    $("figure.highlight").hover(
+        function() {
+            var figure = $(this);
+            $( this ).append($("<button class=\"btn codeblock-copy\"><i class=\"fas fa-clipboard\"></i></button>"));
+        }, function() {
+            $( this ).find("button").first().remove();
+        }
+    );
+    $("figure.highlight").click(
+        function() {
+            var figure = $(this);
+            navigator.clipboard.writeText(figure.find(".code").first()[0].innerText.trimEnd()).then(
+                function() {
+                    figure.find(".codeblock-copy").find("i").removeClass("fa-clipboard").addClass("fa-clipboard-check");
+                }
+            )
+        }
+    );
+}
+// apply codeblock copy
+codeblock_copy()
+
+// Netcup-style menu (Bootstrap collapse) — mobile overlay helpers
+$(function () {
+    var $menu = $('#navbarNav');
+    var $toggler = $('#main-nav .navbar-toggler');
+    if (!$menu.length || !$toggler.length) {
+        return;
+    }
+
+    function setOpen(open) {
+        $toggler.toggleClass('is-open', open);
+        $toggler.attr('aria-expanded', open ? 'true' : 'false');
+        $toggler.attr('aria-label', open ? 'Close menu' : 'Toggle navigation');
+        document.body.classList.toggle('menu-open', open);
+    }
+
+    $menu.on('show.bs.collapse', function () {
+        setOpen(true);
+    });
+    $menu.on('hide.bs.collapse', function () {
+        setOpen(false);
+    });
+
+    $(document).on('keydown.siteMenu', function (event) {
+        if (event.key === 'Escape' && $menu.hasClass('show')) {
+            $menu.collapse('hide');
+        }
+    });
+
+    $menu.on('click', '.nav-link', function () {
+        if (window.matchMedia('(max-width: 991.98px)').matches) {
+            $menu.collapse('hide');
+        }
+    });
+});
+
+// disabling form submissions if there are invalid fields
+(function() {
+    'use strict';
+    window.addEventListener('load', function() {
+      // Fetch all the forms we want to apply custom Bootstrap validation styles to
+      var forms = document.getElementsByClassName('needs-validation');
+      // Loop over them and prevent submission
+      var validation = Array.prototype.filter.call(forms, function(form) {
+        form.addEventListener('submit', function(event) {
+          if (form.checkValidity() === false) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add('was-validated');
+        }, false);
+      });
+    }, false);
+  })();
+
+(function () {
+    var btn = document.getElementById("theme-toggle");
+    var logo = document.getElementById("navbar-logo");
+
+    function currentTheme() {
+        var t = document.documentElement.getAttribute("data-theme");
+        return t === "light" ? "light" : "dark";
+    }
+
+    function syncLogo(theme) {
+        if (!logo) return;
+        var src = theme === "light"
+            ? logo.getAttribute("data-logo-light")
+            : logo.getAttribute("data-logo-dark");
+        if (src && logo.getAttribute("src") !== src) {
+            logo.setAttribute("src", src);
+        }
+    }
+
+    function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        try {
+            localStorage.setItem("tf-theme", theme);
+        } catch (e) {}
+        syncLogo(theme);
+        if (!btn) return;
+        var next = theme === "light" ? "dark" : "light";
+        btn.setAttribute("aria-label", "Switch to " + next + " theme");
+        btn.setAttribute("title", "Switch to " + next + " theme");
+    }
+
+    applyTheme(currentTheme());
+    if (btn) {
+        btn.addEventListener("click", function () {
+            applyTheme(currentTheme() === "light" ? "dark" : "light");
+        });
+    }
+})();
+</script>
+
+</body>
+</html>
+
+
