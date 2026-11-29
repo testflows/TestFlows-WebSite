@@ -55,9 +55,9 @@ anchored to the top level test during the assignment.
 # Setting or Clearing Flags
 
 Test flags can be set or cleared externally using [xflags] or [XFlags] decorator.
-As long as the [pattern] has a chance of matching, this test attribute is pushed down the flow from parent test to child tests.
+As long as the [pattern] has a chance of matching, this test attribute is pushed down the test tree from parent test to child tests.
 
-This allows setting or clearing flags for any child test at any level of the test flow
+This allows setting or clearing flags for any child test at any level of the test tree
 including at the top level test.
 
 For example,
@@ -76,11 +76,11 @@ def regression(self):
 
 Test results can be forced, and the body of the test can be skipped
 by using [ffails] or [FFails] decorator.
-As long as the [pattern] has a chance of matching, this test attribute is pushed down the flow
+As long as the [pattern] has a chance of matching, this test attribute is pushed down the test tree
 from parent test to child tests
 
 
-This enables the result of any child test to be force at any level of the test flow,
+This enables the result of any child test to be force at any level of the test tree,
 including at the top level test.
 
 > **{% attention %}** When a test result is forced, the body of the test is not executed.

@@ -121,7 +121,7 @@ The name of the test can be accessed using the `name` attribute of the test.
 
 > **{% attention %}** New behaviour starting with version >= `2.3.11`
 
-{% testflows %}, by default, allows any character to be used in test names. However, some characters
+TestFlows, by default, allows any character to be used in test names. However, some characters
 are considered restricted. Specifically, the following ASCII characters `/"'$\[]*?:!.^+{}|()`
 are restricted and, in general, are not recommended to be used in
 test names as they cause conflicts when used in bash, regex, or name [pattern]s.
@@ -129,7 +129,7 @@ test names as they cause conflicts when used in bash, regex, or name [pattern]s.
 If the test program is launched with the `--strict-names` option, then the `NameError` exception is raised
 for any test whose name contains one or more restricted character.
 
-When test program is executed without the `--strict-names` option, {% testflows %} will
+When test program is executed without the `--strict-names` option, TestFlows will
 automatically convert restricted characters to their UTF-8 replacements according to the following table:
 
 {% html div class="styled-table compact" %}

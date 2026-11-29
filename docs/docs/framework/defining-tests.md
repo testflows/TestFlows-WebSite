@@ -14,7 +14,7 @@ or its flavours [Critical], [Major] or [Minor].
 > your tests and test procedures.
 
 Given the variety of test definition classes above, fundamentally,
-there are only four core [Types] of tests in {% testflows %}.
+there are only four core [Types] of tests in TestFlows.
 The core [Types] are
 
   * [Module]

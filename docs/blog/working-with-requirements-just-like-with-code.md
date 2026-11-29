@@ -37,7 +37,7 @@ point, surely they should be given their place at the end of the design implemen
 in the process? We all know that in most cases, requirements are lost and are not clearly present or driving either design,
 development, or testing.
 
-Let's take the liberty of redefining these terms close to how {% testflows %} uses them to fully implement enterprise-level software quality assurance process. First of all, a tester for me at the beginning of my career was not a person but a multi-millionaire
+Let's take the liberty of redefining these terms close to how TestFlows uses them to fully implement enterprise-level software quality assurance process. First of all, a tester for me at the beginning of my career was not a person but a multi-millionaire
 large piece of advanced test equipment sitting on a factory production floor. So with this in mind, a more general definition of a tester
 is anything that performs testing, and a person would be a special case of that. It's not a big deal. What about
 testing that a tester performs? We can shorten it and simply define testing as an act of evaluating quality, where the key part is quality.
@@ -441,7 +441,7 @@ Do we really want to keep this only in our heads, or is it easier to write this 
 
 # Converting requirements in Markdown to Python objects
 
-Once we have written the requirements in our structured Markdown, {% testflows %} can parse it, extract all the requirements,
+Once we have written the requirements in our structured Markdown, TestFlows can parse it, extract all the requirements,
 and create corresponding requirement objects that we can link against our tests.
 
 ```bash

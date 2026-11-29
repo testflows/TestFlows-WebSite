@@ -252,7 +252,7 @@ def my_scenario(self):
 ## Given With `yield`
 
 Because any [Given] step usually has a corresponding [Finally] step
-**{% testflows %}** supports `yield` statement inside a decorated [Given] step
+**TestFlows** supports `yield` statement inside a decorated [Given] step
 to convert the decorated function into a generator that
 will be first run to execute the setup and then executed
 a second time to perform the clean during the test's teardown.

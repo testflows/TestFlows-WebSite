@@ -6,7 +6,7 @@
 
 Install it with `pip3 install testflows`. It needs Python 3.8 or later and is known to run on Ubuntu 20.04 and on other systems such as macOS. Each page below is one part of the Framework docs, in Markdown. The text uses [bracketed] names as links, and their targets are listed in references.md.
 
-In the Markdown files, `{% testflows %}` stands for TestFlows, `{% attention %}` starts a note, `{% katex %}` and `{% endkatex %}` wrap math, and `{% html %}` and `{% endhtml %}` wrap HTML.
+In the Markdown files, `{% attention %}` starts a note, `{% katex %}` and `{% endkatex %}` wrap math, and `{% html %}` and `{% endhtml %}` wrap HTML.
 
 ## Start here
 
@@ -16,7 +16,7 @@ In the Markdown files, `{% testflows %}` stands for TestFlows, `{% attention %}`
 
 ## The rest of the docs, in page order
 
-- [Test flow control](https://testflows.com/docs/framework/test-flow-control.md): Control the order in which tests run, and set a test's result explicitly.
+- [Test order control](https://testflows.com/docs/framework/test-order-control.md): Control the order in which tests run, and set a test's result explicitly.
 - [Requirements](https://testflows.com/docs/framework/requirements.md): Requirement documents, generating requirement objects, and linking requirements and specifications.
 - [Test structure](https://testflows.com/docs/framework/test-structure.md): The attributes of decorated tests, the top level test and the test program tree.
 - [Logs and reports](https://testflows.com/docs/framework/logs-and-reports.md): The log file and how to transform it, the results, coverage, metrics, comparison and specification reports, and the test results.

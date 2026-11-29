@@ -73,7 +73,7 @@ test arguments:
 
 # Filtering Tests By Name
 
-**{% testflows %}** allows you to control which tests to run during any
+**TestFlows** allows you to control which tests to run during any
 specific test program run using advanced test filtering [pattern]s.
 Test filters can be either specified in the code or controlled using command line
 options.
@@ -87,7 +87,7 @@ filter is applicable to the sub-test and could match either the sub-test name
 or any of the sub-test children names.
 
 Test are filtered using a [pattern].
-The [pattern] is used to match test names and **{% testflows %}** uses
+The [pattern] is used to match test names and **TestFlows** uses
 [unix-like file path pattern]s that support wildcards where
 
 * `/` is path level separator
@@ -124,7 +124,7 @@ For example,
 > `/Top Test/Suite A/Test A/Step B` because they also match the specified [pattern] as
 > it ends with `/*` where `*` matches any zero or more characters.
 
-Internally **{% testflows %}** converts all [pattern]s into
+Internally **TestFlows** converts all [pattern]s into
 regular expressions but these expressions become very complex and therefore
 not practical to be specified explicitly.
 

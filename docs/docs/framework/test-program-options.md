@@ -103,7 +103,7 @@ The [pattern] is used to match test names using a [unix-like file path pattern] 
 
 #### --only
 
-The `--only` option can be used to filter the test flow so that only the specified tests
+The `--only` option can be used to filter the tests so that only the specified tests
 are executed.
 
 > **{% attention %}** Note that mandatory tests will still be run.
@@ -119,57 +119,57 @@ python3 test.py --only "/my test/*"
 
 #### --skip
 
-The `--skip` option can be used to filter the test flow so that the specified tests
+The `--skip` option can be used to filter the tests so that the specified tests
 are skipped.
 
 > **{% attention %}** Note that mandatory tests will still be run.
 
 #### --start
 
-The `--start` option can be used to filter the test flow so that the test flow starts at
+The `--start` option can be used to filter the tests so that the test order starts at
 the specified test.
 
 > **{% attention %}** Note that mandatory tests will still be run.
 
 #### --only-tags
 
-The `--only-tags` option can be used to filter the test flow so that only
+The `--only-tags` option can be used to filter the tests so that only
 tests with a particular tag are selected to run and others are skipped.
 
 > **{% attention %}** Note that mandatory tests will still be run.
 
 #### --skip-tags
 
-The `--skip-tags` option can be used to filter the test flow so that only
+The `--skip-tags` option can be used to filter the tests so that only
 tests with a particular tag are skipped.
 
 > **{% attention %}** Note that mandatory tests will still be run.
 
 #### --end
 
-The `--end` option can be used to filter the test flow so that the test flow ends at
+The `--end` option can be used to filter the tests so that the test order ends at
 the specified tests.
 
 > **{% attention %}** Note that mandatory tests will still be run.
 
 #### --pause-before
 
-The `--pause-before` option can be used to specify the tests before which the test flow
+The `--pause-before` option can be used to specify the tests before which the test run
 will be paused.
 
 #### --pause-after
 
-The `--pause-after` option can be used to specify the tests after which the test flow
+The `--pause-after` option can be used to specify the tests after which the test run
 will be paused.
 
 #### --pause-on-pass
 
-The `--pause-on-pass` option can be used to specify the tests after which the test flow
+The `--pause-on-pass` option can be used to specify the tests after which the test run
 will be paused if the test has a passing result.
 
 #### --pause-on-fail
 
-The `--pause-on-fail` option can be used to specify the tests after which the test flow
+The `--pause-on-fail` option can be used to specify the tests after which the test run
 will be paused if the test has a failing result.
 
 #### --repeat
@@ -186,7 +186,7 @@ The `--strict-names` option can be used to force strict test names by disallowin
 
 # Test Flags
 
-**{% testflows %}** supports the following test flags.
+**TestFlows** supports the following test flags.
 
 ## TE
 

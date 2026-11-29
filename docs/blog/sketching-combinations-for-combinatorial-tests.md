@@ -152,7 +152,7 @@ In modern English, it is not unacceptable to use “either” if you are given a
 
 Having accepted the fact that in the modern world we could use the word `either` to choose from more than two values
 we could translate the three-step test procedure above into a combinatorial [Sketch]
-supported by {% testflows %} as follows:
+supported by TestFlows as follows:
 
 ```python
 @TestSketch(Scenario)
@@ -252,7 +252,7 @@ combinations = 7 * 2 * 7 * 2 = 196
 {% endkatex %}
 
 To emphasize, by removing the supporting code, all the magic to create {%katex%}196{%endkatex%} combinations
-was done by {% testflows %} in these six lines:
+was done by TestFlows in these six lines:
 
 ```python
     values = {0, 1, math.inf, math.nan, 1 / 3, 2**-200, 2**200}
@@ -268,7 +268,7 @@ to start seeing the true power of having combinatorial testing at their fingerti
 
 If you read the code carefully, you will notice that it is very intuitive, and the [either()] function defines
 the possibilities, so we don't have to worry about any for-loops or calculations of all the combinations.
-All the magic is done by {% testflows %}!
+All the magic is done by TestFlows!
 
 # Wrapping up
 
@@ -281,7 +281,7 @@ and in more complicated test procedures, they are hard to match in terms of test
 and readability.
 
 If you want to learn more, I invite you to read the [Combinatorial Tests] section in the [Handbook]
-to get a glimpse of how {% testflows %} can make your testing flow. Be sure to take {% testflows %}
+to get a glimpse of how TestFlows can make your testing flow. Be sure to take TestFlows
 combinatorial [Sketch]es for a spin. You will have fun!
 
 

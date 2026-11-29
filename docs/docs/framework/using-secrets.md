@@ -4,7 +4,7 @@
 
 Secrets are values that you would like to hide in your test logs, for example, passwords,
 authentication keys, or even usernames, etc.
-In **{% testflows %}**, a secret can be defined using [Secret class].
+In **TestFlows**, a secret can be defined using [Secret class].
 
 ```python
 Secret(name, type=None, group=None, uid=None)
@@ -55,7 +55,7 @@ Mar 03,2022 11:22:01   ⟥  Scenario using secrets
                  3ms   ⟥⟤ OK using secrets, /using secrets
 ```
 
-Secret values are only filtered by **{% testflows %}** in messages added to the test by [message() function],
+Secret values are only filtered by **TestFlows** in messages added to the test by [message() function],
 [note() function], [debug() function], [trace() function] and messages in results.
 
 If you need to create multiple secrets, the names of each secret must be unique

@@ -17,13 +17,13 @@ The framework treats everything as a test, including setup and teardown.
 
 something that produces a result.
 
-### Flow is
+### Test Order is
 
 a specific order of execution of [Tests](#test-is)
 
 ### Tree is
 
-a rooted tree graph that results from the execution of a [Flow](#flow-is)
+a rooted tree graph that results from the execution of a [Test Order](#test-order-is)
 
 ### Step is
 
