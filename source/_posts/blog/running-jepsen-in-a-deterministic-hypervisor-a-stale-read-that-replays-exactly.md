@@ -5,6 +5,7 @@ seo_title: "Running Jepsen in a Deterministic Hypervisor: A Stale Read That Repl
 description: We ran an unmodified Jepsen test of etcd inside TestFlows Machine, made it catch stale reads under a partition, and replayed the failing history exactly.
 date: 2026-11-24
 author: Vitaliy Zakaznikov
+tags: [Case studies, Deterministic simulation]
 keywords: Jepsen, etcd, deterministic simulation testing, DST, linearizability, network partition, stale reads, record and replay, deterministic hypervisor
 image: images/running-jepsen-in-a-deterministic-hypervisor.png
 social_image: images/running-jepsen-in-a-deterministic-hypervisor-card.jpg

@@ -71,6 +71,41 @@
     min-width: 0;
 }
 
+/*
+ * A post's card, wherever it is listed: grey, lighter under the pointer. A green card, as the
+ * main card on the front page is, highlights the newest post: the featured one, and the first
+ * of the blog's list. Its topic is green too. Above every title, the post's topic.
+ */
+.blog-card,
+.index-recent-card {
+    transition: border-color 0.15s ease;
+}
+
+.blog-card:hover,
+.index-recent-card:hover {
+    border-color: var(--tf-card-border-hover);
+}
+
+/* On the blog and a tag's page the newest post's card is green, the rest grey */
+.index-journal-feature-card,
+.blog-list .blog-card:first-child {
+    border-color: var(--tf-cta);
+}
+
+.post-eyebrow {
+    margin: 0 0 0.5rem;
+    color: var(--tf-text-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.index-journal-feature-card .post-eyebrow,
+.blog-list .blog-card:first-child .post-eyebrow {
+    color: var(--tf-cta);
+}
+
 .blog-card-title {
     margin: 0 0 0.85rem;
     font-size: clamp(1.35rem, 2.4vw, 1.75rem);
@@ -140,6 +175,55 @@
 .blog-card-meta time {
     color: var(--tf-accent);
     font-weight: 600;
+}
+
+.blog-card-meta .blog-card-tag {
+    color: var(--tf-text-muted);
+    text-decoration: none;
+}
+
+.blog-card-meta .blog-card-tag:hover,
+.blog-card-meta .blog-card-tag:focus {
+    color: var(--tf-text-strong);
+    text-decoration: none;
+}
+
+/* Topic tabs over the list: All, then each tag; the page's own is underlined in the accent */
+.blog-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.3rem;
+    margin: -1.5rem 0 2.25rem;
+    border-bottom: 1px solid var(--tf-card-border);
+}
+
+.blog-topic {
+    margin-bottom: -1px;
+    padding: 0.6rem 0;
+    border-bottom: 2px solid transparent;
+    color: var(--tf-text-muted);
+    font-size: 0.93rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.blog-topic:hover,
+.blog-topic:focus {
+    color: var(--tf-text-strong);
+    text-decoration: none;
+}
+
+.blog-topic.active {
+    color: var(--tf-text-strong);
+    border-bottom-color: var(--tf-cta);
+}
+
+.blog-topic-count {
+    margin-left: 0.2rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8rem;
+    font-weight: 400;
+    opacity: 0.6;
 }
 
 .blog-card-more {

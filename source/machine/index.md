@@ -207,3 +207,22 @@ keywords: deterministic simulation testing, DST, AI coding agents, fault injecti
 </div>
 </section>
 
+<section class="index-journal home-journal" id="blog">
+    <div class="container">
+        <div class="index-journal-heading">
+            <h2 class="index-block-title">From the blog</h2>
+        </div>
+        <div class="index-journal-layout">
+            <div class="index-journal-main">
+                {% index_latest_post tag:deterministic-simulation %}
+                {% index_recent_posts 3 tag:deterministic-simulation %}
+            </div>
+            <aside class="index-journal-side">
+                <h3 class="index-journal-side-title">More posts</h3>
+                {% index_post_titles 6 4 tag:deterministic-simulation %}
+                <a class="section-cta" href="/tags/deterministic-simulation/">All Machine posts</a>
+            </aside>
+        </div>
+    </div>
+</section>
+

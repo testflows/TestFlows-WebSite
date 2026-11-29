@@ -5,6 +5,7 @@ seo_title: "A Deterministic Hypervisor: Is Execution Really Deterministic?"
 description: What a deterministic hypervisor records, why a recording belongs to the CPU it was made on, and how TestFlows Machine confirms that a replay reaches the same state.
 date: 2026-11-26
 author: Vitaliy Zakaznikov
+tags: [Deterministic hypervisor, Deterministic simulation]
 keywords: deterministic hypervisor, deterministic execution, record and replay, machine state, state hash, CPUID, deterministic simulation testing, DST, TestFlows
 image: images/a-deterministic-hypervisor-is-execution-really-deterministic.png
 social_image: images/a-deterministic-hypervisor-is-execution-really-deterministic-card.jpg

@@ -4,6 +4,7 @@ title: "Transforming Testing Behavior Models into Formal Models"
 description: An article about transforming software testing behavior models into formal mathematical representations for rigorous system validation. 
 date: 2025-01-27
 author: Vitaliy Zakaznikov
+tags: [Formal methods, Behavior models]
 image: images/transforming-testing-behavior-models-into-formal-models.png
 icon: fas fa-glasses pt-5 pb-5
 ---

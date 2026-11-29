@@ -4,6 +4,7 @@ title: Working With Requirements Just Like With Code
 description: Article about how TestFlows enables working with requirements just like with code using software requirements specifications written in Markdown.
 date: 2023-09-25
 author: Vitaliy Zakaznikov
+tags: [Test design]
 image: images/requirements-as-code.png
 icon: fas fa-glasses pt-5 pb-5
 ---

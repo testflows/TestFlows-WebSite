@@ -5,6 +5,7 @@ seo_title: "Is It Really Fixed? Confirming a JuiceFS Fix in a Deterministic Hype
 description: We replayed a JuiceFS bug that once returned different bytes than we wrote, exactly, in our deterministic hypervisor, and confirmed the upstream fix in 1.4.2 ourselves, with extra fault injection.
 date: 2026-11-25
 author: Vitaliy Zakaznikov
+tags: [Case studies, Deterministic simulation]
 keywords: JuiceFS, data corruption, zstd, deterministic simulation testing, DST, record and replay, deterministic hypervisor, RustFS, TestFlows, AI coding agent
 image: images/is-it-really-fixed-juicefs-corruption.png
 social_image: images/is-it-really-fixed-juicefs-corruption-card.jpg

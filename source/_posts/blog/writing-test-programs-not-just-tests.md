@@ -4,6 +4,7 @@ title: "Writing Test Programs — Not Just Tests"
 description: Exploring how writing test programs with TestFlows puts testers back in control — an alternative to runner-centric frameworks.
 date: 2025-09-12
 author: Vitaliy Zakaznikov
+tags: [Test design]
 image: images/writing-test-programs-not-just-tests.png
 icon: fas fa-glasses pt-5 pb-5
 ---

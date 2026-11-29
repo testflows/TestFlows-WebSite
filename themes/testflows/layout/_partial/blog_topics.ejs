@@ -1,0 +1,7 @@
+<%# Topic tabs over a listing: All, then each tag in the order of blog_topics in _config.yml. `current` is the tag shown, none on the blog page. %>
+        <nav class="blog-topics" aria-label="Topics">
+            <a class="blog-topic<% if (!current) { %> active<% } %>" href="<%- url_for('blog/') %>"<% if (!current) { %> aria-current="page"<% } %>>All</a>
+<% tags_in_topic_order().forEach(function(tag) { %>
+            <a class="blog-topic<% if (current === tag.name) { %> active<% } %>" href="<%- url_for(tag.path) %>"<% if (current === tag.name) { %> aria-current="page"<% } %>><%= tag.name %> <span class="blog-topic-count"><%= tag.length %></span></a>
+<% }); %>
+        </nav>

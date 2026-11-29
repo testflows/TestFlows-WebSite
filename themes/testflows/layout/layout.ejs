@@ -19,7 +19,7 @@ var showAnnouncement = !page.portal_nav && tAnnounce && tAnnounce.text &&
   <%- partial('_partial/ai_markdown', {part: 'body'}) %>
   <div class="container-fluid p-0">
     <main class="content" id="main" tabindex="-1">
-      <%- body %>
+      <%- blog_sections(body) %>
     </main>
   </div>
   <% if (!page.hide_footer) { %>

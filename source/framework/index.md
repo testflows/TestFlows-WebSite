@@ -209,11 +209,18 @@ def my_scenario(self):
             <h2 class="index-block-title">Always learning</h2>
             <p class="index-block-lead">From the TestFlows blog.</p>
         </div>
-        {% index_latest_post %}
-        <div class="index-journal-cta-card">
-            <h3>Read the blog</h3>
-            <p>Deep dives on test programs, steps, combinatorial coverage, behavior models, and more. Written for developers who ship tests for complex systems.</p>
-            <a class="section-cta" href="/blog/">Read all posts</a>
+        <div class="index-journal-layout">
+            <div class="index-journal-main">
+                {% index_latest_post tag:behavior-models,combinatorial-testing,test-design,formal-methods %}
+                {% index_recent_posts 3 tag:behavior-models,combinatorial-testing,test-design,formal-methods %}
+            </div>
+            <aside class="index-journal-side">
+                <h3 class="index-journal-side-title">More posts</h3>
+                {% index_post_titles 6 4 tag:behavior-models,combinatorial-testing,test-design,formal-methods %}
+                <h3 class="index-journal-side-title">Topics</h3>
+                {% index_topics tag:behavior-models,combinatorial-testing,test-design,formal-methods %}
+                <a class="section-cta" href="/blog/">Read all posts</a>
+            </aside>
         </div>
     </div>
 </section>

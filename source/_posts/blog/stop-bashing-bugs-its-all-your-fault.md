@@ -4,6 +4,7 @@ title: "Stop Bashing Bugs – It's All Your Fault!"
 description: A light and systematic look at bugs as just states in your system. Inspired by BugBash 2025 reliability conference.
 date: 2025-04-07
 author: Vitaliy Zakaznikov
+tags: [Test design]
 image: images/stop-bashing-bugs-its-all-your-fault.png
 icon: fas fa-bug pt-5 pb-5
 ---

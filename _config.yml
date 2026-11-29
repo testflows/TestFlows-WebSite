@@ -117,7 +117,29 @@ index_generator:
 # Category & Tag
 default_category: uncategorized
 category_map:
+# A tag's page is /tags/<slug>/; the map gives each tag a lowercase slug.
+# Add every new tag here, or its page is /tags/Its-name/.
 tag_map:
+  Deterministic simulation: deterministic-simulation
+  Deterministic hypervisor: deterministic-hypervisor
+  Case studies: case-studies
+  Behavior models: behavior-models
+  Combinatorial testing: combinatorial-testing
+  Formal methods: formal-methods
+  Test design: test-design
+# The order of the topic tabs on the blog and of the topics on the front page.
+# A tag not listed here follows these, the most used first.
+blog_topics:
+  - Deterministic hypervisor
+  - Deterministic simulation
+  - Case studies
+  - Behavior models
+  - Combinatorial testing
+  - Formal methods
+  - Test design
+# A tag's page lists every post with the tag, on one page
+tag_generator:
+  per_page: 0
 
 # Date / Time format
 ## Hexo uses Moment.js to parse and display date

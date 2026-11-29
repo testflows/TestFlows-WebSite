@@ -675,35 +675,215 @@
     font-weight: 600;
 }
 
-.index-journal-cta-card {
+/* The featured post and its cards on the left, a list of more titles beside them */
+.index-journal-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: 3rem;
+    align-items: start;
+}
+
+@media (max-width: 991.98px) {
+    .index-journal-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+.index-journal-main .index-recent-grid {
+    margin-bottom: 0;
+}
+
+.index-journal-side {
+    position: sticky;
+    top: calc(var(--tf-nav-height) + 1.5rem);
+}
+
+.index-journal-side-title {
+    margin: 0 0 1.25rem;
+    color: var(--tf-text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+/* Numbered rows between rules, as the contents panel of a blog post draws them (blog.css .post-toc) */
+.index-post-titles {
+    margin: 0 0 1.75rem;
+    padding: 0;
+    list-style: none;
+    counter-reset: index-post-titles;
+}
+
+.index-post-titles li {
+    counter-increment: index-post-titles;
+    border-top: 1px solid var(--tf-card-border);
+}
+
+.index-post-titles li:last-child {
+    border-bottom: 1px solid var(--tf-card-border);
+}
+
+.index-post-titles a {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    width: 100%;
-    margin-top: 1rem;
-    padding: 2rem;
-    text-align: left;
+    gap: 0.9rem;
+    padding: 0.7rem 0;
+    color: var(--tf-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.35;
+    text-decoration: none;
+}
+
+.index-post-titles a::before {
+    content: counter(index-post-titles, decimal-leading-zero);
+    flex: 0 0 auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    opacity: 0.7;
+}
+
+.index-post-titles a:hover,
+.index-post-titles a:focus {
+    color: var(--tf-text);
+    text-decoration: none;
+}
+
+.index-post-titles a:hover::before,
+.index-post-titles a:focus::before {
+    color: var(--tf-cta);
+    opacity: 1;
+}
+
+.index-post-titles-meta {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.8rem;
+    opacity: 0.75;
+}
+
+/* Every tag as a small outlined label, linked to its page */
+.index-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    list-style: none;
+}
+
+.index-topics a {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid var(--tf-card-border);
+    border-radius: var(--tf-radius-pill);
+    color: var(--tf-text-muted);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.index-topics a:hover,
+.index-topics a:focus {
+    border-color: var(--tf-cta);
+    color: var(--tf-text-strong);
+    text-decoration: none;
+}
+
+.index-topics span {
+    margin-left: 0.15rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.75rem;
+    opacity: 0.6;
+}
+
+/* The posts after the latest: a grid of cards, three across on a desktop, one on a phone.
+   Every cover is a square with the post's title drawn on it, so a card shows it whole, never cropped. */
+.index-recent-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: 0 0 2.5rem;
+}
+
+@media (max-width: 575.98px) {
+    .index-recent-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.index-recent-card {
+    display: flex;
     border: 1px solid var(--tf-card-border);
     border-radius: var(--tf-radius);
     background: var(--tf-card-bg);
-    box-sizing: border-box;
+    overflow: hidden;
 }
 
-.index-journal-cta-card h3 {
+/* The newest post, in a card as the ones under it are; its border and topic follow blog.css */
+.index-journal-feature-card {
+    margin-bottom: 1.5rem;
+    padding: 1.75rem;
+    border: 1px solid var(--tf-card-border);
+    border-radius: var(--tf-radius);
+    background: var(--tf-card-bg);
+}
+
+.index-journal-feature-card .index-journal-feature {
+    margin: 0;
+}
+
+.index-journal-feature-card .index-journal-col {
+    margin-bottom: 0;
+}
+
+@media (max-width: 767.98px) {
+    .index-journal-feature-card .index-journal-col:first-child { margin-bottom: 1.5rem; }
+}
+
+.index-recent-link {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+.index-recent-link:hover,
+.index-recent-link:focus {
+    color: inherit;
+    text-decoration: none;
+}
+
+.index-recent-media {
+    display: block;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-bottom: 1px solid var(--tf-card-border);
+}
+
+.index-recent-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.index-recent-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.1rem 1.25rem 1.25rem;
+}
+
+.index-recent-body h3 {
+    flex: 1;
+    margin: 0 0 0.75rem;
     color: var(--tf-text-strong);
-    font-weight: 600;
-    font-size: clamp(1.45rem, 2.6vw, 1.85rem);
-    margin: 0 0 1rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.3;
     text-align: left;
 }
 
-.index-journal-cta-card p {
+.index-recent-body time {
     color: var(--tf-text-muted);
-    font-size: 1.1rem;
-    line-height: 1.55;
-    margin: 0 0 1.5rem;
-    max-width: none;
-    width: 100%;
+    font-size: 0.9rem;
+    font-weight: 600;
 }
 
 @media (min-width: 768px) {

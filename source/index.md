@@ -364,11 +364,18 @@ curl -fsSL https://codeload.github.com/testflows/Machine/tar.gz/main \
         <div class="index-journal-heading">
             <h2 class="index-block-title">From the blog</h2>
         </div>
-        {% index_latest_post %}
-        <div class="index-journal-cta-card">
-            <h3>Read the blog</h3>
-            <p>Test programs, steps, combinatorial coverage, behavior models, and more.</p>
-            <a class="section-cta" href="/blog/">Read all posts</a>
+        <div class="index-journal-layout">
+            <div class="index-journal-main">
+                {% index_latest_post %}
+                {% index_recent_posts 3 %}
+            </div>
+            <aside class="index-journal-side">
+                <h3 class="index-journal-side-title">More posts</h3>
+                {% index_post_titles 6 4 %}
+                <h3 class="index-journal-side-title">Topics</h3>
+                {% index_topics %}
+                <a class="section-cta" href="/blog/">Read all posts</a>
+            </aside>
         </div>
     </div>
 </section>

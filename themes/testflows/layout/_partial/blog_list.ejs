@@ -1,0 +1,29 @@
+<%# The posts of a listing, newest first: the blog page passes every post, a tag's page its own. %>
+        <div class="blog-list">
+<% posts.sort('date', 'desc').forEach(function(item) { %>
+            <article class="blog-card">
+                <div class="blog-card-copy">
+                    <%- post_eyebrow(item) %>
+                    <h2 class="blog-card-title">
+                        <a href="<%- url_for(item.path) %>"><%- item.title %></a>
+                    </h2>
+                    <div class="blog-card-excerpt">
+                        <%- item.excerpt %>
+                    </div>
+                    <div class="blog-card-meta">
+                        <span class="blog-card-author"><%- item.author %></span>
+                        <time datetime="<%= date(item.date, 'YYYY-MM-DD') %>"><%= date(item.date, 'MMMM D, YYYY') %></time>
+                        <%# The first tag is the topic, already above the title %><% var itemTags = post_tags_in_order(item).slice(1); if (itemTags.length) { %><span class="blog-card-tags"><% itemTags.forEach(function(tag, i) { %><% if (i) { %> · <% } %><a class="blog-card-tag" href="<%- url_for(tag.path) %>"><%= tag.name %></a><% }); %></span><% } %>
+                    </div>
+                    <a class="blog-card-more" href="<%- url_for(item.path) %>">Read more <span class="fas fa-arrow-right" aria-hidden="true"></span></a>
+                </div>
+                <% if (item.image) { %>
+                <div class="blog-card-media">
+                    <a href="<%- url_for(item.path) %>" tabindex="-1" aria-hidden="true">
+                        <img src="<%- url_for(item.image) %>" alt="">
+                    </a>
+                </div>
+                <% } %>
+            </article>
+<% }); %>
+        </div>

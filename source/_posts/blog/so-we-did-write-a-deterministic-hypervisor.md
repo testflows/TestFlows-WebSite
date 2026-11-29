@@ -5,6 +5,7 @@ seo_title: "So We Did Write a Deterministic Hypervisor: Known Bugs, Unknown Unkn
 description: "We wrote a deterministic hypervisor, and it turns testing into a walk through a state space that you and your AI agent control: forcing the bugs you can name, and guiding the fuzzing that finds the ones you can't."
 date: 2026-11-28
 author: Vitaliy Zakaznikov
+tags: [Deterministic hypervisor, Deterministic simulation]
 keywords: deterministic hypervisor, deterministic simulation testing, DST, fuzzing, AI coding agents, record and replay, TestFlows Machine
 image: images/so-we-did-write-a-deterministic-hypervisor.png
 social_image: images/so-we-did-write-a-deterministic-hypervisor-card.jpg

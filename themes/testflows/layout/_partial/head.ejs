@@ -39,10 +39,10 @@
   else if (tPath.indexOf('machine/portal/') === 0 || tPath === 'machine/download/index.html') tArea = 'Machine';
   else if (tPath.indexOf('machine/legal/') === 0) tArea = 'Machine Legal';
   else if (tPath.indexOf('legal/') === 0 && tPath !== 'legal/index.html') tArea = 'Legal';
-  else if (page.post) tArea = 'Blog';
+  else if (page.post || page.tag) tArea = 'Blog';
   %>
   <%# seo_title: a page's title in search results and shares, when it says more than its heading. %>
-  <title><% if (page.seo_title) { %><%- page.seo_title %><% } else if (tPath === 'index.html') { %>TestFlows<% } else { %><%- page.title || config.title %> | <%- tArea || 'TestFlows' %><% } %></title>
+  <title><% if (page.seo_title) { %><%- page.seo_title %><% } else if (tPath === 'index.html') { %>TestFlows<% } else { %><%- page.title || page.tag || config.title %> | <%- tArea || 'TestFlows' %><% } %></title>
   <meta name="description" content="<%- page.description || config.description %>">
   <% var tKeywords = page.keywords || config.keywords; %>
   <% if (tKeywords) { %><meta name="keywords" content="<%= tKeywords %>"><% } %>

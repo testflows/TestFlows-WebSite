@@ -4,6 +4,7 @@ title: "Testing Super Mario Using a Behavior Model (Part 1)"
 description: An article about testing Super Mario game using a behavior model (Part 1). 
 date: 2025-09-17
 author: Vitaliy Zakaznikov
+tags: [Behavior models]
 image: images/testing-super-mario-using-a-behavior-model-part1.png
 icon: fas fa-glasses pt-5 pb-5
 ---

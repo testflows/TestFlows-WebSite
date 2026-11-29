@@ -4,6 +4,7 @@ title: "Testing Simple Train Control System Using Its Formal Description"
 description: Testing a simple train control system using its formal mathematical description.
 date: 2024-11-03
 author: Vitaliy Zakaznikov
+tags: [Formal methods]
 image: images/testing-simple-train-control-system-using-formal-description.png
 icon: fas fa-glasses pt-5 pb-5
 ---

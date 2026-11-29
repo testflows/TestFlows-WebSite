@@ -4,31 +4,7 @@
             <h1>Journal about testing</h1>
             <p class="blog-lead">Deep dives on deterministic simulation testing, test programs, combinatorial coverage, behavior models, and shipping quality software.</p>
         </header>
-        <div class="blog-list">
-<% site.posts.sort('date', 'desc').forEach(function(item) { %>
-            <article class="blog-card">
-                <div class="blog-card-copy">
-                    <h2 class="blog-card-title">
-                        <a href="<%- url_for(item.path) %>"><%- item.title %></a>
-                    </h2>
-                    <div class="blog-card-excerpt">
-                        <%- item.excerpt %>
-                    </div>
-                    <div class="blog-card-meta">
-                        <span class="blog-card-author"><%- item.author %></span>
-                        <time datetime="<%= date(item.date, 'YYYY-MM-DD') %>"><%= date(item.date, 'MMMM D, YYYY') %></time>
-                    </div>
-                    <a class="blog-card-more" href="<%- url_for(item.path) %>">Read more <span class="fas fa-arrow-right" aria-hidden="true"></span></a>
-                </div>
-                <% if (item.image) { %>
-                <div class="blog-card-media">
-                    <a href="<%- url_for(item.path) %>" tabindex="-1" aria-hidden="true">
-                        <img src="<%- url_for(item.image) %>" alt="">
-                    </a>
-                </div>
-                <% } %>
-            </article>
-<% }); %>
-        </div>
+        <%- partial('_partial/blog_topics', {current: null}) %>
+        <%- partial('_partial/blog_list', {posts: site.posts}) %>
     </div>
 </section>
