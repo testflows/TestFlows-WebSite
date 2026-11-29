@@ -1,9 +1,9 @@
 <!-- agents: TestFlows Framework docs, one part. Index: https://testflows.com/docs/framework.md . Names in [brackets] are links, defined in https://testflows.com/docs/framework/references.md -->
 
-# Test Flow Control
+# Test Order Control
 
-The control of the [Flow] of tests allows you to precisely
-define the order of test execution. **{% testflows %}** allows you
+The control of the [Test Order] allows you to precisely
+define the order of test execution. **TestFlows** allows you
 to write complete test programs, and therefore the order of executed tests
 is defined in your [Python] test program code explicitly.
 
@@ -33,7 +33,7 @@ def regression(self):
     Scenario(run=testC)
 ```
 
-It is trivial to see that given that the order of test execution ([Flow]) is explicitly
+It is trivial to see that given that the order of test execution ([Test Order]) is explicitly
 defined in `regression()` we could easily change it from `testA` -> `testB` -> `testC` to
 `testC` -> `testA` -> `testB`.
 
@@ -47,7 +47,7 @@ def regression(self):
 
 ## Conditional Test Execution
 
-Conditional execution can be added to any explictely defined test [Flow] using
+Conditional execution can be added to any explicitly defined [Test Order] using
 standard [Python Flow Control Tools](https://docs.python.org/3.8/tutorial/controlflow.html)
 using [if](https://docs.python.org/3.8/tutorial/controlflow.html#if-statements),
 [while](https://docs.python.org/3.8/reference/compound_stmts.html#while),
@@ -70,9 +70,9 @@ will execute `testA` and only proceed to run other tests if its result is not [F
 only `testA` will be executed. If result of `testA` is not [Fail] then
 we run `testB` 3 times, and `testC` gets executed indefinitely until its result is [OK].
 
-## Creating Automatic Flows
+## Ordering Tests Automatically
 
-When precise control over test [Flow] is not necessary, you
+When precise control over the [Test Order] is not necessary, you
 can easily define a list of tests to be executed in any way you might see fit,
 including using a simple list.
 
@@ -179,7 +179,7 @@ with Scenario("Hello World!"):
 
 ## Fails of Specific Types
 
-**{% testflows %}** does not support adding types to the [Fail]s but
+**TestFlows** does not support adding types to the [Fail]s but
 the [fail() function] takes an optional `type` argument that takes
 one of the [Test Definition Classes] which will be used to create a sub-test
 with the name specified by the `message` and failed with the specified

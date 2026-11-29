@@ -2,10 +2,10 @@
 
 # What is it?
 
-**{% testflows %}** is an open-source software testing framework that can be used for functional,
+**TestFlows** is an open-source software testing framework that can be used for functional,
 integration, acceptance and unit testing across various teams. It is designed to provide
 complete control of how tests are written and executed by allowing you to write tests and
-define test [flow](concepts-and-types.md#Flow-is) explicitly as [Python] code. It uses [everything is a test] approach
+define the [order of tests](concepts-and-types.md#Test-Order-is) explicitly as [Python] code. It uses [everything is a test] approach
 with the focus on giving test authors flexibility in writing and running their tests.
 It's designed to meet the needs of small QA groups at software startup companies
 while providing the tools to meet the formalities of the large enterprise QA groups
@@ -18,7 +18,7 @@ and could be executed in a hive mode on multi-node clusters.
 
 # Differentiating Features
 
-**{% testflows %}** has the following differentiating features that make
+**TestFlows** has the following differentiating features that make
 it stand out from plenty of other open and closed source test frameworks.
 
 <div class="heading-h2">Flexible</div>
@@ -46,27 +46,27 @@ manual test. If you don't have any tests to verify some requirement
 then you can't be sure that requirement is met or that the next version
 of your software does not break it.
 
-With **{% testflows %}**, you don't have to wait for your company's culture to change in relation
+With **TestFlows**, you don't have to wait for your company's culture to change in relation
 to handling and managing requirements. You are able
 to write and manage requirements yourself, just like code. Requirements are simply
 written in a [Markdown] document, where each requirement has a unique identifier and version.
 These documents are the source of the requirements that you can convert to Python requirement objects,
 which you can easily link with your tests. To match the complexities of real world requirement verification,
-**{% testflows %}** allows one-to-one, one-to-many, many-to-one, or many-to-many test-to-requirement
+**TestFlows** allows one-to-one, one-to-many, many-to-one, or many-to-many test-to-requirement
 relationships.
 
 <div class="heading-h2">Programs and not just tests</div>
 
 Write [Python] **test programs** and not just tests. A test program
 can execute any number of tests. This provides the unrivalled flexibility to meet the needs of any project.
-Tests are not decoupled from test flow where the flow defines a precise order of
+Tests are not decoupled from the test order, which defines precisely
 how tests are executed. However, you can write many kinds of test runners
 using the framework if you need them. For example, you can write test programs
 that read test cases from databases, API endpoints, or file systems and trigger
 your test cases based on any condition. By writing a test program you are in total control
 of how you want to structure and approach the testing of a given project.
 
-Through its flexibility, **{% testflows %}** helps to avoid test tool fragmentation
+Through its flexibility, **TestFlows** helps to avoid test tool fragmentation
 where each project in a company eventually starts to use their own test framework
 and nobody knows how to run tests written by other groups and reporting across
 groups becomes inconsistent and difficult to follow.
@@ -207,7 +207,7 @@ cd TestFlows
 
 ## Upgrading
 
-If you already have {% testflows %} installed, you can upgrade it to the latest version
+If you already have TestFlows installed, you can upgrade it to the latest version
 using the `--upgrade` option when executing `pip3 install` command.
 
 ```bash

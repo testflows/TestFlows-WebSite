@@ -2,12 +2,12 @@
 
 # Writing Tests
 
-With {% testflows %} you actually write test programs, not just tests. This means
+With TestFlows you actually write test programs, not just tests. This means
 that the [Python] source file that contains [Top Level Test] can be run directly if
 it is made executable and has `#!/usr/bin/env python3`
 or using `python3` command.
 
-> {% attention %} Note that {% testflows %} only allows one top level test in your test program.
+> {% attention %} Note that TestFlows only allows one top level test in your test program.
 > See [Top Level Test].
 
 Writing tests is actually very easy, given that you are in full control of your test program.
@@ -46,7 +46,7 @@ hello_world()
 ```
 
 > {% attention %} Note that if the code inside the test does not raise any exceptions and does not
-> [explicitly set test result](test-flow-control.md#Setting-Test-Results-Explicitly) it is considered as passing and will have [OK] result.
+> [explicitly set test result](test-order-control.md#Setting-Test-Results-Explicitly) it is considered as passing and will have [OK] result.
 
 In the above example, the `Hello World` is the [Top Level Test] and the only test
 in the test program.
@@ -111,7 +111,7 @@ Nov 03,2021 17:14:10   ⟥  Scenario Hello World!
 
 ## Flexibility in Writing Tests
 
-{% testflows %} provides unmatched flexibility in how you can author your tests, and
+TestFlows provides unmatched flexibility in how you can author your tests, and
 this is what makes it adaptable to your testing projects at hand.
 
 Let's look at an example of how to test the functionality
@@ -364,13 +364,13 @@ if main():
 ```
 
 The [Outline] with [Examples] turns out to be the exact fit for the problem.
-However, there are many cases where you would want to have choice, and **{% testflows %}**
+However, there are many cases where you would want to have choice, and **TestFlows**
 provides the flexibility you need to author your tests in the way that fits best for you.
 
 ## Using Test Steps
 
 When writing tests, it is best practice to break the test procedure
-into individual test [Step]s. While using **{% testflows %}** you can write
+into individual test [Step]s. While using **TestFlows** you can write
 tests without explicitly defining [Step]s it is not recommended.
 
 Breaking tests into steps has the following advantages:
@@ -385,7 +385,7 @@ Breaking tests into steps has the following advantages:
 Using test [Step]s helps structure test code. Any test inherently implements a
 test procedure, and the procedure is usually described by a set of steps.
 Therefore, it is natural to structure tests in the form of a series of individual
-[Step]s. In **{% testflows %}** test [Step]s are defined and used just like [Test]s
+[Step]s. In **TestFlows** test [Step]s are defined and used just like [Test]s
 or [Scenario]s as [Step]s also have results just like [Test]s.
 
 Test [Step]s can either be defined inline or using [TestStep] function decorator,

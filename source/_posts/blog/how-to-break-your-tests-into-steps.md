@@ -46,7 +46,7 @@ With the requirement ready, we can proceed to write a test.
 # First step
 
 There are plenty of test frameworks that we can use to write a test but
-of course, we will use {% testflows %} for this purpose as it
+of course, we will use TestFlows for this purpose as it
 has a convenient **Connect** module that provides a **Shell** class
 that will allow us to test `ls` utility in an intuitive way.
 
@@ -159,7 +159,7 @@ with Test("Check 'ls' behaviour when file or directory does not exist"):
             assert cmd.exitcode == 2, error()
 ```
 
-When executed with {% testflows %}, the test above produces the output that includes
+When executed with TestFlows, the test above produces the output that includes
 the test steps.
 
 ```bash

@@ -119,7 +119,7 @@ def check_pressure_switch(self):
 ```
 
 Each [either() function] defines a new combination variable and its possible values,
-and then {% testflows %} automatically loops through all the combinations
+and then TestFlows automatically loops through all the combinations
 when a [TestSketch] is called.
 
 Running the [TestSketch] above results in the following output:

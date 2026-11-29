@@ -10,7 +10,7 @@ such as [--no-colors], [--output], etc. as well as custom
 [argparser](command-line-and-filtering.md#argparser) parameter.
 
 > *{% attention %}* Technically [YML] files should always start with `---`
-> to indicate the start of a new document. However, in *{% testflows %}* configuration
+> to indicate the start of a new document. However, in *TestFlows* configuration
 > files, you can omit them.
 
 ## Test Run Arguments

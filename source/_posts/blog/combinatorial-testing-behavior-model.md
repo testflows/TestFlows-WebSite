@@ -194,7 +194,7 @@ Using these representative values, we can write a combinatorial test to explore 
 
 # Sketching the test
 
-Sketching such combinatorial tests using {% testflows %} is straightforward. We can use the [TestSketch] decorator along with the [either()] function as shown below:
+Sketching such combinatorial tests using TestFlows is straightforward. We can use the [TestSketch] decorator along with the [either()] function as shown below:
 
 ```python
 @TestSketch

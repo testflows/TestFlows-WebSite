@@ -4,7 +4,7 @@
 
 Use [testflows.texts] module to help you write auto verified software documentation
 by combining your text with the verification procedure for the described functionality,
-in the same source file while leveraging the power and flexibility of **{% testflows %}**.
+in the same source file while leveraging the power and flexibility of **TestFlows**.
 
 By convention the `.tfd` extension is used for source files for auto verified documentation
 and are written using Markdown. Therefore, all `.tfd` files are valid
@@ -248,7 +248,7 @@ By the way, here is the final Markdown we get
 ## Passing Arguments
 
 Execution of any `.tfd` file using `tfs document run` command results in execution of a document writer program.
-This is comparable to the test programs you write with **{% testflows %}**.
+This is comparable to the test programs you write with **TestFlows**.
 
 You can control different aspects of writer program's execution by passing arguments as follows.
 

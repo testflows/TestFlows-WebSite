@@ -20,7 +20,7 @@
 [--only option]: #–only-option
 [--skip option]: #–skip-option
 [Tree]: concepts-and-types.md#Tree-is
-[Flow]: concepts-and-types.md#Flow-is
+[Test Order]: concepts-and-types.md#Test-Order-is
 [`nice`]: controlling-output.md#nice-Output
 [`short`]: controlling-output.md#short-Output
 [`slick`]: controlling-output.md#slick-Output

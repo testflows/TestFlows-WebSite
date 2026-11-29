@@ -260,7 +260,7 @@ Test description.
 
 The [`raw`] output format outputs raw messages.
 
-> **{% attention %}** This output format is only useful for **{% testflows %}**
+> **{% attention %}** This output format is only useful for **TestFlows**
 > developers and curious users who want to understand what raw messages look like.
 
 ```bash
@@ -377,7 +377,7 @@ TestFlows.com Open-Source Software Testing Framework v1.7.210922.1181131
 
 There are times when color highlighting might be in the way. For example,
 when piping output to a different utility or saving it into the file.
-In both of these cases, use [--no-colors] to tell **{% testflows %}**
+In both of these cases, use [--no-colors] to tell **TestFlows**
 to turn off adding terminal control color codes.
 
 ```bash

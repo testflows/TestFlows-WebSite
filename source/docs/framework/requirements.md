@@ -4,7 +4,7 @@
 
 Requirements must be at the core of any enterprise QA process. There exist numerous proprietary and complex
 systems for handling requirements. This complexity is usually not necessary,
-and **{% testflows %}** provides a way to work with requirements just like with code
+and **TestFlows** provides a way to work with requirements just like with code
 and leverage the same development tools to enable easy linking of requirements to your tests.
 
 In general, when writing requirements, you should think about how they will be tested.
@@ -20,7 +20,7 @@ your software testing process.
 
 The ideal requirement to test a relationship is one-to-one. Where one requirement
 is verified by one test. However, in practice, the relationship can be
-one-to-many, many-to-one, and many-to-many, and **{% testflows %}** supports
+one-to-many, many-to-one, and many-to-many, and **TestFlows** supports
 all of these cases.
 
 In many cases, don't be afraid to modify and restructure your requirements once you
@@ -40,7 +40,7 @@ where, in addition to the requirements, you might find additional sections
 such as introductions, diagrams, references, etc. Therefore, the most
 convenient way to define requirements is inside a document.
 
-**{% testflows %}** allows you to write requirements as a [Markdown]
+**TestFlows** allows you to write requirements as a [Markdown]
 document that serves as the source of all the requirements. The document is the source
 and is stored just like code in the source control repository such as [Git](https://git-scm.com/).
 This allows the same process to be applied to requirements as to the code.

@@ -124,8 +124,8 @@ Here is an example of how to add another example to existing `examples`
 
 # Top Level Test
 
-{% testflows %} only allows one top level test to exist in any given test program execution.
-Because a [Flow](concepts-and-types.md#Flow-is) of tests can be represented as a rooted [Tree](concepts-and-types.md#Tree-is), a test program
+TestFlows only allows one top level test to exist in any given test program execution.
+Because the [order of tests](concepts-and-types.md#Test-Order-is) can be represented as a rooted [Tree](concepts-and-types.md#Tree-is), a test program
 exits on completion of the top level test. Therefore, any code that is defined after the top
 level test **will not be executed**.
 
@@ -304,12 +304,32 @@ python3 id.py -o raw --id 112233445566
 
 # Test Program Tree
 
-Executing any **{% testflows %}** test program results in a [Tree]. Below is a
+Executing any **TestFlows** test program results in a [Tree]. Below is a
 diagram that depicts a simple test program execution [Tree].
 
 🔎 **Test Program Tree**
 
-<img src="/docs/framework/assets/flow.png" alt="Test Program Tree" style="width: 100%">
+<svg class="test-tree" viewBox="0 0 820 350" role="img" aria-labelledby="tt1-title">
+<title id="tt1-title">Test program tree: Top Test runs Suite A, Suite A runs Test A and Test B, and each test runs Step A and Step B</title>
+<defs><marker id="tt1-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="tt-head" d="M0 0L10 5L0 10z"/></marker></defs>
+<g marker-end="url(#tt1-head)">
+<path class="tt-edge" d="M410 60V98"/>
+<path class="tt-edge" d="M410 150L208 189"/>
+<path class="tt-edge" d="M410 150L612 189"/>
+<path class="tt-edge" d="M206 240L106 289"/>
+<path class="tt-edge" d="M206 240L306 289"/>
+<path class="tt-edge" d="M614 240L514 289"/>
+<path class="tt-edge" d="M614 240L714 289"/>
+</g>
+<rect class="tt-node" x="318" y="10" width="184" height="50" rx="7"/><text class="tt-name" x="410" y="32" text-anchor="middle">Top Test</text><text class="tt-path" x="410" y="49" text-anchor="middle">/Top Test</text>
+<rect class="tt-node" x="318" y="100" width="184" height="50" rx="7"/><text class="tt-name" x="410" y="122" text-anchor="middle">Suite A</text><text class="tt-path" x="410" y="139" text-anchor="middle">/Top Test/Suite A</text>
+<rect class="tt-node" x="114" y="190" width="184" height="50" rx="7"/><text class="tt-name" x="206" y="212" text-anchor="middle">Test A</text><text class="tt-path" x="206" y="229" text-anchor="middle">/Top Test/Suite A/Test A</text>
+<rect class="tt-node" x="522" y="190" width="184" height="50" rx="7"/><text class="tt-name" x="614" y="212" text-anchor="middle">Test B</text><text class="tt-path" x="614" y="229" text-anchor="middle">/Top Test/Suite A/Test B</text>
+<rect class="tt-node" x="12" y="290" width="184" height="50" rx="7"/><text class="tt-name" x="104" y="312" text-anchor="middle">Step A</text><text class="tt-path" x="104" y="329" text-anchor="middle">/Top Test/Suite A/Test A/Step A</text>
+<rect class="tt-node" x="216" y="290" width="184" height="50" rx="7"/><text class="tt-name" x="308" y="312" text-anchor="middle">Step B</text><text class="tt-path" x="308" y="329" text-anchor="middle">/Top Test/Suite A/Test A/Step B</text>
+<rect class="tt-node" x="420" y="290" width="184" height="50" rx="7"/><text class="tt-name" x="512" y="312" text-anchor="middle">Step A</text><text class="tt-path" x="512" y="329" text-anchor="middle">/Top Test/Suite A/Test B/Step A</text>
+<rect class="tt-node" x="624" y="290" width="184" height="50" rx="7"/><text class="tt-name" x="716" y="312" text-anchor="middle">Step B</text><text class="tt-path" x="716" y="329" text-anchor="middle">/Top Test/Suite A/Test B/Step B</text>
+</svg>
 
 During test program execution, when all tests are executed sequentially,
 the [Tree] is traversed in a depth first order.
@@ -325,14 +345,54 @@ The order of execution of tests shown is the diagram above is as follows
 >  * /Top Test/Suite A/Test B/Step A
 >  * /Top Test/Suite A/Test B/Step B
 
-and this order of execution forms the [Flow] of the test program.
-This [Flow] can also be shown graphically as in the diagram below where depth first
-order of execution is highlighted by the magenta colored arrows.
+and this order of execution forms the [Test Order] of the test program.
+This [Test Order] can also be shown graphically as in the diagram below, where each test
+is numbered in the depth first order of execution and the green arrows lead from each test to the next.
 
 🔎 **Test Program Tree Traversal** *(sequential)*
 
-<img src="/docs/framework/assets/flow_traversal.png" alt="Test Program Tree Traversal" style="width: 100%">
+<svg class="test-tree" viewBox="0 0 820 385" role="img" aria-labelledby="tt2-title">
+<title id="tt2-title">Test program tree traversal: Top Test 1, Suite A 2, Test A 3, its Step A 4 and Step B 5, Test B 6, its Step A 7 and Step B 8</title>
+<defs>
+<marker id="tt2-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="tt-head" d="M0 0L10 5L0 10z"/></marker>
+<marker id="tt2-order" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="tt-order-head" d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<g marker-end="url(#tt2-head)">
+<path class="tt-edge" d="M410 60V98"/>
+<path class="tt-edge" d="M410 150L208 189"/>
+<path class="tt-edge" d="M410 150L612 189"/>
+<path class="tt-edge" d="M206 240L106 289"/>
+<path class="tt-edge" d="M206 240L306 289"/>
+<path class="tt-edge" d="M614 240L514 289"/>
+<path class="tt-edge" d="M614 240L714 289"/>
+</g>
+<g marker-end="url(#tt2-order)">
+<path class="tt-order" d="M318 30C272 30 272 125 314 125"/>
+<path class="tt-order" d="M318 140C250 140 170 150 170 186"/>
+<path class="tt-order" d="M114 225C70 225 60 255 60 286"/>
+<path class="tt-order" d="M104 340C104 378 308 378 308 344"/>
+<path class="tt-order" d="M298 215H518"/>
+<path class="tt-order" d="M540 240C540 265 470 262 470 286"/>
+<path class="tt-order" d="M512 340C512 378 716 378 716 344"/>
+</g>
+<rect class="tt-node" x="318" y="10" width="184" height="50" rx="7"/><text class="tt-name" x="410" y="32" text-anchor="middle">Top Test</text><text class="tt-path" x="410" y="49" text-anchor="middle">/Top Test</text>
+<rect class="tt-node" x="318" y="100" width="184" height="50" rx="7"/><text class="tt-name" x="410" y="122" text-anchor="middle">Suite A</text><text class="tt-path" x="410" y="139" text-anchor="middle">/Top Test/Suite A</text>
+<rect class="tt-node" x="114" y="190" width="184" height="50" rx="7"/><text class="tt-name" x="206" y="212" text-anchor="middle">Test A</text><text class="tt-path" x="206" y="229" text-anchor="middle">/Top Test/Suite A/Test A</text>
+<rect class="tt-node" x="522" y="190" width="184" height="50" rx="7"/><text class="tt-name" x="614" y="212" text-anchor="middle">Test B</text><text class="tt-path" x="614" y="229" text-anchor="middle">/Top Test/Suite A/Test B</text>
+<rect class="tt-node" x="12" y="290" width="184" height="50" rx="7"/><text class="tt-name" x="104" y="312" text-anchor="middle">Step A</text><text class="tt-path" x="104" y="329" text-anchor="middle">/Top Test/Suite A/Test A/Step A</text>
+<rect class="tt-node" x="216" y="290" width="184" height="50" rx="7"/><text class="tt-name" x="308" y="312" text-anchor="middle">Step B</text><text class="tt-path" x="308" y="329" text-anchor="middle">/Top Test/Suite A/Test A/Step B</text>
+<rect class="tt-node" x="420" y="290" width="184" height="50" rx="7"/><text class="tt-name" x="512" y="312" text-anchor="middle">Step A</text><text class="tt-path" x="512" y="329" text-anchor="middle">/Top Test/Suite A/Test B/Step A</text>
+<rect class="tt-node" x="624" y="290" width="184" height="50" rx="7"/><text class="tt-name" x="716" y="312" text-anchor="middle">Step B</text><text class="tt-path" x="716" y="329" text-anchor="middle">/Top Test/Suite A/Test B/Step B</text>
+<circle class="tt-badge" cx="318" cy="10" r="10"/><text class="tt-badge-text" x="318" y="14" text-anchor="middle">1</text>
+<circle class="tt-badge" cx="318" cy="100" r="10"/><text class="tt-badge-text" x="318" y="104" text-anchor="middle">2</text>
+<circle class="tt-badge" cx="114" cy="190" r="10"/><text class="tt-badge-text" x="114" y="194" text-anchor="middle">3</text>
+<circle class="tt-badge" cx="12" cy="290" r="10"/><text class="tt-badge-text" x="12" y="294" text-anchor="middle">4</text>
+<circle class="tt-badge" cx="216" cy="290" r="10"/><text class="tt-badge-text" x="216" y="294" text-anchor="middle">5</text>
+<circle class="tt-badge" cx="522" cy="190" r="10"/><text class="tt-badge-text" x="522" y="194" text-anchor="middle">6</text>
+<circle class="tt-badge" cx="420" cy="290" r="10"/><text class="tt-badge-text" x="420" y="294" text-anchor="middle">7</text>
+<circle class="tt-badge" cx="624" cy="290" r="10"/><text class="tt-badge-text" x="624" y="294" text-anchor="middle">8</text>
+</svg>
 
 When dealing with test names when [Filtering Tests](command-line-and-filtering.md#Filtering-Tests-By-Name) it is best
-to keep the diagram above in mind to help visualize and understand how **{% testflows %}**
+to keep the diagram above in mind to help visualize and understand how **TestFlows**
 works.

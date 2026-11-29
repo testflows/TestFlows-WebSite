@@ -12,9 +12,9 @@ icon: fas fa-glasses pt-5 pb-5
 Have you ever found yourself fighting your test framework? Wasting hours searching for the right plugin just to run a test conditionally or in a dynamic loop? If so, you're not alone. The problem might not be your tests, but the dominant "runner mentality" that governs them.
 For years, the software testing landscape has relied on this model. We diligently write tests as passive objects, only to hand them over to a separate runner that dictates their execution. This approach, popularized by frameworks like *Pytest*, and many others, certainly has its merits. Runners offer convention over configuration, and features like auto-discovery make it incredibly easy for beginners to get started. They provide a standardized way to execute tests, which is valuable. However, this convenience comes at a cost.<!-- more -->
 
-> The separation of what to run (the tests) from how it runs (the flow) creates a fundamental disconnect, leading to awkward workarounds and limitations.
+> The separation of what to run (the tests) from how it runs (the order) creates a fundamental disconnect, leading to awkward workarounds and limitations.
 
-This article explores a more powerful alternative: writing test programs instead of just tests. We'll show how unifying tests and control flow empowers you with complete programmatic control, turning your testing from a constrained activity into a creative one.
+This article explores a more powerful alternative: writing test programs instead of just tests. We'll show how unifying tests and their order empowers you with complete programmatic control, turning your testing from a constrained activity into a creative one.
 
 # The pain of the runner-centric world
 
@@ -23,7 +23,7 @@ Have you ever tried to:
 * Conditionally run a test based on the result of another? You likely had to find, install, and learn a special dependency plugin.
 * Loop a test with parameters generated at runtime? This often requires contorting your code to fit a rigid parameterization scheme that wasn't designed for dynamic inputs.
 
-These are not edge cases. The need for plugins to handle such basic control flow is a clear sign that the model is flawed. Plugins are a patch, an attempt to bridge the disconnect between the tests and the runner's limited vocabulary.
+These are not edge cases. The need for plugins to handle such basic control over the order of tests is a clear sign that the model is flawed. Plugins are a patch, an attempt to bridge the disconnect between the tests and the runner's limited vocabulary.
 
 Let's consider a concrete example using *Pytest*. To create a dependency between two tests and run one repeatedly, you need two separate plugins: *pytest-dependency* and *pytest-repeat*.
 
@@ -44,9 +44,9 @@ This works for a static number of repetitions. But what if the repeat count is d
 
 # The alternative: embracing test programs
 
-The alternative is to eliminate the runner and, instead, write a test program. In this everything-is-code paradigm, your tests are simply functions, and the control flow is explicitly defined using the full power of your programming language.
+The alternative is to eliminate the runner and, instead, write a test program. In this everything-is-code paradigm, your tests are simply functions, and the order of tests is explicitly defined using the full power of your programming language.
 
-Let's rewrite the previous example using {% testflows %}, where the framework is just a library, not a runner.
+Let's rewrite the previous example using TestFlows, where the framework is just a library, not a runner.
 
 ```python
 from testflows.core import *
@@ -74,7 +74,7 @@ And how do you run it? You execute the file directly.
 python3 ./test-program.py
 ```
 
-The lack of auto-discovery is also a feature, not a bug. It forces explicit composition, which means the execution flow is always clear, predictable,
+The lack of auto-discovery is also a feature, not a bug. It forces explicit composition, which means the order of execution is always clear, predictable,
 and defined by you—not by some runner's discovery process.
 
 ```bash
@@ -128,19 +128,19 @@ When executed, will form this tree structure.
 
 This structure isn’t discovered by magic—it’s directed by your test program code.
 
-Also, note how everything is a test. The flow of the program is described only by the executed tests, and each test defines its own flow. There is no special distinction between test types—everything is uniform and logical.
+Also, note how everything is a test. The order of the program is described only by the executed tests, and each test defines its own test order. There is no special distinction between test types—everything is uniform and logical.
 
-* The scenarios `Test A` and `Test B` each define their flow as two inline test steps: `Step A` and `Step B`.
+* The scenarios `Test A` and `Test B` each define their test order as two inline test steps: `Step A` and `Step B`.
 
-* The suite `Suite A` defines its flow as running the `Test A` and `Test B` scenarios.
+* The suite `Suite A` defines its test order as running the `Test A` and `Test B` scenarios.
 
-* The module `Top Test`, which is the top-level test of the program, defines its flow as running the inline suite `Suite A`.
+* The module `Top Test`, which is the top-level test of the program, defines its test order as running the inline suite `Suite A`.
 
 The test program begins with the top-level test and proceeds by executing nested tests.
 
 > Just like the famous saying goes: “it’s turtles all the way down”—only here, it’s tests.
 
-That consistency, where every test defines its flow in the same way, has a kind of mathematical beauty—like a recursive definition, where the whole is built from smaller parts that mirror the same structure. No runner is needed—and if you add one, you break that consistency, and there’s no way back.
+That consistency, where every test defines its test order in the same way, has a kind of mathematical beauty—like a recursive definition, where the whole is built from smaller parts that mirror the same structure. No runner is needed—and if you add one, you break that consistency, and there’s no way back.
 
 # The power of explicit control
 
@@ -175,7 +175,7 @@ When you are the captain, you have the full power of a programming language at y
 
 # Everything is reusable and composable
 
-One of the most powerful ideas behind test programs is that **everything can be defined once, reused anywhere, and composed into larger flows**.  
+One of the most powerful ideas behind test programs is that **everything can be defined once, reused anywhere, and composed into larger test programs**.  
 When reusability isn’t needed, you can define everything inline. In practice, mixing both styles is not only possible but often beneficial for improving test code readability.  
 
 For reusability:  
@@ -334,7 +334,7 @@ Like any architectural choice, writing test programs comes with trade-offs. The 
 
 * Tooling convenience – IDE buttons, discovery panels, and green checkmarks don’t come automatically. Replicating them takes extra effort.
 
-* Learning curve and perception – New contributors must learn your flow, and some teams may see programmatic tests as unconventional.
+* Learning curve and perception – New contributors must learn your test order, and some teams may see programmatic tests as unconventional.
 
 At the same time, for teams moving into advanced testing techniques—like autonomous testing with property-based or behavior models—test programs open the freedom to explore approaches that would be difficult or impossible under a runner’s constraints.
 
@@ -344,7 +344,7 @@ that trade can be liberating and sometimes unavoidable.
 # Get started
 
 If this idea of freedom and control resonates with you, I encourage you to explore it further.
-{% testflows %} is an open-source project that embodies these principles. You can get started with a simple:
+TestFlows is an open-source project that embodies these principles. You can get started with a simple:
 
 ```bash
 pip3 install testflows
