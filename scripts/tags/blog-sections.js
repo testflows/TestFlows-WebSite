@@ -79,6 +79,25 @@ function eyebrowOf(post) {
 
 hexo.extend.helper.register('post_eyebrow', eyebrowOf);
 
+/* Minutes to read a post: the words of its Markdown prose at READ_WORDS_PER_MINUTE, at least 1.
+   It counts the source, not the rendered page: highlighted code and KaTeX math render into
+   markup a count takes for words, and posts of listings and formulas read as 117 and 49 minutes.
+   Code fences, tag plugins, HTML tags and link targets are left out. */
+var READ_WORDS_PER_MINUTE = 230;
+
+hexo.extend.helper.register('post_read_minutes', function (post) {
+  var text = String(post._content || '')
+    .replace(/^(```|~~~)[\s\S]*?^\1/gm, ' ')
+    .replace(/\{%[\s\S]*?%\}/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\]\([^)]*\)/g, ']');
+  var words = text.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / READ_WORDS_PER_MINUTE));
+});
+
+/* For templates: a post's topic, its first tag; '' for a post with none */
+hexo.extend.helper.register('post_topic', topicOf);
+
 /* For templates: a post's tags, each {name, path}, in the order its front matter lists them */
 hexo.extend.helper.register('post_tags_in_order', function (post) {
   var byName = {};

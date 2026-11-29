@@ -1,10 +1,13 @@
 <section class="blog-page">
     <div class="container blog-page-inner">
         <header class="blog-hero">
-            <h1><%= page.tag %></h1>
-            <p class="blog-lead"><%= page.posts.length %> <%= page.posts.length === 1 ? 'post' : 'posts' %> on <%= page.tag.toLowerCase() %>.</p>
+            <div class="blog-hero-text">
+                <h1><%= page.tag %></h1>
+                <p class="blog-lead"><%= page.posts.length %> <%= page.posts.length === 1 ? 'post' : 'posts' %> on <%= page.tag.toLowerCase() %>.</p>
+            </div>
+            <%- partial('_partial/blog_view_toggle') %>
         </header>
         <%- partial('_partial/blog_topics', {current: page.tag}) %>
-        <%- partial('_partial/blog_list', {posts: page.posts}) %>
+        <%- partial('_partial/blog_views', {posts: page.posts}) %>
     </div>
 </section>

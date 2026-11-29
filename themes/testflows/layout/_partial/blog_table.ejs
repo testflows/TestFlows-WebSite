@@ -1,0 +1,13 @@
+<%# The posts of a listing as a table, one row each, newest first: the list view of blog_list. %>
+        <ol class="blog-table">
+<% posts.sort('date', 'desc').forEach(function(item) { var topic = post_topic(item); %>
+            <li>
+                <a class="blog-table-row" href="<%- url_for(item.path) %>">
+                    <span class="blog-table-when"><time datetime="<%= date(item.date, 'YYYY-MM-DD') %>"><%= date(item.date, 'MMM D, YYYY') %></time><% if (topic) { %> · <%= topic %><% } %></span>
+                    <span class="blog-table-title"><%- item.title %></span>
+                    <span class="blog-table-author"><%- item.author %></span>
+                    <span class="blog-table-read"><%= post_read_minutes(item) %>m</span>
+                </a>
+            </li>
+<% }); %>
+        </ol>

@@ -1,0 +1,33 @@
+<%#
+  A listing's posts in two views: cards, the default, and a table of one row a post. The toggle
+  in the heading, blog_view_toggle, switches them and the browser remembers the choice for every listing.
+  Without JavaScript the cards show and the toggle stays hidden.
+%>
+        <div class="blog-views" data-view="cards">
+            <div class="blog-view-cards"><%- partial('_partial/blog_list', {posts: posts}) %></div>
+            <div class="blog-view-table"><%- partial('_partial/blog_table', {posts: posts}) %></div>
+        </div>
+        <script>
+        (function () {
+            var KEY = 'blog-view';
+            var views = document.querySelector('.blog-views');
+            var toggle = document.querySelector('.blog-view-toggle');
+            if (!views || !toggle) { return; }
+            function show(view) {
+                views.setAttribute('data-view', view);
+                toggle.querySelectorAll('button').forEach(function (button) {
+                    button.setAttribute('aria-pressed', String(button.getAttribute('data-view') === view));
+                });
+            }
+            var saved = null;
+            try { saved = localStorage.getItem(KEY); } catch (e) {}
+            show(saved === 'table' ? 'table' : 'cards');
+            toggle.hidden = false;
+            toggle.addEventListener('click', function (event) {
+                var button = event.target.closest('button[data-view]');
+                if (!button) { return; }
+                show(button.getAttribute('data-view'));
+                try { localStorage.setItem(KEY, button.getAttribute('data-view')); } catch (e) {}
+            });
+        })();
+        </script>

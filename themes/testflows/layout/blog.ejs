@@ -1,10 +1,13 @@
 <section class="blog-page">
     <div class="container blog-page-inner">
         <header class="blog-hero">
-            <h1>Journal about testing</h1>
-            <p class="blog-lead">Deep dives on deterministic simulation testing, test programs, combinatorial coverage, behavior models, and shipping quality software.</p>
+            <div class="blog-hero-text">
+                <h1>Journal about testing</h1>
+                <p class="blog-lead">Deep dives on deterministic simulation testing, test programs, combinatorial coverage, behavior models, and shipping quality software.</p>
+            </div>
+            <%- partial('_partial/blog_view_toggle') %>
         </header>
         <%- partial('_partial/blog_topics', {current: null}) %>
-        <%- partial('_partial/blog_list', {posts: site.posts}) %>
+        <%- partial('_partial/blog_views', {posts: site.posts}) %>
     </div>
 </section>

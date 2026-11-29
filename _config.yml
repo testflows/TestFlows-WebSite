@@ -24,31 +24,40 @@ menu:
   Machine:
     path: /machine/
     icon: fas fa-cube
+    # glyph: the line icon beside an item, a key of menuGlyphs in _partial/navigation.ejs
     items:
       - title: Overview
         path: /machine/
+        glyph: overview
       - title: Pricing
         path: /machine/pricing/
+        glyph: pricing
       - title: Download
         path: /machine/download/
+        glyph: download
       - title: Docs
         path: /docs/machine/
+        glyph: Docs
   Framework:
     path: /framework/
     icon: fas fa-code
     items:
       - title: Overview
         path: /framework/
+        glyph: overview
       - title: Docs
         path: /docs/framework/
+        glyph: Docs
   Docs:
     path: /docs/
     icon: fas fa-book
     items:
       - title: Machine
         path: /docs/machine/
+        glyph: Machine
       - title: Framework
         path: /docs/framework/
+        glyph: Framework
   Blog:
     path: /blog
     icon: fas fa-blog
