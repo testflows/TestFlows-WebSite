@@ -383,8 +383,11 @@
 
 .landing .banner-actions { justify-content: flex-start; gap: 0.9rem; }
 
-/* Landing buttons are one size on every page, larger than the section buttons */
+/* Landing buttons are one size on every page, larger than the section buttons. The row's gap
+   spaces them, so a button keeps no margin of its own: a section-cta-ghost's left margin would
+   indent the button that wraps to a second line. */
 .landing .banner-actions > a {
+    margin: 0;
     font-size: 1.08rem;
     padding: 0.85rem 1.65rem;
 }
