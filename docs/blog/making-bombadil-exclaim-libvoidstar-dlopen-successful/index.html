@@ -78,40 +78,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796060405831" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796064173876" media="screen" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796060405831" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796064173876" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796060405831" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796064173876" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796060405831" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796064173876" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796060405831" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796064173876" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796060405831" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796064173876" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796060405831" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796064173876" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796060405831" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796064173876" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796060405831" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796064173876" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796060405831" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796064173876" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796060405831" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796064173876" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796060405831" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796064173876" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796060405831" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796064173876" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796060405831" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796064173876" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796060405831" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796064173876" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796060405831" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796064173876" media="screen" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -390,7 +390,7 @@
 
 <p>And there it is, on the very first line! That line is Bombadil’s own, printed by the shim when <code>bombadil --version</code> starts. The next lines are the example’s: the variable Bombadil reads, and the library it mapped. The run took 34.4 seconds of machine time and had 290,237 entries. The complete console of the run, with the entries that printed each line, is <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/blob/main/examples/compose/bombadil-antithesis/bombadil-antithesis.log">bombadil-antithesis.log</a> in the example.</p>
 <p><code>nano exited 1</code> is the nano example’s result. It does report violations of <code>hasStandardBindings</code>, the property about nano’s key bindings. As we showed in the <a href="/blog/why-run-bombadil-in-a-deterministic-hypervisor/">previous post</a>, those violations are a race between Bombadil’s sampling and nano’s repaint after a resize, not bugs in nano.</p>
-<h2 id="bombadil-finds-a-new-home"><a href="#bombadil-finds-a-new-home" class="headerlink" title="Bombadil finds a new home"></a>Bombadil finds a new home</h2><p>Bombadil now believes it is in Antithesis. It draws its random values from the library, and tells it its state boundaries and the results of its properties. Making it exclaim was the first step, and in our run these calls already mean something in the machine. Each of the 5,544 random values Bombadil drew is a decision the machine recorded. The first pass and the first violation of <code>hasStandardBindings</code> are events in the run, and so is each of the 2,210 state boundaries. The next step is to use them: answer a decision differently on a branch, and fork at a state boundary, which is exactly what Bombadil’s comment asks the fuzzer to do. While Antithesis will always be his original home, it can be just one of many.</p>
+<h2 id="bombadil-finds-a-new-home"><a href="#bombadil-finds-a-new-home" class="headerlink" title="Bombadil finds a new home"></a>Bombadil finds a new home</h2><p>Bombadil now believes it is in Antithesis. It draws its random values from the library, and tells it its state boundaries and the results of its properties. Making it exclaim was the first step, and in our run these calls already mean something in the machine. Each of the 5,544 random values Bombadil drew is a decision the machine recorded. The first pass and the first violation of <code>hasStandardBindings</code> are events in the run, and so is each of the 2,210 state boundaries. The next step is to use them: answer a decision differently on a branch, and fork at a state boundary, which is exactly what Bombadil’s comment asks the fuzzer to do. So, while Bombadil believes he is home, it can be just one of many.</p>
 <div style="text-align: center; margin-bottom: 1.5rem">
 <img loading="lazy" decoding="async" alt="Bombadil laughing on the path to a cottage in a hillside, under a swirling sky with a bright star" style="width: 60%; display: block; margin: 0 auto 0.5rem" src="/images/making-bombadil-exclaim-libvoidstar-dlopen-successful-home.jpg">
 <em>And Bombadil laughed. His road was long, and he did miss his home, but the voidstar had led him to another, and he knew it would not be his last.</em>
@@ -977,9 +977,9 @@ In many cases, writing a good test...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796060405832"></script>
-<script src="/js/download-platforms.js?v=1796060405832"></script>
-<script src="/js/anchor-case.js?v=1796060405832"></script>
+<script src="/js/machine-hero-type.js?v=1796064173876"></script>
+<script src="/js/download-platforms.js?v=1796064173876"></script>
+<script src="/js/anchor-case.js?v=1796064173876"></script>
 
 
 

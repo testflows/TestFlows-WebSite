@@ -77,7 +77,7 @@ Write as an experienced engineer explaining the system to another engineer.
   the title, and its content 55 under the header. Every page wrapper sets the
   89: blog, docs, contact, pricing, download, legal and 404. A page whose task
   is a form takes a step less, so its button stays in a laptop's first screen:
-  contact is 55 under the nav and 34 to its form.
+  contact, sign-in and sign-up are 55 under the nav and 34 to their form.
 - The landings (`.landing` in `hero.css`), the page headers and the share cards
   (`tools/site_card.html`) follow this. Say the step in a comment where a value
   is set.
