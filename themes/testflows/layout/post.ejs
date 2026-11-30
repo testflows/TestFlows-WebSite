@@ -8,10 +8,12 @@
         <h1><%- page.title %></h1>
         <div class="post-byline">
             <span class="post-byline-meta"><span class="author-name"><%- page.author %></span><span class="post-byline-sep" aria-hidden="true">·</span><time datetime="<%- date(page.date, 'YYYY-MM-DDTHH:mm:ss-0000') %>"><%= date(page.date, 'MMM D, YYYY') %></time><span class="post-byline-sep" aria-hidden="true">·</span><span><%= post_read_minutes(page) %> min read</span></span>
+            <%# Each network's current share link, the page's address and title encoded %>
+            <% var shareUrl = encodeURIComponent(page.permalink); var shareText = encodeURIComponent(page.title); %>
             <span class="post-byline-share" aria-label="Share">
-                <a href="https://twitter.com/intent/tweet?url=<%- page.permalink %>" aria-label="Share on X"><i class="fab fa-x-twitter"></i></a>
-                <a href="https://www.linkedin.com/shareArticle?mini=true&url=<%- page.permalink %>" aria-label="Share on LinkedIn"><i class="fab fa-linkedin"></i></a>
-                <a href="https://www.facebook.com/sharer/sharer.php?u=<%- page.permalink %>" aria-label="Share on Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://x.com/intent/post?url=<%- shareUrl %>&amp;text=<%- shareText %>" aria-label="Share on X"><i class="fab fa-x-twitter"></i></a>
+                <a href="https://www.linkedin.com/sharing/share-offsite/?url=<%- shareUrl %>" aria-label="Share on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.facebook.com/sharer/sharer.php?u=<%- shareUrl %>" aria-label="Share on Facebook"><i class="fab fa-facebook"></i></a>
             </span>
         </div>
     </header>
