@@ -6,6 +6,9 @@ date: 2025-01-27
 author: Vitaliy Zakaznikov
 tags: [Formal methods, Behavior models]
 card_art: _card_art/transforming-testing-behavior-models-into-formal-models.png
+card_art_x: 0%
+card_art_y: 100%
+card_art_zoom: 1.8
 icon: fas fa-glasses pt-5 pb-5
 ---
 

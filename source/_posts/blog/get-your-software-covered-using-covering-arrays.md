@@ -6,6 +6,9 @@ date: 2023-10-02
 author: Vitaliy Zakaznikov
 tags: [Combinatorial testing]
 card_art: _card_art/get-your-software-covered-using-covering-arrays.png
+card_art_x: 100%
+card_art_y: 100%
+card_art_zoom: 2.6
 icon: fas fa-glasses pt-5 pb-5
 ---
 

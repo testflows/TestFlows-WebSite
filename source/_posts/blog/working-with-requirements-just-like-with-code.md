@@ -6,6 +6,9 @@ date: 2023-09-25
 author: Vitaliy Zakaznikov
 tags: [Test design]
 card_art: _card_art/working-with-requirements-just-like-with-code.png
+card_art_x: 5%
+card_art_y: 0%
+card_art_zoom: 2
 icon: fas fa-glasses pt-5 pb-5
 ---
 

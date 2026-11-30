@@ -6,6 +6,9 @@ date: 2019-11-24 08:26:26
 author: Vitaliy Zakaznikov
 tags: [Test design]
 card_art: _card_art/how-to-break-your-tests-into-steps.png
+card_art_x: 30%
+card_art_y: 100%
+card_art_zoom: 2
 icon: fas fa-glasses pt-5 pb-5
 ---
 

@@ -6,6 +6,7 @@ date: 2025-09-12
 author: Vitaliy Zakaznikov
 tags: [Test design]
 card_art: _card_art/writing-test-programs-not-just-tests.png
+card_art_x: 0%
 icon: fas fa-glasses pt-5 pb-5
 ---
 

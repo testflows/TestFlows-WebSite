@@ -6,6 +6,7 @@ date: 2025-10-10
 author: Vitaliy Zakaznikov
 tags: [Behavior models]
 card_art: _card_art/testing-super-mario.png
+card_art_x: 0%
 icon: fas fa-glasses pt-5 pb-5
 ---
 

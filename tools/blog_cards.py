@@ -9,11 +9,15 @@ source/images/site-card-<name>.jpg.
 A post takes a card when its front matter names its art:
 
     card_art: _card_art/so-we-did-write-a-deterministic-hypervisor.png
+    card_art_x: 32%
 
 The card's headline is the post's title, set smaller when it is long, and its
 topic is the post's first tag. card_art is a square painting with no text,
 1256x1256 or near it, under source/_card_art, which the site does not publish:
-only the card is.
+only the card is. card_art_x and card_art_y, 50% when left out, pick the
+slice of the painting the card's left strip shows: 0% its left or top edge,
+100% its right or bottom. card_art_zoom, 1 when left out, enlarges the
+painting first, so the slice can leave out a part with text.
 
 The card is tools/blog_card.html at 1200x628, rendered by headless Chromium
 at twice that, 2400x1256, and written as source/images/<post>-card.jpg. A card
@@ -75,6 +79,9 @@ def post_card(path):
         "title": str(meta["title"]),
         "topic": str(tags[0]) if tags else "",
         "art": site_path(art),
+        "x": str(meta.get("card_art_x", "50%")),
+        "y": str(meta.get("card_art_y", "50%")),
+        "zoom": str(meta.get("card_art_zoom", 1)),
     })
     return {
         "name": path.name,
