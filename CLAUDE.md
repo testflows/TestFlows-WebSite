@@ -61,6 +61,27 @@ Write as an experienced engineer explaining the system to another engineer.
   Not "Steps add up." in a paragraph, but "Two jumps add up: `+5s` and then
   `-2s` leave the date 3 seconds ahead."
 
+## Layout
+
+- **Space and size step by the golden ratio, φ ≈ 1.618.** Pick a base, usually
+  the size of the text under a title, and take every gap and size from its
+  steps: base ÷ φ, base, base × φ, base × φ². At a 1.3rem lead that is about
+  21, 34, 55 and 89px; the title is the base × φ².
+- **The gaps grow outward.** A line that introduces a block sits closest to
+  it, the blocks of a group are one step apart, and the room around the whole
+  group is the largest.
+- **A block that fills the first screen sits high.** Split the room left over
+  one part above and φ² below, not evenly. A listing still shows the top of
+  its first item on a 1280x720 screen, so the reader sees there is more.
+- **A page's title is 89px under the nav** (the lead × φ³), its lead 34 under
+  the title, and its content 55 under the header. Every page wrapper sets the
+  89: blog, docs, contact, pricing, download, legal and 404. A page whose task
+  is a form takes a step less, so its button stays in a laptop's first screen:
+  contact is 55 under the nav and 34 to its form.
+- The landings (`.landing` in `hero.css`), the page headers and the share cards
+  (`tools/site_card.html`) follow this. Say the step in a comment where a value
+  is set.
+
 ## Updating a page
 
 - **Fix the paragraph, not the sentence.** When a fact on a page is wrong,

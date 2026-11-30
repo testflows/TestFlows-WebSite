@@ -9,7 +9,8 @@
     font-family: var(--tf-font);
     background-color: var(--tf-bg);
     background-image: var(--tf-bg-gradient);
-    padding: 3.5rem 0 5rem;
+    /* 89px under the nav: the lead's size times the golden ratio cubed (CLAUDE.md, Layout) */
+    padding: 5.6rem 0 5rem;
 }
 
 .blog-page-inner {
@@ -198,7 +199,7 @@
 }
 
 /* The heading of a listing: its title and lead centered, the view toggle centered below them.
-   The room steps by the golden ratio, about 34, 55 and 89px: 89 above the title, 34 between the
+   The room steps by the golden ratio, about 34, 55 and 89px: the page puts 89 above it, 34 between the
    title, the lead and the toggle, and 55 from the toggle to the topics. The top of the first
    post still shows on a laptop's first screen, so the reader sees there is more. */
 .blog-hero {
@@ -206,7 +207,6 @@
     flex-direction: column;
     align-items: center;
     gap: 0;
-    margin-top: 2.1rem;
     padding-bottom: 2rem;
 }
 

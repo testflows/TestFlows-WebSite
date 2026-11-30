@@ -10,7 +10,8 @@
     font-family: var(--tf-font);
     background-color: var(--tf-bg);
     background-image: var(--tf-bg-gradient);
-    padding: 3.5rem 0 5rem;
+    /* 89px under the nav: the lead's size times the golden ratio cubed (CLAUDE.md, Layout) */
+    padding: 5.6rem 0 5rem;
     min-height: calc(100vh - var(--tf-nav-height, 4rem));
     min-height: calc(100dvh - var(--tf-nav-height, 4rem));
     box-sizing: border-box;
@@ -86,7 +87,7 @@
     font-weight: 700;
     font-size: clamp(2.1rem, 4.5vw, 3.1rem);
     line-height: 1.12;
-    margin: 0 0 0.7rem;
+    margin: 0 0 2.1rem;
     text-align: left;
     text-wrap: balance;
 }

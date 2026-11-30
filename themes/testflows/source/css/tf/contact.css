@@ -10,7 +10,9 @@
     font-family: var(--tf-font);
     background-color: var(--tf-bg);
     background-image: var(--tf-bg-gradient);
-    padding: 3.5rem 0 5rem;
+    /* 55px under the nav, a step less than other pages' 89 (CLAUDE.md, Layout): the form is a
+       task, and its button stays in the first screen of a laptop */
+    padding: 3.4rem 0 5rem;
     /* Short form must still fill the viewport so the site footer sits at the bottom. */
     min-height: calc(100vh - var(--tf-nav-height, 4rem));
     min-height: calc(100dvh - var(--tf-nav-height, 4rem));
@@ -26,7 +28,8 @@
     flex: 0 0 auto;
     align-self: flex-start;
     max-width: 40rem;
-    margin: 0 0 2.5rem;
+    /* A step closer than other pages' 55px: the form's button stays in the first screen */
+    margin: 0 0 2.1rem;
     padding: 0;
     text-align: left;
 }
@@ -38,7 +41,7 @@
     letter-spacing: -0.02em;
     font-size: clamp(2.1rem, 4.5vw, 3.1rem);
     line-height: 1.12;
-    margin: 0 0 0.7rem;
+    margin: 0 0 2.1rem;
     text-align: left;
 }
 

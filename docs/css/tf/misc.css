@@ -256,14 +256,15 @@ hr {
     color: var(--tf-text);
     font-family: var(--tf-font);
     background-color: var(--tf-bg);
-    padding: 3.5rem 0 5rem;
+    /* 89px under the nav: the lead's size times the golden ratio cubed (CLAUDE.md, Layout) */
+    padding: 5.6rem 0 5rem;
     min-height: calc(100vh - var(--tf-nav-height, 4rem));
     box-sizing: border-box;
 }
 
 .download-page .container { max-width: 52rem; }
 
-.download-header { margin-bottom: 2.25rem; }
+.download-header { margin-bottom: 3.4rem; }
 
 .download-header h1 {
     color: var(--tf-text-strong);
@@ -272,7 +273,7 @@ hr {
     letter-spacing: -0.02em;
     font-size: clamp(2.1rem, 4.5vw, 3.1rem);
     line-height: 1.12;
-    margin: 0 0 0.7rem;
+    margin: 0 0 2.1rem;
 }
 
 .download-header p {
@@ -391,13 +392,15 @@ hr {
     color: var(--tf-text);
     font-family: var(--tf-font);
     background-color: var(--tf-bg);
-    padding: 3.5rem 0 5rem;
+    /* 89px under the nav: the lead's size times the golden ratio cubed (CLAUDE.md, Layout) */
+    padding: 5.6rem 0 5rem;
     box-sizing: border-box;
 }
 
 .pricing-page .container { max-width: 84rem; }
 
-.pricing-header { margin-bottom: 2.25rem; max-width: 46rem; }
+/* Centered over the plans, which take the page's width, as Docs centers over its cards */
+.pricing-header { margin: 0 auto 3.4rem; max-width: 46rem; text-align: center; }
 
 .pricing-header h1 {
     color: var(--tf-text-strong);
@@ -406,7 +409,7 @@ hr {
     letter-spacing: -0.02em;
     font-size: clamp(2.1rem, 4.5vw, 3.1rem);
     line-height: 1.12;
-    margin: 0 0 0.7rem;
+    margin: 0 0 2.1rem;
 }
 
 .pricing-header p {
