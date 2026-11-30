@@ -15,7 +15,7 @@ keywords: deterministic hypervisor, deterministic simulation testing, DST, AI co
 
 <div class="banner-text machine-banner-text">
     <p class="landing-eyebrow">Free to start. Ready in 5 minutes.</p>
-    <h1><em>Deterministic simulation testing</em> for developers and AI coding agents</h1>
+    <h1><em>Deterministic hypervisor</em> and simulation testing for developers and AI coding agents</h1>
     <p class="landing-lead">Test and explore your programs in a deterministic machine.<br>Record, replay, branch and inject faults.</p>
     <div class="banner-actions">
         <a class="btn banner-cta" href="/machine/portal/signup/">Start for free</a>
