@@ -320,13 +320,13 @@
 .landing::before { display: none; }
 
 /* The landing fills the first screen below the nav, so the hairline under it ends the screen and
-   nothing of what follows shows above the fold. Its content sits at the optical center: the room
-   left over is split by the golden ratio, one part above and 1.618 below. */
+   nothing of what follows shows above the fold. Its content sits high: the room left over is split
+   one part above and the golden ratio squared, 2.618, below. */
 .landing .banner-text {
     display: flex;
     flex-direction: column;
     min-height: calc(100dvh - var(--tf-nav-height) - var(--tf-announce-height, 0rem) - 2rem);
-    padding: 2.5rem 0;
+    padding: 1.5rem 0 2.5rem;
     text-align: left;
 }
 
@@ -336,11 +336,12 @@
     flex: 1 1 0;
 }
 
-.landing .banner-text::after { flex-grow: 1.618; }
+.landing .banner-text::after { flex-grow: 2.618; }
 
 .landing .banner-text .landing-eyebrow {
     max-width: none;
-    margin: 0 0 1.3rem;
+    /* Clear of the title: the lead's size times the golden ratio, as the blocks */
+    margin: 0 0 2.1rem;
     color: var(--tf-text-muted);
     font-size: 1rem;
 }
@@ -361,8 +362,9 @@
     text-wrap: balance;
 }
 
-/* The words a title is about, as the site's card sets them */
-.landing .banner-text h1 em {
+/* The words a title is about, as the site's card sets them: on a landing and a page's title */
+.landing .banner-text h1 em,
+.blog-hero h1 em {
     color: var(--tf-cta);
     font-family: var(--tf-highlight-font);
     font-style: italic;
@@ -373,7 +375,8 @@
 .landing .banner-text .landing-lead {
     /* Wide enough that each sentence of the lead is one line on a desktop */
     max-width: 60rem;
-    margin: 0 0 2.1rem;
+    /* The buttons a step further: the lead's size times the golden ratio squared */
+    margin: 0 0 3.4rem;
     font-size: clamp(1.1rem, 1.8vw, 1.3rem);
     line-height: 1.7;
 }

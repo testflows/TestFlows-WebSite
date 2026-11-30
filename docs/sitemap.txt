@@ -1,3 +1,5 @@
+https://testflows.com/blog/index.html
+https://testflows.com/blog.md
 https://testflows.com/machine/index.html
 https://testflows.com/machine.md
 https://testflows.com/index.html
@@ -68,8 +70,6 @@ https://testflows.com/docs/machine.md
 https://testflows.com/casts/why-run-bombadil-nano.json
 https://testflows.com/machine/legal/privacy-policy/index.html
 https://testflows.com/machine/legal/privacy-policy.md
-https://testflows.com/blog/index.html
-https://testflows.com/blog.md
 https://testflows.com/machine/download/index.html
 https://testflows.com/machine/download.md
 https://testflows.com/machine/portal/signup/accept/index.html

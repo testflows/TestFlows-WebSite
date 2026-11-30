@@ -1,5 +1,5 @@
 ---
 layout: blog
 title: Blog
-description: The TestFlows blog. Deep dives on deterministic simulation testing, test programs, combinatorial coverage, behavior models, and shipping quality software.
+description: The TestFlows blog. Deep dives into deterministic hypervisors, simulation testing, test design, combinatorial coverage, behavior models, and formal methods.
 ---
