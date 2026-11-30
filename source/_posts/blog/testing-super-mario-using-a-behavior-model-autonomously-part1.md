@@ -5,7 +5,7 @@ description: An article about autonomous testing of Super Mario using behavior m
 date: 2025-10-10
 author: Vitaliy Zakaznikov
 tags: [Behavior models]
-image: images/testing-super-mario-using-a-behavior-model-autonomously-part1.png
+card_art: _card_art/testing-super-mario.png
 icon: fas fa-glasses pt-5 pb-5
 ---
 

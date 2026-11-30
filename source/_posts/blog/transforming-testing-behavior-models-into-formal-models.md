@@ -5,7 +5,7 @@ description: An article about transforming software testing behavior models into
 date: 2025-01-27
 author: Vitaliy Zakaznikov
 tags: [Formal methods, Behavior models]
-image: images/transforming-testing-behavior-models-into-formal-models.png
+card_art: _card_art/transforming-testing-behavior-models-into-formal-models.png
 icon: fas fa-glasses pt-5 pb-5
 ---
 

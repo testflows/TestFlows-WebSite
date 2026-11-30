@@ -5,7 +5,7 @@ description: Introduction to combinatorial testing using TestFlows.
 date: 2023-10-10
 author: Vitaliy Zakaznikov
 tags: [Combinatorial testing]
-image: images/combinatorial-tests-intro.png
+card_art: _card_art/combinatorial-testing-the-introduction.png
 icon: fas fa-glasses pt-5 pb-5
 ---
 

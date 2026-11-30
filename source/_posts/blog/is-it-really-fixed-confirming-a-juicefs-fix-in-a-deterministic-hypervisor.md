@@ -7,10 +7,7 @@ date: 2026-11-25
 author: Vitaliy Zakaznikov
 tags: [Case studies, Deterministic simulation]
 keywords: JuiceFS, data corruption, zstd, deterministic simulation testing, DST, record and replay, deterministic hypervisor, RustFS, TestFlows, AI coding agent
-image: images/is-it-really-fixed-juicefs-corruption.png
-social_image: images/is-it-really-fixed-juicefs-corruption-card.jpg
-social_image_width: 2400
-social_image_height: 1254
+card_art: _card_art/is-it-really-fixed-confirming-a-juicefs-fix-in-a-deterministic-hypervisor.png
 icon: fas fa-glasses pt-5 pb-5
 ---
 

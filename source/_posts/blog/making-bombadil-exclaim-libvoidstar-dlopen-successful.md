@@ -7,10 +7,7 @@ date: 2026-12-03
 author: Vitaliy Zakaznikov
 tags: [Case studies, Deterministic simulation]
 keywords: Bombadil, Antithesis, libvoidstar, property-based testing, terminal UI testing, deterministic simulation testing, DST, deterministic hypervisor, TestFlows Machine
-image: images/making-bombadil-exclaim-libvoidstar-dlopen-successful.png
-social_image: images/making-bombadil-exclaim-libvoidstar-dlopen-successful-card.jpg
-social_image_width: 2400
-social_image_height: 1254
+card_art: _card_art/making-bombadil-exclaim-libvoidstar-dlopen-successful.png
 icon: fas fa-glasses pt-5 pb-5
 ---
 

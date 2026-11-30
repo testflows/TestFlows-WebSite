@@ -524,41 +524,28 @@
     text-align: left;
 }
 
-.index-journal-feature {
-    align-items: flex-start;
-    margin-bottom: 2.5rem;
-}
-
-.index-journal-col {
-    display: flex;
-    margin-bottom: 1.5rem;
-}
-
-/* The row already lines up with the heading, so the outer columns add no padding of their own */
-.index-journal-feature > .index-journal-col:first-child { padding-left: 0; }
-
-.index-journal-feature > .index-journal-col:last-child { padding-right: 0; }
-
-/* Stacked on a phone, both columns are as wide as the heading and the cards */
-@media (max-width: 767.98px) {
-    .index-journal-feature > .index-journal-col { padding-left: 0; padding-right: 0; }
-}
-
+/* The featured post's card floats right at nearly half the width and the text wraps around it.
+   On a phone it sits above the text, full width. */
 .index-journal-media {
     display: block;
-    width: 100%;
-    margin: 0;
-    text-align: center;
+    float: right;
+    width: 46%;
+    margin: 0 0 1rem 1.75rem;
 }
 
 .index-journal-media img {
     display: block;
-    width: auto;
-    max-width: min(100%, 500px);
-    max-height: 500px;
+    width: 100%;
     height: auto;
-    margin: 0 auto;
-    object-fit: contain;
+    border-radius: 0.35rem;
+}
+
+@media (max-width: 767.98px) {
+    .index-journal-media {
+        float: none;
+        width: 100%;
+        margin: 0 0 1.25rem;
+    }
 }
 
 .index-journal-copy {
@@ -796,17 +783,8 @@
     background: var(--tf-card-bg);
 }
 
-.index-journal-feature-card .index-journal-feature {
-    margin: 0;
-}
-
-.index-journal-feature-card .index-journal-col {
-    margin-bottom: 0;
-}
-
-@media (max-width: 767.98px) {
-    .index-journal-feature-card .index-journal-col:first-child { margin-bottom: 1.5rem; }
-}
+/* Holds the floated picture */
+.index-journal-feature-card .index-journal-copy { display: flow-root; }
 
 .index-recent-link {
     display: flex;
@@ -824,7 +802,8 @@
 
 .index-recent-media {
     display: block;
-    aspect-ratio: 1 / 1;
+    /* A post's card is 1.91:1 */
+    aspect-ratio: 1200 / 628;
     overflow: hidden;
     border-bottom: 1px solid var(--tf-card-border);
 }
@@ -857,28 +836,6 @@
     color: var(--tf-text-muted);
     font-size: 0.9rem;
     font-weight: 600;
-}
-
-@media (min-width: 768px) {
-    .index-journal-col {
-        margin-bottom: 0;
-    }
-
-    .index-journal-feature .index-journal-col:first-child {
-        padding-right: 1.25rem;
-    }
-
-    .index-journal-feature .index-journal-col:last-child {
-        padding-left: 1.25rem;
-    }
-
-    .index-journal-media {
-        text-align: left;
-    }
-
-    .index-journal-media img {
-        margin: 0;
-    }
 }
 
 .section-cta-lg {

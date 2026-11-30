@@ -373,7 +373,7 @@
 .blog-card-media {
     min-width: 0;
     width: 100%;
-    max-width: 31.25rem; /* 500px — matches post art */
+    max-width: 31.25rem;
     justify-self: end;
 }
 
@@ -383,7 +383,8 @@
     border-radius: 0.35rem;
     border: 1px solid var(--tf-card-border);
     background: rgba(0, 0, 0, 0.25);
-    aspect-ratio: 1;
+    /* A post's card is 1.91:1 */
+    aspect-ratio: 1200 / 628;
 }
 
 .blog-card-media img {

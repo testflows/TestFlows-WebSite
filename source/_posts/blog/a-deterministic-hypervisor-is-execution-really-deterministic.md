@@ -7,10 +7,7 @@ date: 2026-11-26
 author: Vitaliy Zakaznikov
 tags: [Deterministic hypervisor, Deterministic simulation]
 keywords: deterministic hypervisor, deterministic execution, record and replay, machine state, state hash, CPUID, deterministic simulation testing, DST, TestFlows
-image: images/a-deterministic-hypervisor-is-execution-really-deterministic.png
-social_image: images/a-deterministic-hypervisor-is-execution-really-deterministic-card.jpg
-social_image_width: 2400
-social_image_height: 1254
+card_art: _card_art/a-deterministic-hypervisor-is-execution-really-deterministic.png
 icon: fas fa-glasses pt-5 pb-5
 ---
 

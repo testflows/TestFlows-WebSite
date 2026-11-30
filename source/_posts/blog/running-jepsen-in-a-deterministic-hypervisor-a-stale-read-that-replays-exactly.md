@@ -7,10 +7,7 @@ date: 2026-11-24
 author: Vitaliy Zakaznikov
 tags: [Case studies, Deterministic simulation]
 keywords: Jepsen, etcd, deterministic simulation testing, DST, linearizability, network partition, stale reads, record and replay, deterministic hypervisor
-image: images/running-jepsen-in-a-deterministic-hypervisor.png
-social_image: images/running-jepsen-in-a-deterministic-hypervisor-card.jpg
-social_image_width: 2400
-social_image_height: 1254
+card_art: _card_art/running-jepsen-in-a-deterministic-hypervisor-a-stale-read-that-replays-exactly.png
 icon: fas fa-glasses pt-5 pb-5
 ---
 

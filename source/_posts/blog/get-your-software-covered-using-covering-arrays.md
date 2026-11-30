@@ -5,7 +5,7 @@ description: Article about how TestFlows enables using covering arrays as part o
 date: 2023-10-02
 author: Vitaliy Zakaznikov
 tags: [Combinatorial testing]
-image: images/covering-arrays.png
+card_art: _card_art/get-your-software-covered-using-covering-arrays.png
 icon: fas fa-glasses pt-5 pb-5
 ---
 

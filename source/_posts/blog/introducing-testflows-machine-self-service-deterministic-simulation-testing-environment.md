@@ -7,10 +7,7 @@ date: 2026-11-22
 author: Vitaliy Zakaznikov
 tags: [Deterministic simulation]
 keywords: deterministic simulation testing, DST, AI coding agents, deterministic hypervisor, fault injection, data races, record and replay, time travel debugging, retroactive logging, Python SDK
-image: images/introducing-testflows-machine.png
-social_image: images/introducing-testflows-machine-card.jpg
-social_image_width: 1200
-social_image_height: 627
+card_art: _card_art/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment.png
 icon: fas fa-glasses pt-5 pb-5
 ---
 

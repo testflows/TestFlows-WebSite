@@ -21,10 +21,9 @@
                 </div>
             </div>
         </div>
-        <% if (page.image) { %>
+        <% var picture = post_picture(page); if (picture) { %>
         <div class="post-image col-lg-6 m-auto">
-            <img src="<%- config.root %><%- page.image %>" alt="<%= page.title %>">
-            <span class="post-image-credit"><%- page.image.credit %></span>
+            <img src="<%- config.root %><%- picture %>" alt="<%= page.title %>">
         </div>
         <% } %>
     </div>
@@ -124,7 +123,7 @@
                                         break;
                                     }
                                     var post = recentPosts[postIndex]; 
-                                    var thumbnail = post.image || '/assets/images/placeholder.jpg'; 
+                                    var thumbnail = post_picture(post); 
                                 %>
                                 <div class="col-md-6 d-flex">
                                     <a href="<%= url_for(post.path) %>" class="card read-next-card d-flex flex-column">

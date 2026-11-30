@@ -5,7 +5,7 @@ description: A light and systematic look at bugs as just states in your system. 
 date: 2025-04-07
 author: Vitaliy Zakaznikov
 tags: [Test design]
-image: images/stop-bashing-bugs-its-all-your-fault.png
+card_art: _card_art/stop-bashing-bugs-its-all-your-fault.png
 icon: fas fa-bug pt-5 pb-5
 ---
 

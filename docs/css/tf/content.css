@@ -501,17 +501,6 @@ blockquote::-webkit-scrollbar {
     max-width: 90%;
 }
 
-.post-image-credit {
-    position: absolute;
-    bottom: 0px;
-    font-size: 8px;
-    right: 0;
-}
-
-.post-image-credit a {
-    color: grey;
-}
-
 .post-share.btn-group a {
     color: var(--tf-accent);
     padding: 5px;

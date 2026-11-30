@@ -5,7 +5,7 @@ description: Article about how TestFlows enables working with requirements just 
 date: 2023-09-25
 author: Vitaliy Zakaznikov
 tags: [Test design]
-image: images/requirements-as-code.png
+card_art: _card_art/working-with-requirements-just-like-with-code.png
 icon: fas fa-glasses pt-5 pb-5
 ---
 

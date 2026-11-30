@@ -5,7 +5,7 @@ description: Exploring how writing test programs with TestFlows puts testers bac
 date: 2025-09-12
 author: Vitaliy Zakaznikov
 tags: [Test design]
-image: images/writing-test-programs-not-just-tests.png
+card_art: _card_art/writing-test-programs-not-just-tests.png
 icon: fas fa-glasses pt-5 pb-5
 ---
 

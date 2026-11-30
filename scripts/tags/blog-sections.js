@@ -13,6 +13,7 @@
 'use strict';
 
 var frontMatter = require('hexo-front-matter');
+var pathModule = require('path');
 
 function escapeHtml(value) {
   return String(value)
@@ -79,6 +80,14 @@ function eyebrowOf(post) {
 
 hexo.extend.helper.register('post_eyebrow', eyebrowOf);
 
+/* A post's picture: its card, the 1.91:1 image tools/blog_cards.py renders from its card_art
+   as images/<post>-card.jpg; '' for a post with no card_art */
+function pictureOf(post) {
+  return post.card_art ? 'images/' + pathModule.basename(post.source, '.md') + '-card.jpg' : '';
+}
+
+hexo.extend.helper.register('post_picture', pictureOf);
+
 /* Minutes to read a post: the words of its Markdown prose at READ_WORDS_PER_MINUTE, at least 1.
    It counts the source, not the rendered page: highlighted code and KaTeX math render into
    markup a count takes for words, and posts of listings and formulas read as 117 and 49 minutes.
@@ -140,11 +149,11 @@ function recentCard(post, root) {
   var title = escapeHtml(post.title || '');
   var when = dateOf(post);
   var html = '<article class="index-recent-card"><a class="index-recent-link" href="' + path + '">';
-  if (post.image) {
+  var picture = pictureOf(post);
+  if (picture) {
     // The title is under the cover, so the cover is decoration and is not read out again.
     html +=
-      '<div class="index-recent-media"><img src="' + root + post.image +
-      '" alt="" loading="lazy"></div>';
+      '<div class="index-recent-media"><img src="' + root + picture + '" alt="" loading="lazy"></div>';
   }
   html += '<div class="index-recent-body">' + eyebrowOf(post) + '<h3>' + title + '</h3>';
   if (when.label) {
@@ -171,20 +180,17 @@ function featuredPost(post, root) {
   var path = pathOf(post, root);
   var title = escapeHtml(post.title || '');
   var when = dateOf(post);
-  var html = '<div class="index-journal-feature-card"><div class="row index-journal-feature">';
+  // The picture comes first and floats right, so the topic, title and excerpt wrap around it.
+  var html = '<div class="index-journal-feature-card"><article class="index-journal-copy">';
 
-  if (post.image) {
+  var picture = pictureOf(post);
+  if (picture) {
     html +=
-      '<div class="col-md-5 index-journal-col">' +
-      '<a class="index-journal-media" href="' + path + '">' +
-      '<img src="' + root + post.image + '" alt="' + title + '">' +
-      '</a></div>';
+      '<a class="index-journal-media" href="' + path + '"><img src="' + root + picture +
+      '" alt="' + title + '"></a>';
   }
 
-  html +=
-    '<div class="col-md-7 index-journal-col">' +
-    '<article class="index-journal-copy">' + eyebrowOf(post) +
-    '<h3><a href="' + path + '">' + title + '</a></h3>';
+  html += eyebrowOf(post) + '<h3><a href="' + path + '">' + title + '</a></h3>';
 
   var excerpt = excerptOf(post);
   if (excerpt) {
@@ -204,7 +210,7 @@ function featuredPost(post, root) {
   if (when.label) {
     html += '<time datetime="' + when.xml + '">' + when.label + '</time>';
   }
-  html += '</div></article></div></div></div>';
+  html += '</div></article></div>';
   return html;
 }
 

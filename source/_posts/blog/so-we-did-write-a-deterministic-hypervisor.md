@@ -7,10 +7,7 @@ date: 2026-11-28
 author: Vitaliy Zakaznikov
 tags: [Deterministic hypervisor, Deterministic simulation]
 keywords: deterministic hypervisor, deterministic simulation testing, DST, fuzzing, AI coding agents, record and replay, TestFlows Machine
-image: images/so-we-did-write-a-deterministic-hypervisor.png
-social_image: images/so-we-did-write-a-deterministic-hypervisor-card.jpg
-social_image_width: 2400
-social_image_height: 1254
+card_art: _card_art/so-we-did-write-a-deterministic-hypervisor.png
 icon: fas fa-glasses pt-5 pb-5
 ---
 

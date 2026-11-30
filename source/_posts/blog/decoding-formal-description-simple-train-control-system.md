@@ -5,7 +5,7 @@ description: An article about how to read formal mathematical descriptions of a 
 date: 2024-10-30
 author: Vitaliy Zakaznikov
 tags: [Formal methods]
-image: images/decoding-formal-description-simple-train-control-system.png
+card_art: _card_art/decoding-formal-description-simple-train-control-system.png
 icon: fas fa-glasses pt-5 pb-5
 ---
 
