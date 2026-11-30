@@ -1,7 +1,7 @@
 ---
 post: true
 title: "Sketching Combinations for Combinatorial Tests"
-description: Sketching combinations for combinatorial tests using TestFlows.
+description: "Write a combinatorial test the way you would check one combination. A combinatorial sketch finds the variables and runs every combination, shown on a simple addition function."
 date: 2023-10-13
 author: Vitaliy Zakaznikov
 tags: [Combinatorial testing]

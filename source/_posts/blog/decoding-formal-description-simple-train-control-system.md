@@ -1,7 +1,7 @@
 ---
 post: true
 title: "Decoding Formal Description of a Simple Train Control System"
-description: An article about how to read formal mathematical descriptions of a simple train control system.
+description: "Kripke structures, states, the transition relation and the labeling function: read the formal description of a simple train control system, a ceiling speed monitoring controller, step by step."
 date: 2024-10-30
 author: Vitaliy Zakaznikov
 tags: [Formal methods]

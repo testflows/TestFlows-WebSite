@@ -20,7 +20,7 @@
   
   
   <title>Making Your Tests Better or How to Break Your Tests Into Steps | Blog</title>
-  <meta name="description" content="An article about how tests can be broken up into steps using TestFlows.">
+  <meta name="description" content="A good test is as hard to write as good code. Take a functional test and break it into named steps, so it reads well, stays easy to maintain and shows where it failed.">
   
   <meta name="keywords" content="deterministic simulation testing, DST, AI coding agents, fault injection, fuzzing, record and replay, test framework">
   
@@ -44,7 +44,7 @@
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2019-11-24T08:26:26-0000" />
 <meta property="og:title" content="Making Your Tests Better or How to Break Your Tests Into Steps">
-<meta property="og:description" content="An article about how tests can be broken up into steps using TestFlows.">
+<meta property="og:description" content="A good test is as hard to write as good code. Take a functional test and break it into named steps, so it reads well, stays easy to maintain and shows where it failed.">
 <meta property="og:url" content="https://testflows.com/blog/how-to-break-your-tests-into-steps/">
 <meta property="og:image" content="https://testflows.com/images/how-to-break-your-tests-into-steps-card.jpg">
 
@@ -56,13 +56,13 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Making Your Tests Better or How to Break Your Tests Into Steps">
-<meta name="twitter:description" content="An article about how tests can be broken up into steps using TestFlows.">
+<meta name="twitter:description" content="A good test is as hard to write as good code. Take a functional test and break it into named steps, so it reads well, stays easy to maintain and shows where it failed.">
 <meta name="twitter:image" content="https://testflows.com/images/how-to-break-your-tests-into-steps-card.jpg">
 <meta name="twitter:image:alt" content="Making Your Tests Better or How to Break Your Tests Into Steps">
 <meta property="article:author" content="Vitaliy Zakaznikov">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Making Your Tests Better or How to Break Your Tests Into Steps","description":"An article about how tests can be broken up into steps using TestFlows.","image":"https://testflows.com/images/how-to-break-your-tests-into-steps-card.jpg","datePublished":"2019-11-24T08:26:26-05:00","dateModified":"2026-11-30T12:35:43-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/how-to-break-your-tests-into-steps/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Making Your Tests Better or How to Break Your Tests Into Steps","description":"A good test is as hard to write as good code. Take a functional test and break it into named steps, so it reads well, stays easy to maintain and shows where it failed.","image":"https://testflows.com/images/how-to-break-your-tests-into-steps-card.jpg","datePublished":"2019-11-24T08:26:26-05:00","dateModified":"2026-11-30T15:58:56-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/how-to-break-your-tests-into-steps/"}</script>
 
   
   
@@ -78,40 +78,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796072155781" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796072594169" media="screen" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796072155781" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796072594169" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796072155781" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796072594169" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796072155781" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796072594169" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796072155781" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796072594169" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796072155781" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796072594169" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796072155781" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796072594169" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796072155781" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796072594169" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796072155781" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796072594169" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796072155781" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796072594169" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796072155781" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796072594169" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796072155781" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796072594169" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796072155781" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796072594169" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796072155781" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796072594169" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796072155781" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796072594169" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796072155781" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796072594169" media="screen" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -1002,9 +1002,9 @@ is literally a step in the right direction.</p>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796072155782"></script>
-<script src="/js/download-platforms.js?v=1796072155782"></script>
-<script src="/js/anchor-case.js?v=1796072155782"></script>
+<script src="/js/machine-hero-type.js?v=1796072594170"></script>
+<script src="/js/download-platforms.js?v=1796072594170"></script>
+<script src="/js/anchor-case.js?v=1796072594170"></script>
 
 
 

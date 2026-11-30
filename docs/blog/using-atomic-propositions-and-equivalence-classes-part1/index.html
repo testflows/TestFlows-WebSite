@@ -20,7 +20,7 @@
   
   
   <title>Using Atomic Propositions and Equivalence Classes (Part 1) | Blog</title>
-  <meta name="description" content="An article about how to apply atomic propositions and equivalence classes in testing a simple stateful system such as a memory function (part 1).">
+  <meta name="description" content="Atomic propositions and equivalence classes turn a large input space into a few representative values. Their formal definitions, applied to testing a memory function.">
   
   <meta name="keywords" content="deterministic simulation testing, DST, AI coding agents, fault injection, fuzzing, record and replay, test framework">
   
@@ -44,7 +44,7 @@
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2024-10-17T00:00:00-0000" />
 <meta property="og:title" content="Using Atomic Propositions and Equivalence Classes (Part 1)">
-<meta property="og:description" content="An article about how to apply atomic propositions and equivalence classes in testing a simple stateful system such as a memory function (part 1).">
+<meta property="og:description" content="Atomic propositions and equivalence classes turn a large input space into a few representative values. Their formal definitions, applied to testing a memory function.">
 <meta property="og:url" content="https://testflows.com/blog/using-atomic-propositions-and-equivalence-classes-part1/">
 <meta property="og:image" content="https://testflows.com/images/using-atomic-propositions-and-equivalence-classes-part1-card.jpg">
 
@@ -56,13 +56,13 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Using Atomic Propositions and Equivalence Classes (Part 1)">
-<meta name="twitter:description" content="An article about how to apply atomic propositions and equivalence classes in testing a simple stateful system such as a memory function (part 1).">
+<meta name="twitter:description" content="Atomic propositions and equivalence classes turn a large input space into a few representative values. Their formal definitions, applied to testing a memory function.">
 <meta name="twitter:image" content="https://testflows.com/images/using-atomic-propositions-and-equivalence-classes-part1-card.jpg">
 <meta name="twitter:image:alt" content="Using Atomic Propositions and Equivalence Classes (Part 1)">
 <meta property="article:author" content="Vitaliy Zakaznikov">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Using Atomic Propositions and Equivalence Classes (Part 1)","description":"An article about how to apply atomic propositions and equivalence classes in testing a simple stateful system such as a memory function (part 1).","image":"https://testflows.com/images/using-atomic-propositions-and-equivalence-classes-part1-card.jpg","datePublished":"2024-10-17T00:00:00-04:00","dateModified":"2026-11-30T12:35:43-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/using-atomic-propositions-and-equivalence-classes-part1/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Using Atomic Propositions and Equivalence Classes (Part 1)","description":"Atomic propositions and equivalence classes turn a large input space into a few representative values. Their formal definitions, applied to testing a memory function.","image":"https://testflows.com/images/using-atomic-propositions-and-equivalence-classes-part1-card.jpg","datePublished":"2024-10-17T00:00:00-04:00","dateModified":"2026-11-30T15:58:56-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/using-atomic-propositions-and-equivalence-classes-part1/"}</script>
 
   
   
@@ -81,40 +81,40 @@
   <link rel="stylesheet" href="/css/math/hexo-math.css?v=1" type="text/css">
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796072155768" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796072594156" media="screen" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796072155768" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796072594156" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796072155768" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796072594156" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796072155768" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796072594156" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796072155768" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796072594156" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796072155768" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796072594156" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796072155768" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796072594156" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796072155768" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796072594156" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796072155768" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796072594156" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796072155768" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796072594156" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796072155768" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796072594156" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796072155768" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796072594156" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796072155768" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796072594156" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796072155768" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796072594156" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796072155768" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796072594156" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796072155768" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796072594156" media="screen" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -2103,9 +2103,9 @@ In many cases, writing a good test...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796072155769"></script>
-<script src="/js/download-platforms.js?v=1796072155769"></script>
-<script src="/js/anchor-case.js?v=1796072155769"></script>
+<script src="/js/machine-hero-type.js?v=1796072594157"></script>
+<script src="/js/download-platforms.js?v=1796072594157"></script>
+<script src="/js/anchor-case.js?v=1796072594157"></script>
 
 
 

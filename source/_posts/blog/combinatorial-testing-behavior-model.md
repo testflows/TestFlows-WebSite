@@ -1,7 +1,7 @@
 ---
 post: true
 title: "Combinatorial Testing: Writing Behavior Model"
-description: An article about how to write a simple behavior model to verify expected results of combinatorial tests for a memory function.
+description: "Combinatorial tests cover every combination but raise the oracle problem: what should each one return? Write a behavior model of a memory function that computes the expected result."
 date: 2024-10-07
 author: Vitaliy Zakaznikov
 tags: [Combinatorial testing, Behavior models]

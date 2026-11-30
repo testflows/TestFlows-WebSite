@@ -1,7 +1,7 @@
 ---
 post: true
 title: "Combinatorial Testing: The Introduction"
-description: Introduction to combinatorial testing using TestFlows.
+description: "What combinatorial testing is, how the Cartesian product computes combinations, and why testing every combination runs into the combinatorial explosion."
 date: 2023-10-10
 author: Vitaliy Zakaznikov
 tags: [Combinatorial testing]

@@ -1,12 +1,12 @@
 ---
 title: Machine
-seo_title: "TestFlows Machine: Deterministic Simulation Testing, Free to Start"
+seo_title: "TestFlows Machine: Deterministic Hypervisor and Simulation Testing"
 description: A deterministic simulation testing environment for developers and AI coding agents. Record, replay, branch and inject faults into your programs. Start free.
 date: 2026-08-03 00:00:00
 layout: index
 fullwidth: true
 permalink: machine/index.html
-keywords: deterministic simulation testing, DST, AI coding agents, fault injection, data races, fuzzing, retroactive logging, time travel debugging, time compression, record and replay, deterministic replay
+keywords: deterministic hypervisor, deterministic simulation testing, DST, AI coding agents, fault injection, data races, fuzzing, retroactive logging, time travel debugging, time compression, record and replay, deterministic replay
 ---
 
 <div class="container-fluid p-0">

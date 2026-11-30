@@ -1,7 +1,7 @@
 ---
 post: true
 title: "Testing Super Mario Using a Behavior Model (Part 2)"
-description: An article about testing Super Mario game using a behavior model (Part 2). 
+description: "Behavior models as property-based testing on steroids: the theory behind them, why properties alone are not enough, and a first model of Mario's movement."
 date: 2025-09-17
 author: Vitaliy Zakaznikov
 tags: [Behavior models]

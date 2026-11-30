@@ -1,7 +1,7 @@
 ---
 post: true
 title: "Using Atomic Propositions and Equivalence Classes (Part 2)"
-description: An article about how to apply atomic propositions and equivalence classes in testing a simple stateful system such as a memory function (part 2).
+description: "Atomic propositions and equivalence classes in practice: account for a memory function's internal states, pick concrete input values, and cover every class with a combinatorial sketch."
 date: 2024-10-17
 author: Vitaliy Zakaznikov
 tags: [Formal methods, Combinatorial testing]

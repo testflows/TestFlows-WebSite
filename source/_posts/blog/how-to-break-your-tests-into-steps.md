@@ -1,7 +1,7 @@
 ---
 post: true
 title: Making Your Tests Better or How to Break Your Tests Into Steps
-description: An article about how tests can be broken up into steps using TestFlows.
+description: "A good test is as hard to write as good code. Take a functional test and break it into named steps, so it reads well, stays easy to maintain and shows where it failed."
 date: 2019-11-24 08:26:26
 author: Vitaliy Zakaznikov
 tags: [Test design]
