@@ -17,7 +17,7 @@
                     </div>
                     <a class="blog-card-more" href="<%- url_for(item.path) %>">Read more <span class="fas fa-arrow-right" aria-hidden="true"></span></a>
                 </div>
-                <% var picture = post_picture(item); if (picture) { %>
+                <% var picture = post_card(item); if (picture) { %>
                 <div class="blog-card-media">
                     <a href="<%- url_for(item.path) %>" tabindex="-1" aria-hidden="true">
                         <img src="<%- url_for(picture) %>" alt="">

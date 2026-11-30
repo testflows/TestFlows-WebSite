@@ -398,8 +398,7 @@
 .blog-card-media img {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
 }
 
 @media (max-width: 991.98px) {
@@ -421,42 +420,6 @@
     }
 }
 
-
-/* Post chrome */
-.post-header {
-    padding-left: 15px;
-    padding-right: 15px;
-    padding-top: 70px;
-    background-color: var(--tf-bg-deep);
-}
-
-.blog .post-header {
-    padding-bottom: 2em;
-    margin-bottom: 2em;
-    padding-top: 1em;
-}
-
-.blog .post-summary {
-    margin-top: 0 !important;
-}
-
-.post-summary {
-    text-align: start;
-    overflow-x: auto;
-    color: var(--tf-text-strong);
-}
-
-.post-metadata.row {
-    width: 100%;
-    font-size: 1em;
-    color: var(--tf-text);
-}
-
-.post-share.btn-group a {
-    color: var(--tf-accent);
-    padding: 5px;
-    font-size: 0.7em;
-}
 
 /* Body text fills each line: the site's text-wrap: balance, meant for
    headings, wraps a paragraph early so each one ends at a different width.
@@ -693,4 +656,64 @@
     background-color: #ffffff;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%231a211d' viewBox='0 0 8 8'%3E%3Cpath d='M2.75 0l-1.5 1.5 2.5 2.5-2.5 2.5 1.5 1.5 4-4-4-4z'/%3E%3C/svg%3E");
     box-shadow: 0 0 0 1px rgba(26, 33, 29, 0.18);
+}
+
+/* A post's head: on the page as the docs and lists are, no band. The title 89px under the nav,
+   the byline a step under it, a hairline under the head (CLAUDE.md, Layout). */
+.post-head {
+    padding: 5.6rem 0 2.1rem;
+    border-bottom: 1px solid var(--tf-card-border);
+}
+
+/* The article 55px under the hairline, one step; the contents on the head's left edge */
+.post-head + .post-body { padding-top: 3.4rem; }
+.post-head + .post-body .post-toc { padding-left: 0; }
+
+/* The topic in green, as on the post's card */
+.post-head .post-eyebrow { margin: 0 0 1.3rem; color: var(--tf-cta); }
+
+.post-head h1 {
+    max-width: 22em;
+    margin: 0 0 2.1rem;
+    color: var(--tf-text-strong);
+    font-family: var(--tf-display-font);
+    font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.post-byline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    color: var(--tf-text-muted);
+    font-size: 1rem;
+}
+
+.post-byline .author-name { color: var(--tf-text-strong); font-weight: 600; padding: 0; }
+.post-byline-sep { margin: 0 0.6rem; opacity: 0.6; }
+.post-byline-share { display: flex; gap: 1.1rem; font-size: 1.25rem; }
+.post-byline-share a,
+[data-theme="light"] .content > .container .post-byline-share a { color: var(--tf-text-muted); text-decoration: none; }
+.post-byline-share a:hover,
+.post-byline-share a:focus { color: var(--tf-accent); }
+
+/* The post's card stands right of its head, the head's text wrapping left of it; on a phone it
+   sits above the text, full width */
+.post-head-card {
+    float: right;
+    width: 44%;
+    margin: 0 0 1.3rem 2.1rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--tf-card-border);
+}
+.post-head.has-card { display: flow-root; }
+.post-head.has-card h1 { font-size: clamp(2rem, 3.4vw, 2.6rem); }
+
+@media (max-width: 767.98px) {
+    .post-head-card { float: none; width: 100%; margin: 0 0 2.1rem; }
 }

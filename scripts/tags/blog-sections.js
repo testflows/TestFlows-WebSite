@@ -80,13 +80,13 @@ function eyebrowOf(post) {
 
 hexo.extend.helper.register('post_eyebrow', eyebrowOf);
 
-/* A post's picture: its card, the 1.91:1 image tools/blog_cards.py renders from its card_art
-   as images/<post>-card.jpg; '' for a post with no card_art */
-function pictureOf(post) {
+/* A post's card: the 1.91:1 image tools/blog_cards.py renders as images/<post>-card.jpg; '' for a
+   post with no card_art. One picture everywhere: link previews, lists and the article's head. */
+function cardOf(post) {
   return post.card_art ? 'images/' + pathModule.basename(post.source, '.md') + '-card.jpg' : '';
 }
 
-hexo.extend.helper.register('post_picture', pictureOf);
+hexo.extend.helper.register('post_card', cardOf);
 
 /* Minutes to read a post: the words of its Markdown prose at READ_WORDS_PER_MINUTE, at least 1.
    It counts the source, not the rendered page: highlighted code and KaTeX math render into
@@ -149,7 +149,7 @@ function recentCard(post, root) {
   var title = escapeHtml(post.title || '');
   var when = dateOf(post);
   var html = '<article class="index-recent-card"><a class="index-recent-link" href="' + path + '">';
-  var picture = pictureOf(post);
+  var picture = cardOf(post);
   if (picture) {
     // The title is under the cover, so the cover is decoration and is not read out again.
     html +=
@@ -183,7 +183,7 @@ function featuredPost(post, root) {
   // The picture comes first and floats right, so the topic, title and excerpt wrap around it.
   var html = '<div class="index-journal-feature-card"><article class="index-journal-copy">';
 
-  var picture = pictureOf(post);
+  var picture = cardOf(post);
   if (picture) {
     html +=
       '<a class="index-journal-media" href="' + path + '"><img src="' + root + picture +

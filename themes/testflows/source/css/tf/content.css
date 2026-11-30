@@ -68,10 +68,6 @@ blockquote::-webkit-scrollbar {
 }
 
 @media (min-width: 992px) {
-    .post-summary {
-        padding: 3em;
-    }
-
     #sidebar {
         position: sticky;
         top: var(--tf-nav-height);
@@ -409,51 +405,6 @@ blockquote::-webkit-scrollbar {
     text-decoration: none;
 }
 
-.post-header {
-    padding-left: 15px;
-    padding-right: 15px;
-    padding-top: 70px;
-    background-color: #000405;
-}
-
-[data-theme="light"] .post-header {
-    background-color: var(--tf-bg-deep);
-}
-
-.blog .post-summary {
-    margin-top: 0 !important;
-}
-
-.blog .post-header {
-    padding-bottom: 2em;
-    margin-bottom: 2em;
-    padding-top: 1em;
-}
-
-.post-summary a:hover {
-    text-decoration: none;
-}
-
-/* A post's title is in the display face, as the page titles */
-.post-summary h1 {
-    font-family: var(--tf-display-font);
-    font-size: 3em;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-    color: var(--tf-text-strong);
-    text-align: start;
-    padding-bottom: 1em;
-}
-
-.post-summary h1:hover {
-    color: var(--tf-accent);
-}
-
-.post-summary p {
-    display: contents;
-}
-
 .post-footer {
     padding-top: 2em;
     padding-bottom: 2em;
@@ -483,73 +434,6 @@ blockquote::-webkit-scrollbar {
 }
 .post-body h3 {
     color: #5eb8c9;
-}
-
-.post-summary {
-    text-align: start;
-    overflow-x: auto;
-    color: var(--tf-text-strong);
-}
-
-.post-image {
-    position: relative;
-    text-align: center;
-}
-
-.post-image img {
-    max-height: 500px;
-    max-width: 90%;
-}
-
-/* Under the title on a phone or tablet, the card takes the column's full width, with room above
-   it and under it to the header's edge. Padding, as the column's m-auto sets its margins. */
-@media (max-width: 991.98px) {
-    .post-image {
-        padding-top: 1.5rem;
-        padding-bottom: 1.5rem;
-    }
-
-    .post-image img {
-        display: block;
-        width: 100%;
-        max-width: 100%;
-        max-height: none;
-        height: auto;
-        border-radius: 0.5rem;
-    }
-}
-
-.post-share.btn-group a {
-    color: var(--tf-accent);
-    padding: 5px;
-    font-size: 0.7em;
-}
-
-.post-share.btn-group a:hover {
-    color: inherit;
-}
-
-.post-metadata.row {
-   width: 100%;
-   font-size: 1em;
-   color: var(--tf-text);
-}
-
-.post-author .author-title {
-    font-weight: bold;
-    padding-right: 0.65em;
-}
-
-/* The name stays on one line with "Written By"; the date wraps under them when the line is full */
-.post-author .author-name {
-    padding-right: 2em;
-    white-space: nowrap;
-}
-
-.post-share .caption {
-    font-weight: bold;
-    line-height: 2em;
-    padding-right: 0.5em;
 }
 
 .divider {

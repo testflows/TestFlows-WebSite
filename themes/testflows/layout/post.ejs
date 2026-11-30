@@ -1,32 +1,20 @@
-<div class="container" style="padding-bottom: 2em !important">
-    <div class="post-header row">
-        <div class="post-summary col-lg-6 mt-auto mb-auto">
-            <h1><%- page.title %></h1>
-            <div class="post-metadata">
-                <div class="post-author">
-                    <span class="author-title text-nowrap">Written By</span><span class="author-name"><%- page.author %></span>
-                    <time datetime="<%- date(page.date, 'YYYY-MM-DDTHH:mm:ss-0000') %>"><span class="authored-date text-nowrap"><%= date(page.date, 'MMM D, YYYY') %></span></time>
-                </div>
-                <div class="post-share btn-group" role="group" aria-label="share">
-                    <span class="caption">Share It</span>
-                    <a href="https://twitter.com/intent/tweet?url=<%- page.permalink %>">
-                        <i class="fab fa-2x fa-twitter"></i>
-                    </a>
-                    <a href="https://www.facebook.com/sharer/sharer.php?u=<%- page.permalink %>">
-                        <i class="fab fa-2x fa-facebook"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/shareArticle?mini=true&url=<%- page.permalink %>">
-                        <i class="fab fa-2x fa-linkedin"></i>
-                    </a>
-                </div>
-            </div>
+<div class="container">
+    <%# A technical article's head: its topic, the title, one line of who, when and how long with
+        the share links at its end, and the post's card on the right. %>
+    <% var headCard = post_card(page); %>
+    <header class="post-head<%= headCard ? ' has-card' : '' %>">
+        <% if (headCard) { %><img class="post-head-card" src="<%- config.root %><%- headCard %>" alt="<%= page.title %>"><% } %>
+        <%- post_eyebrow(page) %>
+        <h1><%- page.title %></h1>
+        <div class="post-byline">
+            <span class="post-byline-meta"><span class="author-name"><%- page.author %></span><span class="post-byline-sep" aria-hidden="true">·</span><time datetime="<%- date(page.date, 'YYYY-MM-DDTHH:mm:ss-0000') %>"><%= date(page.date, 'MMM D, YYYY') %></time><span class="post-byline-sep" aria-hidden="true">·</span><span><%= post_read_minutes(page) %> min read</span></span>
+            <span class="post-byline-share" aria-label="Share">
+                <a href="https://twitter.com/intent/tweet?url=<%- page.permalink %>" aria-label="Share on X"><i class="fab fa-x-twitter"></i></a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=<%- page.permalink %>" aria-label="Share on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.facebook.com/sharer/sharer.php?u=<%- page.permalink %>" aria-label="Share on Facebook"><i class="fab fa-facebook"></i></a>
+            </span>
         </div>
-        <% var picture = post_picture(page); if (picture) { %>
-        <div class="post-image col-lg-6 m-auto">
-            <img src="<%- config.root %><%- picture %>" alt="<%= page.title %>">
-        </div>
-        <% } %>
-    </div>
+    </header>
     <%
     /* A post with three sections or more gets a contents panel beside it; `toc: false` in its front matter turns it off.
        Older posts mark their sections with h1, newer ones with h2: the panel lists the top level the post uses. */
@@ -123,7 +111,7 @@
                                         break;
                                     }
                                     var post = recentPosts[postIndex]; 
-                                    var thumbnail = post_picture(post); 
+                                    var thumbnail = post_card(post); 
                                 %>
                                 <div class="col-md-6 d-flex">
                                     <a href="<%= url_for(post.path) %>" class="card read-next-card d-flex flex-column">
