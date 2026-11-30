@@ -1,9 +1,9 @@
+https://testflows.com/index.html
+https://testflows.com/index.md
 https://testflows.com/blog/index.html
 https://testflows.com/blog.md
 https://testflows.com/machine/index.html
 https://testflows.com/machine.md
-https://testflows.com/index.html
-https://testflows.com/index.md
 https://testflows.com/framework/index.html
 https://testflows.com/framework.md
 https://testflows.com/blog/writing-test-programs-not-just-tests/
