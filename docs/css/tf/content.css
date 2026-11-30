@@ -540,8 +540,10 @@ blockquote::-webkit-scrollbar {
     padding-right: 0.65em;
 }
 
+/* The name stays on one line with "Written By"; the date wraps under them when the line is full */
 .post-author .author-name {
     padding-right: 2em;
+    white-space: nowrap;
 }
 
 .post-share .caption {
