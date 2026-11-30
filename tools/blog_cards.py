@@ -1,5 +1,8 @@
 """Render each blog post's card: the one image a post has, on the blog and in
-a link preview on social sites.
+a link preview on social sites. Render the site's cards too: the image every
+other page shows in a link preview, one for each section in
+source/_data/site_cards.yml, from tools/site_card.html, written as
+source/images/site-card-<name>.jpg.
 
     python3 tools/blog_cards.py [post.md ...]
 
@@ -14,8 +17,9 @@ only the card is.
 
 The card is tools/blog_card.html at 1200x628, rendered by headless Chromium
 at twice that, 2400x1256, and written as source/images/<post>-card.jpg. A card
-newer than its post and its art is not rendered again. With no arguments,
-every post under source/_posts/blog that names a card is rendered.
+newer than its post, its art and its template is not rendered again. With no
+arguments, every post under source/_posts/blog that names a card is rendered,
+and the site's cards.
 """
 
 import functools
@@ -35,7 +39,9 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 POSTS = ROOT / "source" / "_posts" / "blog"
 IMAGES = ROOT / "source" / "images"
-TEMPLATE = "tools/blog_card.html"
+POST_TEMPLATE = ROOT / "tools" / "blog_card.html"
+SITE_TEMPLATE = ROOT / "tools" / "site_card.html"
+SITE_CARDS = ROOT / "source" / "_data" / "site_cards.yml"
 CARD_SIZE = (2400, 1256)
 CSS_SIZE = (CARD_SIZE[0] // 2, CARD_SIZE[1] // 2)
 SCALE = 2
@@ -52,27 +58,52 @@ def post_front_matter(path):
     return yaml.safe_load(text.split("---", 2)[1]) or {}
 
 
+def site_path(path):
+    """A file's path on the local server, which serves the repository."""
+    return "/" + str(path.relative_to(ROOT))
+
+
 def post_card(path):
-    """The card a post names, or None: its title, topic, art and output."""
+    """The card a post names, or None: the page that draws it, what it is
+    drawn from, and where it is written."""
     meta = post_front_matter(path)
     if not meta.get("card_art"):
         return None
     tags = meta.get("tags") or []
-    return {
-        "post": path,
+    art = ROOT / "source" / meta["card_art"]
+    query = urllib.parse.urlencode({
         "title": str(meta["title"]),
         "topic": str(tags[0]) if tags else "",
-        "art": ROOT / "source" / meta["card_art"],
+        "art": site_path(art),
+    })
+    return {
+        "name": path.name,
+        "page": f"{site_path(POST_TEMPLATE)}?{query}",
+        "inputs": [path, art, POST_TEMPLATE],
         "out": IMAGES / f"{path.stem}-card.jpg",
     }
+
+
+def site_cards():
+    """The site's cards, one for each name in site_cards.yml: a section's
+    rules may share a card."""
+    cards = {}
+    for rule in yaml.safe_load(SITE_CARDS.read_text()):
+        query = urllib.parse.urlencode({"kind": rule["kind"], "label": rule["label"]})
+        cards.setdefault(rule["name"], {
+            "name": f"site card {rule['name']}",
+            "page": f"{site_path(SITE_TEMPLATE)}?{query}",
+            "inputs": [SITE_TEMPLATE, SITE_CARDS],
+            "out": IMAGES / f"site-card-{rule['name']}.jpg",
+        })
+    return list(cards.values())
 
 
 def card_is_current(card):
     out = card["out"]
     if not out.exists():
         return False
-    newest_input = max(card["post"].stat().st_mtime, card["art"].stat().st_mtime)
-    return out.stat().st_mtime >= newest_input
+    return out.stat().st_mtime >= max(p.stat().st_mtime for p in card["inputs"])
 
 
 def server_start():
@@ -88,30 +119,21 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def card_url(server, card):
-    query = urllib.parse.urlencode({
-        "title": card["title"],
-        "topic": card["topic"],
-        "art": "/" + str(card["art"].relative_to(ROOT)),
-    })
-    return f"http://127.0.0.1:{server.server_port}/{TEMPLATE}?{query}"
-
-
 def card_render(server, card, workdir):
-    """Screenshot the template, then write it as the post's JPEG card."""
+    """Screenshot the card's page, then write it as a JPEG."""
     shot = workdir / "card.png"
     result = subprocess.run([
         CHROMIUM, "--headless", "--disable-gpu", "--hide-scrollbars",
         f"--force-device-scale-factor={SCALE}",
         f"--window-size={CSS_SIZE[0]},{CSS_SIZE[1]}",
         f"--virtual-time-budget={RENDER_BUDGET_MS}",
-        f"--screenshot={shot}", card_url(server, card),
+        f"--screenshot={shot}", f"http://127.0.0.1:{server.server_port}{card['page']}",
     ], capture_output=True, text=True)
     if result.returncode != 0 or not shot.exists():
-        raise SystemExit(f"Chromium did not render {card['post'].name}:\n{result.stderr}")
+        raise SystemExit(f"Chromium did not render {card['name']}:\n{result.stderr}")
     image = Image.open(shot).convert("RGB")
     if image.size != CARD_SIZE:
-        raise SystemExit(f"{card['post'].name}: rendered {image.size}, expected {CARD_SIZE}")
+        raise SystemExit(f"{card['name']}: rendered {image.size}, expected {CARD_SIZE}")
     image.save(card["out"], "JPEG", quality=JPEG_QUALITY, optimize=True, progressive=True)
 
 
@@ -124,6 +146,8 @@ def render_workdir():
 def main(argv):
     paths = [pathlib.Path(p).resolve() for p in argv] or sorted(POSTS.glob("*.md"))
     cards = [c for c in map(post_card, paths) if c]
+    if not argv:
+        cards.extend(site_cards())
     stale = [c for c in cards if not card_is_current(c)]
     if not stale:
         print(f"Cards current: {len(cards)}")

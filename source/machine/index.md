@@ -6,7 +6,6 @@ date: 2026-08-03 00:00:00
 layout: index
 fullwidth: true
 permalink: machine/index.html
-image: images/machine-hero.jpg
 keywords: deterministic simulation testing, DST, AI coding agents, fault injection, data races, fuzzing, retroactive logging, time travel debugging, time compression, record and replay, deterministic replay
 ---
 
@@ -16,7 +15,7 @@ keywords: deterministic simulation testing, DST, AI coding agents, fault injecti
 
 <div class="banner-text machine-banner-text">
     <p class="landing-eyebrow">Free to start. Ready in 5 minutes.</p>
-    <h1>Deterministic simulation testing for developers and AI coding agents</h1>
+    <h1><em>Deterministic simulation testing</em> for developers and AI coding agents</h1>
     <p class="landing-lead">Test and explore your programs in a deterministic machine.<br>Record, replay, branch and inject faults.</p>
     <div class="banner-actions">
         <a class="btn banner-cta" href="/machine/portal/signup/">Start for free</a>

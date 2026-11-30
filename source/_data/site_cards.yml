@@ -1,0 +1,16 @@
+# The card a page shares when it is not a blog post, by the start of its path. The first rule
+# that matches wins; the last has no path and matches every page. tools/blog_cards.py renders each
+# as images/site-card-<name>.jpg from tools/site_card.html, and _partial/head.ejs names it.
+#
+#   kind   machine: the hypervisor's headline; framework: the framework's
+#   label  the address in the card's top-right corner, the section the page is in
+
+- {path: machine/pricing/, name: machine-pricing, kind: machine, label: testflows.com/machine/pricing}
+- {path: machine/, name: machine, kind: machine, label: testflows.com/machine}
+- {path: docs/framework/, name: docs-framework, kind: framework, label: testflows.com/docs}
+- {path: docs/, name: docs, kind: machine, label: testflows.com/docs}
+- {path: framework/, name: framework, kind: framework, label: testflows.com/framework}
+- {path: handbook/, name: handbook, kind: framework, label: testflows.com/handbook}
+- {path: blog/, name: blog, kind: machine, label: testflows.com/blog}
+- {path: tags/, name: blog, kind: machine, label: testflows.com/blog}
+- {name: home, kind: machine, label: testflows.com}

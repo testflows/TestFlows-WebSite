@@ -59,12 +59,15 @@
   <%- partial('_partial/post_meta') %>
   <% } else { %>
   <%# How a page looks when it is shared. A post says it in post_meta, with its own image. %>
-  <% var tShare = page.seo_title || (tPath === 'index.html' ? 'TestFlows' : (page.title || config.title)); var tShareDesc = page.description || config.description; var tShareImg = full_url_for(page.image || config.social_share); %>
+  <% var tShare = page.seo_title || (tPath === 'index.html' ? 'TestFlows' : (page.title || config.title)); var tShareDesc = page.description || config.description; var tShareCard = (site.data.site_cards || []).find(function (c) { return !c.path || tPath.indexOf(c.path) === 0; }); var tShareImg = full_url_for(tShareCard ? 'images/site-card-' + tShareCard.name + '.jpg' : config.social_share); %>
   <meta property="og:type" content="website">
   <meta property="og:title" content="<%= tShare %>">
   <meta property="og:description" content="<%= tShareDesc %>">
   <meta property="og:url" content="<%- tCanon %>">
+  <%# Every page but a post shares its section's card, source/_data/site_cards.yml: 2400x1256. %>
   <meta property="og:image" content="<%- tShareImg %>">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1256">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="<%= tShare %>">
   <meta name="twitter:description" content="<%= tShareDesc %>">
@@ -95,7 +98,7 @@
   <link href="<%- full_url_for(theme.favicon) %>" rel="icon">
   <% } %>
   <%# Every asset from this site: a file from another host sends it each visitor's address. %>
-  <link rel="stylesheet" href="<%- config.root %>css/fonts.css?v=2" type="text/css">
+  <link rel="stylesheet" href="<%- config.root %>css/fonts.css?v=3" type="text/css">
   <%# The math styles only where a page renders math: hexo-math's injector, off in _config.yml, put them on every page. %>
   <%# A listing renders its posts' excerpts: blog.ejs from site.posts, an archive from page.posts. %>
   <% var listed = page.layout === 'blog' ? site.posts.toArray() : (page.posts && page.posts.toArray ? page.posts.toArray() : []); %>

@@ -12,7 +12,7 @@ permalink: framework/index.html
 
 <div class="banner-text">
 <p class="landing-eyebrow">Written for humans. Loved by the <a href="/framework.md" title="Guide for AI agents">AI agents</a>.</p>
-<h1>Not a typical framework</h1>
+<h1>Not a <em>typical</em> framework</h1>
 <p class="landing-lead">A Python library for <strong>testing as code</strong>.<br>Write full test programs with dynamic control, structured steps and parallel execution.</p>
 <div class="banner-actions">
 <a class="btn banner-cta" href="https://pypi.org/project/testflows/">pip3 install testflows</a>

@@ -1,8 +1,8 @@
 ---
 layout: index
 fullwidth: true
-seo_title: "Self-Service Deterministic Simulation Testing | TestFlows"
-description: Self-service deterministic simulation testing environment for developers and AI coding agents. Simulate, fuzz and explore software. Start free in 5 minutes.
+seo_title: "Deterministic Hypervisor and Simulation Environment | TestFlows"
+description: Run real Linux software deterministically with precise fault injection, time travel, and advanced debugging. Start for free in 5 minutes.
 keywords: deterministic simulation testing, DST, deterministic testing, AI coding agents, fault injection, fuzzing, data races, record and replay, time travel debugging, test framework
 ---
 
@@ -10,9 +10,8 @@ keywords: deterministic simulation testing, DST, deterministic testing, AI codin
 <div class="banner home-banner landing">
 <div class="container banner-inner">
 <div class="banner-text">
-<p class="landing-eyebrow">For developers and <a href="/agents.md" title="Guide for AI agents">AI coding agents</a></p>
-<h1>Self-Service Deterministic Simulation Testing Environment.</h1>
-<p class="landing-lead">Take control of your code execution.<br>Simulate, fuzz and explore software behavior.</p>
+<h1>Self-Service<br><em>Deterministic Hypervisor</em><br>and Simulation Environment.</h1>
+<p class="landing-lead">Give developers and AI control over code execution to fuzz and explore software behavior.<br>From reproducing bugs to verifying fixes, every run replays exactly.</p>
 <div class="banner-actions">
 <a class="section-cta" href="/machine/portal/signup/">Start for free</a>
 <a class="section-cta section-cta-ghost" href="/machine/pricing/">Pricing</a>

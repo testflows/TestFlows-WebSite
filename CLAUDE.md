@@ -99,5 +99,9 @@ Write as an experienced engineer explaining the system to another engineer.
   first tag and `card_art`: a square painting with no text in
   `source/_card_art/`. Run it after adding a post or changing a title, then
   generate the site.
+- Every other page shares its section's card, `source/images/site-card-<name>.jpg`,
+  rendered by the same script from `tools/site_card.html`. The sections, their
+  headline and their top-right address are `source/_data/site_cards.yml`; the
+  first rule whose path starts the page's path wins.
 - No Claude attribution in commit messages: no `Co-Authored-By`, no session
   links.

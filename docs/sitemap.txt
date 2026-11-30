@@ -1,3 +1,9 @@
+https://testflows.com/machine/index.html
+https://testflows.com/machine.md
+https://testflows.com/index.html
+https://testflows.com/index.md
+https://testflows.com/framework/index.html
+https://testflows.com/framework.md
 https://testflows.com/blog/writing-test-programs-not-just-tests/
 https://testflows.com/blog/writing-test-programs-not-just-tests.md
 https://testflows.com/blog/working-with-requirements-just-like-with-code/
@@ -52,13 +58,7 @@ https://testflows.com/blog/a-deterministic-hypervisor-is-execution-really-determ
 https://testflows.com/blog/a-deterministic-hypervisor-is-execution-really-deterministic.md
 https://testflows.com/blog/a-deterministic-hypervisor-how-many-vcpus-can-you-run/
 https://testflows.com/blog/a-deterministic-hypervisor-how-many-vcpus-can-you-run.md
-https://testflows.com/index.html
-https://testflows.com/index.md
-https://testflows.com/machine/index.html
-https://testflows.com/machine.md
 https://testflows.com/machine/pricing/index.html
-https://testflows.com/framework/index.html
-https://testflows.com/framework.md
 https://testflows.com/docs/index.html
 https://testflows.com/docs.md
 https://testflows.com/docs/framework/index.html
