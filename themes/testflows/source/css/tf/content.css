@@ -501,6 +501,24 @@ blockquote::-webkit-scrollbar {
     max-width: 90%;
 }
 
+/* Under the title on a phone or tablet, the card takes the column's full width, with room above
+   it and under it to the header's edge. Padding, as the column's m-auto sets its margins. */
+@media (max-width: 991.98px) {
+    .post-image {
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
+    }
+
+    .post-image img {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        max-height: none;
+        height: auto;
+        border-radius: 0.5rem;
+    }
+}
+
 .post-share.btn-group a {
     color: var(--tf-accent);
     padding: 5px;
