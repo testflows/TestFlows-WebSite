@@ -20,6 +20,7 @@ keywords: deterministic simulation testing, DST, AI coding agents, fault injecti
     <p class="landing-lead">Test and explore your programs in a deterministic machine.<br>Record, replay, branch and inject faults.</p>
     <div class="banner-actions">
         <a class="btn banner-cta" href="/machine/portal/signup/">Start for free</a>
+        <a class="btn banner-cta banner-cta-ghost" href="/machine/pricing/">Pricing</a>
         <a class="btn banner-cta banner-cta-ghost" href="/docs/machine/">Read the docs</a>
     </div>
 </div>

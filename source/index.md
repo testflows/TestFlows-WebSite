@@ -15,6 +15,7 @@ keywords: deterministic simulation testing, DST, deterministic testing, AI codin
 <p class="landing-lead">Take control of your code execution.<br>Simulate, fuzz and explore software behavior.</p>
 <div class="banner-actions">
 <a class="section-cta" href="/machine/portal/signup/">Start for free</a>
+<a class="section-cta section-cta-ghost" href="/machine/pricing/">Pricing</a>
 <a class="section-cta section-cta-ghost" href="/docs/">Read the docs</a>
 </div>
 </div>
@@ -45,9 +46,8 @@ keywords: deterministic simulation testing, DST, deterministic testing, AI codin
 </div>
 </div>
 <div class="home-product-actions">
-<a class="section-cta cta-free" href="/machine/portal/signup/">Start for free</a>
-<a class="section-cta section-cta-ghost" href="/machine/">Explore Machine</a>
-<a class="section-cta section-cta-ghost" href="/machine/pricing/">Pricing</a>
+<a class="section-cta" href="/machine/">Explore Machine</a>
+<a class="section-cta section-cta-ghost" href="/docs/machine/">Machine Docs</a>
 </div>
 </article>
 </div>
@@ -64,7 +64,7 @@ keywords: deterministic simulation testing, DST, deterministic testing, AI codin
 </div>
 <div class="home-product-actions">
 <a class="section-cta" href="/framework/">Explore Framework</a>
-<a class="section-cta section-cta-ghost" href="/docs/framework/">Docs</a>
+<a class="section-cta section-cta-ghost" href="/docs/framework/">Framework Docs</a>
 </div>
 </article>
 </div>

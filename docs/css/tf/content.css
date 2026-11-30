@@ -434,9 +434,13 @@ blockquote::-webkit-scrollbar {
     text-decoration: none;
 }
 
+/* A post's title is in the display face, as the page titles */
 .post-summary h1 {
+    font-family: var(--tf-display-font);
     font-size: 3em;
-    font-weight: bold;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
     color: var(--tf-text-strong);
     text-align: start;
     padding-bottom: 1em;

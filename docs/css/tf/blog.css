@@ -30,7 +30,9 @@
 /* The same title and lead as the Docs and Contact pages */
 .blog-hero h1 {
     color: var(--tf-text-strong);
-    font-weight: 700;
+    font-family: var(--tf-display-font);
+    font-weight: 500;
+    letter-spacing: -0.02em;
     font-size: clamp(2.1rem, 4.5vw, 3.1rem);
     line-height: 1.12;
     margin: 0 0 0.7rem;
@@ -435,18 +437,6 @@
     text-align: start;
     overflow-x: auto;
     color: var(--tf-text-strong);
-}
-
-.post-summary h1 {
-    font-size: 3em;
-    font-weight: bold;
-    color: var(--tf-text-strong);
-    text-align: start;
-    padding-bottom: 1em;
-}
-
-.post-summary h1:hover {
-    color: var(--tf-accent);
 }
 
 .post-metadata.row {

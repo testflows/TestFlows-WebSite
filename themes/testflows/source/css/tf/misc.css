@@ -267,7 +267,9 @@ hr {
 
 .download-header h1 {
     color: var(--tf-text-strong);
-    font-weight: 700;
+    font-family: var(--tf-display-font);
+    font-weight: 500;
+    letter-spacing: -0.02em;
     font-size: clamp(2.1rem, 4.5vw, 3.1rem);
     line-height: 1.12;
     margin: 0 0 0.7rem;
@@ -399,7 +401,9 @@ hr {
 
 .pricing-header h1 {
     color: var(--tf-text-strong);
-    font-weight: 700;
+    font-family: var(--tf-display-font);
+    font-weight: 500;
+    letter-spacing: -0.02em;
     font-size: clamp(2.1rem, 4.5vw, 3.1rem);
     line-height: 1.12;
     margin: 0 0 0.7rem;

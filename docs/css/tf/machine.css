@@ -177,7 +177,9 @@
 
 .machine-why .index-block-title {
     color: var(--tf-text-strong);
-    font-weight: 600;
+    font-family: var(--tf-display-font);
+    font-weight: 500;
+    letter-spacing: -0.02em;
     font-size: clamp(2rem, 4vw, 2.65rem);
     margin: 0 0 2.5rem;
     text-align: center;

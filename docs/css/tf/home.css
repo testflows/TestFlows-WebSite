@@ -297,10 +297,13 @@
     padding: var(--tf-section-space) 0;
     border-top: 1px solid var(--tf-card-border);
 }
+/* Section titles are in the display face, as the landing titles */
 .home-section-title {
     color: var(--tf-text-strong);
     font-size: clamp(1.7rem, 3.2vw, 2.4rem);
-    font-weight: 700;
+    font-family: var(--tf-display-font);
+    font-weight: 500;
+    letter-spacing: -0.02em;
     line-height: 1.2;
     text-align: center;
     text-wrap: balance;
