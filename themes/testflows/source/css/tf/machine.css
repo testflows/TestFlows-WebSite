@@ -470,3 +470,63 @@
 .repo-reads a::after { content: " \2197"; color: var(--tf-text-muted); }
 .repo-reads a:hover,
 .repo-reads a:focus { color: var(--tf-accent); text-decoration: underline; }
+
+
+/* The intro's last block ends flush, so the panel's gap alone sets the room under it */
+.repo-intro > :last-child { margin-bottom: 0; }
+
+/* Who tests with TestFlows: open columns, no frames, a hairline between them; a large line icon,
+   the project, a line, and its tests. Room on golden steps (CLAUDE.md, Layout). */
+.usedby-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 1.3rem;
+    border-top: 1px solid var(--tf-card-border);
+}
+
+@media (min-width: 768px) {
+    .usedby-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 992px) {
+    .usedby-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.usedby-item {
+    display: flex;
+    flex-direction: column;
+    padding: 2.1rem 1.6rem;
+    border-bottom: 1px solid var(--tf-card-border);
+    color: var(--tf-text);
+    text-decoration: none;
+}
+
+@media (min-width: 992px) {
+    .usedby-item { border-bottom: 0; }
+    .usedby-item + .usedby-item { border-left: 1px solid var(--tf-card-border); }
+}
+
+.usedby-item:hover,
+.usedby-item:focus { color: var(--tf-text); text-decoration: none; }
+
+/* Under the pointer the icon slides across to the column's right edge */
+.usedby-icon { position: relative; display: block; height: 3.4rem; margin-bottom: 1.3rem; color: var(--tf-cta); }
+.usedby-icon svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3.4rem;
+    height: 3.4rem;
+    transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.usedby-item:hover .usedby-icon svg,
+.usedby-item:focus .usedby-icon svg { left: calc(100% - 3.4rem); }
+
+@media (prefers-reduced-motion: reduce) {
+    .usedby-icon svg { transition: none; }
+}
+
+.usedby-name { color: var(--tf-text-strong); font-weight: 700; font-size: 1.15rem; line-height: 1.3; margin-bottom: 0.8rem; }
+.usedby-desc { color: var(--tf-text-muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 1.3rem; flex: 1; }
+.usedby-more { color: var(--tf-accent); font-weight: 700; font-size: 0.95rem; }
+.usedby-item:hover .usedby-more { text-decoration: underline; }

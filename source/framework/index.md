@@ -354,6 +354,39 @@ def my_scenario(self):
 </div>
 </section>
 
+<section class="home-section usedby" id="used-by">
+<div class="container">
+<h2 class="home-section-title">Testing real software.</h2>
+<p class="home-section-lead">These open source projects test with TestFlows. Their test programs are on GitHub: read them to see how a large suite is written, from the regression tests for ClickHouse&reg; to its Kubernetes operator, Grafana plugin and backup tool.</p>
+<div class="usedby-grid">
+<a class="usedby-item" href="https://github.com/Altinity/clickhouse-regression">
+<span class="usedby-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M7 8.5h6M7 12h10M7 15.5h4"/><path d="m14.5 16 1.5 1.5 3-3"/></svg></span>
+<span class="usedby-name">Regression tests for ClickHouse&reg;</span>
+<span class="usedby-desc">Altinity's suite for ClickHouse: SQL functions, data types, storage, security, Kafka and Iceberg</span>
+<span class="usedby-more">See the tests &#8599;</span>
+</a>
+<a class="usedby-item" href="https://github.com/Altinity/clickhouse-backup/tree/master/test/testflows">
+<span class="usedby-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/><path d="m10 17.5 2 1.5 2-1.5"/></svg></span>
+<span class="usedby-name">Backup for ClickHouse&reg;</span>
+<span class="usedby-desc">Altinity's tool that backs up ClickHouse to object storage and restores it</span>
+<span class="usedby-more">See the tests &#8599;</span>
+</a>
+<a class="usedby-item" href="https://github.com/Altinity/clickhouse-operator/tree/master/tests">
+<span class="usedby-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4 6.5v11l8 4 8-4v-11l-8-4z"/><path d="m4 6.5 8 4 8-4"/><path d="M12 10.5v11"/><circle cx="12" cy="10.5" r="1.6"/></svg></span>
+<span class="usedby-name">Kubernetes Operator for ClickHouse&reg;</span>
+<span class="usedby-desc">End-to-end tests of Altinity's operator that runs ClickHouse clusters on Kubernetes</span>
+<span class="usedby-more">See the tests &#8599;</span>
+</a>
+<a class="usedby-item" href="https://github.com/Altinity/clickhouse-grafana/tree/master/tests/testflows">
+<span class="usedby-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="m6.5 14 3.5-4 3 2.5 4.5-5"/><path d="M8 21h8M12 18v3"/></svg></span>
+<span class="usedby-name">Grafana plugin for ClickHouse&reg;</span>
+<span class="usedby-desc">Altinity's Grafana data source plugin for querying ClickHouse</span>
+<span class="usedby-more">See the tests &#8599;</span>
+</a>
+</div>
+</div>
+</section>
+
 <section class="index-journal">
     <div class="container">
         <div class="index-journal-heading">
