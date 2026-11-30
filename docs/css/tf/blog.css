@@ -20,7 +20,7 @@
 .blog-hero {
     margin-bottom: 3rem;
     padding-bottom: 2rem;
-    text-align: left;
+    text-align: center;
     background-image: var(--tf-divider-gradient);
     background-repeat: no-repeat;
     background-position: bottom center;
@@ -36,16 +36,14 @@
     font-size: clamp(2.1rem, 4.5vw, 3.1rem);
     line-height: 1.12;
     margin: 0 0 0.7rem;
-    text-align: left;
     text-wrap: balance;
 }
 
 .blog-lead {
-    margin: 0;
+    margin: 0 auto;
     max-width: 42rem;
     font-size: clamp(1.05rem, 1.8vw, 1.25rem);
     line-height: 1.5;
-    text-align: left;
 }
 
 .blog-list {
@@ -199,12 +197,12 @@
     border-bottom: 1px solid var(--tf-card-border);
 }
 
-/* The heading of a listing: its title and lead, and the view toggle in the bottom corner */
+/* The heading of a listing: its title and lead centered, the view toggle centered below them */
 .blog-hero {
     display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
 }
 
 .blog-view-toggle {

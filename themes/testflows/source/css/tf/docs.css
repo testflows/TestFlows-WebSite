@@ -54,7 +54,8 @@
     box-sizing: border-box;
 }
 
-.docs-page-header { max-width: 42rem; margin-bottom: 2.5rem; }
+/* The title and lead centered over the cards */
+.docs-page-header { max-width: 42rem; margin: 0 auto 2.5rem; text-align: center; }
 
 /* Page titles are in the display face, as the landing and section titles */
 .docs-page-header h1 {
