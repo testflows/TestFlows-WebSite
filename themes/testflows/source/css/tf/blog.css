@@ -197,13 +197,21 @@
     border-bottom: 1px solid var(--tf-card-border);
 }
 
-/* The heading of a listing: its title and lead centered, the view toggle centered below them */
+/* The heading of a listing: its title and lead centered, the view toggle centered below them.
+   The room steps by the golden ratio, about 34, 55 and 89px: 89 above the title, 34 between the
+   title, the lead and the toggle, and 55 from the toggle to the topics. The top of the first
+   post still shows on a laptop's first screen, so the reader sees there is more. */
 .blog-hero {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.25rem;
+    gap: 0;
+    margin-top: 2.1rem;
+    padding-bottom: 2rem;
 }
+
+.blog-hero h1 { margin-bottom: 2.1rem; }
+.blog-hero .blog-lead { margin-bottom: 2.1rem; }
 
 .blog-view-toggle {
     display: flex;
