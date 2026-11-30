@@ -1,7 +1,7 @@
 ---
 post: true
 title: "BDD or Not to BDD, or TDD, or Even ATDD: How Does It Affect Your QA Team?"
-description: Article discussing how the choice of a software development process affects quality assurance team.
+description: "BDD, TDD and ATDD all end in development, not quality assurance. Define software system, quality, behavior and test precisely, and see what each process gives your QA team."
 date: 2023-10-03
 author: Vitaliy Zakaznikov
 tags: [Test design]
