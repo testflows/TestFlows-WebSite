@@ -55,6 +55,8 @@
   <meta name="author" content="<%- page.author || 'TestFlows'%>">
 <%- partial('_partial/ai_markdown', {part: 'head'}) %>
   <meta property="og:site_name" content="TestFlows">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:site" content="@TestFlowsOSTF">
   <% if (page.post) { %>
   <%- partial('_partial/post_meta') %>
   <% } else { %>
@@ -68,10 +70,12 @@
   <meta property="og:image" content="<%- tShareImg %>">
   <meta property="og:image:width" content="2400">
   <meta property="og:image:height" content="1256">
+  <meta property="og:image:alt" content="<%= tShare %>">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="<%= tShare %>">
   <meta name="twitter:description" content="<%= tShareDesc %>">
   <meta name="twitter:image" content="<%- tShareImg %>">
+  <meta name="twitter:image:alt" content="<%= tShare %>">
   <% } %>
   <%# Structured data: who TestFlows is, and that Machine is a free-to-start developer product. %>
   <% if (tPath === 'index.html') { %>

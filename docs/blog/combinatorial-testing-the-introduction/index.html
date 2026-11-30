@@ -36,6 +36,8 @@
 
 
   <meta property="og:site_name" content="TestFlows">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:site" content="@TestFlowsOSTF">
   
   
 <meta name="publish_date" property="og:publish_date" content="2023-10-10T00:00:00-0000">
@@ -49,12 +51,15 @@
 
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1256">
+<meta property="og:image:alt" content="Combinatorial Testing: The Introduction">
 
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Combinatorial Testing: The Introduction">
 <meta name="twitter:description" content="Introduction to combinatorial testing using TestFlows.">
 <meta name="twitter:image" content="https://testflows.com/images/combinatorial-testing-the-introduction-card.jpg">
+<meta name="twitter:image:alt" content="Combinatorial Testing: The Introduction">
+<meta property="article:author" content="Vitaliy Zakaznikov">
 
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Combinatorial Testing: The Introduction","description":"Introduction to combinatorial testing using TestFlows.","image":"https://testflows.com/images/combinatorial-testing-the-introduction-card.jpg","datePublished":"2023-10-10T00:00:00-04:00","dateModified":"2026-11-30T00:26:09-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/combinatorial-testing-the-introduction/"}</script>
@@ -76,40 +81,40 @@
   <link rel="stylesheet" href="/css/math/hexo-math.css?v=1" type="text/css">
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796047118326" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796047364054" media="screen" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796047118326" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796047364054" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796047118326" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796047364054" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796047118326" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796047364054" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796047118326" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796047364054" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796047118326" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796047364054" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796047118326" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796047364054" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796047118326" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796047364054" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796047118326" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796047364054" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796047118326" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796047364054" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796047118326" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796047364054" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796047118326" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796047364054" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796047118326" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796047364054" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796047118326" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796047364054" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796047118326" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796047364054" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796047118326" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796047364054" media="screen" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -982,9 +987,9 @@ In many cases, writing a good test...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796047118326"></script>
-<script src="/js/download-platforms.js?v=1796047118326"></script>
-<script src="/js/anchor-case.js?v=1796047118326"></script>
+<script src="/js/machine-hero-type.js?v=1796047364055"></script>
+<script src="/js/download-platforms.js?v=1796047364055"></script>
+<script src="/js/anchor-case.js?v=1796047364055"></script>
 
 
 
