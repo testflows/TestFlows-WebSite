@@ -48,104 +48,110 @@
     font-size: 0.95em;
 }
 
-/* Code left, terminal below and offset right — same box chrome as .index-start */
-.index-steps-cascade {
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
+/* One window: test.py on top, a terminal bar, then its output. Wide enough for the
+   Handbook nice-format lines, about 82 characters, without scroll. Static: no typing. */
+.index-steps-window.index-start-step {
+    width: min(100%, 52rem);
     margin: 0 0 2rem;
-    max-width: 56rem;
+    padding: 0;
 }
 
-.index-steps-panel {
-    width: 100%;
-    max-width: 100%;
-    margin-bottom: 0;
-    /* Override .index-start-step’s large bottom margin — cascade gap owns spacing */
-    padding-bottom: 0;
-}
-
-.index-steps-panel.index-start-step {
-    margin-bottom: 0;
-}
-
-.index-steps-panel figure.highlight,
-.index-steps-panel .index-steps-result {
-    margin-bottom: 0;
-}
-
-/* Flat chrome — no outline stack / drop shadow on steps panels */
+/* Flat chrome — no outline stack / drop shadow */
 .index-steps .index-panel-chrome {
     position: relative;
     z-index: 1;
     margin: 0;
+    overflow: visible;
     border-radius: 1.25rem 1.25rem 0 0;
     box-shadow: none;
 }
 
-.index-steps-panel.index-start-step::after {
-    display: none;
-}
-
-/* Shorter than Everything is code demos, but keep height while typewriter blanks lines */
 .index-steps .index-panel-chrome figure.highlight {
     flex: 0 0 auto;
-    min-height: 14rem !important;
+    min-height: 0 !important;
     height: auto !important;
     margin: 0 !important;
     padding-bottom: 0.85rem;
 }
 
-.index-steps-cascade,
-.index-steps-panel,
-.index-steps .index-panel-chrome {
-    overflow: visible;
+/* The bar between the code and its output: the title bar's look, without the rounded top or the dots */
+.index-steps .index-panel-chrome .index-steps-divider {
+    border-radius: 0;
+    border-top: none;
 }
 
-.index-steps-panel--run .index-start-step-story,
-.index-steps-panel--run .index-start-step-story p {
-    margin-bottom: 0.55rem;
+.index-steps .index-panel-chrome .index-steps-divider::after {
+    display: none;
+}
+
+.index-steps-window .index-steps-result {
+    margin: 0;
+    border-radius: 0 0 1.25rem 1.25rem;
+}
+
+.index-steps-caption,
+.index-steps-caption p {
+    margin: 0.75rem 0 0;
     max-width: 36rem;
 }
 
-@media (min-width: 768px) {
-    .index-steps-panel--code {
-        align-self: flex-start;
-        width: 72%;
-        max-width: 34rem;
-        padding-left: 0;
-        padding-right: 0;
-        margin-bottom: 0;
-    }
-
-    .index-steps-panel--run {
-        align-self: flex-end;
-        /* Wide enough for Handbook nice-format lines (~82 chars) without scroll */
-        width: min(100%, 48rem);
-        max-width: 48rem;
-        margin-left: auto;
-        margin-top: 0;
-        padding-left: 0;
-        padding-right: 0;
-        margin-bottom: 0;
-    }
-
-    /* Cascade panels are shorter than the side-by-side start demos */
-    .index-steps-panel figure.highlight {
-        min-height: 0;
-    }
+/* {% hello_world_window %}: test.py, a terminal bar, its output. One static window in the
+   warm terminal colour, dark in both themes; the code colours are the steps window's. */
+.code-window {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid rgba(var(--tf-terminal-fg-rgb), 0.18);
+    border-radius: 1rem;
+    background: var(--tf-terminal-bg-warm);
+    color: var(--tf-terminal-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 0.8rem;
+    text-align: left;
 }
 
-@media (min-width: 1200px) {
-    .index-steps-cascade {
-        max-width: 60rem;
-    }
-
-    .index-steps-panel--run {
-        width: min(100%, 52rem);
-        max-width: 52rem;
-    }
+.code-window .index-start-step-file {
+    font-family: var(--tf-font);
+    border: 0;
+    border-bottom: 1px solid rgba(var(--tf-terminal-fg-rgb), 0.1);
+    border-radius: 0;
+    background: transparent;
 }
+
+.code-window .code-window-divider {
+    border-top: 1px solid rgba(var(--tf-terminal-fg-rgb), 0.1);
+}
+
+.code-window .code-window-divider::after {
+    display: none;
+}
+
+.code-window-code,
+.code-window-out {
+    margin: 0;
+    padding: 0.75rem 1rem 0.85rem;
+    overflow-x: auto;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    line-height: 1.45;
+    white-space: pre;
+}
+
+.code-window .cw-ln {
+    display: inline-block;
+    width: 1.75rem;
+    color: rgba(var(--tf-terminal-text-rgb), 0.35);
+    user-select: none;
+}
+
+.code-window .cw-kw { color: var(--tf-term-kw); }
+.code-window .cw-str,
+.code-window .cw-ok,
+.code-window .cw-prompt { color: var(--tf-term-str); }
+.code-window .cw-ok,
+.code-window .cw-strong { font-weight: 700; }
+.code-window .cw-dim { color: rgba(var(--tf-terminal-text-rgb), 0.5); }
 
 .index-start-steps {
     position: relative;
@@ -266,7 +272,7 @@
     white-space: pre;
 }
 
-/* Typewriter caret for test.py panels (index-code-type.js) */
+/* Typewriter caret of the Machine terminal when it types (machine-hero-type.js) */
 .index-code-caret {
     display: inline-block;
     width: 0.55ch;
@@ -371,14 +377,9 @@
     padding: 1.6rem 1.6rem 2.1rem;
     text-align: center;
     border: 1px solid var(--tf-card-border);
-    border-bottom: none;
-    border-radius: var(--index-card-radius) var(--index-card-radius) 0 0;
+    border-radius: var(--index-card-radius);
     background: var(--tf-card-bg);
-    box-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.04) inset,
-        0 22px 44px rgba(0, 0, 0, 0.28),
-        0 8px 20px rgba(0, 0, 0, 0.16);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease;
     overflow: visible;
 }
 
@@ -433,42 +434,6 @@
 .index-why-icon--checklist {
     -webkit-mask-image: url("/images/why/checklist.png");
     mask-image: url("/images/why/checklist.png");
-}
-
-/* Soft glassy shelf under each card (open bottom, like hero / terminals) */
-.index-why-card:not(.index-why-card-more)::after {
-    content: "";
-    position: absolute;
-    left: 8%;
-    right: 8%;
-    bottom: -1.15rem;
-    height: 1.4rem;
-    border-radius: 50%;
-    background: radial-gradient(
-        ellipse at center,
-        rgba(var(--tf-fg-rgb), 0.12) 0%,
-        rgba(var(--tf-fg-rgb), 0.04) 42%,
-        transparent 72%
-    );
-    filter: blur(9px);
-    pointer-events: none;
-    z-index: -1;
-}
-
-[data-theme="light"] .index-why-card:not(.index-why-card-more) {
-    box-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.65) inset,
-        0 22px 44px rgba(var(--tf-fg-rgb), 0.12),
-        0 8px 20px rgba(var(--tf-fg-rgb), 0.07);
-}
-
-[data-theme="light"] .index-why-card:not(.index-why-card-more)::after {
-    background: radial-gradient(
-        ellipse at center,
-        rgba(var(--tf-fg-rgb), 0.1) 0%,
-        rgba(var(--tf-fg-rgb), 0.035) 42%,
-        transparent 72%
-    );
 }
 
 .index-why-card:not(.index-why-card-more):hover {
@@ -958,13 +923,16 @@
 }
 
 /* Radical section panel colors — shared by code + terminal within a section */
-.index-start,
-.index-steps {
-    /* Same near-black panel tone as Everything is code */
+.index-start {
     --tf-terminal-bg: var(--tf-terminal-bg-start);
 }
 
-/* Dark terminals — softer charcoal, light border, glass under */
+/* The steps window is warmer: the dark theme's card colour, in both themes, as its text stays light */
+.index-steps {
+    --tf-terminal-bg: var(--tf-terminal-bg-warm);
+}
+
+/* Terminal panels: the terminal colour, a light border, no shadow */
 .index-start figure.highlight,
 .index-steps figure.highlight {
     --index-term-radius: 1.25rem;
@@ -979,54 +947,13 @@
     max-width: 100%;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     font-size: 0.88rem;
-    box-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.05) inset,
-        0 28px 56px rgba(0, 0, 0, 0.36),
-        0 10px 28px rgba(0, 0, 0, 0.22);
+    /* No drop shadow: the border is the edge, in both themes */
+    box-shadow: none;
 }
 
-/* Steps: no panel shadows — border + shared bg only */
-.index-steps figure.highlight,
-.index-steps .index-steps-result,
-.index-steps .index-panel-chrome .index-start-step-file {
-    box-shadow: none !important;
-}
-
-/* Soft glassy shelf under each terminal (on the step — figure scrolls/clips). */
-.index-start-step::after {
-    content: "";
-    position: absolute;
-    left: 10%;
-    right: 10%;
-    bottom: 0.15rem;
-    height: 1.6rem;
-    border-radius: 50%;
-    background: radial-gradient(
-        ellipse at center,
-        rgba(var(--tf-terminal-fg-rgb), 0.12) 0%,
-        rgba(var(--tf-terminal-fg-rgb), 0.04) 40%,
-        transparent 72%
-    );
-    filter: blur(10px);
-    pointer-events: none;
-    z-index: 0;
-}
-
-[data-theme="light"] .index-start figure.highlight,
-[data-theme="light"] .index-steps figure.highlight {
-    box-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.06) inset,
-        0 28px 56px rgba(var(--tf-fg-rgb), 0.16),
-        0 10px 28px rgba(var(--tf-fg-rgb), 0.09);
-}
-
-[data-theme="light"] .index-start-step::after {
-    background: radial-gradient(
-        ellipse at center,
-        rgba(var(--tf-fg-rgb), 0.1) 0%,
-        rgba(var(--tf-fg-rgb), 0.04) 40%,
-        transparent 72%
-    );
+/* A Write panel is a whole window: its bottom is as round as its title bar */
+.index-start figure.highlight {
+    border-radius: 0 0 var(--index-term-radius) var(--index-term-radius);
 }
 
 .index-start figure.highlight pre,
@@ -1038,7 +965,7 @@
 .index-steps figure.highlight .code,
 .index-steps figure.highlight .line {
     background: transparent !important;
-    color: #e8f5f2 !important;
+    color: var(--tf-terminal-text) !important;
     /* Beat highlight.css `pre { font-size: 0.85em }` — nested pre was
        shrinking code but not gutter (gutter had inherit), so numbers drifted. */
     font-size: inherit !important;
@@ -1074,18 +1001,18 @@
 
 .index-start pre .comment,
 .index-steps pre .comment {
-    color: #6fd9a8 !important;
+    color: var(--tf-term-comment) !important;
 }
 
 .index-start pre .keyword,
 .index-steps pre .keyword {
-    color: #b59cff !important;
+    color: var(--tf-term-kw) !important;
 }
 
 .index-start pre .string,
 .index-steps pre .string {
     /* Keep mint on dark panels — never theme accent (near-black in light) */
-    color: #06f996 !important;
+    color: var(--tf-term-str) !important;
 }
 
 .index-start pre .number,
@@ -1094,7 +1021,7 @@
 .index-steps pre .number,
 .index-steps pre .built_in,
 .index-steps pre .literal {
-    color: #ffb070 !important;
+    color: var(--tf-term-num) !important;
 }
 
 .index-start pre .function,
@@ -1103,12 +1030,12 @@
 .index-steps pre .function,
 .index-steps pre .title,
 .index-steps pre .python .title {
-    color: #8ec8ff !important;
+    color: var(--tf-term-fn) !important;
 }
 
 .index-start pre .params,
 .index-steps pre .params {
-    color: #d7ebe6 !important;
+    color: var(--tf-term-params) !important;
 }
 
 /* —— Steps demo: Handbook nice-format sample (animated reveal) ——
@@ -1129,24 +1056,13 @@
     border-top: none;
     border-radius: 0;
     padding: 0.85rem 1.35rem 1.85rem 0.85rem;
-    box-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.05) inset,
-        0 28px 56px rgba(0, 0, 0, 0.36),
-        0 10px 28px rgba(0, 0, 0, 0.22);
     overflow-x: auto;
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
-    color: #e8f5f2;
+    color: var(--tf-terminal-text);
     /* Same monospace stack/size as homepage codeblocks */
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     font-size: 0.88rem;
-}
-
-[data-theme="light"] .index-steps-result {
-    box-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.06) inset,
-        0 28px 56px rgba(var(--tf-fg-rgb), 0.16),
-        0 10px 28px rgba(var(--tf-fg-rgb), 0.09);
 }
 
 .index-steps-result-pre {
@@ -1162,105 +1078,25 @@
     min-width: max-content;
 }
 
-/* Idle prompt: green $ while no output lines are visible yet */
-.index-term-prompt {
-    display: none;
-    margin: 0;
-    padding: 0;
-    color: #06f996;
-    font-family: inherit;
-    font-size: inherit;
-    font-weight: 600;
-    line-height: 1.45;
-}
-
 .index-term-dollar {
-    color: #06f996;
+    color: var(--tf-term-str);
     font-weight: 600;
 }
 
-.index-steps-result[data-scripted="1"]:not(:has(.index-steps-line.is-visible)) .index-term-prompt,
-.index-start-step figure.highlight[data-scripted="1"]:not(:has(.code .line.is-visible)) .index-term-prompt {
-    display: block;
-}
-
-/* Awaiting first line: hide wide output — kills empty-state scrollbars */
-.index-steps-result[data-scripted="1"]:not(:has(.index-steps-line.is-visible)) {
-    overflow: hidden;
-}
-
-.index-steps-result[data-scripted="1"]:not(:has(.index-steps-line.is-visible)) .index-steps-result-pre {
-    display: none;
-    min-width: 0;
-}
-
-.index-start-step figure.highlight[data-scripted="1"]:not(:has(.code .line.is-visible)) {
-    overflow: hidden;
-}
-
-.index-start-step figure.highlight[data-scripted="1"]:not(:has(.code .line.is-visible)) table,
-.index-start-step figure.highlight[data-scripted="1"]:not(:has(.code .line.is-visible)) .code,
-.index-start-step figure.highlight[data-scripted="1"]:not(:has(.code .line.is-visible)) pre {
-    overflow: hidden !important;
-}
-
-/* Visible by default (no-JS). Sequenced reveal once scripted. */
 .index-steps-line {
     display: block;
 }
 
-.index-steps-result[data-scripted="1"] .index-steps-line:not(.is-visible) {
-    display: none;
-}
-
-.index-steps-result[data-scripted="1"] .index-steps-line.is-visible {
-    display: block;
-    opacity: 0;
-    transform: translateY(0.25rem);
-    animation: index-term-line-in 0.16s ease forwards;
-}
-
-.index-start-step figure.highlight[data-scripted="1"] .code .line:not(.is-visible) {
-    display: none !important;
-}
-
-.index-start-step figure.highlight[data-scripted="1"] .code .line.is-visible {
-    display: block !important;
-    opacity: 0;
-    transform: translateY(0.25rem);
-    animation: index-term-line-in 0.16s ease forwards;
-}
-
-.index-start-step figure.highlight[data-scripted="1"] .code .line:not(.is-visible) + br {
-    display: none !important;
-}
-
-@keyframes index-term-line-in {
-    to {
-        opacity: 1;
-        transform: none;
-    }
-}
-
 .index-steps-line--cmd {
-    color: rgba(232, 245, 242, 0.72);
+    color: rgba(var(--tf-terminal-text-rgb), 0.72);
 }
 
 .index-steps-line--dim {
-    color: rgba(232, 245, 242, 0.45);
+    color: rgba(var(--tf-terminal-text-rgb), 0.45);
 }
 
 .index-steps-line--ok {
-    color: #06f996;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .index-steps-result[data-scripted="1"] .index-steps-line.is-visible,
-    .index-start-step figure.highlight[data-scripted="1"] .code .line.is-visible {
-        opacity: 1;
-        transform: none;
-        animation: none;
-    }
+    color: var(--tf-term-str);
 }
 
 .index-steps-points {
@@ -1401,7 +1237,6 @@
     border: 1px solid var(--tf-card-border);
     border-radius: 0.85rem;
     padding: 1.15rem 1.25rem;
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
     text-align: left;
     overflow: auto;
 }
@@ -1429,5 +1264,4 @@
 .section-body img {
     border-radius: 0.75rem;
     border: 1px solid var(--tf-card-border);
-    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
 }

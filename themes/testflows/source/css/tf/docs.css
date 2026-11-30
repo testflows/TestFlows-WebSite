@@ -135,51 +135,44 @@
 .docs-card:has(h2 a:focus-visible) { border-color: var(--tf-accent); }
 .docs-card-actions { position: relative; z-index: 1; }
 
-/* Impressionist backdrop behind the cards (the same painting as the Machine hero) */
-.docs-stage {
-    position: relative;
-    padding: 2.5rem;
-    border-radius: 1.25rem;
-    overflow: hidden;
-    background-color: var(--tf-bg-deep);
-    background-image:
-        linear-gradient(color-mix(in srgb, var(--tf-bg) 62%, transparent), color-mix(in srgb, var(--tf-bg) 62%, transparent)),
-        url("/images/machine-hero.jpg");
-    background-size: cover;
-    background-position: center 40%;
-    border: 1px solid var(--tf-card-border);
+/* Machine leads, as on the home page: a green border, a green eyebrow, and a frame of the
+   Machine painting around a plain panel. The painting is Machine's; Framework's card stays plain. */
+.docs-card-main,
+.docs-card-main:hover { border-color: var(--tf-cta); }
+.docs-card-main .docs-card-eyebrow { color: var(--tf-cta); }
+.docs-card.docs-card-main {
+    padding: 0.75rem;
+    background: var(--tf-card-bg) url("/images/machine-hero.jpg") center 40% / cover;
 }
 
-/* Cards sit on the painting as solid, slightly translucent panels */
-.docs-stage .docs-card {
-    background: color-mix(in srgb, var(--tf-card-bg) 90%, transparent);
-    border-color: rgba(var(--tf-fg-rgb), 0.18);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+/* The plain panel inside the painting: its padding is the card's less the frame, so its text
+   lines up with the Framework card's */
+.docs-card-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem 1.75rem 1.5rem;
+    border-radius: calc(var(--tf-radius) - 0.15rem);
+    background: var(--tf-card-bg);
 }
 
-.docs-stage .docs-card:hover { border-color: rgba(var(--tf-fg-rgb), 0.4); }
+/* Large cards: the two products are the page */
+.docs-grid { gap: 1rem; }
 
-@media (max-width: 575.98px) {
-    .docs-stage { padding: 1rem; border-radius: 1rem; }
-}
-
-/* Larger cards, thinner painted border: the painting is a frame, not the main event */
-.docs-stage { padding: 1rem; }
-.docs-stage .docs-grid { gap: 1rem; }
-
-.docs-stage .docs-card {
+.docs-card {
     padding: 2.5rem 2.5rem 2.25rem;
     min-height: 20rem;
 }
 
-.docs-stage .docs-card h2 { font-size: 2.1rem; margin-bottom: 0.9rem; }
-.docs-stage .docs-card-body > p:not(.docs-card-eyebrow) { font-size: 1.15rem; line-height: 1.5; }
+.docs-card h2 { font-size: 2.1rem; margin-bottom: 0.9rem; }
+.docs-card-body > p:not(.docs-card-eyebrow) { font-size: 1.15rem; line-height: 1.5; }
 
 @media (max-width: 575.98px) {
-    .docs-stage { padding: 0.6rem; }
-    .docs-stage .docs-card { padding: 1.75rem 1.5rem; min-height: 0; }
-    .docs-stage .docs-card h2 { font-size: 1.8rem; }
-    .docs-stage .docs-card-body > p:not(.docs-card-eyebrow) { font-size: 1.05rem; }
+    .docs-card { padding: 1.75rem 1.5rem; min-height: 0; }
+    .docs-card.docs-card-main { padding: 0.6rem; }
+    .docs-card-panel { padding: 1.15rem 0.9rem; }
+    .docs-card h2 { font-size: 1.8rem; }
+    .docs-card-body > p:not(.docs-card-eyebrow) { font-size: 1.05rem; }
 }
 
 /* The product's line icon, right of its eyebrow and title. */

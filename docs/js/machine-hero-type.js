@@ -25,6 +25,15 @@
     })();
 
   /**
+   * A terminal with the static-terminal class shows the end of its log at once, never typed.
+   * @param {HTMLElement} root
+   * @returns {boolean}
+   */
+  function isStatic(root) {
+    return root.classList.contains("static-terminal");
+  }
+
+  /**
    * @param {HTMLElement} body
    */
   function scrollTerm(body) {
@@ -136,7 +145,7 @@
       return;
     }
 
-    if (skipAnimate) {
+    if (skipAnimate || isStatic(root)) {
       showInstant(pre, body, text);
       return;
     }
@@ -156,7 +165,7 @@
       run(root, text);
     }
 
-    if (skipAnimate) {
+    if (skipAnimate || isStatic(root)) {
       start();
       return;
     }

@@ -49,11 +49,21 @@
     --tf-ghost-border: rgba(var(--tf-fg-rgb), 0.28);
     --tf-ghost-hover-bg: rgba(var(--tf-fg-rgb), 0.08);
 
-    /* Code / terminal panels (always dark, both themes) */
+    /* Code / terminal panels: dark here, the light theme's cards in light */
     --tf-terminal-bg: #141916;
     --tf-terminal-fg-rgb: 230, 235, 231;
-    /* Homepage demo panels (Everything is code / Using test steps) */
+    /* Homepage demo panels (Everything is code) */
     --tf-terminal-bg-start: #0b0d0c; /* near-black charcoal */
+    /* Framework's Using test steps window: the dark card colour, warmer than near-black */
+    --tf-terminal-bg-warm: #171c19;
+    --tf-terminal-text: #e8f5f2;
+    --tf-terminal-text-rgb: 232, 245, 242;
+    --tf-term-kw: #b59cff;
+    --tf-term-str: #06f996;
+    --tf-term-comment: #6fd9a8;
+    --tf-term-num: #ffb070;
+    --tf-term-fn: #8ec8ff;
+    --tf-term-params: #d7ebe6;
 
     --tf-font: "Titillium Web", "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode",
         "Lucida Sans", Tahoma, sans-serif;
@@ -103,7 +113,18 @@
     --tf-ghost-border: rgba(var(--tf-fg-rgb), 0.28);
     --tf-ghost-hover-bg: rgba(var(--tf-fg-rgb), 0.06);
 
-    --tf-terminal-bg: #141916;
-    --tf-terminal-fg-rgb: 230, 235, 231;
-    --tf-terminal-bg-start: #0b0d0c;
+    /* Code / terminal panels: white cards on the sage paper, the warm one a touch cream;
+       code colours are highlight.css's light ones, strings in the light theme's green */
+    --tf-terminal-bg: #ffffff;
+    --tf-terminal-fg-rgb: 26, 33, 29;
+    --tf-terminal-bg-start: #ffffff;
+    --tf-terminal-bg-warm: #fbfbf7;
+    --tf-terminal-text: #1a211d;
+    --tf-terminal-text-rgb: 26, 33, 29;
+    --tf-term-kw: #6b4c9a;
+    --tf-term-str: #17855f;
+    --tf-term-comment: #6a737d;
+    --tf-term-num: #c45e12;
+    --tf-term-fn: #2b6cb0;
+    --tf-term-params: #2f3a34;
 }

@@ -236,34 +236,80 @@
     }
 }
 
-/* Framework hero: the IDE demo sits on the impressionist painting (same as Machine).
-   The demo fills the frame apart from a band of painting around it. */
+/* Framework hero: the hello world window stands in deep space. The impressionist painting is
+   Machine's alone. Drawn in CSS, static: a green glow on the horizon at 51%, where the two
+   mirrored lattices of .framework-hero-states meet, on a near-black that is darkest there. */
 .framework-hero-frame {
     aspect-ratio: auto;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
-    padding: 1.75rem 1.1rem 0;
-    background-color: #0a0d0b;
-    /* The same untinted painting and crop as the Machine hero */
-    background-image: url("/images/machine-hero.jpg");
-    background-size: cover;
-    background-position: center 45%;
+    padding: 2.5rem 1.1rem;
+    background-color: #04060c;
+    background-image:
+        radial-gradient(ellipse 60% 9% at 50% 51%, rgba(61, 214, 160, 0.2), transparent 70%),
+        linear-gradient(180deg, #050b0c 0%, #03060a 51%, #050b0c 100%);
 }
 
-.framework-hero-gif {
+/* State space as deep space: a floor and a ceiling of states, mirrored, recede to one horizon,
+   fading as they go. Explored paths are lit green, dashed branches are white, and the floor's
+   branch ends in a failure, red, as in the Machine page's state space. Behind the window, so
+   the side bands show it. */
+.framework-hero-frame {
+    position: relative;
+}
+
+.framework-hero-states {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    height: auto;
-    aspect-ratio: 1998 / 1249;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-bottom: none;
-    border-radius: 0.9rem 0.9rem 0 0;
-    box-shadow:
-        0 22px 48px rgba(0, 0, 0, 0.55),
-        0 8px 22px rgba(0, 0, 0, 0.35);
+    height: 100%;
+    pointer-events: none;
+}
+
+.framework-hero-states .fhs-horizon { stroke: rgba(61, 214, 160, 0.45); stroke-width: 1; }
+.framework-hero-states .fhs-grid { fill: none; stroke: rgba(61, 214, 160, 0.3); stroke-width: 0.8; }
+.framework-hero-states .fhs-state circle { fill: rgba(214, 240, 232, 0.55); }
+.framework-hero-states .fhs-path { fill: none; stroke: #3dd6a0; stroke-width: 1.6; stroke-linejoin: round; }
+.framework-hero-states .fhs-visited circle { fill: #3dd6a0; }
+.framework-hero-states .fhs-lit circle { fill: #3dd6a0; }
+.framework-hero-states .fhs-visited,
+.framework-hero-states .fhs-lit { filter: drop-shadow(0 0 3px rgba(61, 214, 160, 0.8)); }
+.framework-hero-states .fhs-branch { fill: none; stroke: rgba(255, 255, 255, 0.6); stroke-width: 1.2; stroke-dasharray: 4 4; stroke-linejoin: round; }
+.framework-hero-states .fhs-branch-state circle { fill: rgba(255, 255, 255, 0.85); }
+.framework-hero-states .fhs-fail { fill: #e0533d; }
+.framework-hero-states .fhs-fail-halo { fill: #e0533d; fill-opacity: 0.16; }
+
+/* Light theme: the same space on the sage paper, the lattice in ink and the theme's green */
+[data-theme="light"] .framework-hero-frame {
+    background-color: #f3f5f2;
+    background-image:
+        radial-gradient(ellipse 60% 9% at 50% 51%, rgba(23, 133, 95, 0.14), transparent 70%),
+        linear-gradient(180deg, #fbfcfa 0%, #e9ede8 51%, #fbfcfa 100%);
+}
+[data-theme="light"] .framework-hero-states .fhs-horizon { stroke: rgba(23, 133, 95, 0.45); }
+[data-theme="light"] .framework-hero-states .fhs-grid { stroke: rgba(23, 133, 95, 0.28); }
+[data-theme="light"] .framework-hero-states .fhs-state circle { fill: rgba(26, 33, 29, 0.4); }
+[data-theme="light"] .framework-hero-states .fhs-path { stroke: #17855f; }
+[data-theme="light"] .framework-hero-states .fhs-visited circle,
+[data-theme="light"] .framework-hero-states .fhs-lit circle { fill: #17855f; }
+[data-theme="light"] .framework-hero-states .fhs-visited,
+[data-theme="light"] .framework-hero-states .fhs-lit { filter: drop-shadow(0 0 3px rgba(23, 133, 95, 0.45)); }
+[data-theme="light"] .framework-hero-states .fhs-branch { stroke: rgba(26, 33, 29, 0.5); }
+[data-theme="light"] .framework-hero-states .fhs-branch-state circle { fill: rgba(26, 33, 29, 0.7); }
+[data-theme="light"] .framework-hero-states .fhs-fail,
+[data-theme="light"] .framework-hero-states .fhs-fail-halo { fill: #c8432d; }
+
+/* The hello world window floats whole at the center, where the floor and ceiling meet */
+.framework-hero-frame .code-window {
+    position: relative;
+    z-index: 1;
+    max-width: 52rem;
+    border-radius: 0.9rem;
+    font-size: clamp(0.66rem, 1.05vw, 0.85rem);
 }
 
 @media (max-width: 991.98px) {
-    .framework-hero-frame { padding: 1rem 0.6rem 0; }
-    .framework-hero-gif { width: 100%; border-radius: 0.7rem 0.7rem 0 0; }
+    .framework-hero-frame { padding: 1.5rem 0.6rem; }
+    .framework-hero-frame .code-window { border-radius: 0.7rem; }
 }

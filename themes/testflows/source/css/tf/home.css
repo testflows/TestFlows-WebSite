@@ -107,28 +107,8 @@
     .home-product-grid { grid-template-columns: 1fr; }
 }
 
-/* Framework demo: the real "Everything is code" panels, stacked and scaled down */
-.home-demo.index-start { padding: 0; }
-
-.home-demo .index-start-steps {
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
-    margin: 0;
-}
-
-.home-demo .index-start-step {
-    margin: 0;
-    padding: 0;
-}
-
-.home-demo .index-start-step figure.highlight {
-    min-height: 3.4rem;
-    margin: 0;
-    font-size: 0.78rem;
-}
-
-.home-demo .index-start-step-file { border-radius: 0.9rem 0.9rem 0 0; }
+/* Framework demo: {% hello_world_window %}, scaled down to the card */
+.home-demo .code-window { font-size: 0.7rem; }
 
 /* Machine demo: the real boot console over the hero painting, fixed height */
 .home-machine-demo {
@@ -157,9 +137,6 @@
     padding: 0.6rem 0.8rem 0.8rem;
 }
 
-.home-demo .index-start-step figure.highlight { padding-top: 0.5rem; padding-bottom: 0.6rem; }
-.home-demo .index-start-step figure.highlight .line { line-height: 1.45; }
-.home-demo .index-start-step figure.highlight .code pre { height: auto; }
 
 /* 404 */
 .notfound {
