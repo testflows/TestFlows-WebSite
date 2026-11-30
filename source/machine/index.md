@@ -11,17 +11,16 @@ keywords: deterministic simulation testing, DST, AI coding agents, fault injecti
 ---
 
 <div class="container-fluid p-0">
-<div class="banner machine-banner">
+<div class="banner machine-banner landing">
 <div class="container banner-inner">
 
 <div class="banner-text machine-banner-text">
-    <h1>Deterministic simulation testing for developers and <span class="banner-accent">AI coding agents</span></h1>
-    <p>Test and explore your programs in a deterministic machine for free. Get started in 5 minutes.</p>
+    <p class="landing-eyebrow">Free to start. Ready in 5 minutes.</p>
+    <h1>Deterministic simulation testing for developers and AI coding agents</h1>
+    <p class="landing-lead">Test and explore your programs in a deterministic machine.<br>Record, replay, branch and inject faults.</p>
     <div class="banner-actions">
-        <a class="btn banner-cta cta-free" href="/machine/portal/signup/">Start for free</a>
-        <a class="btn banner-cta banner-cta-ghost" href="/machine/download/">Download client</a>
-        <a class="btn banner-cta banner-cta-ghost" href="/machine/pricing/">Pricing</a>
-        <a class="btn banner-cta banner-cta-ghost" href="/docs/machine/">Docs</a>
+        <a class="btn banner-cta" href="/machine/portal/signup/">Start for free</a>
+        <a class="btn banner-cta banner-cta-ghost" href="/docs/machine/">Read the docs</a>
     </div>
 </div>
 

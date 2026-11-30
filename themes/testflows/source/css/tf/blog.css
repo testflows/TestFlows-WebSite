@@ -27,22 +27,22 @@
     background-size: 100% 1px;
 }
 
+/* The same title and lead as the Docs and Contact pages */
 .blog-hero h1 {
     color: var(--tf-text-strong);
-    font-weight: 600;
-    font-size: clamp(2rem, 4.2vw, 2.85rem);
-    line-height: 1.15;
-    margin: 0 0 0.85rem;
+    font-weight: 700;
+    font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+    line-height: 1.12;
+    margin: 0 0 0.7rem;
     text-align: left;
     text-wrap: balance;
 }
 
 .blog-lead {
     margin: 0;
-    max-width: 40rem;
-    color: var(--tf-text-muted);
-    font-size: clamp(1.05rem, 2vw, 1.2rem);
-    line-height: 1.55;
+    max-width: 42rem;
+    font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+    line-height: 1.5;
     text-align: left;
 }
 

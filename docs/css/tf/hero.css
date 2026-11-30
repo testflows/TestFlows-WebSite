@@ -313,3 +313,59 @@
     .framework-hero-frame { padding: 1.5rem 0.6rem; }
     .framework-hero-frame .code-window { border-radius: 0.7rem; }
 }
+
+/* A clean landing, on the home, Machine and Framework pages: centered on the plain page, no
+   dots, with room above and below. A line of who it is for, the headline in regular weight set
+   tight and large, two lines of lead and two buttons. A hairline leads on to what follows. */
+.landing::before { display: none; }
+
+/* The landing fills the first screen below the nav and its content sits in the middle, so the
+   hairline under it ends the screen and nothing of what follows shows above the fold */
+.landing .banner-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100dvh - var(--tf-nav-height) - var(--tf-announce-height, 0rem) - 2rem);
+    padding: 2.5rem 0;
+    text-align: center;
+}
+
+.landing .banner-text .landing-eyebrow {
+    max-width: none;
+    margin: 0 0 1.5rem;
+    color: var(--tf-text-muted);
+    font-size: 1rem;
+    text-align: center;
+}
+
+.landing .banner-text h1 {
+    font-size: clamp(2.1rem, 4.4vw, 3rem);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    max-width: 14em;
+    margin: 0 auto 1.9rem;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.landing .banner-text .landing-lead {
+    max-width: 48rem;
+    margin: 0 auto 2.6rem;
+    font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+    line-height: 1.7;
+    text-align: center;
+}
+
+.landing .banner-actions { justify-content: center; gap: 0.9rem; }
+
+/* Landing buttons are one size on every page, larger than the section buttons */
+.landing .banner-actions > a {
+    font-size: 1.08rem;
+    padding: 0.85rem 1.65rem;
+}
+
+.landing .banner-visual {
+    border-top: 1px solid var(--tf-card-border);
+    padding-top: var(--tf-section-space);
+}

@@ -1,11 +1,12 @@
+https://testflows.com/machine/pricing/index.html
 https://testflows.com/index.html
 https://testflows.com/index.md
-https://testflows.com/docs/index.html
-https://testflows.com/docs.md
-https://testflows.com/framework/index.html
-https://testflows.com/framework.md
 https://testflows.com/machine/index.html
 https://testflows.com/machine.md
+https://testflows.com/framework/index.html
+https://testflows.com/framework.md
+https://testflows.com/docs/index.html
+https://testflows.com/docs.md
 https://testflows.com/blog/writing-test-programs-not-just-tests/
 https://testflows.com/blog/writing-test-programs-not-just-tests.md
 https://testflows.com/docs/framework/index.html
@@ -65,7 +66,6 @@ https://testflows.com/blog/bdd-or-not-to-bdd-or-maybe-tdd-or-even-atdd.md
 https://testflows.com/docs/machine/index.html
 https://testflows.com/docs/machine.md
 https://testflows.com/casts/why-run-bombadil-nano.json
-https://testflows.com/machine/pricing/index.html
 https://testflows.com/machine/legal/privacy-policy/index.html
 https://testflows.com/machine/legal/privacy-policy.md
 https://testflows.com/blog/index.html
@@ -80,10 +80,10 @@ https://testflows.com/legal/trademark-policy/index.html
 https://testflows.com/legal/trademark-policy.md
 https://testflows.com/legal/copyright-and-content-use/index.html
 https://testflows.com/legal/copyright-and-content-use.md
-https://testflows.com/machine/legal/acceptable-use/index.html
-https://testflows.com/machine/legal/acceptable-use.md
 https://testflows.com/machine/legal/client-eula/index.html
 https://testflows.com/machine/legal/client-eula.md
+https://testflows.com/machine/legal/acceptable-use/index.html
+https://testflows.com/machine/legal/acceptable-use.md
 https://testflows.com/machine/legal/terms-of-service/index.html
 https://testflows.com/machine/legal/terms-of-service.md
 https://testflows.com/machine/legal/usage-credit/index.html

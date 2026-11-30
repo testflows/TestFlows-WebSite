@@ -7,11 +7,16 @@ keywords: deterministic simulation testing, DST, deterministic testing, AI codin
 ---
 
 <div class="container-fluid p-0">
-<div class="banner home-banner">
+<div class="banner home-banner landing">
 <div class="container banner-inner">
 <div class="banner-text">
-<h1><span class="banner-accent">Self-Service</span> Deterministic Simulation Testing Environment.</h1>
-<p>For developers and <a href="/agents.md" title="Guide for AI agents">AI coding agents</a>.<br>Take control of your code execution. Simulate, fuzz and explore software behavior.</p>
+<p class="landing-eyebrow">For developers and <a href="/agents.md" title="Guide for AI agents">AI coding agents</a></p>
+<h1>Self-Service Deterministic Simulation Testing Environment.</h1>
+<p class="landing-lead">Take control of your code execution.<br>Simulate, fuzz and explore software behavior.</p>
+<div class="banner-actions">
+<a class="section-cta" href="/machine/portal/signup/">Start for free</a>
+<a class="section-cta section-cta-ghost" href="/docs/">Read the docs</a>
+</div>
 </div>
 </div>
 </div>

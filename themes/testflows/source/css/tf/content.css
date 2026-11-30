@@ -78,18 +78,6 @@ blockquote::-webkit-scrollbar {
         overflow-y: scroll;
         max-height: calc(100vh - var(--tf-nav-height));
     }
-
-    .banner h1 {
-        font-size: 4em !important;
-    }
-
-    .banner h2 {
-        font-size: 3em !important;
-    }
-
-    .banner h3 {
-        font-size: 2.5em !important;
-    }
 }
 
 #sidebar::-webkit-scrollbar {

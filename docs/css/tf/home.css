@@ -2,27 +2,18 @@
    Home — company landing: one hero, one card per product
    ========================================================================== */
 
-.home-banner .banner-text { padding-bottom: 0.5rem; }
-
-.home-banner .banner-text h1 {
-    font-size: clamp(1.9rem, 4.2vw, 3.1rem);
-    max-width: 22em;
+/* The hairline between the landing and the product cards */
+.home-product-grid {
+    border-top: 1px solid var(--tf-card-border);
+    padding-top: var(--tf-section-space);
 }
 
-.home-banner .banner-text > p {
-    max-width: 56rem;
-    font-size: clamp(1.1rem, 2vw, 1.4rem);
-    text-wrap: wrap;
-}
-
-/* The words of a headline the launch is about, in the free-start green. */
-.banner-accent { color: var(--tf-cta); }
 
 .home-products {
     position: relative;
     color: var(--tf-text);
     font-family: var(--tf-font);
-    padding: 2rem 0 var(--tf-section-space);
+    padding: 0 0 var(--tf-section-space);
 }
 
 .home-product-col { min-width: 0; }

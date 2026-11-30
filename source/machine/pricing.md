@@ -21,7 +21,7 @@ keywords: deterministic simulation testing, DST, pricing, free plan, AI coding a
 <h2>Free</h2>
 <p class="pricing-for">Try Machine on your own programs.</p>
 <p class="pricing-price"><span class="pricing-amount">€0</span></p>
-<a class="btn banner-cta cta-free pricing-cta" href="/machine/portal/signup/">Start for free</a>
+<a class="btn banner-cta banner-cta-ghost pricing-cta" href="/machine/portal/signup/">Start for free</a>
 <p class="pricing-credits">₡3 credits included each month</p>
 <p class="pricing-hours">About 20 vCPU-hours</p>
 <p class="pricing-lead">Every feature of Machine:</p>

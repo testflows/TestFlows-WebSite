@@ -26,10 +26,6 @@
     padding-bottom: 0.65rem;
 }
 
-.machine-banner-text > p {
-    max-width: 36rem;
-}
-
 .machine-banner-visual {
     flex: 0 0 auto;
     /* Three quarters of the screen height */
