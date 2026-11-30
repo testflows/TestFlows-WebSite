@@ -68,6 +68,8 @@
     --tf-font: "Titillium Web", "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode",
         "Lucida Sans", Tahoma, sans-serif;
     --font-family-sans-serif: var(--tf-font);
+    /* The landing titles' face: rounder and wider than the text's, so a title stands apart */
+    --tf-display-font: "Instrument Sans", var(--tf-font);
     --tf-nav-height: 4rem;
     /* Space above and below a page section: two sections are twice it apart */
     --tf-section-space: 2.75rem;
