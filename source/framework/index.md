@@ -246,6 +246,114 @@ def my_scenario(self):
 </div>
 </section>
 
+<section class="home-section repo" id="github">
+<div class="container">
+<div class="repo-panel repo-panel-stacked">
+<div class="repo-intro">
+<h2 class="home-section-title home-section-title-left">Check our public repositories.</h2>
+<p class="home-section-lead home-section-lead-left">The Framework is open source on GitHub: the <a href="https://github.com/testflows/TestFlows">TestFlows</a> package and the modules it is built from, each its own repository, and the examples. Install it with pip, clone an example, and report issues or request features in the module they concern.</p>
+<div class="repo-actions">
+<a class="section-cta" href="https://pypi.org/project/testflows/"><span class="fab fa-python" aria-hidden="true"></span> pip3 install testflows</a>
+<div class="repo-textlinks">
+<a class="repo-textlink" href="https://github.com/testflows">All repositories</a>
+<a class="repo-textlink" href="https://github.com/testflows/TestFlows-Core/issues/new">Report an issue</a>
+<a class="repo-textlink" href="https://github.com/testflows/TestFlows-Core/issues/new?labels=enhancement">Request a feature</a>
+</div>
+</div>
+</div>
+<div class="repo-links repo-links-grid">
+<a class="repo-link repo-link-wide" href="https://github.com/testflows/Examples">
+<span class="repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>
+<span class="repo-text"><span class="repo-name">Examples</span><span class="repo-desc">The Super Mario behavior model and its tests, from the blog series</span></span>
+<span class="repo-arrow" aria-hidden="true">&rarr;</span>
+</a>
+<a class="repo-link" href="https://github.com/testflows/TestFlows">
+<span class="repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>
+<span class="repo-text"><span class="repo-name">TestFlows</span><span class="repo-desc">The package you install: pip3 install testflows</span></span>
+<span class="repo-license" title="Licensed under the Apache License 2.0">Apache 2.0</span>
+<span class="repo-arrow" aria-hidden="true">&rarr;</span>
+</a>
+<a class="repo-link" href="https://github.com/testflows/TestFlows-Core">
+<span class="repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>
+<span class="repo-text"><span class="repo-name">Core</span><span class="repo-desc">Tests, steps, results and combinatorial testing</span></span>
+<span class="repo-license" title="Licensed under the Apache License 2.0">Apache 2.0</span>
+<span class="repo-arrow" aria-hidden="true">&rarr;</span>
+</a>
+<a class="repo-link" href="https://github.com/testflows/TestFlows-Asserts">
+<span class="repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>
+<span class="repo-text"><span class="repo-name">Asserts</span><span class="repo-desc">Assertions with descriptive error messages</span></span>
+<span class="repo-license" title="Licensed under the Apache License 2.0">Apache 2.0</span>
+<span class="repo-arrow" aria-hidden="true">&rarr;</span>
+</a>
+<a class="repo-link" href="https://github.com/testflows/TestFlows-Snapshots">
+<span class="repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>
+<span class="repo-text"><span class="repo-name">Snapshots</span><span class="repo-desc">Record output and compare it on the next run</span></span>
+<span class="repo-license" title="Licensed under the Apache License 2.0">Apache 2.0</span>
+<span class="repo-arrow" aria-hidden="true">&rarr;</span>
+</a>
+<a class="repo-link" href="https://github.com/testflows/TestFlows-Texts">
+<span class="repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>
+<span class="repo-text"><span class="repo-name">Texts</span><span class="repo-desc">Auto verified documentation written in Markdown</span></span>
+<span class="repo-license" title="Licensed under the Apache License 2.0">Apache 2.0</span>
+<span class="repo-arrow" aria-hidden="true">&rarr;</span>
+</a>
+<a class="repo-link" href="https://github.com/testflows/TestFlows-Stash">
+<span class="repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>
+<span class="repo-text"><span class="repo-name">Stash</span><span class="repo-desc">Keep values and files from one run for the next</span></span>
+<span class="repo-license" title="Licensed under the Apache License 2.0">Apache 2.0</span>
+<span class="repo-arrow" aria-hidden="true">&rarr;</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="home-section repo" id="github-runners">
+<div class="container">
+<div class="repo-panel">
+<div class="repo-intro">
+<p class="post-eyebrow">Open source project</p>
+<h2 class="home-section-title home-section-title-left">GitHub Actions runners on Hetzner Cloud.</h2>
+<p class="home-section-lead home-section-lead-left"><a href="https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners">TestFlows GitHub Hetzner Runners</a> autoscales self-hosted runners for your GitHub Actions jobs. When a job is queued, it starts a Hetzner Cloud server for it, and deletes the server when the job is done. No webhooks, no AWS Lambda and no GitHub App to set up. Licensed under the Apache License 2.0.</p>
+<div class="repo-actions">
+<a class="section-cta" href="https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners"><span class="fab fa-github" aria-hidden="true"></span> TestFlows-GitHub-Hetzner-Runners</a>
+<div class="repo-textlinks">
+<a class="repo-textlink" href="https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/wiki">Documentation</a>
+<a class="repo-textlink" href="https://pypi.org/project/testflows.github.hetzner.runners/">PyPI</a>
+<a class="repo-textlink" href="https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/issues/new">Report an issue</a>
+<a class="repo-textlink" href="https://github.com/testflows/TestFlows-GitHub-Hetzner-Runners/issues/new?labels=enhancement">Request a feature</a>
+</div>
+</div>
+<div class="repo-reads">
+<p class="repo-reads-title">Read how Altinity uses it for ClickHouse&reg;</p>
+<ul>
+<li><a href="https://altinity.com/blog/ci-cd-bills-using-hetzner-cloud-github-runners-for-clickhouse-builds">Slash CI/CD Bills, Part 1: Using Hetzner Cloud GitHub Runners for ClickHouse Builds</a></li>
+<li><a href="https://altinity.com/blog/slash-ci-cd-bills-part-2-using-hetzner-cloud-github-runners-for-your-repository">Slash CI/CD Bills, Part 2: Using Hetzner Cloud GitHub Runners for Your Repository</a></li>
+</ul>
+</div>
+</div>
+<div class="repo-links">
+<div class="repo-link repo-feature">
+<span class="repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M7.5 7h.01M7.5 17h.01"/></svg></span>
+<span class="repo-text"><span class="repo-name">Real servers with root access</span><span class="repo-desc">Each job gets its own Hetzner Cloud server, of any server type, image and location</span></span>
+</div>
+<div class="repo-link repo-feature">
+<span class="repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h15a3 3 0 0 0 3-3"/><path d="M3 12c0 4 3.5 7 8 7 5 0 8-3 9-7"/><rect x="5" y="8" width="3" height="3"/><rect x="8.5" y="8" width="3" height="3"/><rect x="12" y="8" width="3" height="3"/><rect x="8.5" y="4.5" width="3" height="3"/></svg></span>
+<span class="repo-text"><span class="repo-name">Docker that just works</span><span class="repo-desc">Runners with Docker installed, and no tricks to run it</span></span>
+</div>
+<div class="repo-link repo-feature">
+<span class="repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span>
+<span class="repo-text"><span class="repo-name">x64 and arm64</span><span class="repo-desc">Both architectures, IPv6-only runners, and fallback server types and locations</span></span>
+</div>
+<div class="repo-link repo-feature">
+<span class="repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M16.5 7.5C16 6 14.3 5 12 5c-2.8 0-4.5 1.4-4.5 3.3 0 4.4 9 2.6 9 7 0 1.9-1.8 3.2-4.5 3.2-2.4 0-4.2-1-4.8-2.7"/></svg></span>
+<span class="repo-text"><span class="repo-name">Up to 33&times; cheaper</span><span class="repo-desc">Than GitHub-hosted runners, with servers recycled to cut costs further</span></span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
 <section class="index-journal">
     <div class="container">
         <div class="index-journal-heading">

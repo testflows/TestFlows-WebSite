@@ -1,3 +1,7 @@
+https://testflows.com/framework/index.html
+https://testflows.com/framework.md
+https://testflows.com/machine/index.html
+https://testflows.com/machine.md
 https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful/
 https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful.md
 https://testflows.com/blog/testing-super-mario-using-a-behavior-model-part1/
@@ -56,10 +60,6 @@ https://testflows.com/index.html
 https://testflows.com/index.md
 https://testflows.com/blog/index.html
 https://testflows.com/blog.md
-https://testflows.com/machine/index.html
-https://testflows.com/machine.md
-https://testflows.com/framework/index.html
-https://testflows.com/framework.md
 https://testflows.com/machine/pricing/index.html
 https://testflows.com/docs/index.html
 https://testflows.com/docs.md

@@ -206,6 +206,45 @@ keywords: deterministic simulation testing, DST, AI coding agents, fault injecti
 </div>
 </section>
 
+<section class="home-section repo" id="github">
+<div class="container">
+<div class="repo-panel">
+<div class="repo-intro">
+<h2 class="home-section-title home-section-title-left">Check our public repository.</h2>
+<p class="home-section-lead home-section-lead-left"><a href="https://github.com/testflows/Machine">testflows/Machine</a> on GitHub holds example programs and Compose environments to build disks from, the Python SDK and the skill for coding agents. Clone it and run an example. Report issues and request features there, and ask questions in Discussions. Report security issues privately, as our <a href="https://github.com/testflows/Machine/blob/main/SECURITY.md">security policy</a> describes.</p>
+<div class="repo-actions">
+<a class="section-cta" href="https://github.com/testflows/Machine"><span class="fab fa-github" aria-hidden="true"></span> testflows/Machine on GitHub</a>
+<div class="repo-textlinks">
+<a class="repo-textlink" href="https://github.com/testflows/Machine/issues/new?template=bug_report.yml">Report an issue</a>
+<a class="repo-textlink" href="https://github.com/testflows/Machine/issues/new?template=feature_request.yml">Request a feature</a>
+<a class="repo-textlink" href="https://github.com/testflows/Machine/discussions">Discussions</a>
+</div>
+</div>
+</div>
+<div class="repo-links">
+<a class="repo-link" href="https://github.com/testflows/Machine/tree/main/examples">
+<span class="repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>
+<span class="repo-text"><span class="repo-name">Examples</span><span class="repo-desc">Programs and Compose environments to build disks from, and databases to debug</span></span>
+<span class="repo-license" title="Licensed under the Apache License 2.0">Apache 2.0</span>
+<span class="repo-arrow" aria-hidden="true">&rarr;</span>
+</a>
+<a class="repo-link" href="https://github.com/testflows/Machine/tree/main/sdk/python">
+<span class="repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>
+<span class="repo-text"><span class="repo-name">Python SDK</span><span class="repo-desc">Runs, forks, faults and seeds from a test program or a CI job</span></span>
+<span class="repo-license" title="Licensed under the Apache License 2.0">Apache 2.0</span>
+<span class="repo-arrow" aria-hidden="true">&rarr;</span>
+</a>
+<a class="repo-link" href="https://github.com/testflows/Machine/tree/main/skills/testflows-machine">
+<span class="repo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m7.75 15.5 2.75-7 2.75 7"/><path d="M8.75 13h3.5"/><path d="M16.25 8.5v7"/></svg></span>
+<span class="repo-text"><span class="repo-name">Machine skill</span><span class="repo-desc">Lets Claude Code, Codex or Cursor reproduce a bug and prove the fix</span></span>
+<span class="repo-license" title="Licensed under the Apache License 2.0">Apache 2.0</span>
+<span class="repo-arrow" aria-hidden="true">&rarr;</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+
 <section class="index-journal home-journal" id="blog">
     <div class="container">
         <div class="index-journal-heading">

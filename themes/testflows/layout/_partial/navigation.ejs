@@ -55,6 +55,11 @@ function navSection(item) {
                         /* The submenu's own, named by each item's glyph in _config.yml; an item may also name one above */
                         overview: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg>',
                         pricing: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H4v8l9 9 8-8-9-9z"/><circle cx="8" cy="7.5" r="1.5"/></svg>',
+                        examples: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>',
+                        discussions: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11v8H8l-4 3V5z"/><path d="M15 9h5v9l-3-2.5h-6V13"/></svg>',
+                        module: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg>',
+                        runners: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M7.5 7h.01M7.5 17h.01"/></svg>',
+                        skill: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m7.75 15.5 2.75-7 2.75 7"/><path d="M8.75 13h3.5"/><path d="M16.25 8.5v7"/></svg>',
                         download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>'
                     };
                     %>
@@ -64,8 +69,8 @@ function navSection(item) {
                             <a class="nav-link" href="<%- url_for(config.menu[i].path) %>"<%- navSection(i) ? ' aria-current="page"' : '' %><%- items.length ? ' aria-haspopup="true"' : '' %>><%= i %><% if (items.length) { %><span class="nav-caret" aria-hidden="true"></span><% } %></a>
                             <% if (items.length) { %>
                             <ul class="site-submenu">
-                                <% items.forEach(function (item) { %>
-                                <li><a class="site-submenu-link" href="<%- url_for(item.path) %>"><% if (menuGlyphs[item.glyph]) { %><span class="site-submenu-glyph" aria-hidden="true"><%- menuGlyphs[item.glyph] %></span><% } %><%= item.title %></a></li>
+                                <% items.forEach(function (item, n) { var firstGithub = item.github && !(items[n - 1] || {}).github; %>
+                                <li<%- firstGithub ? ' class="site-submenu-divided"' : '' %>><a class="site-submenu-link" href="<%- url_for(item.path) %>"><% if (menuGlyphs[item.glyph]) { %><span class="site-submenu-glyph" aria-hidden="true"><%- menuGlyphs[item.glyph] %></span><% } %><%= item.title %><% if (item.github) { %><span class="site-submenu-out" aria-label="on GitHub"> ↗</span><% } %></a></li>
                                 <% }); %>
                             </ul>
                             <% } %>
@@ -82,7 +87,7 @@ function navSection(item) {
                     <span class="fab fa-python" aria-hidden="true"></span>
                     <span class="site-menu-action-label">pip3 install testflows</span>
                 </a>
-                <a class="site-menu-action" href="https://github.com/testflows">
+                <a class="site-menu-action" href="https://github.com/testflows/Machine">
                     <span class="fab fa-github" aria-hidden="true"></span>
                     <span class="site-menu-action-label">GitHub</span>
                 </a>
@@ -93,7 +98,7 @@ function navSection(item) {
                 <span class="fas fa-sun navbar-theme-sun" aria-hidden="true"></span>
                 <span class="fas fa-moon navbar-theme-moon" aria-hidden="true"></span>
             </button>
-            <a class="navbar-github navbar-github-icon" href="https://github.com/testflows" aria-label="GitHub" title="GitHub">
+            <a class="navbar-github navbar-github-icon" href="https://github.com/testflows/Machine" aria-label="TestFlows Machine on GitHub" title="TestFlows Machine on GitHub">
                 <span class="fab fa-github" aria-hidden="true"></span>
                 <span class="navbar-github-label">GitHub</span>
             </a>

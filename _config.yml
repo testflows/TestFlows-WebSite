@@ -38,6 +38,23 @@ menu:
       - title: Docs
         path: /docs/machine/
         glyph: Docs
+      # On GitHub, in testflows/Machine: an outside link, under a divider
+      - title: Examples
+        path: https://github.com/testflows/Machine/tree/main/examples
+        glyph: examples
+        github: true
+      - title: Python SDK
+        path: https://github.com/testflows/Machine/tree/main/sdk/python
+        glyph: Framework
+        github: true
+      - title: Agent skill
+        path: https://github.com/testflows/Machine/tree/main/skills/testflows-machine
+        glyph: skill
+        github: true
+      - title: Discussions
+        path: https://github.com/testflows/Machine/discussions
+        glyph: discussions
+        github: true
   Framework:
     path: /framework/
     icon: fas fa-code
@@ -48,6 +65,38 @@ menu:
       - title: Docs
         path: /docs/framework/
         glyph: Docs
+      - title: GitHub Runners
+        path: /framework/#github-runners
+        glyph: runners
+      # On GitHub: the examples first, as Machine's, then the package and its modules, under a divider
+      - title: Examples
+        path: https://github.com/testflows/Examples
+        glyph: examples
+        github: true
+      - title: TestFlows
+        path: https://github.com/testflows/TestFlows
+        glyph: module
+        github: true
+      - title: Core
+        path: https://github.com/testflows/TestFlows-Core
+        glyph: module
+        github: true
+      - title: Asserts
+        path: https://github.com/testflows/TestFlows-Asserts
+        glyph: module
+        github: true
+      - title: Snapshots
+        path: https://github.com/testflows/TestFlows-Snapshots
+        glyph: module
+        github: true
+      - title: Texts
+        path: https://github.com/testflows/TestFlows-Texts
+        glyph: module
+        github: true
+      - title: Stash
+        path: https://github.com/testflows/TestFlows-Stash
+        glyph: module
+        github: true
   Docs:
     path: /docs/
     icon: fas fa-book

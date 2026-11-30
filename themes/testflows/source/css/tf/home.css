@@ -325,6 +325,17 @@
     margin: 0 auto 2rem;
     max-width: 68ch;
 }
+/* A link in a lead is the site's link: the accent, underlined under the pointer */
+.home-section-lead a {
+    color: var(--tf-accent);
+    text-decoration: none;
+}
+.home-section-lead a:hover,
+.home-section-lead a:focus {
+    color: var(--tf-accent);
+    text-decoration: underline;
+}
+
 .home-section-lead-left {
     text-align: left;
     margin-left: 0;
