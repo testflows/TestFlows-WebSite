@@ -5,7 +5,7 @@ description: Understand Condition, Proposition, Predicate, Property, and Invaria
 date: 2025-02-28
 author: Vitaliy Zakaznikov
 tags: [Formal methods]
-card_art: _card_art/what-do-condition-proposition-predicate-property-and-invariant-really-mean.png
+card_art: _card_art/what-do-condition-proposition-predicate-property-and-invariant-really-mean.jpg
 icon: fas fa-glasses pt-5 pb-5
 ---
 

@@ -123,7 +123,9 @@ Write as an experienced engineer explaining the system to another engineer.
   the logo, topic, title and address sit there; a slice of the painting fills
   the left. `card_art_x` and `card_art_y` (0% to 100%, 50% by default) pick the
   slice and `card_art_zoom` (1 by default) enlarges the painting first, so the
-  slice shows the painting's subject and no text.
+  slice shows the painting's subject and no text. Link previews use the
+  2400px card; the site's pages use its 1200px copy, `<post>-card-1200.jpg`.
+  The masters are JPEG; `_card_art` is never published.
 - Every other page shares its section's card, `source/images/site-card-<name>.jpg`,
   rendered by the same script from `tools/site_card.html`. The sections, their
   headline and their top-right address are `source/_data/site_cards.yml`; the

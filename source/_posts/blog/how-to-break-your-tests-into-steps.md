@@ -5,7 +5,7 @@ description: An article about how tests can be broken up into steps using TestFl
 date: 2019-11-24 08:26:26
 author: Vitaliy Zakaznikov
 tags: [Test design]
-card_art: _card_art/how-to-break-your-tests-into-steps.png
+card_art: _card_art/how-to-break-your-tests-into-steps.jpg
 card_art_x: 30%
 card_art_y: 100%
 card_art_zoom: 2

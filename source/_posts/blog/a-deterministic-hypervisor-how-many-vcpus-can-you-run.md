@@ -7,7 +7,7 @@ date: 2026-11-27
 author: Vitaliy Zakaznikov
 tags: [Deterministic hypervisor, Deterministic simulation]
 keywords: deterministic hypervisor, multiple vCPUs, SMP, deterministic execution, record and replay, deterministic simulation testing, DST, TestFlows
-card_art: _card_art/a-deterministic-hypervisor-how-many-vcpus-can-you-run.png
+card_art: _card_art/a-deterministic-hypervisor-how-many-vcpus-can-you-run.jpg
 icon: fas fa-glasses pt-5 pb-5
 ---
 

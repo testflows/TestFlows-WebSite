@@ -5,7 +5,7 @@ description: Article discussing how the choice of a software development process
 date: 2023-10-03
 author: Vitaliy Zakaznikov
 tags: [Test design]
-card_art: _card_art/bdd-or-not-to-bdd-or-maybe-tdd-or-even-atdd.png
+card_art: _card_art/bdd-or-not-to-bdd-or-maybe-tdd-or-even-atdd.jpg
 icon: fas fa-glasses pt-5 pb-5
 ---
 

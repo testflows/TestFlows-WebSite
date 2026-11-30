@@ -5,7 +5,7 @@ description: An article about how to apply atomic propositions and equivalence c
 date: 2024-10-17
 author: Vitaliy Zakaznikov
 tags: [Formal methods, Combinatorial testing]
-card_art: _card_art/using-atomic-propositions-and-equivalence-classes.png
+card_art: _card_art/using-atomic-propositions-and-equivalence-classes.jpg
 icon: fas fa-glasses pt-5 pb-5
 ---
 

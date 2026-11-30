@@ -5,7 +5,7 @@ description: An article about testing Super Mario game using a behavior model (P
 date: 2025-09-17
 author: Vitaliy Zakaznikov
 tags: [Behavior models]
-card_art: _card_art/testing-super-mario.png
+card_art: _card_art/testing-super-mario.jpg
 card_art_x: 0%
 icon: fas fa-glasses pt-5 pb-5
 ---

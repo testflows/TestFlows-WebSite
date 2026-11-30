@@ -8,7 +8,7 @@ source/images/site-card-<name>.jpg.
 
 A post takes a card when its front matter names its art:
 
-    card_art: _card_art/so-we-did-write-a-deterministic-hypervisor.png
+    card_art: _card_art/so-we-did-write-a-deterministic-hypervisor.jpg
     card_art_x: 32%
 
 The card's headline is the post's title, set smaller when it is long, and its
@@ -20,7 +20,9 @@ slice of the painting the card's left strip shows: 0% its left or top edge,
 painting first, so the slice can leave out a part with text.
 
 The card is tools/blog_card.html at 1200x628, rendered by headless Chromium
-at twice that, 2400x1256, and written as source/images/<post>-card.jpg. A card
+at twice that, 2400x1256, and written as source/images/<post>-card.jpg, for link
+previews. A post's card is also written at 1200x628 as <post>-card-1200.jpg,
+the copy the site's own pages show, at most about 620px wide. A card
 newer than its post, its art and its template is not rendered again. With no
 arguments, every post under source/_posts/blog that names a card is rendered,
 and the site's cards.
@@ -50,6 +52,9 @@ CARD_SIZE = (2400, 1256)
 CSS_SIZE = (CARD_SIZE[0] // 2, CARD_SIZE[1] // 2)
 SCALE = 2
 JPEG_QUALITY = 88
+# The site's copy of a post's card: half size, about 60KB, enough for a 2x screen at 620px
+WEB_SIZE = (CARD_SIZE[0] // 2, CARD_SIZE[1] // 2)
+WEB_JPEG_QUALITY = 82
 CHROMIUM = os.environ.get("CHROMIUM", "chromium")
 # Fonts and the art load from the local server; this is long enough for both.
 RENDER_BUDGET_MS = 5000
@@ -88,6 +93,7 @@ def post_card(path):
         "page": f"{site_path(POST_TEMPLATE)}?{query}",
         "inputs": [path, art, POST_TEMPLATE],
         "out": IMAGES / f"{path.stem}-card.jpg",
+        "web": IMAGES / f"{path.stem}-card-1200.jpg",
     }
 
 
@@ -107,10 +113,11 @@ def site_cards():
 
 
 def card_is_current(card):
-    out = card["out"]
-    if not out.exists():
+    outs = [card["out"]] + ([card["web"]] if "web" in card else [])
+    if not all(o.exists() for o in outs):
         return False
-    return out.stat().st_mtime >= max(p.stat().st_mtime for p in card["inputs"])
+    newest_input = max(p.stat().st_mtime for p in card["inputs"])
+    return all(o.stat().st_mtime >= newest_input for o in outs)
 
 
 def server_start():
@@ -142,6 +149,9 @@ def card_render(server, card, workdir):
     if image.size != CARD_SIZE:
         raise SystemExit(f"{card['name']}: rendered {image.size}, expected {CARD_SIZE}")
     image.save(card["out"], "JPEG", quality=JPEG_QUALITY, optimize=True, progressive=True)
+    if "web" in card:
+        image.resize(WEB_SIZE, Image.LANCZOS).save(
+            card["web"], "JPEG", quality=WEB_JPEG_QUALITY, optimize=True, progressive=True)
 
 
 def render_workdir():

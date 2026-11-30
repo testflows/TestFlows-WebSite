@@ -7,7 +7,7 @@ date: 2026-12-01
 author: Vitaliy Zakaznikov
 tags: [Case studies, Deterministic simulation]
 keywords: Bombadil, property-based testing, terminal UI testing, TigerBeetle, deterministic simulation testing, DST, record and replay, deterministic hypervisor, TestFlows Machine
-card_art: _card_art/why-run-bombadil-in-a-deterministic-hypervisor.png
+card_art: _card_art/why-run-bombadil-in-a-deterministic-hypervisor.jpg
 icon: fas fa-glasses pt-5 pb-5
 ---
 

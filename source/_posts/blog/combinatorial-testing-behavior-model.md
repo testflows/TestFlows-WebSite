@@ -5,7 +5,7 @@ description: An article about how to write a simple behavior model to verify exp
 date: 2024-10-07
 author: Vitaliy Zakaznikov
 tags: [Combinatorial testing, Behavior models]
-card_art: _card_art/combinatorial-testing-behavior-model.png
+card_art: _card_art/combinatorial-testing-behavior-model.jpg
 icon: fas fa-glasses pt-5 pb-5
 ---
 

@@ -5,7 +5,7 @@ description: Sketching combinations for combinatorial tests using TestFlows.
 date: 2023-10-13
 author: Vitaliy Zakaznikov
 tags: [Combinatorial testing]
-card_art: _card_art/sketching-combinations-for-combinatorial-tests.png
+card_art: _card_art/sketching-combinations-for-combinatorial-tests.jpg
 icon: fas fa-glasses pt-5 pb-5
 ---
 

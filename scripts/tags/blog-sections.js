@@ -80,13 +80,19 @@ function eyebrowOf(post) {
 
 hexo.extend.helper.register('post_eyebrow', eyebrowOf);
 
-/* A post's card: the 1.91:1 image tools/blog_cards.py renders as images/<post>-card.jpg; '' for a
-   post with no card_art. One picture everywhere: link previews, lists and the article's head. */
+/* A post's card, the 1.91:1 image tools/blog_cards.py renders from its card_art; '' for a post with
+   none. One picture everywhere. The site's pages show the 1200px copy, <post>-card-1200.jpg;
+   link previews the 2400px one, <post>-card.jpg. */
 function cardOf(post) {
+  return post.card_art ? 'images/' + pathModule.basename(post.source, '.md') + '-card-1200.jpg' : '';
+}
+
+function shareCardOf(post) {
   return post.card_art ? 'images/' + pathModule.basename(post.source, '.md') + '-card.jpg' : '';
 }
 
 hexo.extend.helper.register('post_card', cardOf);
+hexo.extend.helper.register('post_share_card', shareCardOf);
 
 /* Minutes to read a post: the words of its Markdown prose at READ_WORDS_PER_MINUTE, at least 1.
    It counts the source, not the rendered page: highlighted code and KaTeX math render into
