@@ -22,7 +22,7 @@
     position: relative;
     color: var(--tf-text);
     font-family: var(--tf-font);
-    padding: 2rem 0 3.5rem;
+    padding: 2rem 0 var(--tf-section-space);
 }
 
 .home-product-col { min-width: 0; }
@@ -53,6 +53,15 @@
 /* The card goes to its product. The buttons sit above the stretched title link. */
 .home-product-actions a { position: relative; z-index: 1; }
 
+/* The title and its eyebrow share one row: the eyebrow is a tag on the right */
+.home-product-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 0 0.6rem;
+}
+
 .home-product-eyebrow {
     color: var(--tf-text-muted);
     font-size: 0.78rem;
@@ -62,10 +71,24 @@
     margin: 0 0 0.5rem;
 }
 
+.home-product-head .home-product-eyebrow {
+    flex: 0 0 auto;
+    font-size: 0.72rem;
+    margin: 0;
+    padding: 0.2rem 0.65rem;
+    border: 1px solid var(--tf-card-border);
+    border-radius: var(--tf-radius-pill);
+}
+
+.home-product-main .home-product-head .home-product-eyebrow {
+    border-color: color-mix(in srgb, var(--tf-cta) 45%, transparent);
+    background: color-mix(in srgb, var(--tf-cta) 10%, transparent);
+}
+
 .home-product h2 {
     font-size: clamp(1.7rem, 3vw, 2.1rem);
     font-weight: 600;
-    margin: 0 0 0.6rem;
+    margin: 0;
 }
 
 .home-product h2 a,
@@ -109,6 +132,27 @@
 
 /* Framework demo: {% hello_world_window %}, scaled down to the card */
 .home-demo .code-window { font-size: 0.7rem; }
+
+/* Side by side, the cards are tighter and their text sized so both fit one screen */
+@media (min-width: 992px) {
+    .home-product { padding: 1.15rem 1.15rem 1.25rem; }
+    .home-product-lead { margin-bottom: 1rem; }
+    .home-product-actions { padding-top: 1rem; }
+    .home-demo .code-window-code,
+    .home-demo .code-window-out { line-height: 1.32; padding-top: 0.6rem; padding-bottom: 0.65rem; }
+}
+
+/* The cards fit one screen below the fixed nav and announcement bar. The window is 33.5 lines
+   of its text tall and the rest of the card 13.5rem, so its text is sized from the height left,
+   less 1.5rem of margin. It is no larger than its widest line, 62 characters, fits the column:
+   0.6rem in the 960px container, 0.75rem in the 1140px one. */
+@media (min-width: 992px) {
+    .home-demo .code-window { font-size: clamp(0.55rem, calc((100dvh - var(--tf-nav-height) - var(--tf-announce-height, 0rem) - 15rem) / 33.5), 0.6rem); }
+}
+
+@media (min-width: 1200px) {
+    .home-demo .code-window { font-size: clamp(0.55rem, calc((100dvh - var(--tf-nav-height) - var(--tf-announce-height, 0rem) - 15rem) / 33.5), 0.75rem); }
+}
 
 /* Machine demo: the real boot console over the hero painting, fixed height */
 .home-machine-demo {
@@ -259,7 +303,7 @@
 .home-section {
     color: var(--tf-text);
     font-family: var(--tf-font);
-    padding: 3.5rem 0;
+    padding: var(--tf-section-space) 0;
     border-top: 1px solid var(--tf-card-border);
 }
 .home-section-title {

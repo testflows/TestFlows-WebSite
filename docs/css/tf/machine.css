@@ -176,7 +176,7 @@
     position: relative;
     color: var(--tf-text);
     font-family: var(--tf-font);
-    padding: 4rem 0 5rem;
+    padding: var(--tf-section-space) 0;
 }
 
 .machine-why .index-block-title {

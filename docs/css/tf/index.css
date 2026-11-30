@@ -15,7 +15,12 @@
 
 .index-start,
 .index-steps {
-    padding: 3.5rem 0 4.5rem;
+    padding: var(--tf-section-space) 0;
+}
+
+/* The Write and Run panels' own bottom margin closes the section */
+.index-start {
+    padding-bottom: 0;
 }
 
 .index-start .index-block-title,
@@ -236,10 +241,9 @@
     flex: 1 1 auto;
     display: flex;
     flex-direction: column;
-    min-height: 18rem;
     min-width: 0;
     max-width: 100%;
-    margin: 0 0 1.75rem;
+    margin: 0;
     /* Shared with .index-steps — compact monospace for all homepage demos */
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     font-size: 0.88rem;
@@ -317,9 +321,8 @@
     }
 
     .index-start-step figure.highlight {
-        min-height: 15.5rem;
         font-size: 0.82rem;
-        padding: 0.7rem 1.25rem 1.55rem;
+        padding: 0.7rem 1.25rem 0.85rem;
     }
 }
 
@@ -343,13 +346,13 @@
 .index-why {
     /* Above hero wave bleed so cards stay readable */
     z-index: 1;
-    padding: 5rem 0 5rem;
+    padding: var(--tf-section-space) 0;
 }
 
 .index-journal {
     /* Above close-section wave so blog copy stays readable */
     z-index: 1;
-    padding: 4.5rem 0 4.5rem;
+    padding: var(--tf-section-space) 0;
 }
 
 .index-why-grid {
@@ -883,7 +886,8 @@
 .index-close {
     z-index: 0;
     overflow: visible;
-    padding: 6.5rem 0 7.5rem;
+    /* The closing band has its own background: a little more room inside it */
+    padding: calc(var(--tf-section-space) * 1.5) 0;
 }
 
 .index-close .section-close {
@@ -941,7 +945,7 @@
     border: 1px solid rgba(var(--tf-terminal-fg-rgb), 0.18);
     border-top: none;
     border-radius: 0;
-    padding: 0.85rem 1.35rem 1.85rem 0.85rem;
+    padding: 0.85rem 1.35rem 0.95rem 0.85rem;
     /* Keep panel chrome clipped; long lines scroll inside the table */
     overflow: hidden;
     max-width: 100%;

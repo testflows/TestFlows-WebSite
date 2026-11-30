@@ -30,7 +30,7 @@ var OUTPUT = [
   '<span class="cw-dim">Total time 3ms</span>',
   '',
   '<span class="cw-dim">Executed on Nov 29,2026 16:25</span>',
-  '<span class="cw-dim">TestFlows.com Open-Source Software Testing Framework v2.0.250110.1002922</span>'
+  '<span class="cw-dim">TestFlows.com Open-Source Software Testing Framework</span>'
 ];
 
 hexo.extend.tag.register('hello_world_window', function () {

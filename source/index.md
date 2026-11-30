@@ -23,8 +23,10 @@ keywords: deterministic simulation testing, DST, deterministic testing, AI codin
 
 <div class="home-product-col">
 <article class="home-product home-product-main">
-<p class="home-product-eyebrow">Deterministic</p>
+<div class="home-product-head">
 <h2><a class="stretched-link" href="/machine/">Machine</a></h2>
+<p class="home-product-eyebrow">Deterministic</p>
+</div>
 <p class="home-product-lead">Test and explore your programs in a deterministic machine for free. Get started in 5 minutes.</p>
 <div class="home-machine-demo">
 <div class="banner-sphere-frame machine-hero-frame">
@@ -47,8 +49,10 @@ keywords: deterministic simulation testing, DST, deterministic testing, AI codin
 
 <div class="home-product-col">
 <article class="home-product">
-<p class="home-product-eyebrow">Open-source</p>
+<div class="home-product-head">
 <h2><a class="stretched-link" href="/framework/">Framework</a></h2>
+<p class="home-product-eyebrow">Open-source</p>
+</div>
 <p class="home-product-lead">Python library for writing test programs.<br>Using the everything-is-code approach.</p>
 <div class="home-demo">
 {% hello_world_window %}
