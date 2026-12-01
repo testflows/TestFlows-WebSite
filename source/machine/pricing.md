@@ -145,7 +145,7 @@ keywords: deterministic simulation testing, DST, pricing, free plan, AI coding a
 <tbody>
 <tr><td><code>standard-ip</code></td><td>Europe</td><td>Standard performance, the default</td><td>₡0.375</td></tr>
 <tr><td><code>standard-ie</code></td><td>Europe</td><td>Reduced performance</td><td>₡0.30</td></tr>
-<tr><td><code>dedicated-ip</code></td><td>Europe</td><td>Better performance on dedicated cores</td><td>₡0.625</td></tr>
+<tr><td><code>dedicated-ip</code></td><td>Europe</td><td>Better performance on dedicated cores</td><td>₡0.75</td></tr>
 </tbody>
 </table>
 </div>
@@ -191,7 +191,7 @@ keywords: deterministic simulation testing, DST, pricing, free plan, AI coding a
 
 <details>
 <summary>How long does the Free 60-day plan include credits?</summary>
-<p>The Free 60-day plan includes ₡3 of plan credits a month for the first 60 days after you sign up: two periods of 30 days. That is enough to try Machine on your own programs. After that your account stays on the Free plan, and its sessions run on usage credits you buy, or you can move to a paid plan. TestFlows is a self-funded company, and the compute behind every session is real hardware. Paying customers cover it and fund Machine's development, so we cannot offer free credits without an end. The Free plan depends on available capacity. Its conditions, including how long it includes credits, may change with one week's notice, for example when capacity runs short.</p>
+<p>The Free 60-day plan includes ₡3 of plan credits a month for the first 60 days after you sign up: two periods of 30 days. That is enough to try Machine on your own programs. After that your account stays on the Free plan, and its sessions run on usage credits you buy, or you can move to a paid plan. The Free plan depends on available capacity. Its conditions, including how long it includes credits, may change with one week's notice, for example when capacity runs short.</p>
 </details>
 
 <details>
