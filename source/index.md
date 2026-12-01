@@ -34,7 +34,7 @@ keywords: deterministic simulation testing, DST, deterministic testing, AI codin
 <h2><a class="stretched-link" href="/machine/">Machine</a></h2>
 <p class="home-product-eyebrow">Deterministic</p>
 </div>
-<p class="home-product-lead">Test and explore your programs in a deterministic machine for free. Get started in 5 minutes.</p>
+<p class="home-product-lead">Start testing and exploring your programs in a deterministic machine for free. Get started in 5 minutes.</p>
 <div class="home-machine-demo">
 <div class="banner-sphere-frame machine-hero-frame">
 <img class="banner-sphere machine-hero-image" src="/images/machine-hero.jpg" alt="" aria-hidden="true" width="1400" height="698">

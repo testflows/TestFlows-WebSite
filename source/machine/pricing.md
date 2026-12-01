@@ -189,7 +189,7 @@ keywords: deterministic simulation testing, DST, pricing, free plan, AI coding a
 
 <details>
 <summary>How long does the Free plan include credits?</summary>
-<p>The Free plan includes ₡3 of plan credits a month for the first 2 months after you sign up. That is enough to try Machine on your own programs. After that your account stays on Free, and its sessions run on usage credits you buy, or you can move to a paid plan. TestFlows is a self-funded company, and the compute behind every session is real hardware. Paying customers cover it and fund Machine's development, so we cannot offer free credits without an end. The Free plan depends on available capacity. Its conditions may change with one week's notice, and if capacity runs short we may shorten the period that includes credits.</p>
+<p>The Free plan includes ₡3 of plan credits a month for the first 2 months after you sign up. That is enough to try Machine on your own programs. After that your account stays on Free, and its sessions run on usage credits you buy, or you can move to a paid plan. TestFlows is a self-funded company, and the compute behind every session is real hardware. Paying customers cover it and fund Machine's development, so we cannot offer free credits without an end. The Free plan depends on available capacity. Its conditions, including how long it includes credits, may change with one week's notice, for example when capacity runs short.</p>
 </details>
 
 <details>

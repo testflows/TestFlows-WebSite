@@ -66,7 +66,7 @@ export function renderOverview(panel, account) {
         ...(freeUntil
           ? [
               {
-                label: "Free until",
+                label: "Free credits until",
                 value: renews(new Date().toISOString(), freeUntil)
                   ? until(freeUntil)
                   : since(freeUntil),

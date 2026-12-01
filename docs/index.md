@@ -10,7 +10,7 @@ TestFlows makes tools for testing software.
 
 TestFlows Machine is a deterministic simulation testing environment for developers and AI coding agents, provided as a self-service cloud platform: you can sign up for free, and paid plans are available. It runs software built for Linux x86_64 and controls time, interrupts, random numbers and device input, so every run can be recorded, replayed exactly, and branched from any point to explore other outcomes.
 
-Test and explore your programs in a deterministic machine for free. Get started in 5 minutes.
+Start testing and exploring your programs in a deterministic machine for free. Get started in 5 minutes.
 
 - Start for free: https://testflows.com/machine/portal/signup/
 - Install Framework or the Machine client, step by step: https://testflows.com/install.md

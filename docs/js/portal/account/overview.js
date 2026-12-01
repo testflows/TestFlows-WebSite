@@ -7,7 +7,7 @@ import {
   since,
   titleCase,
   until,
-} from "./format.js?v=d08938f2bac9";
+} from "./format.js?v=716c28cf15ba";
 
 /**
  * @param {HTMLElement} panel
@@ -66,7 +66,7 @@ export function renderOverview(panel, account) {
         ...(freeUntil
           ? [
               {
-                label: "Free until",
+                label: "Free credits until",
                 value: renews(new Date().toISOString(), freeUntil)
                   ? until(freeUntil)
                   : since(freeUntil),

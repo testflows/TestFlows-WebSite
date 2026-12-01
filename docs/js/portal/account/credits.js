@@ -1,4 +1,4 @@
-import { compactDatetime, credits } from "./format.js?v=d08938f2bac9";
+import { compactDatetime, credits } from "./format.js?v=716c28cf15ba";
 
 /**
  * @param {HTMLElement} panel
