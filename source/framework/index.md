@@ -412,10 +412,6 @@ def my_scenario(self):
 
 <section class="close-try">
     <div class="container">
-        <div class="close-logo" aria-hidden="true">
-            <pre class="close-mark" data-src="/img/logo-mark-bold-black.svg" data-cols="44" data-rows="24" data-frame></pre>
-            <pre class="close-mark close-word" data-src="/img/logo-simple-modern.png" data-crop="0,44,740,80" data-cols="154" data-rows="9"></pre>
-        </div>
         <h2>Start testing <em>today</em>.</h2>
         <p class="close-sub">Test programs in Python, not just tests. Open source under Apache 2.0.</p>
         <div class="close-cmd">
