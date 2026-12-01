@@ -28,9 +28,9 @@ Most of what the account page on the website does, the client does too.
 `--link` to print the address instead.
 
 Sessions use credits. Machine writes an amount of credits with the sign `₡`,
-so `₡0.15` is 0.15 credits. The price is per vCPU-hour, and
+so `₡0.375` is 0.375 credits. The price is per vCPU-hour, and
 depends on the hardware class. A session is created on `standard-ip` unless you
-pick another class, and it uses ₡0.15 a vCPU-hour. `standard-ie` uses ₡0.12.
+pick another class, and it uses ₡0.375 a vCPU-hour. `standard-ie` uses ₡0.30.
 Each vCPU comes with 2G of memory and 16G of disk. A session that asks for
 more memory or disk than that is charged for as many vCPUs as would come with
 it.
@@ -43,8 +43,9 @@ You buy usage credits at €1 a credit. A credit has no cash value.
 Free credits end. The Free plan depends on available capacity, and its
 conditions may change with one week's notice.
 
-[Pricing](/machine/pricing/) lists the plans. For machines reserved for your team
-alone, in our cloud or for your infrastructure, contact
+[Pricing](/machine/pricing/) lists the plans. Each plan is for one developer,
+priced per user a month, and an account is not shared. For machines reserved
+for your team alone, in our cloud or for your infrastructure, contact
 [sales@testflows.com](mailto:sales@testflows.com).
 
 A running session is charged an hour ahead. When it stops, the unused part

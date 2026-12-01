@@ -22,7 +22,7 @@ keywords: deterministic simulation testing, DST, pricing, free plan, AI coding a
 <p class="pricing-price"><span class="pricing-amount">€0</span></p>
 <a class="btn banner-cta banner-cta-ghost pricing-cta" href="/machine/portal/signup/">Start for free</a>
 <p class="pricing-credits">₡3 credits a month for your first 60 days</p>
-<p class="pricing-hours">About 20 vCPU-hours a month</p>
+<p class="pricing-hours">About 8 vCPU-hours a month</p>
 <p class="pricing-lead">Every feature of Machine:</p>
 <ul class="pricing-features">
 <li>Record a run, and replay it exactly</li>
@@ -41,13 +41,13 @@ keywords: deterministic simulation testing, DST, pricing, free plan, AI coding a
 <article class="pricing-plan">
 <h2>Starter</h2>
 <p class="pricing-for">For one developer's everyday testing.</p>
-<p class="pricing-price"><span class="pricing-amount">€10</span> a month</p>
+<p class="pricing-price"><span class="pricing-amount">€20</span> per user / month</p>
 <a class="btn banner-cta banner-cta-ghost pricing-cta" href="/machine/portal/signup/">Get Starter</a>
-<p class="pricing-credits">₡25 credits included each month</p>
-<p class="pricing-hours">About 166 vCPU-hours</p>
+<p class="pricing-credits">₡50 credits included each month</p>
+<p class="pricing-hours">About 133 vCPU-hours</p>
 <p class="pricing-lead">Everything in Free, plus:</p>
 <ul class="pricing-features">
-<li>Over 8 times the credits of Free</li>
+<li>Over 16 times the credits of Free</li>
 <li>Sessions of up to 4 vCPUs, 8G memory and 128G disk</li>
 <li>5 sessions at once, 8 vCPUs between them</li>
 <li>50GB of storage for runs and disk images</li>
@@ -59,10 +59,10 @@ keywords: deterministic simulation testing, DST, pricing, free plan, AI coding a
 <p class="pricing-badge">Recommended</p>
 <h2>Plus</h2>
 <p class="pricing-for">For larger sessions, and more of them.</p>
-<p class="pricing-price"><span class="pricing-amount">€25</span> a month</p>
+<p class="pricing-price"><span class="pricing-amount">€50</span> per user / month</p>
 <a class="btn banner-cta pricing-cta" href="/machine/portal/signup/">Get Plus</a>
-<p class="pricing-credits">₡65 credits included each month</p>
-<p class="pricing-hours">About 433 vCPU-hours</p>
+<p class="pricing-credits">₡130 credits included each month</p>
+<p class="pricing-hours">About 346 vCPU-hours</p>
 <p class="pricing-lead">Everything in Starter, plus:</p>
 <ul class="pricing-features">
 <li>Over 2.5 times the credits of Starter</li>
@@ -76,10 +76,10 @@ keywords: deterministic simulation testing, DST, pricing, free plan, AI coding a
 <article class="pricing-plan">
 <h2>Pro</h2>
 <p class="pricing-for">For long recordings and heavy exploration.</p>
-<p class="pricing-price"><span class="pricing-amount">€50</span> a month</p>
+<p class="pricing-price"><span class="pricing-amount">€100</span> per user / month</p>
 <a class="btn banner-cta banner-cta-ghost pricing-cta" href="/machine/portal/signup/">Get Pro</a>
-<p class="pricing-credits">₡150 credits included each month</p>
-<p class="pricing-hours">About 1,000 vCPU-hours</p>
+<p class="pricing-credits">₡300 credits included each month</p>
+<p class="pricing-hours">About 800 vCPU-hours</p>
 <p class="pricing-lead">Everything in Plus, plus:</p>
 <ul class="pricing-features">
 <li>More than twice the credits of Plus</li>
@@ -104,6 +104,8 @@ keywords: deterministic simulation testing, DST, pricing, free plan, AI coding a
 
 </div>
 
+<p class="pricing-note">Each plan is for one developer. A team needs a plan for each of its developers, and an account is not shared.</p>
+
 <section class="pricing-section pricing-compare-section">
 <h2>Compare plans</h2>
 <div class="pricing-table-wrap">
@@ -112,9 +114,9 @@ keywords: deterministic simulation testing, DST, pricing, free plan, AI coding a
 <tr><th></th><th>Free 60-day</th><th>Starter</th><th>Plus</th><th>Pro</th></tr>
 </thead>
 <tbody>
-<tr><th scope="row">Price</th><td>€0</td><td>€10 a month</td><td>€25 a month</td><td>€50 a month</td></tr>
-<tr><th scope="row">Credits included each month</th><td>₡3 for the first 60 days</td><td>₡25</td><td>₡65</td><td>₡150</td></tr>
-<tr><th scope="row">vCPU-hours on <code>standard-ip</code></th><td>About 20</td><td>About 166</td><td>About 433</td><td>About 1,000</td></tr>
+<tr><th scope="row">Price</th><td>€0</td><td>€20 per user / month</td><td>€50 per user / month</td><td>€100 per user / month</td></tr>
+<tr><th scope="row">Credits included each month</th><td>₡3 for the first 60 days</td><td>₡50</td><td>₡130</td><td>₡300</td></tr>
+<tr><th scope="row">vCPU-hours on <code>standard-ip</code></th><td>About 8</td><td>About 133</td><td>About 346</td><td>About 800</td></tr>
 <tr><th scope="row">Usage credits</th><td>€1 a credit</td><td>€1 a credit</td><td>€1 a credit</td><td>€1 a credit</td></tr>
 <tr><th scope="row">Max vCPUs per session</th><td>2</td><td>4</td><td>6</td><td>8</td></tr>
 <tr><th scope="row">Max memory per session</th><td>4G</td><td>8G</td><td>12G</td><td>16G</td></tr>
@@ -141,9 +143,9 @@ keywords: deterministic simulation testing, DST, pricing, free plan, AI coding a
 <tr><th>Class</th><th>Region</th><th>Description</th><th>₡ a vCPU-hour</th></tr>
 </thead>
 <tbody>
-<tr><td><code>standard-ip</code></td><td>Europe</td><td>Standard performance, the default</td><td>₡0.15</td></tr>
-<tr><td><code>standard-ie</code></td><td>Europe</td><td>Reduced performance</td><td>₡0.12</td></tr>
-<tr><td><code>dedicated-ip</code></td><td>Europe</td><td>Better performance on dedicated cores</td><td>₡0.25</td></tr>
+<tr><td><code>standard-ip</code></td><td>Europe</td><td>Standard performance, the default</td><td>₡0.375</td></tr>
+<tr><td><code>standard-ie</code></td><td>Europe</td><td>Reduced performance</td><td>₡0.30</td></tr>
+<tr><td><code>dedicated-ip</code></td><td>Europe</td><td>Better performance on dedicated cores</td><td>₡0.625</td></tr>
 </tbody>
 </table>
 </div>
@@ -174,7 +176,7 @@ keywords: deterministic simulation testing, DST, pricing, free plan, AI coding a
 
 <details>
 <summary>What is a credit?</summary>
-<p>Credits pay for the vCPU-hours your sessions use. One vCPU for one hour costs ₡0.15 on <code>standard-ip</code> and ₡0.12 on <code>standard-ie</code>. Machine writes an amount of credits with the sign ₡, so ₡0.15 is 0.15 credits. A credit has no cash value.</p>
+<p>Credits pay for the vCPU-hours your sessions use. One vCPU for one hour costs ₡0.375 on <code>standard-ip</code> and ₡0.30 on <code>standard-ie</code>. Machine writes an amount of credits with the sign ₡, so ₡0.375 is 0.375 credits. A credit has no cash value.</p>
 </details>
 
 <details>
@@ -190,6 +192,11 @@ keywords: deterministic simulation testing, DST, pricing, free plan, AI coding a
 <details>
 <summary>How long does the Free 60-day plan include credits?</summary>
 <p>The Free 60-day plan includes ₡3 of plan credits a month for the first 60 days after you sign up: two periods of 30 days. That is enough to try Machine on your own programs. After that your account stays on the Free plan, and its sessions run on usage credits you buy, or you can move to a paid plan. TestFlows is a self-funded company, and the compute behind every session is real hardware. Paying customers cover it and fund Machine's development, so we cannot offer free credits without an end. The Free plan depends on available capacity. Its conditions, including how long it includes credits, may change with one week's notice, for example when capacity runs short.</p>
+</details>
+
+<details>
+<summary>Is a plan for a team?</summary>
+<p>No. Each plan is for one developer, and its price is per user a month. A team needs a plan for each of its developers, and an account is not shared. For machines reserved for a whole team, contact <a href="mailto:sales@testflows.com">sales@testflows.com</a>.</p>
 </details>
 
 <details>
