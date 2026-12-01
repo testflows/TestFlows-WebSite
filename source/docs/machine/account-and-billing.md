@@ -44,8 +44,8 @@ Free credits end. The Free plan depends on available capacity, and its
 conditions may change with one week's notice.
 
 [Pricing](/machine/pricing/) lists the plans and their prices per user a
-month. A plan belongs to one user's account, so a team takes a plan for each
-of its users. For machines reserved for your team alone, in our cloud or for
+month. Each plan is priced for one user, so a team takes a plan for each of
+its users. For machines reserved for your team alone, in our cloud or for
 your infrastructure, contact [sales@testflows.com](mailto:sales@testflows.com).
 
 A running session is charged an hour ahead. When it stops, the unused part

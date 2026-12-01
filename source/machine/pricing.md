@@ -104,7 +104,7 @@ keywords: deterministic simulation testing, DST, pricing, free plan, AI coding a
 
 </div>
 
-<p class="pricing-note">Each plan is for one user. A team needs a plan for each of its users, and an account is not shared.</p>
+<p class="pricing-note">Each plan is priced for one user. A team takes a plan for each of its users.</p>
 
 <section class="pricing-section pricing-compare-section">
 <h2>Compare plans</h2>
@@ -196,7 +196,7 @@ keywords: deterministic simulation testing, DST, pricing, free plan, AI coding a
 
 <details>
 <summary>Is a plan for a team?</summary>
-<p>No. Each plan is for one user, and its price is per user a month. A team needs a plan for each of its users, and an account is not shared. For machines reserved for a whole team, contact <a href="mailto:sales@testflows.com">sales@testflows.com</a>.</p>
+<p>No. Each plan is priced for one user, per user a month. A team takes a plan for each of its users. For machines reserved for a whole team, contact <a href="mailto:sales@testflows.com">sales@testflows.com</a>.</p>
 </details>
 
 <details>
