@@ -81,6 +81,8 @@
     --tf-display-font: "Instrument Sans", var(--tf-font);
     /* A title's highlight: heavy italic, green, as on the site's card */
     --tf-highlight-font: "Inter Tight", var(--tf-display-font);
+    /* Code: DM Mono, self-hosted (fonts.css), ahead of the system's monospace */
+    --tf-code-font: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
     --tf-nav-height: 4rem;
     /* Space above and below a page section: two sections are twice it apart */
     --tf-section-space: 2.75rem;

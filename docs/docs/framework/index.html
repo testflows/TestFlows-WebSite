@@ -66,7 +66,7 @@
   <link rel="icon" href="/img/favicon-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   
-  <link rel="stylesheet" href="/css/fonts.css?v=3" type="text/css">
+  <link rel="stylesheet" href="/css/fonts.css?v=4" type="text/css">
   
   
   
@@ -76,40 +76,40 @@
   <link rel="stylesheet" href="/css/math/hexo-math.css?v=1" type="text/css">
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796154771316" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796157484687" media="screen" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796154771316" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796157484687" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796154771316" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796157484687" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796154771316" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796157484687" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796154771316" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796157484687" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796154771316" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796157484687" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796154771316" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796157484687" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796154771316" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796157484687" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796154771316" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796157484687" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796154771316" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796157484687" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796154771316" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796157484687" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796154771316" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796157484687" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796154771316" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796157484687" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796154771316" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796157484687" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796154771316" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796157484687" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796154771316" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796157484687" media="screen" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -327,8 +327,12 @@
 <div class="handbook">
     <div class="container handbook-inner">
         <div class="handbook-layout row">
-            <div id="Top-of-the-handbook"></div>
             <nav id="sidebar" class="col-lg-4 sidebar handbook-toc">
+                
+                <div class="docs-toggle" role="group" aria-label="Documentation">
+                    <a class="docs-toggle-tab is-active" href="/docs/framework/" aria-current="page">Framework</a>
+                    <a class="docs-toggle-tab" href="/docs/machine/">Machine</a>
+                </div>
                 <div class="docs-search" role="search">
                     <label class="docs-search-bar">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>
@@ -428,7 +432,8 @@
                         button.setAttribute("aria-expanded", collapsed ? "false" : "true");
                         button.setAttribute("aria-label", (collapsed ? "Expand " : "Collapse ") + item.querySelector(":scope > .toc-link .toc-text").textContent);
                     }
-                    setCollapsed(small.matches);
+                    /* Folded to start with; js/docs-onpage.js opens the chapter being read. */
+                    setCollapsed(true);
                     button.addEventListener("click", function () {
                         setCollapsed(!item.classList.contains("is-collapsed"));
                     });
@@ -652,6 +657,8 @@ using the <code>--upgrade</code> option when executing <code>pip3 install</code>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">Jun 28,2020 14:47:02   ⟥  Scenario Hello World!</span><br><span class="line">                 2ms   ⟥⟤ OK Hello World!, /Hello World!</span><br><span class="line"></span><br><span class="line">Passing</span><br><span class="line"></span><br><span class="line">✔ [ OK ] /Hello World!</span><br><span class="line"></span><br><span class="line">1 scenario (1 ok)</span><br></pre></td></tr></table></figure>
 
 
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-next" href="#defining-tests"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Defining Tests</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -791,6 +798,8 @@ For example, with a top level test defined as</p>
 <p>allowing us to execute it directly as follows.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">./test.py</span><br></pre></td></tr></table></figure>
 
+
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#what-is-it"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">What is it?</span></a><a class="docs-chapter-link docs-chapter-next" href="#writing-tests"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Writing Tests</span></a></nav>
 
 </section>
 
@@ -987,6 +996,8 @@ using <code>tfs report specification</code> command.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cat</span> test.log | tfs report specification | tfs document convert &gt; specification.html</span><br></pre></td></tr></table></figure>
 
 
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#defining-tests"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Defining Tests</span></a><a class="docs-chapter-link docs-chapter-next" href="#test-order-control"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Test Order Control</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -1100,6 +1111,8 @@ defining <a href="#critical-major-minor">Critical</a>, <a href="#critical-major-
 <p>The above code is equivalent to the following.</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> testflows.core <span class="keyword">import</span> *</span><br><span class="line"></span><br><span class="line"><span class="keyword">with</span> Check(<span class="string">&quot;Hello World!&quot;</span>):</span><br><span class="line">    <span class="keyword">with</span> Critical(<span class="string">&quot;some critical check&quot;</span>):</span><br><span class="line">        fail(<span class="string">&quot;critical fail&quot;</span>)</span><br></pre></td></tr></table></figure>
 
+
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#writing-tests"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Writing Tests</span></a><a class="docs-chapter-link docs-chapter-next" href="#working-with-requirements"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Working With Requirements</span></a></nav>
 
 </section>
 
@@ -1279,6 +1292,8 @@ decorator.</p>
 <p>For example,</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> requirements <span class="keyword">import</span> SRS001_ls_Unix_Command_Utility</span><br><span class="line"></span><br><span class="line"><span class="meta">@TestModule</span></span><br><span class="line"><span class="meta">@Specifications(<span class="params"></span></span></span><br><span class="line"><span class="params"><span class="meta">  SRS001_ls_Unix_Command_Utility</span></span></span><br><span class="line"><span class="params"><span class="meta"></span>)</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">regression</span>(<span class="params">self</span>):</span><br><span class="line">    note(self.specifications)</span><br></pre></td></tr></table></figure>
 
+
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#test-order-control"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Test Order Control</span></a><a class="docs-chapter-link docs-chapter-next" href="#attributes-of-decorated-tests"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Attributes of Decorated Tests</span></a></nav>
 
 </section>
 
@@ -1539,6 +1554,8 @@ is numbered in the depth first order of execution and the green arrows lead from
 <p>When dealing with test names when <a href="#filtering-tests-by-name">Filtering Tests</a> it is best
 to keep the diagram above in mind to help visualize and understand how <strong>TestFlows</strong>
 works.</p>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#working-with-requirements"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Working With Requirements</span></a><a class="docs-chapter-link docs-chapter-next" href="#logs"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Logs</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -1712,6 +1729,8 @@ and can be converted to <a target="_blank" rel="noopener external nofollow noref
 <section class="handbook-part">
 
 <h2 id="xnull"><a href="#xnull" class="headerlink" title="XNull"></a>XNull</h2><p><a href="#null">Null</a> result was crossed out. Result is considred as passing.</p>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#attributes-of-decorated-tests"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Attributes of Decorated Tests</span></a><a class="docs-chapter-link docs-chapter-next" href="#test-parameters"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Test Parameters</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -2023,6 +2042,8 @@ is set to the name of the function if the <a href="#name">Name</a> decorator is 
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@TestScenario</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">the_name_of_the_scenario</span>(<span class="params">self</span>):</span><br><span class="line">    note(self.name)</span><br></pre></td></tr></table></figure>
 
 
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#logs"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Logs</span></a><a class="docs-chapter-link docs-chapter-next" href="#test-flags"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Test Flags</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -2177,6 +2198,8 @@ The <a href="#examples">Examples</a> class defines a table of examples and shoul
 <p>For example,</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@TestScenario</span></span><br><span class="line"><span class="meta">@Examples(<span class="params"><span class="string">&quot;col0 col1&quot;</span>, rows=[</span></span></span><br><span class="line"><span class="params"><span class="meta">    (<span class="params"><span class="string">&quot;col0_row0&quot;</span>, <span class="string">&quot;col1_row0&quot;</span></span>),</span></span></span><br><span class="line"><span class="params"><span class="meta">    (<span class="params"><span class="string">&quot;col0_row1&quot;</span>, <span class="string">&quot;col1_row1&quot;</span></span>)</span></span></span><br><span class="line"><span class="params"><span class="meta">]</span>)</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">scenario</span>(<span class="params">self</span>):</span><br><span class="line">    <span class="keyword">for</span> example <span class="keyword">in</span> self.examples:</span><br><span class="line">        note(<span class="built_in">str</span>(example))</span><br></pre></td></tr></table></figure>
 
+
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#test-parameters"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Test Parameters</span></a><a class="docs-chapter-link docs-chapter-next" href="#test-xfails"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Test XFails</span></a></nav>
 
 </section>
 
@@ -2348,6 +2371,8 @@ or used as an extra argument when defining a row for the <a href="#examples">exa
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">version</span>(<span class="params">*versions</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Check if the value of version test context variable</span></span><br><span class="line"><span class="string">    matches any in the list.</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">_when</span>(<span class="params">test</span>):</span><br><span class="line">        <span class="keyword">return</span> test.context.version <span class="keyword">in</span> versions</span><br><span class="line">    <span class="keyword">return</span> _when</span><br><span class="line"></span><br><span class="line"><span class="meta">@TestSuite</span></span><br><span class="line"><span class="meta">@FFails(<span class="params">&#123;</span></span></span><br><span class="line"><span class="params"><span class="meta">    <span class="string">&quot;my test&quot;</span>: (<span class="params">Fail, <span class="string">&quot;test gets stuck&quot;</span>, version(<span class="params"><span class="string">&quot;2.0&quot;</span></span>)</span>) <span class="comment"># force fail &quot;my test&quot; because it gets stuck on version 2.0</span></span></span></span><br><span class="line"><span class="params"><span class="meta">&#125;</span>)</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">suite</span>(<span class="params">self</span>):</span><br><span class="line">    Scenario(run=my_test)</span><br></pre></td></tr></table></figure>
 
 
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#test-flags"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Test Flags</span></a><a class="docs-chapter-link docs-chapter-next" href="#test-timeouts"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Test Timeouts</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -2425,6 +2450,8 @@ the much-needed context for your steps.</p>
 </ul>
 </li>
 </ul>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#test-xfails"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Test XFails</span></a><a class="docs-chapter-link docs-chapter-next" href="#semi-automated-and-manual-tests"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Semi-Automated and Manual Tests</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -2484,6 +2511,8 @@ result for <code>/manual scenario/automated action</code> was set automatically
 based on the automated actions performed in this step.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">Oct 31,2021 18:24:53   ⟥  Scenario manual scenario, flags:MANUAL</span><br><span class="line">Oct 31,2021 18:24:53     ⟥  Given manual setup, flags:MANUAL|MANDATORY</span><br><span class="line">✍  Enter `manual setup` result?</span><br><span class="line">✍  Is this correct [Y/n]?</span><br><span class="line">            1s 410ms     ⟥⟤ OK manual setup, /manual scenario/manual setup</span><br><span class="line">Oct 31,2021 18:24:54     ⟥  When automated action, flags:AUTO</span><br><span class="line">               304us     ⟥    [note] some note</span><br><span class="line">               374us     ⟥⟤ OK automated action, /manual scenario/automated action</span><br><span class="line">✍  Enter `manual scenario` result?</span><br><span class="line">✍  Is this correct [Y/n]?</span><br><span class="line">            5s 611ms   ⟥⟤ OK manual scenario, /manual scenario</span><br></pre></td></tr></table></figure>
 
+
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#test-timeouts"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Test Timeouts</span></a><a class="docs-chapter-link docs-chapter-next" href="#test-definition-classes"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Test Definition Classes</span></a></nav>
 
 </section>
 
@@ -2813,6 +2842,8 @@ or using <a href="#step">TestStep</a> decorator with <a href="#finally">Finally<
 <p>The <a href="#te">TE</a> flag is always set for <a href="#finally">Finally</a> steps as multiple <a href="#finally">Finally</a>
 steps can be defined back to back and the failure
 of a previous step should not prevent execution of other <a href="#finally">Finally</a> steps that follow.</p>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#semi-automated-and-manual-tests"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Semi-Automated and Manual Tests</span></a><a class="docs-chapter-link docs-chapter-next" href="#concepts"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Concepts</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -2903,6 +2934,8 @@ to apply these definitions during the design of their tests.</p>
 <li><a href="#iteration">Iteration</a> (special)</li>
 <li><a href="#retryiteration">RetryIteration</a> (special)</li>
 </ul>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#test-definition-classes"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Test Definition Classes</span></a><a class="docs-chapter-link docs-chapter-next" href="#command-line-arguments"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Command Line Arguments</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -3325,6 +3358,8 @@ execution.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Nov 15,2021 17:31:58   ⟥  Scenario my scenario</span><br><span class="line">✋ Paused, enter any key to <span class="built_in">continue</span>...</span><br><span class="line">             1s 55ms   ⟥⟤ OK my scenario, /my scenario</span><br></pre></td></tr></table></figure>
 
 
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#concepts"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Concepts</span></a><a class="docs-chapter-link docs-chapter-next" href="#using-contexts"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Using Contexts</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -3558,6 +3593,8 @@ as <code>value</code> attribute from the <code>result</code> attribute of the <c
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">with</span> Test(<span class="string">&quot;my test&quot;</span>):</span><br><span class="line">    <span class="comment"># incorrect - `my_value` is TestBase object</span></span><br><span class="line">    <span class="comment"># my_value = my_step()</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># incorrect - `my_value` is Step object</span></span><br><span class="line">    <span class="comment"># my_value = Step(test=my_step)</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># incorrect - `my_value` is TestBase object</span></span><br><span class="line">    <span class="comment"># my_value = Step(test=my_step)()</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># incorrect - `my_value` is TestBase object</span></span><br><span class="line">    <span class="comment"># my_value = Step(run=my_step)</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># correct</span></span><br><span class="line">    my_value = my_step().result.value</span><br><span class="line"></span><br><span class="line">    <span class="comment"># correct</span></span><br><span class="line">    my_value = my_step().result.values[-<span class="number">1</span>].value</span><br><span class="line"></span><br><span class="line">    <span class="comment"># correct</span></span><br><span class="line">    my_value = Step(test=my_step)().result.value</span><br><span class="line"></span><br><span class="line">    <span class="comment"># correct</span></span><br><span class="line">    my_value = Step(run=my_step).result.value</span><br></pre></td></tr></table></figure>
 
 
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#command-line-arguments"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Command Line Arguments</span></a><a class="docs-chapter-link docs-chapter-next" href="#loading-tests"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Loading Tests</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -3630,6 +3667,8 @@ the current module. For example,</p>
 <p>For example,</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@TestFeature</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">feature</span>(<span class="params">self</span>):</span><br><span class="line">    <span class="keyword">for</span> scenario <span class="keyword">in</span> loads(load_module(<span class="string">&quot;tests.another_module&quot;</span>), Scenario):</span><br><span class="line">        scenario()</span><br></pre></td></tr></table></figure>
 
+
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#using-contexts"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Using Contexts</span></a><a class="docs-chapter-link docs-chapter-next" href="#combinatorial-tests"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Combinatorial Tests</span></a></nav>
 
 </section>
 
@@ -4027,6 +4066,8 @@ the number of ways to choose <code>k</code> items from <code>n</code> items with
 <blockquote>
 <p>This function is equivalent to the standard library’s <a target="_blank" rel="noopener external nofollow noreferrer" href="https://docs.python.org/3/library/math.html#math.comb">math.comb</a>.</p>
 </blockquote>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#loading-tests"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Loading Tests</span></a><a class="docs-chapter-link docs-chapter-next" href="#async-tests"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Async Tests</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -4134,6 +4175,8 @@ is freed up.</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">with</span> AsyncPool(<span class="number">5</span>) <span class="keyword">as</span> pool:</span><br><span class="line">    Scenario(name=<span class="string">&quot;my async test 0&quot;</span>, test=my_async_test, parallel=<span class="literal">True</span>, executor=pool)(number=<span class="number">0</span>)</span><br><span class="line">    Scenario(name=<span class="string">&quot;my async test 1&quot;</span>, test=my_async_test, parallel=<span class="literal">True</span>, executor=pool)(number=<span class="number">1</span>)</span><br></pre></td></tr></table></figure>
 
 
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#combinatorial-tests"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Combinatorial Tests</span></a><a class="docs-chapter-link docs-chapter-next" href="#crossing-out-results"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Crossing Out Results</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -4229,6 +4272,8 @@ If you want to specify more than one forced result, use <a href="#ffails">FFails
 <h3 id="xokayed"><a href="#xokayed" class="headerlink" title="XOkayed"></a>XOkayed</h3><p>The <a href="#xokayed">XOkayed</a> decorator can be used to force <a href="#xok">XOK</a> result.</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@TestScenario</span></span><br><span class="line"><span class="meta">@XOkayed(<span class="params"><span class="string">&quot;force XOK result on 2.0&quot;</span>, when=version(<span class="params"><span class="string">&quot;2.0&quot;</span></span>)</span>)</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">my_test</span>(<span class="params">self</span>):</span><br><span class="line">    <span class="keyword">pass</span></span><br></pre></td></tr></table></figure>
 
+
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#async-tests"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Async Tests</span></a><a class="docs-chapter-link docs-chapter-next" href="#repeating-tests"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Repeating Tests</span></a></nav>
 
 </section>
 
@@ -4524,6 +4569,8 @@ passed to the retried <code>func</code> on each retry.</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@TestStep</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">my_step</span>(<span class="params">self, x</span>):</span><br><span class="line">    <span class="keyword">return</span> my_func(x)</span><br><span class="line"></span><br><span class="line"><span class="keyword">with</span> Test(<span class="string">&quot;my test&quot;</span>):</span><br><span class="line">    <span class="keyword">with</span> When(<span class="string">&quot;I run my step&quot;</span>):</span><br><span class="line">        retry(my_step, timeout=<span class="number">5</span>)(x=<span class="number">0.2</span>)</span><br></pre></td></tr></table></figure>
 
 
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#crossing-out-results"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Crossing Out Results</span></a><a class="docs-chapter-link docs-chapter-next" href="#timing-out-tests"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Timing Out Tests</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -4596,6 +4643,8 @@ which is the difference between the current and the <code>started</code> time.</
 <p>The <a href="#using-timer">Timer</a> object can also be used as a stopwatch if the <code>timeout</code> parameter is not specified.</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">stopwatch = Timer()</span><br><span class="line"></span><br><span class="line"><span class="keyword">with</span> stopwatch:</span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">10</span>):</span><br><span class="line">        time.sleep(<span class="number">1</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># check elapsed time</span></span><br><span class="line"><span class="keyword">assert</span> stopwatch.elapsed &gt; <span class="number">10</span></span><br></pre></td></tr></table></figure>
 
+
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#repeating-tests"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Repeating Tests</span></a><a class="docs-chapter-link docs-chapter-next" href="#using-yml-config-files"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Using YML Config Files</span></a></nav>
 
 </section>
 
@@ -4698,6 +4747,8 @@ as specified on the command line, with the right most file having the highest pr
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python3 test.py -c config1.yml -c config2.yml</span><br></pre></td></tr></table></figure>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Sep 24,2021 21:48:47   ⟥  Scenario my <span class="built_in">test</span></span><br><span class="line">                            Attributes</span><br><span class="line">                              custom-arg</span><br><span class="line">                                hello there</span><br><span class="line">                 4ms   ⟥⟤ OK my <span class="built_in">test</span>, /my <span class="built_in">test</span></span><br></pre></td></tr></table></figure>
 
+
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#timing-out-tests"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Timing Out Tests</span></a><a class="docs-chapter-link docs-chapter-next" href="#adding-messages"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Adding Messages</span></a></nav>
 
 </section>
 
@@ -4865,6 +4916,8 @@ This function is commonly used in <a href="#semi-automated-and-manual-tests">Sem
 <p>when executed prompts for <code>result</code></p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Nov 15,2021 17:22:26   ⟥  Scenario my scenario</span><br><span class="line">✍  Enter `my scenario` result? OK success</span><br><span class="line">✍  Is this correct [Y/n]?</span><br><span class="line">            3s 198ms   ⟥⟤ OK my scenario, /my scenario, success</span><br></pre></td></tr></table></figure>
 
+
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#using-yml-config-files"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Using YML Config Files</span></a><a class="docs-chapter-link docs-chapter-next" href="#test-program-options"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Test Program Options</span></a></nav>
 
 </section>
 
@@ -5103,6 +5156,8 @@ when parent test has <a href="#manual">MANUAL</a> flag set.</p>
 <section class="handbook-part">
 
 <h2 id="last-retry"><a href="#last-retry" class="headerlink" title="LAST_RETRY"></a>LAST_RETRY</h2><p>Last retry flag. This flag is auto-set for the last retry iteration.</p>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#adding-messages"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Adding Messages</span></a><a class="docs-chapter-link docs-chapter-next" href="#controlling-output"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Controlling Output</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -5429,6 +5484,8 @@ using <code>tfs show</code> command.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cat</span> test.log | tfs show metrics</span><br></pre></td></tr></table></figure>
 
 
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#test-program-options"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Test Program Options</span></a><a class="docs-chapter-link docs-chapter-next" href="#using-secrets"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Using Secrets</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -5482,6 +5539,8 @@ the argument to the <a target="_blank" rel="noopener external nofollow noreferre
 <p>For example,</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">argparser</span>(<span class="params">parser</span>):</span><br><span class="line">    parser.add_argument(<span class="string">&quot;--arg0&quot;</span>,</span><br><span class="line">        <span class="built_in">type</span>=Secret(<span class="string">&quot;arg0&quot;</span>), <span class="built_in">help</span>=<span class="string">&quot;argument0&quot;</span>)</span><br><span class="line">    parser.add_argument(<span class="string">&quot;--arg1&quot;</span>,</span><br><span class="line">        <span class="built_in">type</span>=Secret(<span class="string">&quot;arg1&quot;</span>), <span class="built_in">help</span>=<span class="string">&quot;argument1&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="meta">@TestModule</span></span><br><span class="line"><span class="meta">@ArgumentParser(<span class="params">argparser</span>)</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">regression</span>(<span class="params">self, arg0, arg1</span>):</span><br><span class="line">    note(<span class="string">f&quot;<span class="subst">&#123;arg0&#125;</span> <span class="subst">&#123;arg1&#125;</span>&quot;</span>)</span><br></pre></td></tr></table></figure>
 
+
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#controlling-output"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Controlling Output</span></a><a class="docs-chapter-link docs-chapter-next" href="#testing-documentation"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Testing Documentation</span></a></nav>
 
 </section>
 
@@ -5610,9 +5669,13 @@ then you will see an error.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br></pre></td><td class="code"><pre><span class="line">usage: tfs document run [-h] [-i path [path ...]] [-o [path]] [-f]</span><br><span class="line"></span><br><span class="line">  ---- o o o ----</span><br><span class="line"> |   o       o   |</span><br><span class="line"> | 1 o 10010 o 0 |</span><br><span class="line"> |   o       o   |    TestFlows.com Open-Source Software Testing Framework v1.7.211208.1222904</span><br><span class="line">  ---  o o oxx --</span><br><span class="line"> /           xx   \</span><br><span class="line">/  ^^^        xx   \</span><br><span class="line"> ------------------</span><br><span class="line"></span><br><span class="line">Run executable document.</span><br><span class="line"></span><br><span class="line">Executable documents are Markdown documents that</span><br><span class="line">contain `python:testflows` code blocks, which may contain</span><br><span class="line">any Python code that will be run during document execution.</span><br><span class="line"></span><br><span class="line">All text within an executable document except for the</span><br><span class="line">`python:testflows` code blocks are treated as Python f-strings.</span><br><span class="line">Therefore, you must escape any `&#123;`, `&#125;` characters by doubling</span><br><span class="line">them, for example: `&#123;&#123;` or `&#125;&#125;`, otherwise they will be treated</span><br><span class="line">as f-string expressions.</span><br><span class="line"></span><br><span class="line">Text must not contain triple quotes `&quot;&quot;&quot;`. If you need them</span><br><span class="line">then you must use either `text()` function within `python:testflows` code block</span><br><span class="line">to explicitly add them to the text or use `&#123;triple_quotes&#125;` expression.</span><br><span class="line"></span><br><span class="line">For example:</span><br><span class="line">    ```python:testflows</span><br><span class="line">    text(&#x27;adding triple quotes &quot;&quot;&quot; to text&#x27;)</span><br><span class="line">    ```</span><br><span class="line">    or</span><br><span class="line"></span><br><span class="line">    &#123;triple_quotes&#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">Specify &#x27;--&#x27; at the end of the command line options to pass</span><br><span class="line">options to the executable document writer program itself.</span><br><span class="line"></span><br><span class="line">For example:</span><br><span class="line">   tfs document run -i &lt;path&gt;--o &lt;path&gt; -- --help</span><br><span class="line"></span><br><span class="line">You must set PYTHONPATH when modules needed by the executable</span><br><span class="line">document are not in the default path.</span><br><span class="line"></span><br><span class="line">For example:</span><br><span class="line">   PYTHONPATH=&lt;path/to/module&gt; tfs document run -i &lt;path&gt; -o &lt;path&gt;</span><br><span class="line"></span><br><span class="line">The `--input` can take multiple files, and in such a case, if `--output`</span><br><span class="line">is specified, it is treated as directory name.</span><br><span class="line"></span><br><span class="line">For example,</span><br><span class="line">   tfs document run -i `find $(pwd) -name &quot;*.tfd&quot;` -o . -f</span><br><span class="line">or</span><br><span class="line">   tfs document run -i `find $(pwd) -name &quot;*.tfd&quot;` -o /path/to/output/dir -f</span><br><span class="line"></span><br><span class="line">If input is &#x27;-&#x27; (stdin) and output is &#x27;.&#x27; then output file is &#x27;document.md&#x27;</span><br><span class="line">which is created in the current working directory.</span><br><span class="line"></span><br><span class="line">optional arguments:</span><br><span class="line">  -h, --help                                   show this help message and exit</span><br><span class="line">  -i path [path ...], --input path [path ...]  input file, use &#x27;-&#x27; for stdin, default: stdin</span><br><span class="line">  -o [path], --output [path]                   output file or directory if multiple input files are</span><br><span class="line">                                               passed, default: &#x27;.&#x27; or if input is stdin then &#x27;-&#x27;.</span><br><span class="line">                                               The &#x27;.&#x27; means to create output file in the same</span><br><span class="line">                                               directory as the input file having .md extension and</span><br><span class="line">                                               the &#x27;-&#x27; means output to stdout.</span><br><span class="line">  -f, --force                                  force to override existing output file if it already</span><br><span class="line">                                               exists</span><br><span class="line"></span><br><span class="line">TestFlows.com Open-Source Software Testing Framework. Copyright 2021 Katteli Inc.</span><br></pre></td></tr></table></figure>
 
 
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#using-secrets"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Using Secrets</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
+
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#testing-documentation"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Testing Documentation</span></a></nav>
 
 </section>
 
@@ -5622,8 +5685,12 @@ then you will see an error.</p>
                     
                 </div>
             </div>
+            <aside class="docs-onpage" aria-label="In this section" hidden>
+                <p class="docs-onpage-title">In this section</p>
+                <ol class="docs-onpage-list"></ol>
+            </aside>
             <div class="handbook-jump">
-                <button type="button" class="handbook-jump-top" onclick="document.getElementById('Top-of-the-handbook').scrollIntoView({ behavior: (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth') });" aria-label="Back to top">
+                <button type="button" class="handbook-jump-top" onclick="window.scrollTo({ top: 0, behavior: 'instant' });" aria-label="Back to top">
                     <span class="fas fa-chevron-up" aria-hidden="true"></span>
                 </button>
             </div>
@@ -5632,15 +5699,23 @@ then you will see an error.</p>
 </div>
 <script src="/js/docs-search.js" defer></script>
 <script src="/js/docs-parts.js" defer></script>
+<script src="/js/docs-onpage.js" defer></script>
 <script>
     window.addEventListener("load", function(){
         var sidebar = document.getElementById("sidebar");
         var small = window.matchMedia("(max-width: 991.98px)");
 
-        /* Clicking a heading in the text jumps back to its entry in the Contents. */
+        /* Clicking a heading in the text gives the address its #id, so the place can be shared,
+           brings the heading to the top, and shows its entry in the Contents. */
         document.querySelectorAll(".handbook h1, .handbook h2, .handbook h3, .handbook h4, .handbook h5, .handbook h6").forEach(function(element){
             element.addEventListener("click", function(event){
                 var element_id = element.getAttribute("id");
+                /* As a link to it would: the heading goes to the top (js/docs-search.js settles a
+                   hash change), where the Contents and "In this section" mark it. */
+                if (element_id) {
+                    history.replaceState(null, "", "#" + encodeURIComponent(element_id));
+                    window.dispatchEvent(new HashChangeEvent("hashchange"));
+                }
                 var toc_element = document.querySelector(".toc .toc-item .toc-link[href=\"#" + encodeURI(element_id) + "\"]");
                 if (!toc_element) {
                     return;
@@ -5730,9 +5805,9 @@ then you will see an error.</p>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796154771319"></script>
-<script src="/js/download-platforms.js?v=1796154771319"></script>
-<script src="/js/anchor-case.js?v=1796154771319"></script>
+<script src="/js/machine-hero-type.js?v=1796157484690"></script>
+<script src="/js/download-platforms.js?v=1796157484690"></script>
+<script src="/js/anchor-case.js?v=1796157484690"></script>
 
 
 
@@ -5787,6 +5862,8 @@ if (banner) {
         navigator.clipboard.writeText(code.innerText.trimEnd()).then(function () {
             var icon = figure.querySelector(":scope > .codeblock-copy i");
             if (icon) { icon.classList.remove("fa-clipboard"); icon.classList.add("fa-clipboard-check"); }
+            figure.classList.add("copied");
+            setTimeout(function () { figure.classList.remove("copied"); }, 1600);
         });
     });
 })();

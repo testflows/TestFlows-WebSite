@@ -85,6 +85,8 @@ if (banner) {
         navigator.clipboard.writeText(code.innerText.trimEnd()).then(function () {
             var icon = figure.querySelector(":scope > .codeblock-copy i");
             if (icon) { icon.classList.remove("fa-clipboard"); icon.classList.add("fa-clipboard-check"); }
+            figure.classList.add("copied");
+            setTimeout(function () { figure.classList.remove("copied"); }, 1600);
         });
     });
 })();

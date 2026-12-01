@@ -63,7 +63,7 @@
 <meta property="article:author" content="Vitaliy Zakaznikov">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Testing Super Mario Using a Behavior Model (Part 1)","description":"Super Mario as a test target: set up the game, wire up test actions with custom controls and vision, and write classic tests that show why stateful systems are hard to test.","image":"https://testflows.com/images/testing-super-mario-using-a-behavior-model-part1-card.jpg","datePublished":"2025-09-17T00:00:00-04:00","dateModified":"2026-12-01T13:54:14-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/testing-super-mario-using-a-behavior-model-part1/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Testing Super Mario Using a Behavior Model (Part 1)","description":"Super Mario as a test target: set up the game, wire up test actions with custom controls and vision, and write classic tests that show why stateful systems are hard to test.","image":"https://testflows.com/images/testing-super-mario-using-a-behavior-model-part1-card.jpg","datePublished":"2025-09-17T00:00:00-04:00","dateModified":"2026-12-01T14:53:55-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/testing-super-mario-using-a-behavior-model-part1/"}</script>
 
   
   
@@ -75,47 +75,47 @@
   <link rel="icon" href="/img/favicon-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   
-  <link rel="stylesheet" href="/css/fonts.css?v=3" type="text/css">
+  <link rel="stylesheet" href="/css/fonts.css?v=4" type="text/css">
   
   
   
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796154771359" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796157484729" media="screen" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796154771359" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796157484729" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796154771359" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796157484729" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796154771359" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796157484729" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796154771359" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796157484729" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796154771359" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796157484729" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796154771359" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796157484729" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796154771359" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796157484729" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796154771359" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796157484729" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796154771359" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796157484729" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796154771359" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796157484729" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796154771359" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796157484729" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796154771359" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796157484729" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796154771359" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796157484729" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796154771359" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796157484729" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796154771359" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796157484729" media="screen" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -328,7 +328,7 @@
         <p class="post-eyebrow">Behavior models</p>
         <h1>Testing Super Mario Using a Behavior Model (Part 1)</h1>
         <div class="post-byline">
-            <span class="post-byline-meta"><span class="author-name">Vitaliy Zakaznikov</span><span class="post-byline-sep" aria-hidden="true">·</span><time datetime="2025-09-17T00:00:00-0000">Sep 17, 2025</time><span class="post-byline-sep" aria-hidden="true">·</span><span>19 min read</span></span>
+            <span class="post-byline-meta"><span class="author-name">Vitaliy Zakaznikov</span><span class="post-byline-sep" aria-hidden="true">·</span><time datetime="2025-09-17T00:00:00-0000">Sep 17, 2025</time><span class="post-byline-sep" aria-hidden="true">·</span><span>18 min read</span></span>
             
             
             <span class="post-byline-share" aria-label="Share">
@@ -411,7 +411,7 @@ Additionally, we need to make a clear distinction between what a game developer 
 
 
 <p>Each of these is a subclass of the <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/tools.py#L15">State</a> class, which implements the state machine architecture. The transitions between states are managed using the <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/tools.py#L20">next</a> attribute, which determines the next game state.</p>
-<h3 id="the-actual-game-states"><a href="#the-actual-game-states" class="headerlink" title="The actual game states"></a>The actual game states</h3><p>However, these <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/tree/v1.0/SuperMario/source/states">state</a> classes actually represent clusters of <strong>states</strong>, where each cluster contains its own <strong>actual states</strong>. These <strong>actual states</strong> are defined by the specific values of the attributes of these <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/tools.py#L15">State</a> classes. You can think of them as shown in the following diagram. However, the transition edges between states are illustrative. In the real system, we don’t really know which transitions are possible. Some of these states or state transitions might be a bug!</p>
+<h3 id="the-actual-game-states"><a href="#the-actual-game-states" class="headerlink" title="The actual game states"></a>The actual game states</h3><p>However, these <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/tree/v1.0/SuperMario/source/states">state</a> classes actually represent clusters of <strong>states</strong>, where each cluster contains its own <strong>actual states</strong>. These <strong>actual states</strong> are defined by the specific values of the attributes of these <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/tools.py#L15">State</a> classes. You can think of them as shown in the following diagram, where the transition edges between states are only illustrative. In the real system, we don’t really know which transitions are possible. Some of these states or state transitions might be a bug!</p>
 <figure class="post-figure">
 <svg viewBox="0 0 857 384" role="img" aria-labelledby="mc-title mc-desc" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;font-family:inherit">
 <title id="mc-title">Super Mario: clusters of states</title>
@@ -469,8 +469,8 @@ Additionally, we need to make a clear distinction between what a game developer 
 <li><strong><code>cursor</code></strong> – Manages the menu selection cursor; initialized in the <code>setup_cursor()</code> method.</li>
 </ul>
 <p>These attributes are primarily initialized in the <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/states/main_menu.py#L21"><code>startup()</code></a> method, which is called when the <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/states/main_menu.py#L9">Menu</a> class is <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/states/main_menu.py#L10">initialized</a>.</p>
-<h4 id="the-level-state-class"><a href="#the-level-state-class" class="headerlink" title="The LEVEL state class"></a>The LEVEL state class</h4><p>As we see, the <strong><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/states/main_menu.py#L9">MAIN_MENU</a></strong> has a lot of attributes, but as expected the <strong><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/states/level.py#L11">LEVEL</a></strong> state class which implements the actual
-gameplay is even more complex as can be judged by its <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/states/level.py#L16">startup()</a> method that initializes this class and sets the initial values of its attributes that implement all possible game states.</p>
+<h4 id="the-level-state-class"><a href="#the-level-state-class" class="headerlink" title="The LEVEL state class"></a>The LEVEL state class</h4><p>As we see, the <strong><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/states/main_menu.py#L9">MAIN_MENU</a></strong> has a lot of attributes, but as expected, the <strong><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/states/level.py#L11">LEVEL</a></strong> state class, which implements the actual
+gameplay, is even more complex. Its <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/states/level.py#L16">startup()</a> method initializes the class and sets the initial values of the attributes that implement all possible game states.</p>
 <p>Here is a peek at the <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/states/level.py#L16">startup()</a> method:</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">startup</span>(<span class="params">self, current_time, persist</span>):</span><br><span class="line">   self.game_info = persist</span><br><span class="line">   self.persist = self.game_info</span><br><span class="line">   self.game_info[c.CURRENT_TIME] = current_time</span><br><span class="line">   self.death_timer = <span class="number">0</span></span><br><span class="line">   self.castle_timer = <span class="number">0</span></span><br><span class="line">   self.moving_score_list = []</span><br><span class="line">   self.overhead_info = info.Info(self.game_info, c.LEVEL)</span><br><span class="line">   self.load_map()</span><br><span class="line">   self.setup_background()</span><br><span class="line">   self.setup_maps()</span><br><span class="line">   self.ground_group = self.setup_collide(c.MAP_GROUND)</span><br><span class="line">   self.step_group = self.setup_collide(c.MAP_STEP)</span><br><span class="line">   self.setup_pipe()</span><br><span class="line">   self.setup_slider()</span><br><span class="line">   self.setup_static_coin()</span><br><span class="line">   self.setup_brick_and_box()</span><br><span class="line">   self.setup_player()</span><br><span class="line">   self.setup_enemies()</span><br><span class="line">   self.setup_checkpoints()</span><br><span class="line">   self.setup_flagpole()</span><br><span class="line">   self.setup_sprite_groups()</span><br></pre></td></tr></table></figure>
 
@@ -559,8 +559,8 @@ It also calls the <strong><a target="_blank" rel="noopener external nofollow nor
 <p>The new <strong><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L101">Control</a></strong> class allows us to implement the <strong><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L200">play()</a></strong> action below where we can advance the game either by specifying time in seconds or the number of frames.</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">play</span>(<span class="params">game, seconds=<span class="number">1</span>, frames=<span class="literal">None</span>, model=<span class="literal">None</span></span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Play the game for the specified number seconds or frames.&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">if</span> frames <span class="keyword">is</span> <span class="literal">None</span>:</span><br><span class="line">        frames = <span class="built_in">int</span>(seconds * game.fps)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(frames):</span><br><span class="line">        <span class="built_in">next</span>(game.play)</span><br><span class="line">        <span class="keyword">if</span> model:</span><br><span class="line">            model.expect(game.behavior)</span><br></pre></td></tr></table></figure>
 
-<p>Note that the <strong><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L200">play()</a></strong> action can take an optional <strong><code>model</code></strong> parameter which will allow us to pass a behavior model object,
-which will provide the <strong>expect()</strong> method that will take the current game behavior and perform assertions about
+<p>Note that the <strong><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L200">play()</a></strong> action can take an optional <strong><code>model</code></strong> parameter, a behavior model object.
+Its <strong>expect()</strong> method takes the current game behavior and performs assertions about
 the correctness of the current game state.</p>
 <h3 id="detecting-game-objects-and-drawing-boxes-around-them"><a href="#detecting-game-objects-and-drawing-boxes-around-them" class="headerlink" title="Detecting game objects and drawing boxes around them"></a>Detecting game objects and drawing boxes around them</h3><p>The ability to detect game objects and their positions is critical to game testing. To make games interesting they have quite a variety of them and <em>Super Mario</em> is no exception. We’ve already seen that in the new <strong><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L101">Control</a></strong> class we’ve added <strong><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L107">vision</a></strong> attribute set to an instance of the <strong><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/vision.py#L13">Vision</a></strong> class. The <strong><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/vision.py#L13">Vision</a></strong> class is exactly what implements object detection as well as the ability to draw on a screen that can be used in debugging our tests. </p>
 <p>Here is the <strong><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/vision.py#L29">__init__</a></strong> method of the class: </p>
@@ -670,7 +670,7 @@ assertion is passing is that it tests for a very broad proposition of the <stron
 <p>This is what makes testing stateful systems like games a lot of fun! The challenge is that to
 properly test the <strong>move left</strong> action inside the game, you need to try to move left in every possible game state,
 observe the result and check if it is correct. This is not possible with simple targeted classic tests.
-Actually, complete test coverage is impossible due to <strong>every possible game state</strong> being practically intractable.
+Actually, complete test coverage is impossible, because covering <strong>every possible game state</strong> is practically intractable.
 However, autonomous testing that uses a behavior model can cover orders of magnitude more <strong>move left</strong> actions across random game states than would otherwise be possible. Every time the action is attempted, the behavior model can run assertions about the correctness of the behavior at that particular state.</p>
 <h3 id="jumping-test"><a href="#jumping-test" class="headerlink" title="Jumping test"></a>Jumping test</h3><p>By now you get the idea of how classical tests can be written. But for fun, I can’t resist, so let’s quickly look at the <strong><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/move_jump.py">jump</a></strong> test. We’d love to see Mario jump!</p>
 <p>Here is the test when we press the jump key for <code>1</code> second and then assert
@@ -775,7 +775,7 @@ see Mario going straight up.</p>
         </script>
         
         <div class="handbook-jump">
-            <button type="button" class="handbook-jump-top" onclick="window.scrollTo({ top: 0, behavior: (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth') });" aria-label="Back to top">
+            <button type="button" class="handbook-jump-top" onclick="window.scrollTo({ top: 0, behavior: 'instant' });" aria-label="Back to top">
                 <span class="fas fa-chevron-up" aria-hidden="true"></span>
             </button>
         </div>
@@ -1302,9 +1302,9 @@ In many cases, writing a good te...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796154771360"></script>
-<script src="/js/download-platforms.js?v=1796154771360"></script>
-<script src="/js/anchor-case.js?v=1796154771360"></script>
+<script src="/js/machine-hero-type.js?v=1796157484730"></script>
+<script src="/js/download-platforms.js?v=1796157484730"></script>
+<script src="/js/anchor-case.js?v=1796157484730"></script>
 
 
 
@@ -1359,6 +1359,8 @@ if (banner) {
         navigator.clipboard.writeText(code.innerText.trimEnd()).then(function () {
             var icon = figure.querySelector(":scope > .codeblock-copy i");
             if (icon) { icon.classList.remove("fa-clipboard"); icon.classList.add("fa-clipboard-check"); }
+            figure.classList.add("copied");
+            setTimeout(function () { figure.classList.remove("copied"); }, 1600);
         });
     });
 })();

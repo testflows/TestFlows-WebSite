@@ -126,10 +126,14 @@
         return (nav ? nav.getBoundingClientRect().bottom : 0) + BELOW_NAV_PX;
     }
 
+    // A heading is placed by its title, the top of its text: the docs give a heading 2em of
+    // padding above it, and placing its box put the title 67 px lower, below the line at which
+    // the Contents take a section as the one being read, so they marked the one before.
     function place(el, atTop) {
         var box = el.getBoundingClientRect();
+        var top = atTop ? box.top + parseFloat(getComputedStyle(el).paddingTop || 0) : box.top;
         var want = atTop ? topOfView() : Math.max(topOfView(), (window.innerHeight - box.height) / 2);
-        var move = box.top - want;
+        var move = top - want;
         if (Math.abs(move) <= SETTLE_PX) return false;
         window.scrollBy(0, move);
         return true;

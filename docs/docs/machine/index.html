@@ -66,47 +66,47 @@
   <link rel="icon" href="/img/favicon-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   
-  <link rel="stylesheet" href="/css/fonts.css?v=3" type="text/css">
+  <link rel="stylesheet" href="/css/fonts.css?v=4" type="text/css">
   
   
   
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796154771321" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796157484692" media="screen" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796154771321" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796157484692" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796154771321" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796157484692" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796154771321" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796157484692" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796154771321" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796157484692" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796154771321" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796157484692" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796154771321" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796157484692" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796154771321" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796157484692" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796154771321" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796157484692" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796154771321" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796157484692" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796154771321" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796157484692" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796154771321" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796157484692" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796154771321" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796157484692" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796154771321" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796157484692" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796154771321" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796157484692" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796154771321" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796157484692" media="screen" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -324,8 +324,12 @@
 <div class="handbook">
     <div class="container handbook-inner">
         <div class="handbook-layout row">
-            <div id="Top-of-the-handbook"></div>
             <nav id="sidebar" class="col-lg-4 sidebar handbook-toc">
+                
+                <div class="docs-toggle" role="group" aria-label="Documentation">
+                    <a class="docs-toggle-tab" href="/docs/framework/">Framework</a>
+                    <a class="docs-toggle-tab is-active" href="/docs/machine/" aria-current="page">Machine</a>
+                </div>
                 <div class="docs-search" role="search">
                     <label class="docs-search-bar">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>
@@ -425,7 +429,8 @@
                         button.setAttribute("aria-expanded", collapsed ? "false" : "true");
                         button.setAttribute("aria-label", (collapsed ? "Expand " : "Collapse ") + item.querySelector(":scope > .toc-link .toc-text").textContent);
                     }
-                    setCollapsed(small.matches);
+                    /* Folded to start with; js/docs-onpage.js opens the chapter being read. */
+                    setCollapsed(true);
                     button.addEventListener("click", function () {
                         setCollapsed(!item.classList.contains("is-collapsed"));
                     });
@@ -590,6 +595,8 @@ take any of these points. If the one you name isn’t a checkpoint, they start
 the branch at the nearest checkpoint before it and replay the rest of the way
 for you. <code>fork --no-start</code> refuses such a point, because it leaves no machine
 to replay on, and so does <code>detach</code>.</p>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-next" href="#getting-started"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Getting started</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -844,6 +851,8 @@ For privacy-related questions, email <code>privacy@testflows.com</code>. Report
 abuse to <code>abuse@testflows.com</code>. Report security vulnerabilities to
 <code>security@testflows.com</code>, or through GitHub’s
 <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/security/advisories/new">private vulnerability reporting</a>.</p>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#what-is-it"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">What is it?</span></a><a class="docs-chapter-link docs-chapter-next" href="#disks"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Disks</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -1200,6 +1209,8 @@ account can have at most 2 transfers in progress at a time, counting the
 uploads and downloads of every disk. A build you start while 2 are running is
 refused with <code>Too many transfers in progress (max 2)</code>, so start it again once
 one of them ends.</p>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#getting-started"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Getting started</span></a><a class="docs-chapter-link docs-chapter-next" href="#sessions"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Sessions</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -1319,6 +1330,8 @@ whether the website, the API, sign-in and sessions on each class work now.
 It also lists open incidents, the incidents of the last 14 days and any
 planned maintenance. If every component is operational, check your
 network. If your network works, <a href="https://testflows.com/contact.html">contact support</a>.</p>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#disks"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Disks</span></a><a class="docs-chapter-link docs-chapter-next" href="#running-a-machine"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Running a machine</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -2594,6 +2607,8 @@ durable copy stays, and starting the run brings it back.</p>
 
 <p><a href="#machine-cleanup"><code>machine cleanup</code></a> removes stale runs and other leftovers, and <code>--force</code> also
 kills machines that have been orphaned.</p>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#sessions"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Sessions</span></a><a class="docs-chapter-link docs-chapter-next" href="#checkpoints-and-branches"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Checkpoints and branches</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -2725,6 +2740,8 @@ written with a percent sign.</p>
 
 <p>From Python, <code>run.marks.add(&quot;crashed&quot;)</code> marks the branch, <code>run.marks.remove(&quot;crashed&quot;)</code>
 takes the mark off, and <code>client.marks.list()</code> lists every mark.</p>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#running-a-machine"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Running a machine</span></a><a class="docs-chapter-link docs-chapter-next" href="#replay"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Replay</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -2875,6 +2892,8 @@ that entry, with the exit handled, and it hashes memory and the disk whether or 
 run does at each entry.</p>
 <p>A replay compares the hashes the recording stored at each entry. <code>hash</code> is
 for two machines you have in front of you.</p>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#checkpoints-and-branches"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Checkpoints and branches</span></a><a class="docs-chapter-link docs-chapter-next" href="#steering-programs"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Steering programs</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -3139,6 +3158,8 @@ pushes the clock forward.</p>
 <p><a href="#fault-injection">Fault injection</a> makes things fail: system calls, the
 kernel and the disk, a service’s container, and the date the guest and its
 containers read.</p>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#replay"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Replay</span></a><a class="docs-chapter-link docs-chapter-next" href="#fault-injection"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Fault injection</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -4039,6 +4060,8 @@ fault, as well as the counts.</li>
 It does not look at the arguments, so “openat of /etc/passwd” is not a fault.
 Stop at the call and fail that one instead.</li>
 </ul>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#steering-programs"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Steering programs</span></a><a class="docs-chapter-link docs-chapter-next" href="#container-faults"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Container faults</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -4163,6 +4186,8 @@ time. To crash at another point, run on to the next sync and fork again.</p>
 <p>From Python, <code>run.containers.crash(&quot;db&quot;, restart=&quot;0&quot;)</code> and the other verbs
 take the same options as keywords. <a href="#container-faults">The SDK’s Container faults</a>
 has an example.</p>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#fault-injection"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Fault injection</span></a><a class="docs-chapter-link docs-chapter-next" href="#clock-faults"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Clock faults</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -4372,6 +4397,8 @@ program can re-arm.</li>
 calls <code>settimeofday</code> sets the guest’s date, as it would set a host’s; its
 own offset stays.</li>
 </ul>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#container-faults"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Container faults</span></a><a class="docs-chapter-link docs-chapter-next" href="#network-faults"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Network faults</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -4855,6 +4882,8 @@ as many segments as it holds, and TCP sends the whole unit again. The
 log’s <code>len</code> shows each unit’s size.</p>
 </li>
 </ul>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#clock-faults"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Clock faults</span></a><a class="docs-chapter-link docs-chapter-next" href="#debugging"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Debugging</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -5277,6 +5306,8 @@ and the next session starts from the same instruction:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine fork ch --at ^ready --name again</span><br></pre></td></tr></table></figure>
 
 
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#network-faults"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Network faults</span></a><a class="docs-chapter-link docs-chapter-next" href="#reading-the-disk"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Reading the disk</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -5323,6 +5354,8 @@ the files as they are now, synced or not, and the run records it.</p>
 <p>From Python, <code>run.fs.ls(&quot;/var/log&quot;, at=&quot;^done&quot;)</code> lists a directory,
 <code>run.fs.cat(&quot;/var/log/app.log&quot;, at=&quot;^done&quot;)</code> returns a file’s bytes, and
 <code>run.fs.cp(&quot;/var/log&quot;, &quot;./logs&quot;, at=&quot;^done&quot;, recursive=True)</code> copies the directory out.</p>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#debugging"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Debugging</span></a><a class="docs-chapter-link docs-chapter-next" href="#account-and-billing"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Account and billing</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -5451,6 +5484,8 @@ counts until you prune. The figures are from the last measurement, and
 <code>machine detach</code> and <code>machine disks build</code> are refused.
 A machine that is already running keeps recording and saving. To get under
 the quota, delete runs or disks, stop your sessions, and prune.</p>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#reading-the-disk"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Reading the disk</span></a><a class="docs-chapter-link docs-chapter-next" href="#scripting"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Scripting</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -5465,6 +5500,8 @@ the quota, delete runs or disks, stop your sessions, and prune.</p>
 </ul>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine -q --<span class="built_in">timeout</span> 300 run app --<span class="keyword">until</span> tasks || <span class="built_in">echo</span> <span class="string">&quot;boot did not finish&quot;</span></span><br></pre></td></tr></table></figure>
 
+
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#account-and-billing"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Account and billing</span></a><a class="docs-chapter-link docs-chapter-next" href="#commands"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Commands</span></a></nav>
 
 </section>
 
@@ -17672,6 +17709,8 @@ ignore count lasts. A count of 0 stops at the next.</p>
 <li><a href="#machine-catch"><code>machine catch</code></a></li>
 <li><a href="#machine-break-ignore"><code>machine break ignore</code></a></li>
 </ul>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#scripting"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Scripting</span></a><a class="docs-chapter-link docs-chapter-next" href="#python-sdk"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Python SDK</span></a></nav>
+
 </section>
 
 <section class="handbook-part">
@@ -18562,6 +18601,8 @@ the disk at the end.</p>
 The SDK Core it runs on is proprietary
 and is not part of the SDK. It comes with the client, under the
 <a href="/machine/legal/client-eula/">Client EULA</a>.</p>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="#commands"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Commands</span></a></nav>
+
 </section>
 
 <p>ClickHouse is a registered trademark of ClickHouse, Inc. See <a target="_blank" rel="noopener external nofollow noreferrer" href="https://clickhouse.com/">clickhouse.com</a>.</p>
@@ -18572,8 +18613,12 @@ and is not part of the SDK. It comes with the client, under the
                     
                 </div>
             </div>
+            <aside class="docs-onpage" aria-label="In this section" hidden>
+                <p class="docs-onpage-title">In this section</p>
+                <ol class="docs-onpage-list"></ol>
+            </aside>
             <div class="handbook-jump">
-                <button type="button" class="handbook-jump-top" onclick="document.getElementById('Top-of-the-handbook').scrollIntoView({ behavior: (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth') });" aria-label="Back to top">
+                <button type="button" class="handbook-jump-top" onclick="window.scrollTo({ top: 0, behavior: 'instant' });" aria-label="Back to top">
                     <span class="fas fa-chevron-up" aria-hidden="true"></span>
                 </button>
             </div>
@@ -18582,15 +18627,23 @@ and is not part of the SDK. It comes with the client, under the
 </div>
 <script src="/js/docs-search.js" defer></script>
 <script src="/js/docs-parts.js" defer></script>
+<script src="/js/docs-onpage.js" defer></script>
 <script>
     window.addEventListener("load", function(){
         var sidebar = document.getElementById("sidebar");
         var small = window.matchMedia("(max-width: 991.98px)");
 
-        /* Clicking a heading in the text jumps back to its entry in the Contents. */
+        /* Clicking a heading in the text gives the address its #id, so the place can be shared,
+           brings the heading to the top, and shows its entry in the Contents. */
         document.querySelectorAll(".handbook h1, .handbook h2, .handbook h3, .handbook h4, .handbook h5, .handbook h6").forEach(function(element){
             element.addEventListener("click", function(event){
                 var element_id = element.getAttribute("id");
+                /* As a link to it would: the heading goes to the top (js/docs-search.js settles a
+                   hash change), where the Contents and "In this section" mark it. */
+                if (element_id) {
+                    history.replaceState(null, "", "#" + encodeURIComponent(element_id));
+                    window.dispatchEvent(new HashChangeEvent("hashchange"));
+                }
                 var toc_element = document.querySelector(".toc .toc-item .toc-link[href=\"#" + encodeURI(element_id) + "\"]");
                 if (!toc_element) {
                     return;
@@ -18680,9 +18733,9 @@ and is not part of the SDK. It comes with the client, under the
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796154771325"></script>
-<script src="/js/download-platforms.js?v=1796154771325"></script>
-<script src="/js/anchor-case.js?v=1796154771325"></script>
+<script src="/js/machine-hero-type.js?v=1796157484696"></script>
+<script src="/js/download-platforms.js?v=1796157484696"></script>
+<script src="/js/anchor-case.js?v=1796157484696"></script>
 
 
 
@@ -18737,6 +18790,8 @@ if (banner) {
         navigator.clipboard.writeText(code.innerText.trimEnd()).then(function () {
             var icon = figure.querySelector(":scope > .codeblock-copy i");
             if (icon) { icon.classList.remove("fa-clipboard"); icon.classList.add("fa-clipboard-check"); }
+            figure.classList.add("copied");
+            setTimeout(function () { figure.classList.remove("copied"); }, 1600);
         });
     });
 })();

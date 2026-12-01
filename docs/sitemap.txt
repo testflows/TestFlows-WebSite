@@ -1,7 +1,13 @@
-https://testflows.com/blog/testing-simple-train-control-system-using-formal-description/
-https://testflows.com/blog/testing-simple-train-control-system-using-formal-description.md
+https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part2/
+https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part2.md
+https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part1/
+https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part1.md
 https://testflows.com/blog/testing-super-mario-using-a-behavior-model-part2/
 https://testflows.com/blog/testing-super-mario-using-a-behavior-model-part2.md
+https://testflows.com/blog/testing-super-mario-using-a-behavior-model-part1/
+https://testflows.com/blog/testing-super-mario-using-a-behavior-model-part1.md
+https://testflows.com/blog/testing-simple-train-control-system-using-formal-description/
+https://testflows.com/blog/testing-simple-train-control-system-using-formal-description.md
 https://testflows.com/blog/combinatorial-testing-behavior-model/
 https://testflows.com/blog/combinatorial-testing-behavior-model.md
 https://testflows.com/blog/using-atomic-propositions-and-equivalence-classes-part2/
@@ -16,12 +22,8 @@ https://testflows.com/blog/transforming-testing-behavior-models-into-formal-mode
 https://testflows.com/blog/transforming-testing-behavior-models-into-formal-models.md
 https://testflows.com/blog/decoding-formal-description-simple-train-control-system/
 https://testflows.com/blog/decoding-formal-description-simple-train-control-system.md
-https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part1/
-https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part1.md
 https://testflows.com/docs/framework/
 https://testflows.com/docs/framework.md
-https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part2/
-https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part2.md
 https://testflows.com/blog/combinatorial-testing-the-introduction/
 https://testflows.com/blog/combinatorial-testing-the-introduction.md
 https://testflows.com/blog/bdd-or-not-to-bdd-or-maybe-tdd-or-even-atdd/
@@ -34,8 +36,6 @@ https://testflows.com/blog/writing-test-programs-not-just-tests/
 https://testflows.com/blog/writing-test-programs-not-just-tests.md
 https://testflows.com/blog/stop-bashing-bugs-its-all-your-fault/
 https://testflows.com/blog/stop-bashing-bugs-its-all-your-fault.md
-https://testflows.com/blog/testing-super-mario-using-a-behavior-model-part1/
-https://testflows.com/blog/testing-super-mario-using-a-behavior-model-part1.md
 https://testflows.com/machine/pricing/
 https://testflows.com/machine/pricing.md
 https://testflows.com/machine/legal/usage-credit/

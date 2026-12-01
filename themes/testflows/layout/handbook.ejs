@@ -2,8 +2,12 @@
 <div class="handbook">
     <div class="container handbook-inner">
         <div class="handbook-layout row">
-            <div id="Top-of-the-handbook"></div>
             <nav id="sidebar" class="col-lg-4 sidebar handbook-toc">
+                <% var tdPath = '/' + String(page.path || ''); var tdMachine = tdPath.indexOf('/docs/machine') === 0; %>
+                <div class="docs-toggle" role="group" aria-label="Documentation">
+                    <a class="docs-toggle-tab<%= tdMachine ? '' : ' is-active' %>" href="<%- url_for('/docs/framework/') %>"<%- tdMachine ? '' : ' aria-current="page"' %>>Framework</a>
+                    <a class="docs-toggle-tab<%= tdMachine ? ' is-active' : '' %>" href="<%- url_for('/docs/machine/') %>"<%- tdMachine ? ' aria-current="page"' : '' %>>Machine</a>
+                </div>
                 <div class="docs-search" role="search">
                     <label class="docs-search-bar">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>
@@ -49,7 +53,8 @@
                         button.setAttribute("aria-expanded", collapsed ? "false" : "true");
                         button.setAttribute("aria-label", (collapsed ? "Expand " : "Collapse ") + item.querySelector(":scope > .toc-link .toc-text").textContent);
                     }
-                    setCollapsed(small.matches);
+                    /* Folded to start with; js/docs-onpage.js opens the chapter being read. */
+                    setCollapsed(true);
                     button.addEventListener("click", function () {
                         setCollapsed(!item.classList.contains("is-collapsed"));
                     });
@@ -100,8 +105,12 @@
                     <% } %>
                 </div>
             </div>
+            <aside class="docs-onpage" aria-label="In this section" hidden>
+                <p class="docs-onpage-title">In this section</p>
+                <ol class="docs-onpage-list"></ol>
+            </aside>
             <div class="handbook-jump">
-                <button type="button" class="handbook-jump-top" onclick="document.getElementById('Top-of-the-handbook').scrollIntoView({ behavior: (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth') });" aria-label="Back to top">
+                <button type="button" class="handbook-jump-top" onclick="window.scrollTo({ top: 0, behavior: 'instant' });" aria-label="Back to top">
                     <span class="fas fa-chevron-up" aria-hidden="true"></span>
                 </button>
             </div>
@@ -110,15 +119,23 @@
 </div>
 <script src="<%- config.root %>js/docs-search.js" defer></script>
 <script src="<%- config.root %>js/docs-parts.js" defer></script>
+<script src="<%- config.root %>js/docs-onpage.js" defer></script>
 <script>
     window.addEventListener("load", function(){
         var sidebar = document.getElementById("sidebar");
         var small = window.matchMedia("(max-width: 991.98px)");
 
-        /* Clicking a heading in the text jumps back to its entry in the Contents. */
+        /* Clicking a heading in the text gives the address its #id, so the place can be shared,
+           brings the heading to the top, and shows its entry in the Contents. */
         document.querySelectorAll(".handbook h1, .handbook h2, .handbook h3, .handbook h4, .handbook h5, .handbook h6").forEach(function(element){
             element.addEventListener("click", function(event){
                 var element_id = element.getAttribute("id");
+                /* As a link to it would: the heading goes to the top (js/docs-search.js settles a
+                   hash change), where the Contents and "In this section" mark it. */
+                if (element_id) {
+                    history.replaceState(null, "", "#" + encodeURIComponent(element_id));
+                    window.dispatchEvent(new HashChangeEvent("hashchange"));
+                }
                 var toc_element = document.querySelector(".toc .toc-item .toc-link[href=\"#" + encodeURI(element_id) + "\"]");
                 if (!toc_element) {
                     return;

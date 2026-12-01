@@ -340,3 +340,369 @@
 @media (max-width: 991.98px) {
     .docs-search { position: static; padding-top: 0.75rem; }
 }
+
+/* ==========================================================================
+   A docs page as a manual, on a desktop: the whole width of the screen, the
+   Contents a panel down the left edge that stays in place and scrolls on its
+   own, and the text in one column beside it.
+   ========================================================================== */
+@media (min-width: 992px) {
+    body { --tf-docs-top: var(--tf-nav-height); --tf-docs-toc-width: 21rem; }
+    body.has-announcement { --tf-docs-top: calc(var(--tf-nav-height) + var(--tf-announce-height)); }
+
+    /* The page's wrapper clips its overflow elsewhere, which would make it, not the window, the
+       Contents' scroll container: the panel then scrolled away with the page. */
+    .container-fluid:has(.handbook) { overflow: visible; }
+
+    .docs-switch + .handbook { padding-top: 0; }
+    .handbook { padding: 0; }
+    .handbook .handbook-inner { max-width: none; padding: 0; }
+
+    .handbook .handbook-layout {
+        display: grid;
+        grid-template-columns: var(--tf-docs-toc-width) minmax(0, 1fr);
+        margin: 0;
+    }
+
+    .handbook .handbook-layout > .handbook-jump { grid-column: 1 / -1; }
+
+    .handbook #sidebar.handbook-toc {
+        position: sticky;
+        top: var(--tf-docs-top);
+        align-self: start;
+        max-width: none;
+        width: auto;
+        height: calc(100vh - var(--tf-docs-top));
+        overflow-y: auto;
+        padding: 0 1.25rem 2rem;
+        border-right: 1px solid var(--tf-card-border);
+        background: var(--tf-bg-deep);
+        scrollbar-width: thin;
+    }
+
+    .handbook #sidebar.handbook-toc .docs-search { background: var(--tf-bg-deep); }
+
+    .handbook .handbook-article {
+        max-width: 60rem;
+        width: 100%;
+        padding: 1.5rem 3.5rem 4rem;
+    }
+}
+
+/* "In this section" on the right (js/docs-onpage.js), on a screen with room for three columns: the
+   current chapter's sections, numbered and ruled as a blog post's contents are. */
+.docs-onpage { display: none; }
+
+@media (min-width: 1280px) {
+    .handbook .handbook-layout { grid-template-columns: var(--tf-docs-toc-width) minmax(0, 1fr) 16rem; }
+    .handbook .handbook-article { justify-self: center; }
+
+    .docs-onpage:not([hidden]) {
+        display: block;
+        position: sticky;
+        top: var(--tf-docs-top);
+        align-self: start;
+        max-height: calc(100vh - var(--tf-docs-top));
+        overflow-y: auto;
+        padding: 2rem 1.5rem 2rem 0;
+        scrollbar-width: thin;
+    }
+}
+
+.docs-onpage-title {
+    margin: 0 0 0.6rem;
+    color: var(--tf-text-strong);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.docs-onpage-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: docs-onpage;
+}
+
+.docs-onpage-list li {
+    counter-increment: docs-onpage;
+    border-top: 1px solid var(--tf-card-border);
+}
+
+.docs-onpage-list li:last-child { border-bottom: 1px solid var(--tf-card-border); }
+
+.handbook .docs-onpage-list a {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    color: var(--tf-text-muted);
+    font-size: 0.88rem;
+    line-height: 1.35;
+    text-decoration: none;
+}
+
+.docs-onpage-list a::before {
+    content: counter(docs-onpage, decimal-leading-zero);
+    flex: 0 0 auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    opacity: 0.7;
+}
+
+.handbook .docs-onpage-list a:hover,
+.handbook .docs-onpage-list a.is-active {
+    color: var(--tf-text);
+    text-decoration: none;
+}
+
+.docs-onpage-list a.is-active::before { color: var(--tf-cta); opacity: 1; }
+
+/* With "In this section" on the right, the Contents on the left list the chapters alone: the
+   sections of the chapter being read are on the right, and listing them twice was noise. */
+@media (min-width: 1280px) {
+    .handbook .toc > .toc-level-1 > .toc-child,
+    .handbook .toc > .toc-level-1 > .toc-toggle { display: none; }
+    .handbook .toc > .toc-level-1 { padding-left: 0; }
+}
+
+/* The chapter being read, in the Contents on the left */
+.handbook .toc-level-1.is-current > .toc-link .toc-text { color: var(--tf-text-strong); }
+
+/* Headings, quieter: the text's own colours, the display font, and a thin rule over each part
+   of the manual, where they were orange and teal */
+.handbook .handbook-article h1,
+.handbook .handbook-article h2,
+.handbook .handbook-article .heading-h2,
+.handbook .handbook-article h3 {
+    font-family: var(--tf-display-font);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.handbook .handbook-article h1 {
+    font-size: 2.1em;
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--tf-card-border);
+}
+
+.handbook .handbook-article .handbook-part:first-child > h1:first-child { border-top: 0; }
+
+.handbook .handbook-article h2,
+.handbook .handbook-article .heading-h2,
+[data-theme="light"] .handbook .handbook-article h2 {
+    color: var(--tf-text-strong);
+    font-size: 1.55em;
+}
+
+.handbook .handbook-article h3,
+[data-theme="light"] .handbook .handbook-article h3 {
+    color: var(--tf-text-strong);
+    font-size: 1.2em;
+}
+
+.handbook .handbook-article h4,
+.handbook .handbook-article h5,
+.handbook .handbook-article h6 {
+    font-size: 1.05em;
+}
+
+/* Previous and Next at the end of each chapter (scripts/include-markdown.js) */
+.docs-chapter-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 3rem 0 1rem;
+}
+
+.handbook .docs-chapter-link {
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--tf-card-border);
+    border-radius: var(--tf-radius);
+    color: var(--tf-text-strong);
+    text-decoration: none;
+}
+
+.handbook .docs-chapter-link:hover,
+.handbook .docs-chapter-link:focus {
+    border-color: var(--tf-accent);
+    color: var(--tf-text-strong);
+    text-decoration: none;
+}
+
+.docs-chapter-next { grid-column: 2; text-align: right; }
+
+.docs-chapter-label {
+    color: var(--tf-text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.docs-chapter-title { font-weight: 600; }
+
+/* Framework or Machine: on a desktop a small toggle at the top of the Contents, where the bar
+   above the page took a whole row; a phone, with no side panel, keeps the bar. */
+.docs-toggle { display: none; }
+
+@media (min-width: 992px) {
+    .docs-switch:has(+ .handbook) { display: none; }
+
+    .docs-toggle {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.25rem;
+        margin: 1.25rem 0 0;
+        padding: 0.25rem;
+        border: 1px solid var(--tf-card-border);
+        border-radius: var(--tf-radius-pill);
+    }
+
+    .handbook .docs-toggle-tab {
+        padding: 0.35rem 0.75rem;
+        border-radius: var(--tf-radius-pill);
+        color: var(--tf-text-muted);
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-align: center;
+        text-decoration: none;
+    }
+
+    .handbook .docs-toggle-tab:hover,
+    .handbook .docs-toggle-tab:focus { color: var(--tf-text-strong); text-decoration: none; }
+
+    .handbook .docs-toggle-tab.is-active {
+        background: var(--tf-ghost-hover-bg);
+        color: var(--tf-text-strong);
+    }
+
+    .handbook #sidebar.handbook-toc .docs-search { padding-top: 0.75rem; }
+}
+
+/* The section being read, in the Contents on the left (js/docs-onpage.js) */
+.handbook a.toc-link.is-reading .toc-text {
+    color: var(--tf-text-strong);
+    font-weight: 700;
+}
+
+.handbook a.toc-link.is-reading .toc-number { color: var(--tf-cta); }
+
+/* Under the pointer, an entry of the Contents or of "In this section" is outlined, so it is
+   plain which one a click takes. Every entry keeps a transparent border, so nothing moves. */
+.handbook #sidebar a.toc-link,
+.handbook .docs-onpage-list a {
+    border: 1px solid transparent;
+    border-radius: var(--tf-radius);
+    transition: border-color 0.1s ease, background 0.1s ease;
+}
+
+.handbook #sidebar a.toc-link {
+    display: inline-block;
+    padding: 0.05rem 0.45rem;
+    margin-left: -0.45rem;
+}
+
+.handbook .docs-onpage-list a {
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
+    margin: 0 -0.45rem;
+}
+
+.handbook #sidebar a.toc-link:hover,
+.handbook #sidebar a.toc-link:focus-visible,
+.handbook .docs-onpage-list a:hover,
+.handbook .docs-onpage-list a:focus-visible {
+    border-color: var(--tf-card-border-hover);
+    background: var(--tf-ghost-hover-bg);
+    outline: none;
+}
+
+/* ==========================================================================
+   Code blocks in the docs, as a manual sets them: a frame on a muted ground,
+   a header with what the block is and Copy, the code at a reading size with
+   room between lines, even padding, no line numbers, and quiet highlighting:
+   keywords bold, strings one colour, comments grey.
+   ========================================================================== */
+.handbook figure.highlight {
+    --docs-code-head: 2.1rem;
+    display: block;
+    min-height: 0;
+    margin: 1rem 0 1.25rem;
+    padding: calc(var(--docs-code-head) + 0.85rem) 1rem 0.85rem;
+    border: 1px solid var(--tf-card-border);
+    border-radius: var(--tf-radius);
+    background-color: var(--tf-bg-deep);
+    background-image: linear-gradient(var(--tf-card-border), var(--tf-card-border));
+    background-size: 100% 1px;
+    background-position: 0 var(--docs-code-head);
+    background-repeat: no-repeat;
+    color: var(--tf-text-strong);
+    font-family: var(--tf-code-font);
+    font-size: 1em;
+    line-height: 1.6;
+    /* No ligatures: -- stays two hyphens, as a flag is typed */
+    font-variant-ligatures: none;
+    cursor: pointer;
+}
+
+/* Code in the docs' text, a flag or a command, in the same face */
+.handbook-article :not(pre) > code { font-family: var(--tf-code-font); font-variant-ligatures: none; }
+
+[data-theme="light"] .handbook figure.highlight { background-color: #f7f8f6; }
+
+.handbook figure.highlight table { margin: 0; }
+.handbook figure.highlight .gutter { display: none; }
+.handbook figure.highlight .code { padding-left: 0; }
+
+.handbook figure.highlight pre {
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+}
+
+/* The header: what the block is on the left, Copy on the right. A click anywhere on the block
+   copies its code (after_footer.ejs), so the header's Copy is a label, and says Copied after. */
+.handbook figure.highlight::before,
+.handbook figure.highlight::after {
+    position: absolute;
+    top: 0;
+    height: var(--docs-code-head);
+    line-height: var(--docs-code-head);
+    font-family: var(--tf-font);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tf-text-muted);
+}
+
+.handbook figure.highlight::before { left: 1rem; content: "code"; }
+.handbook figure.highlight::after { right: 1rem; content: "Copy"; }
+.handbook figure.highlight:hover::after { color: var(--tf-text-strong); }
+.handbook figure.highlight.copied::after { content: "Copied"; color: var(--tf-cta); }
+.handbook figure.highlight > .btn.codeblock-copy { display: none; }
+
+.handbook figure.highlight.bash::before,
+.handbook figure.highlight.sh::before,
+.handbook figure.highlight.shell::before,
+.handbook figure.highlight.console::before,
+.handbook figure.highlight.session::before { content: "terminal"; }
+.handbook figure.highlight.plaintext:not(.session)::before { content: "output"; }
+.handbook figure.highlight.text::before { content: "text"; }
+.handbook figure.highlight.python::before { content: "python"; }
+.handbook figure.highlight.yaml::before { content: "yaml"; }
+.handbook figure.highlight.json::before { content: "json"; }
+.handbook figure.highlight.sql::before { content: "sql"; }
+.handbook figure.highlight.javascript::before { content: "javascript"; }
+.handbook figure.highlight.dockerfile::before { content: "dockerfile"; }
+.handbook figure.highlight.c::before { content: "c"; }
+.handbook figure.highlight.diff::before { content: "diff"; }
+
+/* Quiet highlighting */
+.handbook figure.highlight pre span:not(.line):not(.term-mark) { color: inherit; font-style: normal; font-weight: inherit; }
+.handbook figure.highlight pre .keyword { font-weight: 500; }
+.handbook figure.highlight pre .string { color: var(--hl-string); }
+.handbook figure.highlight pre .comment { color: var(--hl-comment); font-style: italic; }

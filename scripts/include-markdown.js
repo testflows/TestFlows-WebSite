@@ -148,8 +148,23 @@ hexo.extend.filter.register('before_post_render', function (data) {
       return !fence && index > 0 && /^##\s/.test(line) ? `${PART_CLOSE}\n\n${PART_OPEN}${line}` : line;
     }).join('\n');
   };
+  // Each file ends with links to the one before it and the one after, by their first headings,
+  // so the one page reads in chapters, as a manual does.
+  const names = [...files.keys()];
+  const escapeHtml = (text) => text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const chapterLink = (name, label, side) => {
+    const heading = name && findHeading(name);
+    if (!heading) return '';
+    return `<a class="docs-chapter-link docs-chapter-${side}" href="#${hexoId(heading.text)}">`
+      + `<span class="docs-chapter-label">${label}</span><span class="docs-chapter-title">${escapeHtml(heading.text)}</span></a>`;
+  };
+  const chapterNav = (name) => {
+    const at = names.indexOf(name);
+    const links = chapterLink(names[at - 1], 'Previous', 'prev') + chapterLink(names[at + 1], 'Next', 'next');
+    return links ? `\n\n<nav class="docs-chapter-nav" aria-label="Chapters">${links}</nav>` : '';
+  };
   data.content = data.content.replace(INCLUDE, (match, name) =>
-    `${PART_OPEN}${splitParts(rewrite(name, files.get(name)))}${PART_CLOSE}`);
+    `${PART_OPEN}${splitParts(rewrite(name, files.get(name)))}${chapterNav(name)}${PART_CLOSE}`);
   return data;
 }, 1);  // priority 1: before Hexo's own filters, which turn fenced code into highlighted blocks
 
