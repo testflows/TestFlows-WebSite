@@ -81,7 +81,9 @@ def mark_svg(color, stroke=STROKE):
     size = 740 - 60 + stroke
     box = f"{low:.3f} {low:.3f} {size:.3f} {size:.3f}"
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}">'
+        # A width and height as the view box's, so a browser that draws the file as an image
+        # gives it its square shape, not a default 300x150.
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{size:.0f}" height="{size:.0f}" viewBox="{box}">'
         f'<g fill="none" stroke="{color}" stroke-width="{stroke:.6f}" stroke-linejoin="miter">'
         '<polygon points="60,220 220,60 740,60 740,580 580,740 60,740"/>'
         '<polygon points="196,292 292,196 604,196 604,508 508,604 196,604"/></g>'

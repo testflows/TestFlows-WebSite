@@ -616,10 +616,11 @@
 
 .close-word { min-height: 63px; }
 
-/* Under the width of both, the wordmark goes under the mark, its cells smaller to fit */
+/* Under the width of both, the wordmark goes under the mark; js/mark-text.js sets it smaller
+   when it is wider than the screen */
 @media (max-width: 860px) {
     .close-logo { flex-direction: column; gap: 21px; }
-    .close-word { font-size: min(6.3px, calc((100vw - 32px) / 154 / 0.6)); line-height: 1.1; min-height: 0; }
+    .close-word { min-height: 0; }
 }
 
 .close-mark .m1 { opacity: 0.21; }

@@ -1,3 +1,9 @@
+https://testflows.com/framework/
+https://testflows.com/framework.md
+https://testflows.com/
+https://testflows.com/index.md
+https://testflows.com/machine/
+https://testflows.com/machine.md
 https://testflows.com/docs/machine/
 https://testflows.com/docs/machine.md
 https://testflows.com/machine/pricing/
@@ -7,12 +13,6 @@ https://testflows.com/machine/legal/acceptable-use/
 https://testflows.com/machine/legal/acceptable-use.md
 https://testflows.com/machine/legal/client-eula/
 https://testflows.com/machine/legal/client-eula.md
-https://testflows.com/
-https://testflows.com/index.md
-https://testflows.com/machine/
-https://testflows.com/machine.md
-https://testflows.com/framework/
-https://testflows.com/framework.md
 https://testflows.com/legal/
 https://testflows.com/legal.md
 https://testflows.com/legal/trademark-policy/
