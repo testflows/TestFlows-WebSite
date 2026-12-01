@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  {% for post in posts %}
+  {# A page's address as its canonical link gives it, without index.html; a noindex page is left out #}
+  {% for post in posts %}{% if not post.noindex %}
   <url>
-    <loc>{{ post.permalink | uriencode }}</loc>
+    <loc>{{ post.permalink | replace('/index.html', '/') | uriencode }}</loc>
     {% if post.updated %}
     <lastmod>{{ post.updated | formatDate }}</lastmod>
     {% elif post.date %}
@@ -11,7 +12,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-  {% endfor %}
+  {% endif %}{% endfor %}
 
   <url>
     <loc>{{ config.url | uriencode }}</loc>

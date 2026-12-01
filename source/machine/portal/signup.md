@@ -1,6 +1,6 @@
 ---
 title: Sign up
-description: Create a Machine account
+description: "Create a free TestFlows Machine account and start deterministic simulation testing in 5 minutes, yourself or with your AI coding agent."
 date: 2026-07-31 00:00:00
 fullwidth: true
 permalink: machine/portal/signup/index.html

@@ -1,7 +1,7 @@
 ---
 post: true
 title: "So We Did Write a Deterministic Hypervisor"
-seo_title: "So We Did Write a Deterministic Hypervisor: Known Bugs, Unknown Unknowns and AI"
+seo_title: "So We Did Write a Deterministic Hypervisor"
 description: "We wrote a deterministic hypervisor, and it turns testing into a walk through a state space that you and your AI agent control: forcing the bugs you can name, and guiding the fuzzing that finds the ones you can't."
 date: 2026-11-28
 author: Vitaliy Zakaznikov

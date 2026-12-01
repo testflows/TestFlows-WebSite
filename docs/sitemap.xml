@@ -1,8 +1,393 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
+  
   <url>
-    <loc>https://testflows.com/machine/index.html</loc>
+    <loc>https://testflows.com/blog/a-deterministic-hypervisor-is-execution-really-deterministic/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/blog/a-deterministic-hypervisor-is-execution-really-deterministic.md</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/blog/how-to-break-your-tests-into-steps/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/blog/how-to-break-your-tests-into-steps.md</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment.md</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part2/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part2.md</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part1/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part1.md</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/blog/running-jepsen-in-a-deterministic-hypervisor-a-stale-read-that-replays-exactly/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/blog/running-jepsen-in-a-deterministic-hypervisor-a-stale-read-that-replays-exactly.md</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/blog/testing-simple-train-control-system-using-formal-description/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/blog/testing-simple-train-control-system-using-formal-description.md</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/blog/bdd-or-not-to-bdd-or-maybe-tdd-or-even-atdd/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/blog/bdd-or-not-to-bdd-or-maybe-tdd-or-even-atdd.md</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/blog/is-it-really-fixed-confirming-a-juicefs-fix-in-a-deterministic-hypervisor/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/blog/is-it-really-fixed-confirming-a-juicefs-fix-in-a-deterministic-hypervisor.md</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/blog/so-we-did-write-a-deterministic-hypervisor/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/blog/so-we-did-write-a-deterministic-hypervisor.md</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/blog/why-run-bombadil-in-a-deterministic-hypervisor/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/blog/why-run-bombadil-in-a-deterministic-hypervisor.md</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/blog/what-do-condition-proposition-predicate-property-and-invariant-really-mean/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/blog/what-do-condition-proposition-predicate-property-and-invariant-really-mean.md</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful.md</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/machine/pricing/</loc>
+    
+    <lastmod>2026-11-30</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/machine/portal/signup/</loc>
+    
+    <lastmod>2026-11-30</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/framework/</loc>
+    
+    <lastmod>2026-11-30</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/framework.md</loc>
+    
+    <lastmod>2026-11-30</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/machine/portal/login/</loc>
+    
+    <lastmod>2026-11-30</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/contact.html</loc>
+    
+    <lastmod>2026-11-30</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/contact.md</loc>
+    
+    <lastmod>2026-11-30</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/machine/download/</loc>
+    
+    <lastmod>2026-11-30</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/machine/download.md</loc>
+    
+    <lastmod>2026-11-30</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/blog/</loc>
+    
+    <lastmod>2026-11-30</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/blog.md</loc>
+    
+    <lastmod>2026-11-30</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/docs/</loc>
+    
+    <lastmod>2026-11-30</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/docs.md</loc>
+    
+    <lastmod>2026-11-30</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/docs/framework/</loc>
+    
+    <lastmod>2026-11-30</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/docs/framework.md</loc>
+    
+    <lastmod>2026-11-30</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/docs/machine/</loc>
+    
+    <lastmod>2026-11-30</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/docs/machine.md</loc>
+    
+    <lastmod>2026-11-30</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/</loc>
+    
+    <lastmod>2026-11-30</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/index.md</loc>
+    
+    <lastmod>2026-11-30</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/machine/</loc>
     
     <lastmod>2026-11-30</lastmod>
     
@@ -104,40 +489,6 @@
   </url>
   
   <url>
-    <loc>https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part1/</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part1.md</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part2/</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part2.md</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://testflows.com/blog/sketching-combinations-for-combinatorial-tests/</loc>
     
     <lastmod>2026-11-30</lastmod>
@@ -155,23 +506,6 @@
   </url>
   
   <url>
-    <loc>https://testflows.com/blog/testing-simple-train-control-system-using-formal-description/</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://testflows.com/blog/testing-simple-train-control-system-using-formal-description.md</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://testflows.com/blog/get-your-software-covered-using-covering-arrays/</loc>
     
     <lastmod>2026-11-30</lastmod>
@@ -181,23 +515,6 @@
   </url>
   <url>
     <loc>https://testflows.com/blog/get-your-software-covered-using-covering-arrays.md</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://testflows.com/blog/how-to-break-your-tests-into-steps/</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://testflows.com/blog/how-to-break-your-tests-into-steps.md</loc>
     
     <lastmod>2026-11-30</lastmod>
     
@@ -257,40 +574,6 @@
   </url>
   
   <url>
-    <loc>https://testflows.com/framework/index.html</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://testflows.com/framework.md</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful/</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful.md</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://testflows.com/blog/testing-super-mario-using-a-behavior-model-part1/</loc>
     
     <lastmod>2026-11-30</lastmod>
@@ -300,40 +583,6 @@
   </url>
   <url>
     <loc>https://testflows.com/blog/testing-super-mario-using-a-behavior-model-part1.md</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://testflows.com/blog/bdd-or-not-to-bdd-or-maybe-tdd-or-even-atdd/</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://testflows.com/blog/bdd-or-not-to-bdd-or-maybe-tdd-or-even-atdd.md</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://testflows.com/blog/a-deterministic-hypervisor-is-execution-really-deterministic/</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://testflows.com/blog/a-deterministic-hypervisor-is-execution-really-deterministic.md</loc>
     
     <lastmod>2026-11-30</lastmod>
     
@@ -359,40 +608,6 @@
   </url>
   
   <url>
-    <loc>https://testflows.com/blog/so-we-did-write-a-deterministic-hypervisor/</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://testflows.com/blog/so-we-did-write-a-deterministic-hypervisor.md</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://testflows.com/blog/what-do-condition-proposition-predicate-property-and-invariant-really-mean/</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://testflows.com/blog/what-do-condition-proposition-predicate-property-and-invariant-really-mean.md</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://testflows.com/blog/writing-test-programs-not-just-tests/</loc>
     
     <lastmod>2026-11-30</lastmod>
@@ -402,74 +617,6 @@
   </url>
   <url>
     <loc>https://testflows.com/blog/writing-test-programs-not-just-tests.md</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://testflows.com/blog/why-run-bombadil-in-a-deterministic-hypervisor/</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://testflows.com/blog/why-run-bombadil-in-a-deterministic-hypervisor.md</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://testflows.com/blog/running-jepsen-in-a-deterministic-hypervisor-a-stale-read-that-replays-exactly/</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://testflows.com/blog/running-jepsen-in-a-deterministic-hypervisor-a-stale-read-that-replays-exactly.md</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://testflows.com/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment/</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://testflows.com/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment.md</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://testflows.com/blog/is-it-really-fixed-confirming-a-juicefs-fix-in-a-deterministic-hypervisor/</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://testflows.com/blog/is-it-really-fixed-confirming-a-juicefs-fix-in-a-deterministic-hypervisor.md</loc>
     
     <lastmod>2026-11-30</lastmod>
     
@@ -495,100 +642,6 @@
   </url>
   
   <url>
-    <loc>https://testflows.com/index.html</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://testflows.com/index.md</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://testflows.com/blog/index.html</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://testflows.com/blog.md</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://testflows.com/machine/pricing/index.html</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://testflows.com/docs/index.html</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://testflows.com/docs.md</loc>
-    
-    <lastmod>2026-11-30</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://testflows.com/docs/framework/index.html</loc>
-    
-    <lastmod>2026-11-29</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://testflows.com/docs/framework.md</loc>
-    
-    <lastmod>2026-11-29</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://testflows.com/docs/machine/index.html</loc>
-    
-    <lastmod>2026-11-28</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://testflows.com/docs/machine.md</loc>
-    
-    <lastmod>2026-11-28</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://testflows.com/casts/why-run-bombadil-nano.json</loc>
     
     <lastmod>2026-11-27</lastmod>
@@ -598,7 +651,7 @@
   </url>
   
   <url>
-    <loc>https://testflows.com/machine/legal/privacy-policy/index.html</loc>
+    <loc>https://testflows.com/machine/legal/privacy-policy/</loc>
     
     <lastmod>2026-11-26</lastmod>
     
@@ -615,59 +668,7 @@
   </url>
   
   <url>
-    <loc>https://testflows.com/machine/download/index.html</loc>
-    
-    <lastmod>2026-11-22</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://testflows.com/machine/download.md</loc>
-    
-    <lastmod>2026-11-22</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://testflows.com/machine/portal/signup/accept/index.html</loc>
-    
-    <lastmod>2026-11-22</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://testflows.com/contact.html</loc>
-    
-    <lastmod>2026-11-22</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://testflows.com/contact.md</loc>
-    
-    <lastmod>2026-11-22</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://testflows.com/machine/portal/signup/index.html</loc>
-    
-    <lastmod>2026-11-20</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://testflows.com/legal/trademark-policy/index.html</loc>
+    <loc>https://testflows.com/legal/trademark-policy/</loc>
     
     <lastmod>2026-11-12</lastmod>
     
@@ -684,7 +685,7 @@
   </url>
   
   <url>
-    <loc>https://testflows.com/legal/copyright-and-content-use/index.html</loc>
+    <loc>https://testflows.com/legal/copyright-and-content-use/</loc>
     
     <lastmod>2026-11-12</lastmod>
     
@@ -701,7 +702,7 @@
   </url>
   
   <url>
-    <loc>https://testflows.com/machine/legal/acceptable-use/index.html</loc>
+    <loc>https://testflows.com/machine/legal/acceptable-use/</loc>
     
     <lastmod>2026-11-12</lastmod>
     
@@ -718,7 +719,7 @@
   </url>
   
   <url>
-    <loc>https://testflows.com/machine/legal/client-eula/index.html</loc>
+    <loc>https://testflows.com/machine/legal/client-eula/</loc>
     
     <lastmod>2026-11-12</lastmod>
     
@@ -735,7 +736,7 @@
   </url>
   
   <url>
-    <loc>https://testflows.com/machine/legal/terms-of-service/index.html</loc>
+    <loc>https://testflows.com/machine/legal/terms-of-service/</loc>
     
     <lastmod>2026-11-12</lastmod>
     
@@ -752,7 +753,7 @@
   </url>
   
   <url>
-    <loc>https://testflows.com/machine/legal/usage-credit/index.html</loc>
+    <loc>https://testflows.com/machine/legal/usage-credit/</loc>
     
     <lastmod>2026-11-12</lastmod>
     
@@ -769,7 +770,7 @@
   </url>
   
   <url>
-    <loc>https://testflows.com/legal/index.html</loc>
+    <loc>https://testflows.com/legal/</loc>
     
     <lastmod>2026-11-12</lastmod>
     
@@ -786,7 +787,7 @@
   </url>
   
   <url>
-    <loc>https://testflows.com/legal/privacy-policy/index.html</loc>
+    <loc>https://testflows.com/legal/privacy-policy/</loc>
     
     <lastmod>2026-10-01</lastmod>
     
@@ -803,7 +804,7 @@
   </url>
   
   <url>
-    <loc>https://testflows.com/legal/terms-of-use/index.html</loc>
+    <loc>https://testflows.com/legal/terms-of-use/</loc>
     
     <lastmod>2026-10-01</lastmod>
     
@@ -819,19 +820,10 @@
     <priority>0.6</priority>
   </url>
   
-  <url>
-    <loc>https://testflows.com/machine/portal/login/index.html</loc>
-    
-    <lastmod>2026-10-01</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
 
   <url>
     <loc>https://testflows.com/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -839,49 +831,49 @@
   
   <url>
     <loc>https://testflows.com/tags/deterministic-hypervisor/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://testflows.com/tags/deterministic-simulation/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://testflows.com/tags/test-design/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://testflows.com/tags/combinatorial-testing/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://testflows.com/tags/behavior-models/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://testflows.com/tags/formal-methods/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://testflows.com/tags/case-studies/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -890,301 +882,301 @@
   
   <url>
     <loc>https://testflows.com/agents.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/async-and-parallel-tests.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/combinatorial-tests.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/command-line-and-filtering.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/concepts-and-types.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/contexts-and-setups.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/controlling-output.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/crossing-out-and-forcing-results.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/defining-tests.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/expected-failures.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/introduction.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/loading-tests.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/logs-and-reports.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/manual-tests.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/messages-metrics-and-input.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/references.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/repeating-and-retrying.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/requirements.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/test-definition-classes.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/test-order-control.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/test-parameters-and-naming.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/test-program-options.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/test-properties.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/test-structure.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/testing-documentation.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/timeouts-and-conditions.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/timing-out.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/using-secrets.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/writing-tests.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/yml-config-files.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/machine/account-and-billing.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/machine/checkpoints-and-branches.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/machine/clock-faults.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/machine/commands.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/machine/container-faults.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/machine/debugging.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/machine/disks.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/machine/fault-injection.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/machine/getting-started.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/machine/network-faults.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/machine/overview.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/machine/python-sdk.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/machine/reading-the-disk.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/machine/replay.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/machine/running-a-machine.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/machine/scripting.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/machine/sessions.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/machine/steering-programs.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/install.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/machine/skill.md</loc>
-    <lastmod>2026-11-30T21:06:52.676Z</lastmod>
+    <lastmod>2026-12-01T00:10:11.285Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

@@ -1,6 +1,6 @@
 ---
 title: Download
-seo_title: "Download the Machine Client: Deterministic Simulation Testing | TestFlows"
+seo_title: "Machine Client Download"
 description: Download the TestFlows Machine client for Linux and macOS and start deterministic simulation testing for free, yourself or with AI coding agents.
 fullwidth: true
 permalink: machine/download/index.html

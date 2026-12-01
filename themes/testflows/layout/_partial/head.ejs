@@ -32,18 +32,16 @@
   </script>
   <% } %>
   <%
-  /* Tab title: "Page | TestFlows" for landing pages, "Page | Area" for pages inside an area. */
+  /* A page's title, in its tab, search results and shares: its seo_title, else its title, after
+     "Machine" on a page of Machine's, as "Machine Pricing", so it says which product. */
   var tPath = String(page.path || '');
-  var tArea = '';
-  if (tPath.indexOf('docs/framework/') === 0 || tPath.indexOf('docs/machine/') === 0) tArea = 'Docs';
-  else if (tPath.indexOf('machine/portal/') === 0 || tPath === 'machine/download/index.html') tArea = 'Machine';
-  else if (tPath.indexOf('machine/legal/') === 0) tArea = 'Machine Legal';
-  else if (tPath.indexOf('legal/') === 0 && tPath !== 'legal/index.html') tArea = 'Legal';
-  else if (page.post || page.tag) tArea = 'Blog';
+  var tArea = tPath.indexOf('machine/') === 0 ? 'Machine ' : '';
+  var tTitle = page.seo_title || (page.post ? page.title : tArea + (page.title || page.tag || config.title));
   %>
-  <%# seo_title: a page's title in search results and shares, when it says more than its heading. %>
-  <title><% if (page.seo_title) { %><%- page.seo_title %><% } else if (tPath === 'index.html') { %>TestFlows<% } else { %><%- page.title || page.tag || config.title %> | <%- tArea || 'TestFlows' %><% } %></title>
-  <meta name="description" content="<%- page.description || config.description %>">
+  <%# seo_title: a page's whole title, when it says more than its name. %>
+  <title><%- tTitle %></title>
+  <% var tDesc = page.description || (page.tag && (site.data.topic_descriptions || {})[page.tag]) || config.description; %>
+  <meta name="description" content="<%= tDesc %>">
   <% var tKeywords = page.keywords || config.keywords; %>
   <% if (tKeywords) { %><meta name="keywords" content="<%= tKeywords %>"><% } %>
   <%# The address a page answers to, for search engines. Not for the 404 page or pages that are nothing until you sign in. %>
@@ -61,7 +59,7 @@
   <%- partial('_partial/post_meta') %>
   <% } else { %>
   <%# How a page looks when it is shared. A post says it in post_meta, with its own image. %>
-  <% var tShare = page.seo_title || (tPath === 'index.html' ? 'TestFlows' : (page.title || config.title)); var tShareDesc = page.description || config.description; var tShareCard = (site.data.site_cards || []).find(function (c) { return !c.path || tPath.indexOf(c.path) === 0; }); var tShareImg = full_url_for(tShareCard ? 'images/site-card-' + tShareCard.name + '.jpg' : config.social_share); %>
+  <% var tShare = tTitle; var tShareDesc = tDesc; var tShareCard = (site.data.site_cards || []).find(function (c) { return !c.path || tPath.indexOf(c.path) === 0; }); var tShareImg = full_url_for(tShareCard ? 'images/site-card-' + tShareCard.name + '.jpg' : config.social_share); %>
   <meta property="og:type" content="website">
   <meta property="og:title" content="<%= tShare %>">
   <meta property="og:description" content="<%= tShareDesc %>">

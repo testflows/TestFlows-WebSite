@@ -1,7 +1,6 @@
 ---
 title: Pricing
-seo_title: "Pricing: Deterministic Simulation Testing, Free to Start | TestFlows Machine"
-description: TestFlows Machine plans and prices. Start deterministic simulation testing free, pay for the compute your sessions use, or reserve dedicated machines, in our cloud or for your infrastructure.
+description: "TestFlows Machine plans and prices. Start free, pay for the compute your sessions use, or reserve dedicated machines in our cloud or for your infrastructure."
 fullwidth: true
 permalink: machine/pricing/index.html
 keywords: deterministic simulation testing, DST, pricing, free plan, AI coding agents

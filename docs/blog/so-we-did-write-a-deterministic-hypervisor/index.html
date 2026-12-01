@@ -19,8 +19,9 @@
   
   
   
-  <title>So We Did Write a Deterministic Hypervisor: Known Bugs, Unknown Unknowns and AI</title>
-  <meta name="description" content="We wrote a deterministic hypervisor, and it turns testing into a walk through a state space that you and your AI agent control: forcing the bugs you can name, and guiding the fuzzing that finds the ones you can't.">
+  <title>So We Did Write a Deterministic Hypervisor</title>
+  
+  <meta name="description" content="We wrote a deterministic hypervisor, and it turns testing into a walk through a state space that you and your AI agent control: forcing the bugs you can name, and guiding the fuzzing that finds the ones you can&#39;t.">
   
   <meta name="keywords" content="deterministic hypervisor, deterministic simulation testing, DST, fuzzing, AI coding agents, record and replay, TestFlows Machine">
   
@@ -62,7 +63,7 @@
 <meta property="article:author" content="Vitaliy Zakaznikov">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"So We Did Write a Deterministic Hypervisor","description":"We wrote a deterministic hypervisor, and it turns testing into a walk through a state space that you and your AI agent control: forcing the bugs you can name, and guiding the fuzzing that finds the ones you can't.","image":"https://testflows.com/images/so-we-did-write-a-deterministic-hypervisor-card.jpg","datePublished":"2026-11-28T00:00:00-05:00","dateModified":"2026-11-30T12:35:43-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/so-we-did-write-a-deterministic-hypervisor/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"So We Did Write a Deterministic Hypervisor","description":"We wrote a deterministic hypervisor, and it turns testing into a walk through a state space that you and your AI agent control: forcing the bugs you can name, and guiding the fuzzing that finds the ones you can't.","image":"https://testflows.com/images/so-we-did-write-a-deterministic-hypervisor-card.jpg","datePublished":"2026-11-28T00:00:00-05:00","dateModified":"2026-11-30T19:09:39-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/so-we-did-write-a-deterministic-hypervisor/"}</script>
 
   
   
@@ -78,40 +79,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796072813495" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796083812102" media="screen" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796072813495" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796083812102" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796072813495" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796083812102" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796072813495" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796083812102" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796072813495" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796083812102" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796072813495" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796083812102" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796072813495" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796083812102" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796072813495" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796083812102" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796072813495" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796083812102" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796072813495" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796083812102" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796072813495" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796083812102" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796072813495" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796083812102" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796072813495" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796083812102" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796072813495" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796083812102" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796072813495" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796083812102" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796072813495" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796083812102" media="screen" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -961,9 +962,9 @@ In many cases, writing a good test...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796072813495"></script>
-<script src="/js/download-platforms.js?v=1796072813495"></script>
-<script src="/js/anchor-case.js?v=1796072813495"></script>
+<script src="/js/machine-hero-type.js?v=1796083812103"></script>
+<script src="/js/download-platforms.js?v=1796083812103"></script>
+<script src="/js/anchor-case.js?v=1796083812103"></script>
 
 
 

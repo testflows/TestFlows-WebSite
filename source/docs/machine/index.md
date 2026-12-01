@@ -2,7 +2,7 @@
 layout: handbook
 p: /docs/machine
 title: Machine
-seo_title: "Machine Docs: Deterministic Simulation Testing | TestFlows"
+seo_title: "Machine Docs"
 description: Docs for TestFlows Machine, the deterministic simulation testing environment for developers and AI coding agents. Install, first run, replay, faults.
 permalink: docs/machine/index.html
 keywords: deterministic simulation testing, DST, documentation, fault injection, record and replay, Python SDK, AI coding agents

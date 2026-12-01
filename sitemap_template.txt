@@ -1,5 +1,5 @@
-{% for post in posts %}{{ post.permalink | uriencode }}
-{% endfor %}{{ config.url | uriencode }}
+{% for post in posts %}{% if not post.noindex %}{{ post.permalink | replace('/index.html', '/') | uriencode }}
+{% endif %}{% endfor %}{{ config.url | uriencode }}
 {% for tag in tags %}{{ tag.permalink | uriencode }}
 {% endfor %}{% for cat in categories %}{{ cat.permalink | uriencode }}
 {% endfor %}

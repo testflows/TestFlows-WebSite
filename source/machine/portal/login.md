@@ -1,6 +1,6 @@
 ---
 title: Sign in
-description: Sign in to Machine
+description: "Sign in to your TestFlows Machine account with a one-time code sent to your email, and manage your sessions, plan and API keys."
 date: 2026-07-31 00:00:00
 fullwidth: true
 permalink: machine/portal/login/index.html

@@ -1,6 +1,6 @@
 ---
 title: Docs
-seo_title: "Docs: Deterministic Simulation Testing and Test Programs | TestFlows"
+seo_title: "Machine and Framework Docs"
 description: Documentation for TestFlows Machine, the deterministic simulation testing environment for developers and AI coding agents, and TestFlows Framework.
 fullwidth: true
 permalink: docs/index.html

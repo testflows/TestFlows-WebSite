@@ -1,7 +1,7 @@
 ---
 post: true
 title: "Why Run Bombadil in a Deterministic Hypervisor?"
-seo_title: "Why Run Bombadil in a Deterministic Hypervisor? Violations That Replay Exactly"
+seo_title: "Why Run Bombadil in a Deterministic Hypervisor?"
 description: "We ran Bombadil's terminal examples, nano, btop, tetris and the TigerBeetle REPL among them, unchanged inside TestFlows Machine deterministic hypervisor, replayed the run exactly, and turned every violation into a point in the run to branch from."
 date: 2026-12-01
 author: Vitaliy Zakaznikov

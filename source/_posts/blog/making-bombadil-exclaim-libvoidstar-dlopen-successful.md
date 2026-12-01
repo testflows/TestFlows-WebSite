@@ -1,7 +1,7 @@
 ---
 post: true
 title: "Making Bombadil Exclaim: libvoidstar dlopen successful!"
-seo_title: "Making Bombadil Exclaim: libvoidstar dlopen successful! Bombadil in a Deterministic Hypervisor"
+seo_title: "Making Bombadil Exclaim: libvoidstar dlopen successful!"
 description: "Bombadil talks to the Antithesis fuzzer through /usr/lib/libvoidstar.so. We made TestFlows Machine serve that library in every container, and Bombadil found it, unmodified, as it does in Antithesis."
 date: 2026-12-03
 author: Vitaliy Zakaznikov

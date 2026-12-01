@@ -1,7 +1,7 @@
 ---
 post: true
 title: "A Deterministic Hypervisor: Is Execution Really Deterministic?"
-seo_title: "A Deterministic Hypervisor: Is Execution Really Deterministic?"
+seo_title: "Is Execution in a Deterministic Hypervisor Deterministic?"
 description: What a deterministic hypervisor records, why a recording belongs to the CPU it was made on, and how TestFlows Machine confirms that a replay reaches the same state.
 date: 2026-11-26
 author: Vitaliy Zakaznikov

@@ -1,6 +1,6 @@
 ---
 title: Contact
-description: Get in touch with the TestFlows team
+description: "Talk to the TestFlows team about Machine, the deterministic hypervisor, and the TestFlows Framework: plans, dedicated machines, partnerships and support."
 date: 2019-11-23 10:41:21
 fullwidth: true
 ---

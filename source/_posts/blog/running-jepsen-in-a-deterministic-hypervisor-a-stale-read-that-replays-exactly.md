@@ -1,7 +1,7 @@
 ---
 post: true
 title: "Running Jepsen in a Deterministic Hypervisor: A Stale Read That Replays Exactly"
-seo_title: "Running Jepsen in a Deterministic Hypervisor: A Stale Read That Replays"
+seo_title: "Jepsen in a Deterministic Hypervisor: A Replayed Stale Read"
 description: We ran an unmodified Jepsen test of etcd inside TestFlows Machine, made it catch stale reads under a partition, and replayed the failing history exactly.
 date: 2026-11-24
 author: Vitaliy Zakaznikov

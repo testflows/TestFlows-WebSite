@@ -2,6 +2,7 @@
 layout: handbook
 p: /docs/framework
 title: Framework
+seo_title: "Framework Docs"
 description: TestFlows handbook that provides documentation for its features and functionality
 heading: Your handbook for using the framework
 icon: fas fa-book pt-5 pb-5

@@ -1,7 +1,7 @@
 ---
 post: true
 title: "Is It Really Fixed? Confirming a JuiceFS Fix in a Deterministic Hypervisor"
-seo_title: "Is It Really Fixed? Confirming a JuiceFS Fix in a Deterministic Hypervisor"
+seo_title: "Is It Really Fixed? Confirming a JuiceFS Fix"
 description: We replayed a JuiceFS bug that once returned different bytes than we wrote, exactly, in our deterministic hypervisor, and confirmed the upstream fix in 1.4.2 ourselves, with extra fault injection.
 date: 2026-11-25
 author: Vitaliy Zakaznikov

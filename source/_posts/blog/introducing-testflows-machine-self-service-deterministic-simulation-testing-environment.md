@@ -1,7 +1,7 @@
 ---
 post: true
 title: "Introducing TestFlows Machine: Self-Service Deterministic Simulation Testing Environment"
-seo_title: "Introducing TestFlows Machine: Deterministic Simulation Testing"
+seo_title: "Introducing TestFlows Machine"
 description: Introducing TestFlows Machine, a self-service deterministic simulation testing environment for developers and AI coding agents, with a free plan.
 date: 2026-11-22
 author: Vitaliy Zakaznikov

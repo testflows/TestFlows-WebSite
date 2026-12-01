@@ -1,6 +1,7 @@
 ---
 post: true
 title: "What Do Condition, Proposition, Predicate, Property, and Invariant Really Mean?"
+seo_title: "Condition, Proposition, Predicate, Property and Invariant"
 description: Understand Condition, Proposition, Predicate, Property, and Invariant in software testing using the Die Hard water jug problem.
 date: 2025-02-28
 author: Vitaliy Zakaznikov

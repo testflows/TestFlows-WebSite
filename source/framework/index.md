@@ -1,6 +1,7 @@
 ---
 title: Framework
-description: Python library for writing test programs
+seo_title: "Python Framework for Writing Test Programs"
+description: "An open source Python library for writing test programs, not just tests: structured steps, parallel tests, combinatorial testing and behavior models."
 layout: index
 fullwidth: true
 permalink: framework/index.html
