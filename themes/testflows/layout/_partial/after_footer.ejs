@@ -59,29 +59,35 @@ if (banner) {
 		}
 	}, false);
 }
-// codeblock copy
-function codeblock_copy() {
-    $("figure.highlight").hover(
-        function() {
-            var figure = $(this);
-            $( this ).append($("<button class=\"btn codeblock-copy\"><i class=\"fas fa-clipboard\"></i></button>"));
-        }, function() {
-            $( this ).find("button").first().remove();
-        }
-    );
-    $("figure.highlight").click(
-        function() {
-            var figure = $(this);
-            navigator.clipboard.writeText(figure.find(".code").first()[0].innerText.trimEnd()).then(
-                function() {
-                    figure.find(".codeblock-copy").find("i").removeClass("fa-clipboard").addClass("fa-clipboard-check");
-                }
-            )
-        }
-    );
-}
-// apply codeblock copy
-codeblock_copy()
+// Code block copy: a click on a code block copies its code. Its button is added the first time
+// the pointer reaches the block and is kept, shown by CSS on hover: one listener for the page,
+// and no element added and removed on every pass of the pointer, which on the docs, hundreds
+// of blocks in one long page, made a scroll under the pointer relayout the page again and again.
+(function () {
+    function figureOf(target) {
+        return target && target.closest ? target.closest("figure.highlight") : null;
+    }
+    document.addEventListener("mouseover", function (event) {
+        var figure = figureOf(event.target);
+        if (!figure || figure.querySelector(":scope > .codeblock-copy")) return;
+        var button = document.createElement("button");
+        button.className = "btn codeblock-copy";
+        button.type = "button";
+        button.setAttribute("aria-label", "Copy the code");
+        button.innerHTML = '<i class="fas fa-clipboard" aria-hidden="true"></i>';
+        figure.appendChild(button);
+    });
+    document.addEventListener("click", function (event) {
+        var figure = figureOf(event.target);
+        if (!figure || !navigator.clipboard) return;
+        var code = figure.querySelector(".code");
+        if (!code) return;
+        navigator.clipboard.writeText(code.innerText.trimEnd()).then(function () {
+            var icon = figure.querySelector(":scope > .codeblock-copy i");
+            if (icon) { icon.classList.remove("fa-clipboard"); icon.classList.add("fa-clipboard-check"); }
+        });
+    });
+})();
 
 // Netcup-style menu (Bootstrap collapse) — mobile overlay helpers
 $(function () {

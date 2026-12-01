@@ -63,7 +63,10 @@ figure.highlight {
     justify-content: center;
 }
 
-/* Copy control — top-right on hover */
+/* Copy control — top-right, shown while the pointer is on the block; it stays in the page once
+   added, so it is hidden, not removed, when the pointer leaves */
+figure.highlight:not(:hover) > .btn.codeblock-copy:not(:focus) { visibility: hidden; }
+
 figure.highlight > .btn.codeblock-copy {
     position: absolute;
     top: 0.55rem;

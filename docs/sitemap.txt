@@ -1,3 +1,5 @@
+https://testflows.com/blog/testing-simple-train-control-system-using-formal-description/
+https://testflows.com/blog/testing-simple-train-control-system-using-formal-description.md
 https://testflows.com/blog/testing-super-mario-using-a-behavior-model-part2/
 https://testflows.com/blog/testing-super-mario-using-a-behavior-model-part2.md
 https://testflows.com/blog/combinatorial-testing-behavior-model/
@@ -12,8 +14,6 @@ https://testflows.com/blog/what-do-condition-proposition-predicate-property-and-
 https://testflows.com/blog/what-do-condition-proposition-predicate-property-and-invariant-really-mean.md
 https://testflows.com/blog/transforming-testing-behavior-models-into-formal-models/
 https://testflows.com/blog/transforming-testing-behavior-models-into-formal-models.md
-https://testflows.com/blog/testing-simple-train-control-system-using-formal-description/
-https://testflows.com/blog/testing-simple-train-control-system-using-formal-description.md
 https://testflows.com/blog/decoding-formal-description-simple-train-control-system/
 https://testflows.com/blog/decoding-formal-description-simple-train-control-system.md
 https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part1/

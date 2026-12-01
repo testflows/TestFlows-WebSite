@@ -134,11 +134,22 @@ hexo.extend.filter.register('before_post_render', function (data) {
         .replace(/^(\[[^\]\n]+\]:[ \t]+)([\w-]+\.md)(#\S*)?[ \t]*$/, toDefinition);
     }).join('\n');
   };
-  // Each included file is one <section class="handbook-part">, so the page can skip laying out
-  // the parts off screen (content-visibility in content.css): the Machine docs are 18 parts and
-  // about 40,000 elements in one page. The blank lines keep the file's text Markdown.
+  // Each included file is a <section class="handbook-part">, and so is each of its level-2
+  // sections, so the page can skip laying out the parts off screen (content-visibility in
+  // content.css) and lay each out as it nears the reader (js/docs-parts.js). A part is kept small:
+  // the commands reference, one file, is about 22,000 elements, and laid out at once it held
+  // Firefox for half a second. The blank lines keep the file's text Markdown.
+  const PART_OPEN = '<section class="handbook-part">\n\n';
+  const PART_CLOSE = '\n\n</section>';
+  const splitParts = (text) => {
+    let fence = false;
+    return text.split('\n').map((line, index) => {
+      if (/^[ \t>]*(```|~~~)/.test(line)) fence = !fence;
+      return !fence && index > 0 && /^##\s/.test(line) ? `${PART_CLOSE}\n\n${PART_OPEN}${line}` : line;
+    }).join('\n');
+  };
   data.content = data.content.replace(INCLUDE, (match, name) =>
-    `<section class="handbook-part">\n\n${rewrite(name, files.get(name))}\n\n</section>`);
+    `${PART_OPEN}${splitParts(rewrite(name, files.get(name)))}${PART_CLOSE}`);
   return data;
 }, 1);  // priority 1: before Hexo's own filters, which turn fenced code into highlighted blocks
 

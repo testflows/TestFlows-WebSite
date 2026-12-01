@@ -113,11 +113,43 @@
             : result.total + (result.total === 1 ? " match" : " matches");
     }
 
-    // Go to a result: its passage is scrolled into view and marked, and the address takes its
-    // section, so the page can be shared at that place.
+    // Where a result lands: a section title at the top, under the fixed navigation, and a passage
+    // in the middle of the screen. The parts of the page off screen are laid out only when they
+    // near it (content-visibility in content.css), so the parts passed on the way take their
+    // real height after the jump and move the target. The jump is made again each frame until
+    // the target has held still for STILL_FRAMES frames, for at most SETTLE_FRAMES frames. A link
+    // to a heading, from the Contents or an address with #id, is settled the same way.
+    var SETTLE_FRAMES = 30, STILL_FRAMES = 3, SETTLE_PX = 2, BELOW_NAV_PX = 16;
+
+    function topOfView() {
+        var nav = document.getElementById("main-nav");
+        return (nav ? nav.getBoundingClientRect().bottom : 0) + BELOW_NAV_PX;
+    }
+
+    function place(el, atTop) {
+        var box = el.getBoundingClientRect();
+        var want = atTop ? topOfView() : Math.max(topOfView(), (window.innerHeight - box.height) / 2);
+        var move = box.top - want;
+        if (Math.abs(move) <= SETTLE_PX) return false;
+        window.scrollBy(0, move);
+        return true;
+    }
+
+    function settle(el, atTop) {
+        var frames = SETTLE_FRAMES, still = 0;
+        place(el, atTop);
+        (function next() {
+            requestAnimationFrame(function () {
+                still = place(el, atTop) ? 0 : still + 1;
+                if (still < STILL_FRAMES && --frames > 0) next();
+            });
+        })();
+    }
+
+    // Go to a result, mark it for a moment, and give the address its section, so the page can
+    // be shared at that place.
     function open(entry) {
-        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        entry.el.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+        settle(entry.el, entry.heading);
         entry.el.classList.add("docs-search-hit");
         setTimeout(function () { entry.el.classList.remove("docs-search-hit"); }, MARK_MS);
         history.replaceState(null, "", "#" + encodeURIComponent(entry.section.id));
@@ -125,6 +157,15 @@
             sidebar.classList.remove("is-open");
         }
     }
+
+    function settleHash() {
+        var id = decodeURIComponent(location.hash.slice(1));
+        var el = id && document.getElementById(id);
+        if (el && article.contains(el)) settle(el, true);
+    }
+
+    window.addEventListener("hashchange", settleHash);
+    if (location.hash) window.addEventListener("load", settleHash);
 
     function select(index) {
         var links = list.querySelectorAll(".docs-search-result");

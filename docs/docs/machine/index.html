@@ -73,40 +73,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796152299997" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796154771321" media="screen" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796152299997" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796154771321" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796152299997" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796154771321" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796152299997" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796154771321" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796152299997" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796154771321" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796152299997" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796154771321" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796152299997" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796154771321" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796152299997" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796154771321" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796152299997" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796154771321" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796152299997" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796154771321" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796152299997" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796154771321" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796152299997" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796154771321" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796152299997" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796154771321" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796152299997" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796154771321" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796152299997" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796154771321" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796152299997" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796154771321" media="screen" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -492,6 +492,10 @@ the Free plan needs no payment details.</p>
 <p>Questions, feature requests and bug reports are welcome in the
 <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine">TestFlows Machine repository</a> on GitHub. See
 <a href="#getting-help">Getting help</a>.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="concepts"><a href="#concepts" class="headerlink" title="Concepts"></a>Concepts</h2><p>There are seven of them, and the rest builds on them.</p>
 <p><strong>Disk.</strong> What a machine boots. It is your program (or a whole application)
 packaged with a small Linux system. You build one with <a href="#machine-disks-build"><code>machine disks build</code></a>.</p>
@@ -590,7 +594,11 @@ to replay on, and so does <code>detach</code>.</p>
 
 <section class="handbook-part">
 
-<h1 id="getting-started"><a href="#getting-started" class="headerlink" title="Getting started"></a>Getting started</h1><h2 id="with-a-coding-agent"><a href="#with-a-coding-agent" class="headerlink" title="With a coding agent"></a>With a coding agent</h2><p>The Machine skill teaches a coding agent, such as Claude Code, Codex or
+<h1 id="getting-started"><a href="#getting-started" class="headerlink" title="Getting started"></a>Getting started</h1></section>
+
+<section class="handbook-part">
+
+<h2 id="with-a-coding-agent"><a href="#with-a-coding-agent" class="headerlink" title="With a coding agent"></a>With a coding agent</h2><p>The Machine skill teaches a coding agent, such as Claude Code, Codex or
 Cursor, to work with Machine: install the client, sign it in with you,
 reproduce bugs and prove fixes. Install it for Claude Code and Cursor:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> -p ~/.claude/skills</span><br><span class="line">curl -fsSL https://codeload.github.com/testflows/Machine/tar.gz/main | tar -xz -C ~/.claude/skills --strip-components=2 Machine-main/skills/testflows-machine</span><br></pre></td></tr></table></figure>
@@ -600,6 +608,10 @@ update the skill. Its source is in the
 <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/skills/testflows-machine">TestFlows Machine repository</a>.
 Then ask your agent what TestFlows Machine can do for your project.</p>
 <p>To set up the client yourself, read on.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="the-client"><a href="#the-client" class="headerlink" title="The client"></a>The client</h2><p>You work with Machine through a client called <code>machine</code>. Install it with one
 command:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl https://testflows.com/machine/install -fsS | bash</span><br></pre></td></tr></table></figure>
@@ -695,6 +707,10 @@ the system’s command, and the line would run that one.</p>
 does not change when you update the client.</p>
 <p>To try it in one terminal first, run the same line there instead. Tab
 completes in that shell until it exits, and no other shell changes.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="signing-up"><a href="#signing-up" class="headerlink" title="Signing up"></a>Signing up</h2><p>The installer creates your account if you have none. You can also create it on
 the <a href="/machine/portal/signup/">sign-up page</a>, or from the terminal with <a href="#machine-account-signup"><code>machine account signup</code></a>. Then sign in from the terminal.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine login</span><br></pre></td></tr></table></figure>
@@ -724,6 +740,10 @@ says which account and which of them the client uses. Signing out with
 <p>When you create your first session, Machine sets up your account’s storage
 first, so that session takes longer to create. To do that step on its own
 beforehand, run <a href="#machine-account-provision"><code>machine account provision</code></a>.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="your-first-run"><a href="#your-first-run" class="headerlink" title="Your first run"></a>Your first run</h2><p>If you have not yet signed up and signed in, do that first: see <a href="#signing-up">Signing up</a>.</p>
 <p>This example creates a session, builds a disk, runs a program, creates a
 checkpoint and starts a branch from it. The program is one line of Python, and
@@ -801,6 +821,10 @@ and checkpoints until you delete it, and a session costs money until you do.</p>
 <p>That is the whole workflow. You built a disk, created a checkpoint in a run,
 forked a branch from it and ran a program to its end. Everything else in these
 docs is a variation on it.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="getting-help"><a href="#getting-help" class="headerlink" title="Getting help"></a>Getting help</h2><p>TestFlows Machine is in public beta, and reports from users directly influence
 what gets fixed and built next. Report bugs, request features and ask
 questions in the <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine">TestFlows Machine repository</a> on GitHub.</p>
@@ -858,6 +882,10 @@ wraps the executable in a <code>scratch</code> image, one layer holding that fil
 nothing else, with no base image, no loader and no libraries, and the machine
 runs that image as its one service. <code>machine</code> writes this image itself, so
 <code>--binary</code> needs no Docker on your computer.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="docker-and-compose"><a href="#docker-and-compose" class="headerlink" title="Docker and Compose"></a>Docker and Compose</h2><p>An image of your own needs <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.docker.com/">Docker</a>. A Compose project
 also needs <a target="_blank" rel="noopener external nofollow noreferrer" href="https://docs.docker.com/compose/">Docker Compose</a>. Two sources need
 neither. <a href="#machine-disks-build"><code>machine disks build</code></a> <code>--binary</code>
@@ -882,6 +910,12 @@ argument <code>3</code>:</p>
 <code>binary=</code>, <code>from_=</code>, <code>image=</code> or <code>compose=</code>, with <code>command=</code> for the arguments
 after <code>--</code>. <a href="#disks">The SDK’s Disks</a> has the rest.</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">disk = client.disks.build(<span class="string">&quot;race&quot;</span>, binary=<span class="string">&quot;./data-race&quot;</span>, command=[<span class="string">&quot;3&quot;</span>])</span><br></pre></td></tr></table></figure>
+
+
+
+</section>
+
+<section class="handbook-part">
 
 <h2 id="programs-that-need-a-runtime"><a href="#programs-that-need-a-runtime" class="headerlink" title="Programs that need a runtime"></a>Programs that need a runtime</h2><p>A program that is not a static executable needs an image that already contains
 what it runs: an interpreter, a runtime, its libraries. Public images have
@@ -992,6 +1026,10 @@ image, a larger one, or one you build yourself, use <code>--image</code>:</p>
 
 <p>An image that needs more than one service, such as a database server with a
 client, is a <a href="#compose-projects">Compose project</a>.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="compose-projects"><a href="#compose-projects" class="headerlink" title="Compose projects"></a>Compose projects</h2><p>The <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples">examples</a> have Compose
 environments under <code>compose/</code>. Clone them, pull each image for <code>linux/amd64</code>
 into the local Docker, then build the disk from the project directory.
@@ -1087,6 +1125,10 @@ crashed while both run. Each volume in <code>x-machine</code> has a journal, whi
 recovers it after a crash, so an <code>fsync</code> on it takes about four times as long
 as on a volume the block doesn’t name. Name only the volumes whose crashes you
 want to test.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="building-disks-on-an-arm-machine"><a href="#building-disks-on-an-arm-machine" class="headerlink" title="Building disks on an ARM machine"></a>Building disks on an ARM machine</h2><p>A machine is an x86_64 computer, so a disk holds <code>linux/amd64</code> programs, whatever
 machine you build it on. On a Mac with Apple Silicon or on arm64 Linux, Docker
 builds and pulls <code>arm64</code> images by default, and those cannot run in a machine.
@@ -1098,6 +1140,10 @@ builds and pulls <code>arm64</code> images by default, and those cannot run in a
 <code>platform: linux/amd64</code> on each service does the same. Docker builds them under
 emulation, which is slower than a native build but works. For <code>--binary</code>,
 compile for x86_64 Linux, for example <code>GOOS=linux GOARCH=amd64 go build</code>.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="images-at-boot"><a href="#images-at-boot" class="headerlink" title="Images at boot"></a>Images at boot</h2><p>A disk boots with its images already loaded, so the project starts as soon as
 Docker does.</p>
 <p>A disk built with <code>--load-at-boot</code> keeps the images as <code>docker save</code> tars
@@ -1110,6 +1156,10 @@ image twice: the tar, and what it unpacks to. Use it when a service runs
 machine. Starting containers does not need it.</p>
 <p>Machine does not read layers compressed with zstd, so save the image with gzip
 or uncompressed layers.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="disk-size"><a href="#disk-size" class="headerlink" title="Disk size"></a>Disk size</h2><p>By default Machine measures what the disk holds and adds a gigabyte, rounded
 up to a whole GB. Use <code>--size</code> to set the size you want, and <code>--dry-run</code> to see
 what the disk would hold without building it.</p>
@@ -1232,6 +1282,10 @@ command, as an AI agent does, loses the <code>export</code> between commands. In
 <p><strong>&#9995;</strong> A session costs from the moment you create it, whether
 or not anything is running in it. Delete sessions you are not using.</p>
 </blockquote>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="idle-sessions-stop"><a href="#idle-sessions-stop" class="headerlink" title="Idle sessions stop"></a>Idle sessions stop</h2><p>A session is idle while it serves no command. Your plan sets its idle time:
 10 minutes on Free, 30 on Starter and on Free with usage credits, 45 on Plus,
 and 60 on Pro.
@@ -1254,6 +1308,10 @@ line under the clock shows the time left.</p>
 <p>From Python, <code>client.sessions</code> does the same: <code>create</code>, <code>use</code>, <code>show</code>, <code>keep</code>
 and <code>delete</code>. A session is a context manager, so a <code>with</code> block deletes it at
 the end. <a href="#sessions">The SDK’s Sessions</a> has the calls.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="when-the-service-does-not-answer"><a href="#when-the-service-does-not-answer" class="headerlink" title="When the service does not answer"></a>When the service does not answer</h2><p>A command that cannot reach the service, or that the service refuses as
 unavailable, ends with a hint to the status page,
 <a target="_blank" rel="noopener external nofollow noreferrer" href="https://status.testflows.com/">status.testflows.com</a>. The page shows
@@ -1265,7 +1323,11 @@ network. If your network works, <a href="https://testflows.com/contact.html">con
 
 <section class="handbook-part">
 
-<h1 id="running-a-machine"><a href="#running-a-machine" class="headerlink" title="Running a machine"></a>Running a machine</h1><h2 id="creating-a-run"><a href="#creating-a-run" class="headerlink" title="Creating a run"></a>Creating a run</h2><p><a href="#machine-create"><code>machine create</code></a> creates a run from a disk and starts it. The run’s name goes
+<h1 id="running-a-machine"><a href="#running-a-machine" class="headerlink" title="Running a machine"></a>Running a machine</h1></section>
+
+<section class="handbook-part">
+
+<h2 id="creating-a-run"><a href="#creating-a-run" class="headerlink" title="Creating a run"></a>Creating a run</h2><p><a href="#machine-create"><code>machine create</code></a> creates a run from a disk and starts it. The run’s name goes
 first and is optional. Without one, Machine generates a name.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine create app --disk app --cpus 2 --mem 512</span><br></pre></td></tr></table></figure>
 
@@ -1330,6 +1392,10 @@ first and is optional. Without one, Machine generates a name.</p>
 <td>return as soon as the request is accepted</td>
 </tr>
 </tbody></table>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="random-numbers"><a href="#random-numbers" class="headerlink" title="Random numbers"></a>Random numbers</h2><p>A machine has an RNG device, on unless the run was created with <code>--no-rng</code>.
 The device gives the guest its random bytes from a seed. The default seed is
 0, so a program sees the same random numbers every time. <code>--rng-seed</code> chooses
@@ -1359,6 +1425,10 @@ one. It draws how long each stretch of execution lasts.
 <p>From Python, <code>client.create(&quot;app&quot;, disk=&quot;app&quot;, rng_seed=42)</code> seeds a new run,
 <code>run.rng()</code> reads the seed, <code>run.rng.seed(7)</code> seeds the device again, and
 <code>run.fork(at=&quot;^booted&quot;, rng_seed=7)</code> makes a branch with its own.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="multiple-vcpus"><a href="#multiple-vcpus" class="headerlink" title="Multiple vCPUs"></a>Multiple vCPUs</h2><p>A machine can have more than one vCPU. Ask for them with <code>--cpus</code> and the guest
 sees every one, so its kernel spreads threads across them.</p>
 <p>Build a disk from Ubuntu 26.04 whose container runs <code>sleep infinity</code>, so it
@@ -1375,6 +1445,10 @@ different vCPUs plays out the same way every time you replay it.</p>
 <p>Each scheduling cycle gives every vCPU a turn. To drive just one of them, use
 <code>machine run --vcpu N</code>. And to explore how threads on several vCPUs could
 interleave, see <a href="#schedules">Schedules</a>.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="driving-it"><a href="#driving-it" class="headerlink" title="Driving it"></a>Driving it</h2><p>A run executes only while you drive it. <a href="#machine-run"><code>machine run</code></a> is the way, and <code>--until</code>
 says when to stop. (A run created with <code>--no-daemon</code> answers
 <code>✗ Machine not in control mode</code>, because the machine isn’t waiting for you.)</p>
@@ -1480,6 +1554,10 @@ records that entry again, and you see nothing except a short pause. <code>--retr
 sets how many more times one entry is tried, 2 by default. If they are all
 interrupted the run stops with <code>Host interrupted the run at entry N. It is not recorded.</code> and the <a href="#machine-rewind"><code>machine rewind</code></a> command that puts the run back at the
 entry before.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="schedules"><a href="#schedules" class="headerlink" title="Schedules"></a>Schedules</h2><p>A program that uses threads can behave differently depending on how they
 interleave. Machine can draw how long each stretch of execution lasts, so every
 run explores a different interleaving, and <code>--seed</code> makes those draws
@@ -1537,6 +1615,10 @@ run still busy 10 seconds after a Ctrl-C or a timeout is stopped at once as
 well. At the
 <a href="#interactive-mode">control prompt</a>, <code>/cancel</code> stops the run at once and
 <code>/cancel soft</code> at the end of its dispatch.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="recording-that-repeats"><a href="#recording-that-repeats" class="headerlink" title="Recording that repeats"></a>Recording that repeats</h2><p>A <a href="#replay">replay</a> always repeats a recording exactly. Recording the same
 run a second time is different. Two recordings of a run that is not
 repeatable, from the same disk and the same seeds, start out the same and
@@ -1637,6 +1719,10 @@ progress, so they keep the run repeatable. See
 at the same points give their processes the same ids in every recording. An
 id such as <code>40787p1</code> is the entry the run was at when the command was sent,
 followed by the command’s place among the commands sent at that entry.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="time-compression"><a href="#time-compression" class="headerlink" title="Time compression"></a>Time compression</h2><p>Time the guest spends idle costs almost no time on the host.</p>
 <p>When every vCPU is halted and waiting for a timer, the machine doesn’t sit
 through the wait. It moves its clock straight to the earliest timer the guest
@@ -1674,6 +1760,12 @@ idle, instead of jumping to the next timer. Use it to see what a program does
 while it waits in real time, at the cost of speed:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine run app --no-idle-skip --within 10s</span><br></pre></td></tr></table></figure>
 
+
+
+</section>
+
+<section class="handbook-part">
+
 <h2 id="waiting"><a href="#waiting" class="headerlink" title="Waiting"></a>Waiting</h2><p><a href="#machine-wait"><code>machine wait</code></a> doesn’t drive anything. It watches a run, or several, and
 returns when a condition holds.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">wait</span> --<span class="keyword">for</span> stopped app</span><br><span class="line">machine <span class="built_in">wait</span> --<span class="keyword">for</span> <span class="string">&#x27;console~app \| ready&#x27;</span> app</span><br></pre></td></tr></table></figure>
@@ -1693,6 +1785,10 @@ drives.</p>
 <p>From Python, <code>run.run(until=r&quot;console~app \| ready&quot;, within=&quot;30s&quot;)</code> drives until a
 condition, and <code>run.wait(for_=&quot;stopped&quot;, timeout=60)</code> waits for one without
 driving. <a href="#bounding-a-drive">Bounding a drive</a> shows both.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="inspecting-a-run"><a href="#inspecting-a-run" class="headerlink" title="Inspecting a run"></a>Inspecting a run</h2><table>
 <thead>
 <tr>
@@ -1932,6 +2028,10 @@ directories say.</li>
 </ul>
 <p>What is stored never changes what the machine executes, so a branch that
 keeps more still reproduces the recording.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="sending-input"><a href="#sending-input" class="headerlink" title="Sending input"></a>Sending input</h2><p>A program that reads what a person types can be given that input from outside
 the machine. <a href="#machine-send"><code>machine send</code></a> writes input to a device of the run:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">machine send app <span class="built_in">ls</span>                      <span class="comment"># type ls and Enter on the console</span></span><br><span class="line">machine send app <span class="built_in">ls</span> --device ttyS1       <span class="comment"># the same on another serial port</span></span><br><span class="line">machine send -n app y                    <span class="comment"># no Enter after it</span></span><br><span class="line">machine send -n -e app <span class="string">&#x27;\x03&#x27;</span>            <span class="comment"># Ctrl-C</span></span><br><span class="line">machine send app - &lt; script.sh           <span class="comment"># a file, exactly as it is</span></span><br></pre></td></tr></table></figure>
@@ -1983,6 +2083,10 @@ text that begins with a dash.</p>
 types it on a US keyboard, a key pressed and released for each character, with
 Shift or Ctrl held where the character needs one. Use it for a program that
 reads the screen’s terminal and not a serial line.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="commands-in-the-guest"><a href="#commands-in-the-guest" class="headerlink" title="Commands in the guest"></a>Commands in the guest</h2><p><a href="#machine-exec"><code>machine exec</code></a> executes a command in the machine,
 beside the programs already running there:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">exec</span> app run -- <span class="built_in">ls</span> -la /             <span class="comment"># execute it and print its output</span></span><br><span class="line">machine <span class="built_in">exec</span> app run -- sh -c <span class="string">&#x27;ls | wc -l&#x27;</span>   <span class="comment"># a shell line, on a disk with sh</span></span><br><span class="line">machine <span class="built_in">exec</span> app start -- /app/load --rows 9 <span class="comment"># send it and return its id</span></span><br></pre></td></tr></table></figure>
@@ -2122,6 +2226,12 @@ returns at once with the process’s id:</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">proc = run.<span class="built_in">exec</span>(<span class="string">&quot;ls /data&quot;</span>, container=<span class="string">&quot;app&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(proc.exit_code, proc.stdout)</span><br></pre></td></tr></table></figure>
 
 
+
+
+</section>
+
+<section class="handbook-part">
+
 <h2 id="copying-files"><a href="#copying-files" class="headerlink" title="Copying files"></a>Copying files</h2><p><a href="#machine-put"><code>machine put</code></a> copies a file of your machine into the
 running machine, or into one of its containers:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">machine put app ./app.conf /etc/app.conf                    <span class="comment"># into the machine</span></span><br><span class="line">machine put app ./tool.sh /usr/local/bin/tool --mode 755    <span class="comment"># with a mode</span></span><br><span class="line">machine put app ./seed.sql /srv/seed.sql --container compose-db-1</span><br><span class="line">machine put app ./d.bin /data/d.bin --owner 1000:1000       <span class="comment"># with an owner</span></span><br><span class="line">machine put app - /tmp/in &lt; data.bin                        <span class="comment"># standard input</span></span><br></pre></td></tr></table></figure>
@@ -2163,6 +2273,10 @@ more slowly. Rebuild the disk to get the speed.</p>
 <code>source</code> can be bytes. <code>run.get(&quot;/var/log/app.log&quot;, &quot;./app.log&quot;)</code> gets one out,
 and without a destination the <code>Got</code> it returns carries the bytes in <code>data</code>.
 Both take <code>container=</code>.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="core-dumps"><a href="#core-dumps" class="headerlink" title="Core dumps"></a>Core dumps</h2><p><a href="#machine-core"><code>machine core</code></a> tells a process to generate a core
 dump and copies it to your computer, where a debugger reads it with the program:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine core app 412 ./app.core                    <span class="comment"># pid 412 of the machine</span></span><br><span class="line">machine core app 7 ./db.core --container db        <span class="comment"># pid 7 of a container</span></span><br><span class="line">gdb ./app ./app.core</span><br></pre></td></tr></table></figure>
@@ -2181,6 +2295,10 @@ init, <code>init: true</code> in the Compose file, so it is not the first.</li>
 </ul>
 <p>From Python, <code>run.core(412, &quot;./app.core&quot;)</code> gets the core of process 412, and
 <code>container=&quot;db&quot;</code> names the process by its pid in that container.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="profiling"><a href="#profiling" class="headerlink" title="Profiling"></a>Profiling</h2><p><a href="#machine-profile"><code>machine profile</code></a> shows where a run spent its
 time, by function and by call stack:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine profile app                            <span class="comment"># a second of everything</span></span><br><span class="line">machine profile app --<span class="keyword">for</span> 5s --container db    <span class="comment"># one container</span></span><br><span class="line">machine profile app --pid 412                  <span class="comment"># one process</span></span><br></pre></td></tr></table></figure>
@@ -2238,6 +2356,10 @@ it cannot profile a recorded stretch.</li>
 <p>From Python, <code>run.profile(&quot;5s&quot;, container=&quot;db&quot;)</code> returns a <code>Profile</code> with
 <code>samples</code>, <code>functions</code>, <code>stacks</code> and the <code>folded</code> text, and
 <code>run.profile(from_=&quot;^slow&quot;, to=&quot;^done&quot;)</code> profiles a stretch already recorded.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="interactive-mode"><a href="#interactive-mode" class="headerlink" title="Interactive mode"></a>Interactive mode</h2><p>When you are working on one run for a while, you can open a prompt for it, so
 you no longer type <code>machine</code> and the run’s name before every command.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine control app</span><br></pre></td></tr></table></figure>
@@ -2401,6 +2523,10 @@ can chain commands:</p>
 <p><a href="#machine-control"><code>machine control log</code></a> lists every command that
 changed the run, from the prompt or the command line, with the entry where it
 was issued. Commands that only read are not listed. <code>--wide</code> adds columns.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="stopping-and-starting"><a href="#stopping-and-starting" class="headerlink" title="Stopping and starting"></a>Stopping and starting</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">machine pause app</span><br><span class="line">machine resume app</span><br><span class="line">machine stop app</span><br><span class="line">machine start app</span><br><span class="line">machine <span class="built_in">kill</span> app</span><br><span class="line">machine delete app</span><br></pre></td></tr></table></figure>
 
 <p><code>pause</code> freezes a running machine and <code>resume</code> lets it carry on. <code>stop</code> shuts a
@@ -2474,6 +2600,10 @@ kills machines that have been orphaned.</p>
 
 <h1 id="checkpoints-and-branches"><a href="#checkpoints-and-branches" class="headerlink" title="Checkpoints and branches"></a>Checkpoints and branches</h1><p>Branching is cheap, because a branch shares its parent’s history instead of
 copying it. That is what makes it practical to try many things from one point.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="checkpoints"><a href="#checkpoints" class="headerlink" title="Checkpoints"></a>Checkpoints</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine checkpoint app booted</span><br><span class="line">machine checkpoints app</span><br></pre></td></tr></table></figure>
 
 <p>The name is optional. Leave it off and the checkpoint is named after the entry
@@ -2496,6 +2626,10 @@ another session can start the run from:</p>
 
 <p>From Python, <code>run.checkpoint(&quot;booted&quot;)</code> saves one and returns it, and
 <code>run.checkpoints()</code> lists them.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="starting-a-branch"><a href="#starting-a-branch" class="headerlink" title="Starting a branch"></a>Starting a branch</h2><p><a href="#machine-fork"><code>machine fork</code></a> creates a new branch at a point. The branch runs in its own
 machine, alongside its parent, and the parent keeps running.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine fork app                            <span class="comment"># at the current point</span></span><br><span class="line">machine fork app --at ^booted               <span class="comment"># at a checkpoint</span></span><br><span class="line">machine fork app --at console:120           <span class="comment"># where line 120 was printed</span></span><br><span class="line">machine fork app --at ^booted --name try-1  <span class="comment"># and give it a name</span></span><br></pre></td></tr></table></figure>
@@ -2511,6 +2645,10 @@ as long as no other run has a branch of that name. When two trees both have a
 <a href="#machine-lineage"><code>machine lineage app/try-1</code></a>.</p>
 <p>From Python, <code>run.fork(at=&quot;^booted&quot;, name=&quot;try-1&quot;)</code> returns the branch as a
 <code>Run</code>, so you drive it like any other: <code>branch.run(...)</code>, <code>branch.replay()</code>.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="switching-the-machine"><a href="#switching-the-machine" class="headerlink" title="Switching the machine"></a>Switching the machine</h2><p><a href="#machine-fork"><code>machine fork</code></a> gives the new branch a machine of its own and leaves you where
 you were. <code>go</code>, <code>switch</code> and <code>rewind</code> work in place instead: they change the
 machine you are on. <code>detach</code> does neither and is described at the end of this
@@ -2566,10 +2704,18 @@ slower than a fork, so use it only when you want to delete the original.</p>
 <p>If you only want a branch to have its own copy of the data, run
 <a href="#machine-fork"><code>machine fork --rebase</code></a>, which is quicker. Add <code>--lean</code> and the branch keeps no
 history shared with its ancestors, so they can be deleted.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="the-tree"><a href="#the-tree" class="headerlink" title="The tree"></a>The tree</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine branches app          <span class="comment"># the whole tree this run belongs to</span></span><br><span class="line">machine lineage app/try-1     <span class="comment"># the chain of ancestors back to the root</span></span><br></pre></td></tr></table></figure>
 
 <p><code>branches</code> lists the newest 25 by default. <code>--running</code> shows only the ones
 still running, and <code>--depth</code> keeps one level of the tree.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="marks"><a href="#marks" class="headerlink" title="Marks"></a>Marks</h2><p>When a branch turns out to be interesting, mark it.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine marks add app/try-1 crashed</span><br><span class="line">machine marks list app</span><br></pre></td></tr></table></figure>
 
@@ -2616,6 +2762,10 @@ divergence. Replay prints <code>Interrupted: entry N, crossing 1: host SMI</code
 replays the entry again, counted against the same <code>--retry</code>. A recording
 handles host interrupts the same way, as
 <a href="#driving-it">Driving it</a> describes.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="replay-margins"><a href="#replay-margins" class="headerlink" title="Replay margins"></a>Replay margins</h2><p>A replay reaches each recorded stop by letting the CPU’s counter interrupt a
 margin short of it, then stepping to the stop. <code>--limit-margin</code> is that margin
 in conditional branches, and <code>--instr-margin</code> in instructions, for a stop
@@ -2658,6 +2808,10 @@ another run’s log, name it: <a href="#machine-play"><code>machine play app/try
 
 <p><code>--include</code> plays only the kinds of entry you name, and <code>--exclude</code> plays every
 kind but those.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="comparing-entries"><a href="#comparing-entries" class="headerlink" title="Comparing entries"></a>Comparing entries</h2><p><code>machine diff</code> compares one entry. A difference often starts a few entries
 before the one that shows it, so <code>--context</code> also prints the entries leading
 up to it, on both sides:</p>
@@ -2670,6 +2824,10 @@ divergence is a bug in Machine, not in your program. Keep the run and the
 branch that diverged: the recording is what reproduces it.
 <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/issues/new/choose">Open an issue</a> with the session, the run, the branch,
 the entry where it diverged and the commands you ran.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="at-the-control-prompt"><a href="#at-the-control-prompt" class="headerlink" title="At the control prompt"></a>At the control prompt</h2><p>At the <a href="#interactive-mode">control prompt</a>, <code>/replay</code> and
 <code>/diff</code> run one after the other on the same branch. Open the prompt on the
 branch, and chain the two with <code>;+</code>, so <code>/diff</code> runs whether the replay
@@ -2683,12 +2841,20 @@ words. <code>/diff 120 regs</code> compares
 entry 120 with its recording and shows only the registers, and <code>context 5</code>
 shows the five entries up to and including entry 120. <code>/play</code> plays the parent’s entries 295 to 300
 without checking them, here only the interrupts.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="from-python"><a href="#from-python" class="headerlink" title="From Python"></a>From Python</h2><p><code>run.replay()</code> returns the result instead of raising. Check <code>converged</code>, and
 <code>diverged</code> holds what differed:</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">kid = run.fork(at=<span class="string">&quot;^booted&quot;</span>, name=<span class="string">&quot;check&quot;</span>, start=<span class="literal">False</span>)</span><br><span class="line">run.run(iters=<span class="number">200</span>)</span><br><span class="line">kid.start()</span><br><span class="line">result = kid.replay()</span><br><span class="line"><span class="keyword">if</span> <span class="keyword">not</span> result.converged:</span><br><span class="line">    <span class="built_in">print</span>(result.entry_id, result.diverged)</span><br><span class="line">    <span class="built_in">print</span>(kid.diff(entry=result.entry_id).diverged)</span><br></pre></td></tr></table></figure>
 
 <p><code>run.replay(to=&quot;^booted&quot;, retry=5, trace=True)</code> takes the options of the
 command. <a href="#python-sdk">The SDK</a> has the rest.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="comparing-two-machines"><a href="#comparing-two-machines" class="headerlink" title="Comparing two machines"></a>Comparing two machines</h2><p><a href="#machine-diff"><code>machine diff</code></a> compares an entry with the one it
 was replayed from. <a href="#machine-hash"><code>machine hash</code></a> compares two
 machines stopped at the same point: a recording, and a branch you drove
@@ -2718,12 +2884,20 @@ that needs one thread to run past another will not show up if the scheduler
 never picks that order, so Machine lets you pick it.</p>
 <p>Every command on this page is recorded in the run, so a replay repeats it
 exactly.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="looking-at-tasks"><a href="#looking-at-tasks" class="headerlink" title="Looking at tasks"></a>Looking at tasks</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine tasks app</span><br></pre></td></tr></table></figure>
 
 <p>That lists the tasks in the machine, one row per task by its tid, with the
 tgid each one belongs to. You will want a tid, or a program’s path, in the
 commands below. <a href="#machine-syscalls"><code>machine syscalls app</code></a> and <a href="#machine-ints"><code>machine ints app</code></a> list the kernel’s
 system calls and interrupt vectors.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="focus"><a href="#focus" class="headerlink" title="Focus"></a>Focus</h2><p><a href="#machine-focus-add"><code>machine focus</code></a> tells Machine which programs
 to watch and steer. It matches a program by its absolute path in the machine:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine focus app add /app</span><br><span class="line">machine run app --<span class="keyword">until</span> /app:<span class="built_in">exit</span></span><br></pre></td></tr></table></figure>
@@ -2789,6 +2963,10 @@ tgid:</p>
 <p>Each condition takes one of the run’s 3 hardware breakpoints and watchpoints,
 for that <code>machine run</code> alone. <a href="#running-to-a-place">Debugging</a> says what they take and
 what the run says when it stops.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="holding-threads"><a href="#holding-threads" class="headerlink" title="Holding threads"></a>Holding threads</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine tasks app hold 56         <span class="comment"># take tid 56 off the run queue</span></span><br><span class="line">machine tasks app release 56      <span class="comment"># put it back</span></span><br><span class="line">machine tasks app yield 56        <span class="comment"># let its peers go first</span></span><br><span class="line">machine tasks app slice 56 10us   <span class="comment"># how long it runs between decisions</span></span><br></pre></td></tr></table></figure>
 
 <p>Each of these takes effect at the next scheduling decision. If you hold the
@@ -2810,6 +2988,10 @@ are steering.</p>
 <code>run.tasks.yield_(56)</code>, <code>run.tasks.slice(56, &quot;10us&quot;)</code> and
 <code>run.tasks.pin(56, &quot;2&quot;)</code>. <code>run.tasks.exits()</code> and <code>run.tasks.cgroups()</code> read
 the other two lists.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="plans"><a href="#plans" class="headerlink" title="Plans"></a>Plans</h2><p>When one rule isn’t enough, write a plan file. A plan is a list of clauses,
 and each one says when it applies and what to do.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">when /test:on       mode step,fast   fast=1:100k step=1:200</span><br><span class="line">when /test:kernel   task-sched hold</span><br><span class="line">else                mode fast</span><br></pre></td></tr></table></figure>
@@ -2887,6 +3069,10 @@ use it.</p>
 <p>From Python, <code>run.plan(&quot;plan.txt&quot;, seed=3)</code> runs a plan from a file, and the
 <code>RunResult</code> it returns lists each clause with the iterations it applied to. The
 <code>plan_file.py</code> example shows one.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="interrupts"><a href="#interrupts" class="headerlink" title="Interrupts"></a>Interrupts</h2><p>Inject an interrupt by name or number.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine irq app preempt --vcpu 1</span><br></pre></td></tr></table></figure>
 
@@ -2918,6 +3104,10 @@ state hash <code>irq_pending</code> covers the held interrupts, and
 <a href="#interactive-mode">control prompt</a> the same option is
 <code>irq-delay</code> on <code>/run</code>. From Python it is <code>run.run(irq_delay=&quot;0:2ms&quot;)</code>, and
 <code>run.irq.pending()</code> lists them.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-time"><a href="#machine-time" class="headerlink" title="Machine time"></a>Machine time</h2><p>Machine time is not the host’s. <a href="#machine-vtime-rate"><code>machine vtime app rate</code></a>
 changes how fast it passes, and <a href="#machine-vtime-add"><code>machine vtime app add</code></a> pushes it forward
 without running anything.</p>
@@ -3045,6 +3235,10 @@ chance, <code>--after</code> to let calls through first, <code>--times</code> to
 The disk subsystems also take <code>--file</code>, <code>--op</code> and <code>--sectors</code> to say which
 requests. The guest kernel decides each call itself, without stopping
 the machine, and a replay fails exactly the same calls.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="system-call-faults"><a href="#system-call-faults" class="headerlink" title="System call faults"></a>System call faults</h2><p>A syscall fault names a system call and the errors it may return. The
 program’s calls to that system call then return one of those errors without
 running.</p>
@@ -3150,6 +3344,10 @@ span to draw one from for each call, up to a second:</p>
 <p>The wait is on the machine’s own clock, and each call draws its time from the
 fault’s seed, so a replay holds the same calls for the same time. <code>--prob</code>,
 <code>--after</code>, <code>--times</code> and <code>--in</code> work as they do for errors.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="function-faults"><a href="#function-faults" class="headerlink" title="Function faults"></a>Function faults</h2><p><code>function</code> makes a function of a program return a value without running. A
 <code>malloc</code> that returns 0 is an allocation that failed, which no system call
 fault reaches: the C library serves most allocations from memory it already
@@ -3179,6 +3377,10 @@ time in a function called often.</li>
 the <code>docker exec</code> that started it: <code>machine tasks app</code> shows each task’s
 program as the container sees it, such as <code>/bin/sh</code>.</li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="memory-faults"><a href="#memory-faults" class="headerlink" title="Memory faults"></a>Memory faults</h2><p>Memory goes wrong in four places: a program’s allocator returns nothing, the
 kernel refuses memory, a service runs out of it, or the data in it is wrong.
 Each has its own fault:</p>
@@ -3305,6 +3507,10 @@ the library’s variable by its file, as <code>machine symbols</code> lists it:<
 <p>Each write is recorded with the run, so a replay corrupts the same value at
 the same point, and a branch forked at a point before the write runs the
 program unharmed.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="resource-exhaustion"><a href="#resource-exhaustion" class="headerlink" title="Resource exhaustion"></a>Resource exhaustion</h2><p>A program runs out of a resource in two ways, and Machine tests both:</p>
 <ul>
 <li><strong>The resource runs out.</strong> A Linux limit on one container makes its
@@ -3589,6 +3795,10 @@ here, of 20 in all for 8 files. <code>--after 9</code> made the loader fail with
 <code>error while loading shared libraries: libm.so.6</code>, and <code>--after 14</code> failed
 the third file. Read MATCHED in <code>machine inject app</code> to
 count a program’s calls, or use <code>--prob 0.01</code> to fail calls at random.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="kernel-faults"><a href="#kernel-faults" class="headerlink" title="Kernel faults"></a>Kernel faults</h2><p>The other subsystems fail work inside the kernel, after a system call has
 started, where a syscall fault never reaches. They take no errors: each fails
 the way the kernel would.</p>
@@ -3623,6 +3833,10 @@ the hang. Name your program in <code>--in</code>: with <code>--in all</code>
 the lost request may be the kernel’s own, and whatever waits on that disk
 hangs with it.</li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="disk-faults"><a href="#disk-faults" class="headerlink" title="Disk faults"></a>Disk faults</h2><p>The faults above are errors: your program is told something failed. Real disks
 also fail silently. A write reports success and the data is wrong, half there,
 or not there at all. <code>disk-corrupt</code>, <code>disk-torn</code> and <code>disk-lost</code> are those
@@ -3726,6 +3940,10 @@ ClickHouse writes into, in the table’s directory under <code>store</code>:</p>
 The name of an insert’s part stays the same, but a merge’s part name can
 change, because any fault slightly changes how the machine runs. A pattern
 covers both cases.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="faults-that-cycle"><a href="#faults-that-cycle" class="headerlink" title="Faults that cycle"></a>Faults that cycle</h2><p>Real outages come in bursts: a disk that is flaky for two seconds, a network
 that drops for five. <code>--prob</code> fails calls one at a time and independently,
 which rarely exercises retries, backoff or a circuit breaker. <code>--on</code> and
@@ -3753,6 +3971,10 @@ and a half seconds.</p>
 working. Each window has a fixed length. To try outages of other
 lengths, fork branches from one checkpoint and give each its own <code>--on</code> and
 <code>--off</code>.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="stopping-at-a-fault"><a href="#stopping-at-a-fault" class="headerlink" title="Stopping at a fault"></a>Stopping at a fault</h2><p>To look at the program at the moment a fault fires, add a catchpoint for it:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine catch app add fault openat</span><br><span class="line">machine catch app add fault disk</span><br><span class="line">machine catch app add fault disk-corrupt</span><br><span class="line">machine run app --iters 0                      <span class="comment"># until a catchpoint</span></span><br></pre></td></tr></table></figure>
 
@@ -3773,6 +3995,10 @@ names the request: <code>Stopped at catchpoint 1: io write 1058144:1058151, in t
 <p>An ordinary write is sent by the kernel’s flusher, so the stop names a kernel
 task such as <code>kworker/u4:1</code>. <code>--in tid=N</code> names that task as well as any
 other.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="changing-faults"><a href="#changing-faults" class="headerlink" title="Changing faults"></a>Changing faults</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine inject app delete 2       <span class="comment"># by its number in the list</span></span><br><span class="line">machine inject app clear</span><br></pre></td></tr></table></figure>
 
 <p>At the <a href="#interactive-mode">control prompt</a> the command is
@@ -3785,6 +4011,10 @@ change them partway, stop, change them, and run on.</p>
 <p>From Python, <code>run.inject.add(...)</code> takes the same subsystem, errors and
 options, with <code>in_=</code> for <code>--in</code>, and <code>run.inject()</code> lists the faults with
 their counts. <a href="#faults">The SDK’s Faults</a> has an example.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="what-a-fault-misses"><a href="#what-a-fault-misses" class="headerlink" title="What a fault misses"></a>What a fault misses</h2><ul>
 <li><strong>A C function is not always the system call of its name, and C libraries
 differ.</strong> glibc’s <code>open()</code> calls <code>openat</code>, musl’s calls <code>open</code>, and glibc’s
@@ -4638,6 +4868,10 @@ any Linux host.</p>
 <p>Both are recorded. A replay repeats every step, every write and every stop,
 and a checkpoint taken before you start debugging lets you debug again from
 the same state.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="the-machine’s-debugger"><a href="#the-machine’s-debugger" class="headerlink" title="The machine’s debugger"></a>The machine’s debugger</h2><p>Each command takes the run and a task by its tid, which
 <a href="#machine-tasks"><code>machine tasks</code></a> lists. A task’s tgid is its
 process. The commands work while the machine is stopped, between two
@@ -4809,6 +5043,10 @@ function or file that every line step at the prompt steps out of:</p>
 task with <code>registers()</code>, <code>read()</code>, <code>backtrace()</code>, <code>print()</code>, <code>step()</code>,
 <code>breakpoint()</code> and <code>watch()</code>, and <code>run.breakpoints</code> lists and changes the
 stops.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="how-many-stops-a-run-holds"><a href="#how-many-stops-a-run-holds" class="headerlink" title="How many stops a run holds"></a>How many stops a run holds</h2><p>A run holds 64 breakpoints. The machine puts each one into the tgid’s own copy
 of its code as an <code>int3</code> instruction. Every thread of the tgid stops at it,
 but another process that maps the same library does not. A read of the task’s memory, with
@@ -4874,6 +5112,10 @@ registers.</p>
 too, and GDB says <code>Couldn&#39;t write debug register: No space left on device</code> at
 the <code>continue</code> that inserts it. An x86 processor has 4 debug registers, so a
 GDB session that uses all 4 on a host gets only 3 in the machine.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="gdb-inside-the-machine"><a href="#gdb-inside-the-machine" class="headerlink" title="GDB inside the machine"></a>GDB inside the machine</h2><p>GDB runs in the machine as it does on any Linux host: breakpoints, <code>stepi</code>,
 <code>next</code>, <code>finish</code>, <code>hbreak</code>, <code>watch</code> and <code>detach</code>.</p>
 <h3 id="getting-gdb-onto-the-disk"><a href="#getting-gdb-onto-the-disk" class="headerlink" title="Getting GDB onto the disk"></a>Getting GDB onto the disk</h3><p>Put GDB in the image the disk is built from. For a server in a container, put
@@ -5053,6 +5295,10 @@ did.</p>
 
 <p>A point with no checkpoint at it is refused, and the refusal names the
 checkpoint before it.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="unsynced-writes"><a href="#unsynced-writes" class="headerlink" title="Unsynced writes"></a>Unsynced writes</h2><p>Data the machine has not synced to its disk is not visible. A file a program
 wrote a moment before the checkpoint can be missing, short or empty, because
 the machine still holds it in memory.</p>
@@ -5227,6 +5473,10 @@ the quota, delete runs or disks, stop your sessions, and prune.</p>
 <h1 id="commands"><a href="#commands" class="headerlink" title="Commands"></a>Commands</h1><p><code>machine --help</code> lists these commands, in this order. Add <code>--help</code> after a
 command to list its own options. Where a command takes further commands, those
 follow it, so each one has a heading.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="options"><a href="#options" class="headerlink" title="Options"></a>Options</h2><p>Each goes before the command. <code>--version</code> and <code>--manual</code> take no command.</p>
 <table>
 <thead>
@@ -5276,6 +5526,10 @@ follow it, so each one has a heading.</p>
 <td>Quiet: no progress or spinners</td>
 </tr>
 </tbody></table>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-login"><a href="#machine-login" class="headerlink" title="machine login"></a>machine login</h2><p>Sign in. See <a href="#signing-up">Signing up</a>.</p>
 <p>A sign-in code is emailed. At a terminal the command asks for the address and
 the code. Use the account signup command if there is no account yet.</p>
@@ -5310,6 +5564,10 @@ create <code>--save</code> signs in when there is no login.</p>
 <li><a href="#machine-account-api-keys-create"><code>machine account api-keys create</code></a></li>
 <li><a href="#machine-logout"><code>machine logout</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-sessions"><a href="#machine-sessions" class="headerlink" title="machine sessions"></a>machine sessions</h2><p>List and manage sessions. See <a href="#sessions">Sessions</a>.</p>
 <p>A session is a reserved machine in the cloud. It holds CPUs, memory and disk
 space for runs. A run is created, started and stored in a session.</p>
@@ -5783,6 +6041,10 @@ terminal loses it. Use -a to disconnect every session.</p>
 <li><a href="#machine-sessions-connect"><code>machine sessions connect</code></a></li>
 <li><a href="#machine-sessions-use"><code>machine sessions use</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-notices"><a href="#machine-notices" class="headerlink" title="machine notices"></a>machine notices</h2><p>Show the notices in effect now.</p>
 <p>A notice says what will happen and when, and the command that acts on it. A
 session given a maintenance notice must move to another host by its deadline, or
@@ -5801,6 +6063,10 @@ They show the client’s notice once a day.</p>
 <li><a href="#machine-sessions-migrate"><code>machine sessions migrate</code></a></li>
 <li><a href="#machine-upgrade"><code>machine upgrade</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-ping"><a href="#machine-ping" class="headerlink" title="machine ping"></a>machine ping</h2><p>Check reachability and latency. See <a href="#the-client">The client</a>.</p>
 <p>The command pings the API and the connected sessions. It reports the state,
 round-trip time, jitter, setup time and certificate lifetime of each target.</p>
@@ -5829,6 +6095,10 @@ round-trip time, jitter, setup time and certificate lifetime of each target.</p>
 <li><a href="#machine-sessions"><code>machine sessions</code></a></li>
 <li><a href="#machine-login"><code>machine login</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-account"><a href="#machine-account" class="headerlink" title="machine account"></a>machine account</h2><p>Show and manage the account. See <a href="#account-and-billing">Account and billing</a>.</p>
 <p>The account holds the plan, the credits, the API keys and the signed-in devices.
 The subcommands buy credits or a plan, manage invoices and payment, and close
@@ -6708,6 +6978,10 @@ it. Use <code>--cancel</code> to stop it.</p>
 <li><a href="#machine-logout"><code>machine logout</code></a></li>
 <li><a href="#machine-account-show"><code>machine account show</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-logout"><a href="#machine-logout" class="headerlink" title="machine logout"></a>machine logout</h2><p>Sign out. See <a href="#signing-up">Signing up</a>.</p>
 <p>The command revokes the access token. Use <code>--everywhere</code> to sign out of every
 device and browser.</p>
@@ -6733,6 +7007,10 @@ device and browser.</p>
 <li><a href="#machine-login"><code>machine login</code></a></li>
 <li><a href="#machine-account"><code>machine account</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-upgrade"><a href="#machine-upgrade" class="headerlink" title="machine upgrade"></a>machine upgrade</h2><p>Install the latest client. See <a href="/machine/download/">Download</a>.</p>
 <p>The command downloads the release for this system. It checks the signed checksum
 with the release key built into the client. The signature names the version, the
@@ -6780,6 +7058,10 @@ there are.</p>
 <li><a href="#machine-login"><code>machine login</code></a></li>
 <li><a href="#machine-logout"><code>machine logout</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-completion"><a href="#machine-completion" class="headerlink" title="machine completion"></a>machine completion</h2><p>Print the shell completion script.
 See <a href="#the-client">The client</a>.</p>
 <p>The script completes commands, options and their values as the client reads
@@ -6813,6 +7095,10 @@ the system’s command. There the line belongs in no startup file.</p>
 <ul>
 <li><a href="#machine-login"><code>machine login</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-disks"><a href="#machine-disks" class="headerlink" title="machine disks"></a>machine disks</h2><p>List and manage disks. See <a href="#disks">Disks</a>.</p>
 <p>A disk is the filesystem image that a run is created from. Build one from a
 static binary, a Docker image or a Compose project.</p>
@@ -7225,6 +7511,10 @@ accepted.</p>
 <li><a href="#machine-disks-transfers"><code>machine disks transfers</code></a></li>
 <li><a href="#machine-disks-build"><code>machine disks build</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-preload"><a href="#machine-preload" class="headerlink" title="machine preload"></a>machine preload</h2><p>Fetch a run or a disk onto this session.
 See <a href="#stopping-and-starting">Stopping and starting</a>.</p>
 <p>The operand is any run or disk of the account. A run fetched here starts later
@@ -7334,6 +7624,10 @@ a start. A disk already there is skipped.</p>
 <li><a href="#machine-offload-disk"><code>machine offload disk</code></a></li>
 <li><a href="#machine-disks-list"><code>machine disks list</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-fs"><a href="#machine-fs" class="headerlink" title="machine fs"></a>machine fs</h2><p>List, copy or print files of a run’s disk.</p>
 <p>The command reads the filesystem on the disk as a checkpoint saved it. It never
 reads the live machine. It needs no program in the machine and does not change
@@ -7512,6 +7806,10 @@ its disk is not visible.</p>
 <li><a href="#machine-fs-cp"><code>machine fs cp</code></a></li>
 <li><a href="#machine-checkpoints"><code>machine checkpoints</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-sync"><a href="#machine-sync" class="headerlink" title="machine sync"></a>machine sync</h2><p>Publish a run to shared storage.
 See <a href="#stopping-and-starting">Stopping and starting</a>.</p>
 <p>Any session can then start the run. The command runs in the session that holds
@@ -7539,6 +7837,10 @@ the run.</p>
 <li><a href="#machine-offload"><code>machine offload</code></a></li>
 <li><a href="#machine-start"><code>machine start</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-offload"><a href="#machine-offload" class="headerlink" title="machine offload"></a>machine offload</h2><p>List or drop this session’s local copies.
 See <a href="#stopping-and-starting">Stopping and starting</a>.</p>
 <p>Offload alone lists the copies this session can drop. It counts the copies in
@@ -7690,6 +7992,10 @@ in use by a live machine is refused. The next start fetches the disk again.</p>
 <li><a href="#machine-preload-disk"><code>machine preload disk</code></a></li>
 <li><a href="#machine-disks-list"><code>machine disks list</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-storage"><a href="#machine-storage" class="headerlink" title="machine storage"></a>machine storage</h2><p>Show and manage storage. See <a href="#account-and-billing">Account and billing</a>.</p>
 <p>Storage holds the runs and disks of the account. The subcommands report its use,
 list its operations, reclaim space and read every object back.</p>
@@ -7868,6 +8174,10 @@ id of the failed request.</p>
 <li><a href="#machine-storage-ops"><code>machine storage ops</code></a></li>
 <li><a href="#machine-disks-verify"><code>machine disks verify</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-create"><a href="#machine-create" class="headerlink" title="machine create"></a>machine create</h2><p>Create a run and start it.
 See <a href="#creating-a-run">Creating a run</a>.</p>
 <p>Options configure the machine: disk, memory, CPUs, devices and virtual time. The
@@ -8087,6 +8397,10 @@ once the request is accepted.</p>
 <li><a href="#machine-run"><code>machine run</code></a></li>
 <li><a href="#machine-fork"><code>machine fork</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-start"><a href="#machine-start" class="headerlink" title="machine start"></a>machine start</h2><p>Start an existing run.
 See <a href="#stopping-and-starting">Stopping and starting</a>.</p>
 <p>Use <code>--at</code> to replay the tip from an earlier checkpoint. Use <code>--read-only</code> to
@@ -8179,6 +8493,10 @@ once the request is accepted.</p>
 <li><a href="#machine-pause"><code>machine pause</code></a></li>
 <li><a href="#machine-sessions"><code>machine sessions</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-pause"><a href="#machine-pause" class="headerlink" title="machine pause"></a>machine pause</h2><p>Pause a running machine.
 See <a href="#stopping-and-starting">Stopping and starting</a>.</p>
 <p>The command waits until the machine is paused. Use <code>--no-wait</code> to return once
@@ -8218,6 +8536,10 @@ the request is accepted.</p>
 <li><a href="#machine-stop"><code>machine stop</code></a></li>
 <li><a href="#machine-kill"><code>machine kill</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-resume"><a href="#machine-resume" class="headerlink" title="machine resume"></a>machine resume</h2><p>Resume a paused machine.
 See <a href="#stopping-and-starting">Stopping and starting</a>.</p>
 <p>The command waits until the machine accepts commands. Use <code>--no-wait</code> to return
@@ -8257,6 +8579,10 @@ once the request is accepted.</p>
 <li><a href="#machine-stop"><code>machine stop</code></a></li>
 <li><a href="#machine-run"><code>machine run</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-stop"><a href="#machine-stop" class="headerlink" title="machine stop"></a>machine stop</h2><p>Stop a running machine gracefully.
 See <a href="#stopping-and-starting">Stopping and starting</a>.</p>
 <p>Use -r to stop a branch with its descendants. Use -a to stop every running
@@ -8323,6 +8649,10 @@ counts as success. Use <code>--no-wait</code> to return once the request is acce
 <li><a href="#machine-pause"><code>machine pause</code></a></li>
 <li><a href="#machine-delete"><code>machine delete</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-kill"><a href="#machine-kill" class="headerlink" title="machine kill"></a>machine kill</h2><p>Stop a machine, and end it if it does not stop.
 See <a href="#stopping-and-starting">Stopping and starting</a>.</p>
 <p>The machine is asked to stop and save, as stop does. It is ended if it does not
@@ -8366,6 +8696,10 @@ success. Use <code>--no-wait</code> to return once the request is accepted.</p>
 <li><a href="#machine-delete"><code>machine delete</code></a></li>
 <li><a href="#machine-cleanup"><code>machine cleanup</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-delete"><a href="#machine-delete" class="headerlink" title="machine delete"></a>machine delete</h2><p>Delete a run that is not running, with its log and checkpoints.
 See <a href="#stopping-and-starting">Stopping and starting</a>.</p>
 <p>Use -r to delete a branch with its descendants. Use <code>--dry-run</code> to list what
@@ -8453,6 +8787,10 @@ ops to list it.</p>
 <li><a href="#machine-ops"><code>machine ops</code></a></li>
 <li><a href="#machine-runs"><code>machine runs</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-cleanup"><a href="#machine-cleanup" class="headerlink" title="machine cleanup"></a>machine cleanup</h2><p>Remove stale runs and their leftovers.
 See <a href="#stopping-and-starting">Stopping and starting</a>.</p>
 <p>A stale run is listed as running but has no machine. Use -f to kill machines
@@ -8480,6 +8818,10 @@ that belong to no run, and to remove those runs from the list.</p>
 <li><a href="#machine-ops"><code>machine ops</code></a></li>
 <li><a href="#machine-runs"><code>machine runs</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-run"><a href="#machine-run" class="headerlink" title="machine run"></a>machine run</h2><p>Run one or more vCPU iterations.
 See <a href="#driving-it">Driving it</a>.</p>
 <p>The machine executes and the run log records each iteration, so the run can be
@@ -8746,6 +9088,10 @@ wait with the same predicate to wait for it later.</p>
 <li><a href="#machine-points"><code>machine points</code></a></li>
 <li><a href="#machine-break"><code>machine break</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-plan"><a href="#machine-plan" class="headerlink" title="machine plan"></a>machine plan</h2><p>Run a multi-clause plan from a file. See <a href="#plans">Plans</a>.</p>
 <p>A plan varies how the run executes. Its clauses draw the mode, the virtual time,
 and the scheduling and interrupts of tasks. Use <code>--iters</code> and <code>--until</code> to bound
@@ -8874,6 +9220,10 @@ steer the run as on run. The clause axes and when belong in the file, not here.<
 <li><a href="#machine-wait"><code>machine wait</code></a></li>
 <li><a href="#machine-control"><code>machine control</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-control"><a href="#machine-control" class="headerlink" title="machine control"></a>machine control</h2><p>Control a run interactively.
 See <a href="#interactive-mode">Interactive mode</a>.</p>
 <p>The prompt takes slash commands. They map to the commands of machine, with a
@@ -8945,6 +9295,10 @@ machine. Use <code>--entries</code> to select the commands issued at given run e
 <li><a href="#machine-exec"><code>machine exec</code></a></li>
 <li><a href="#machine-fs"><code>machine fs</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-wait"><a href="#machine-wait" class="headerlink" title="machine wait"></a>machine wait</h2><p>Wait until a run satisfies a predicate.
 See <a href="#waiting">Waiting</a>.</p>
 <p>Use wait to script against a run. It waits for a state, an entry, a console line
@@ -9017,6 +9371,10 @@ it.</p>
 <li><a href="#machine-stop"><code>machine stop</code></a></li>
 <li><a href="#machine-state"><code>machine state</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-cancel"><a href="#machine-cancel" class="headerlink" title="machine cancel"></a>machine cancel</h2><p>Cancel the run or replay in progress.
 See <a href="#cancelling-a-drive">Cancelling a drive</a>.</p>
 <p>A run stops where it is. The stop falls where the host’s clock put it, so
@@ -9064,6 +9422,10 @@ stops it now.</p>
 <li><a href="#machine-replay"><code>machine replay</code></a></li>
 <li><a href="#machine-wait"><code>machine wait</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-replay"><a href="#machine-replay" class="headerlink" title="machine replay"></a>machine replay</h2><p>Replay recorded entries from the parent lineage. See <a href="#replay">Replay</a>.</p>
 <p>The command executes the recorded entries again. During replay, Machine checks
 each entry against the original recording. If they don’t match, Machine reports
@@ -9150,6 +9512,10 @@ executes.</p>
 <li><a href="#machine-play"><code>machine play</code></a></li>
 <li><a href="#machine-go"><code>machine go</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-play"><a href="#machine-play" class="headerlink" title="machine play"></a>machine play</h2><p>Play recorded entries without checking divergence. See <a href="#replay">Replay</a>.</p>
 <p>Use <code>--include</code> and <code>--exclude</code> to select the event types to play. The entries
 no type names are always played. They are the clock’s rate and steps, the focus,
@@ -9206,6 +9572,10 @@ checked.</p>
 <li><a href="#machine-diff"><code>machine diff</code></a></li>
 <li><a href="#machine-entries"><code>machine entries</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-diff"><a href="#machine-diff" class="headerlink" title="machine diff"></a>machine diff</h2><p>Compare a run log entry against another. See <a href="#replay">Replay</a>.</p>
 <p>The command compares the state recorded at two entries. It breaks the combined
 hash into machine state, memory and disk, with register detail, so the layer
@@ -9263,6 +9633,10 @@ two recordings says that they differ, not that a replay diverged.</p>
 <li><a href="#machine-entries"><code>machine entries</code></a></li>
 <li><a href="#machine-dump"><code>machine dump</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-checkpoint"><a href="#machine-checkpoint" class="headerlink" title="machine checkpoint"></a>machine checkpoint</h2><p>Create a checkpoint of the machine’s state.
 See <a href="#checkpoints">Checkpoints</a>.</p>
 <p>A checkpoint is a point to return to, written ^name. It saves the machine state.
@@ -9296,6 +9670,10 @@ Fork, go and rewind return to it.</p>
 <li><a href="#machine-fork"><code>machine fork</code></a></li>
 <li><a href="#machine-rewind"><code>machine rewind</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-fork"><a href="#machine-fork" class="headerlink" title="machine fork"></a>machine fork</h2><p>Fork a branch and start it alongside the parent.
 See <a href="#starting-a-branch">Starting a branch</a>.</p>
 <p>A branch shares the history of its parent up to the fork point. Then it runs on
@@ -9467,6 +9845,10 @@ once the request is accepted.</p>
 <li><a href="#machine-detach"><code>machine detach</code></a></li>
 <li><a href="#machine-checkpoint"><code>machine checkpoint</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-go"><a href="#machine-go" class="headerlink" title="machine go"></a>machine go</h2><p>Branch at a point and switch onto it.
 See <a href="#switching-the-machine">Switching the machine</a>.</p>
 <p>Go starts another path from a point. The branch shares the history of the run up
@@ -9626,6 +10008,10 @@ where the run would have the names of another run.</p>
 <li><a href="#machine-rewind"><code>machine rewind</code></a></li>
 <li><a href="#machine-checkpoint"><code>machine checkpoint</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-switch"><a href="#machine-switch" class="headerlink" title="machine switch"></a>machine switch</h2><p>Switch a running machine onto a branch that exists.
 See <a href="#switching-the-machine">Switching the machine</a>.</p>
 <p>The first operand names the run that switches, as with fork and detach. The
@@ -9674,6 +10060,10 @@ history and has no machine.</p>
 <li><a href="#machine-rewind"><code>machine rewind</code></a></li>
 <li><a href="#machine-branches"><code>machine branches</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-rewind"><a href="#machine-rewind" class="headerlink" title="machine rewind"></a>machine rewind</h2><p>Put a run back at a point and discard what follows.
 See <a href="#switching-the-machine">Switching the machine</a>.</p>
 <p>The run keeps its id and its name. The entries, checkpoints and console output
@@ -9716,6 +10106,10 @@ refused.</p>
 <li><a href="#machine-replay"><code>machine replay</code></a></li>
 <li><a href="#machine-branches"><code>machine branches</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-detach"><a href="#machine-detach" class="headerlink" title="machine detach"></a>machine detach</h2><p>Detach a new root from a run and start it.
 See <a href="#switching-the-machine">Switching the machine</a>.</p>
 <p>Without <code>--at</code>, the root is detached at the current point. The copy includes
@@ -9871,6 +10265,10 @@ where the run would have the names of another run.</p>
 <li><a href="#machine-go"><code>machine go</code></a></li>
 <li><a href="#machine-delete"><code>machine delete</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-checkpoints"><a href="#machine-checkpoints" class="headerlink" title="machine checkpoints"></a>machine checkpoints</h2><p>List the checkpoints of a branch.
 See <a href="#checkpoints">Checkpoints</a>.</p>
 <p>Each checkpoint is a point for fork <code>--at</code>, go and rewind.</p>
@@ -9945,6 +10343,10 @@ json for an object of run_id, hosted and checkpoints instead of a bare list.</p>
 <li><a href="#machine-rewind"><code>machine rewind</code></a></li>
 <li><a href="#machine-marks"><code>machine marks</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-marks"><a href="#machine-marks" class="headerlink" title="machine marks"></a>machine marks</h2><p>List and manage marks. See <a href="#marks">Marks</a>.</p>
 <p>A mark is a second name for a branch. It is unique within its tree. Written
 %mark, it names the branch anywhere a run is named.</p>
@@ -10044,6 +10446,10 @@ in the tree already holds is refused. The mark stays with that branch.</p>
 <li><a href="#machine-marks-add"><code>machine marks add</code></a></li>
 <li><a href="#machine-marks-list"><code>machine marks list</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-branches"><a href="#machine-branches" class="headerlink" title="machine branches"></a>machine branches</h2><p>Show the branch tree. See <a href="#the-tree">The tree</a>.</p>
 <p>The tree shows how each branch forked from its parent. Use <code>--running</code> to show
 only running branches.</p>
@@ -10121,6 +10527,10 @@ run in a tree, root or branch, limits the listing to that tree.</p>
 <li><a href="#machine-fork"><code>machine fork</code></a></li>
 <li><a href="#machine-go"><code>machine go</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-lineage"><a href="#machine-lineage" class="headerlink" title="machine lineage"></a>machine lineage</h2><p>Show the ancestors of a branch, from the root down.
 See <a href="#the-tree">The tree</a>.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine lineage [-h] run</span><br></pre></td></tr></table></figure>
@@ -10148,6 +10558,10 @@ See <a href="#the-tree">The tree</a>.</p>
 <li><a href="#machine-branches"><code>machine branches</code></a></li>
 <li><a href="#machine-describe"><code>machine describe</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-entries"><a href="#machine-entries" class="headerlink" title="machine entries"></a>machine entries</h2><p>Show run log entries.
 See <a href="#inspecting-a-run">Inspecting a run</a>.</p>
 <p>An entry is one recorded event of the run, such as a vCPU run, an interrupt or a
@@ -10196,6 +10610,10 @@ device input.</p>
 <li><a href="#machine-diff"><code>machine diff</code></a></li>
 <li><a href="#machine-dump"><code>machine dump</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-runs"><a href="#machine-runs" class="headerlink" title="machine runs"></a>machine runs</h2><p>List runs, newest first.
 See <a href="#inspecting-a-run">Inspecting a run</a>.</p>
 <p>Options filter by state, label, flag, disk, sync state and age.</p>
@@ -10313,6 +10731,10 @@ a run limits the listing to its tree. Use <code>--roots</code> for one row per t
 <li><a href="#machine-branches"><code>machine branches</code></a></li>
 <li><a href="#machine-sessions"><code>machine sessions</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-describe"><a href="#machine-describe" class="headerlink" title="machine describe"></a>machine describe</h2><p>Show the full configuration of a run.
 See <a href="#inspecting-a-run">Inspecting a run</a>.</p>
 <p>The configuration covers the state, resources, options and lineage of the run.</p>
@@ -10343,6 +10765,10 @@ See <a href="#inspecting-a-run">Inspecting a run</a>.</p>
 <li><a href="#machine-lineage"><code>machine lineage</code></a></li>
 <li><a href="#machine-branches"><code>machine branches</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-state"><a href="#machine-state" class="headerlink" title="machine state"></a>machine state</h2><p>Show the state of a run and of its machine.
 See <a href="#inspecting-a-run">Inspecting a run</a>.</p>
 <p>The command shows the activity, machine time, entry and resources of the
@@ -10374,6 +10800,10 @@ machine.</p>
 <li><a href="#machine-runs"><code>machine runs</code></a></li>
 <li><a href="#machine-wait"><code>machine wait</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-now"><a href="#machine-now" class="headerlink" title="machine now"></a>machine now</h2><p>Show where a run is.
 See <a href="#inspecting-a-run">Inspecting a run</a>.</p>
 <p>The entry and the vtime are points for go, rewind, fork <code>--at</code> and detach
@@ -10409,6 +10839,10 @@ tells apart the entries that share it. 0.2s is the first entry at that time and
 <li><a href="#machine-checkpoints"><code>machine checkpoints</code></a></li>
 <li><a href="#machine-go"><code>machine go</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-output"><a href="#machine-output" class="headerlink" title="machine output"></a>machine output</h2><p>Show the output of a run.
 See <a href="#inspecting-a-run">Inspecting a run</a>.</p>
 <p>The output is everything the machine printed, in the order it was printed. Each
@@ -10684,6 +11118,10 @@ other commands that take a point.</p>
 <li><a href="#machine-go"><code>machine go</code></a></li>
 <li><a href="#machine-wait"><code>machine wait</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-dump"><a href="#machine-dump" class="headerlink" title="machine dump"></a>machine dump</h2><p>Dump the state of a machine.
 See <a href="#inspecting-a-run">Inspecting a run</a>.</p>
 <p>The sections cover vCPU code, registers, stack and page tables, timers,
@@ -10743,6 +11181,10 @@ hashes after the entry, with its exit handled.</p>
 <li><a href="#machine-entries"><code>machine entries</code></a></li>
 <li><a href="#machine-hash"><code>machine hash</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-hash"><a href="#machine-hash" class="headerlink" title="machine hash"></a>machine hash</h2><p>Show the state hashes of the machine. Each is computed as it stands.
 See <a href="#comparing-two-machines">Comparing two machines</a>.</p>
 <p>The command prints a hash of memory. It prints a hash of the disk. Each device
@@ -10803,6 +11245,10 @@ machine cancel to stop it.</p>
 <li><a href="#machine-diff"><code>machine diff</code></a></li>
 <li><a href="#machine-replay"><code>machine replay</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-vcpu"><a href="#machine-vcpu" class="headerlink" title="machine vcpu"></a>machine vcpu</h2><p>Show what a vCPU is doing and how its last dispatch ended.</p>
 <p>A dispatch is one entry into the machine. It runs until its limit or until the
 machine exits to the host.</p>
@@ -10844,6 +11290,10 @@ machine exits to the host.</p>
 <li><a href="#machine-state"><code>machine state</code></a></li>
 <li><a href="#machine-now"><code>machine now</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-ops"><a href="#machine-ops" class="headerlink" title="machine ops"></a>machine ops</h2><p>List operations on runs and how they finished.
 See <a href="#inspecting-a-run">Inspecting a run</a>.</p>
 <p>The listing shows the newest 25 operations in every state. Use <code>--limit</code> for a
@@ -10919,6 +11369,10 @@ rewind.</p>
 <li><a href="#machine-runs"><code>machine runs</code></a></li>
 <li><a href="#machine-storage"><code>machine storage</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-debug"><a href="#machine-debug" class="headerlink" title="machine debug"></a>machine debug</h2><p>Show debug or error output from a run.
 See <a href="#inspecting-a-run">Inspecting a run</a>.</p>
 <p>The log subcommand shows the debug output. The err subcommand shows errors and
@@ -11018,6 +11472,10 @@ See <a href="#inspecting-a-run">Inspecting a run</a>.</p>
 <li><a href="#machine-output"><code>machine output</code></a></li>
 <li><a href="#machine-state"><code>machine state</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-tasks"><a href="#machine-tasks" class="headerlink" title="machine tasks"></a>machine tasks</h2><p>List the tasks the guest runs.
 See <a href="#looking-at-tasks">Looking at tasks</a>.</p>
 <p>A task is what the guest kernel schedules: a thread of a program, or the
@@ -11357,6 +11815,10 @@ the request, so a replay sends it at the same instruction.</p>
 <li><a href="#machine-tasks"><code>machine tasks</code></a></li>
 <li><a href="#machine-run"><code>machine run</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-meminfo"><a href="#machine-meminfo" class="headerlink" title="machine meminfo"></a>machine meminfo</h2><p>Show the guest’s memory.</p>
 <p>The command shows the guest’s memory as free -h shows it. Then it shows the
 dirty pages and the memory events since boot.</p>
@@ -11389,6 +11851,10 @@ answer agrees with /proc/meminfo in the guest.</p>
 <li><a href="#machine-tasks"><code>machine tasks</code></a></li>
 <li><a href="#machine-state"><code>machine state</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-diskinfo"><a href="#machine-diskinfo" class="headerlink" title="machine diskinfo"></a>machine diskinfo</h2><p>Show the guest’s root filesystem.</p>
 <p>The command shows the root filesystem’s size, use and inodes as df shows them.
 Then it shows its device’s reads and writes since boot.</p>
@@ -11423,6 +11889,10 @@ ext2, ext3 and ext4.</p>
 <li><a href="#machine-fs-ls"><code>machine fs ls</code></a></li>
 <li><a href="#machine-inject"><code>machine inject</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-syscalls"><a href="#machine-syscalls" class="headerlink" title="machine syscalls"></a>machine syscalls</h2><p>List the system calls, by number.
 See <a href="#looking-at-tasks">Looking at tasks</a>.</p>
 <p>A name filters the list to calls whose name contains that text.</p>
@@ -11456,6 +11926,10 @@ entry of the task was armed with focus add <code>&lt;path&gt;</code> +syscalls.<
 <li><a href="#machine-focus"><code>machine focus</code></a></li>
 <li><a href="#machine-tasks"><code>machine tasks</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-ints"><a href="#machine-ints" class="headerlink" title="machine ints"></a>machine ints</h2><p>List the interrupt vectors.
 See <a href="#looking-at-tasks">Looking at tasks</a>.</p>
 <p>One row per IDT vector that the machine has a handler for. The vector is in hex,
@@ -11491,6 +11965,10 @@ focus entry of the task was armed with focus add <code>&lt;path&gt;</code> +ints
 <li><a href="#machine-focus"><code>machine focus</code></a></li>
 <li><a href="#machine-irq"><code>machine irq</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-focus"><a href="#machine-focus" class="headerlink" title="machine focus"></a>machine focus</h2><p>Show and change which tasks a machine steers.
 See <a href="#focus">Focus</a>.</p>
 <p>The focus list names the programs the machine steers. A run stops at each
@@ -11599,6 +12077,10 @@ or tgid=<code>&lt;n&gt;</code>.</p>
 <li><a href="#machine-focus-remove"><code>machine focus remove</code></a></li>
 <li><a href="#machine-tasks"><code>machine tasks</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-send"><a href="#machine-send" class="headerlink" title="machine send"></a>machine send</h2><p>Send input to a device of a run.</p>
 <p>The command writes bytes to a serial port, the virtio console or the keyboard of
 a run. A program in the guest reads them from the device, as it reads what a
@@ -11677,6 +12159,10 @@ there. A replay reproduces them.</p>
 <li><a href="#machine-irq"><code>machine irq</code></a></li>
 <li><a href="#machine-control"><code>machine control</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-exec"><a href="#machine-exec" class="headerlink" title="machine exec"></a>machine exec</h2><p>Execute a command in the guest.</p>
 <p>A command is a program of the machine’s disk and its arguments, written after
 two dashes. No shell reads it. Use -c to give a line to the shell of the disk,
@@ -11895,6 +12381,10 @@ exits view prints how the process ended.</p>
 <li><a href="#machine-output"><code>machine output</code></a></li>
 <li><a href="#machine-go"><code>machine go</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-put"><a href="#machine-put" class="headerlink" title="machine put"></a>machine put</h2><p>Put a file into the guest or a container.</p>
 <p>The command copies a file on this computer to a path in the running machine. Use
 <code>--container</code> to put it in a container instead. A file of any size is put. The
@@ -11972,6 +12462,10 @@ after it has the file, and fs reads it there.</p>
 <li><a href="#machine-fs"><code>machine fs</code></a></li>
 <li><a href="#machine-checkpoint"><code>machine checkpoint</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-get"><a href="#machine-get" class="headerlink" title="machine get"></a>machine get</h2><p>Get a file from the guest or a container.</p>
 <p>The command copies a file of the running machine to a file on this computer. Use
 <code>--container</code> to get it from a container instead. A file of any size is copied.</p>
@@ -12033,6 +12527,10 @@ with it, so a file a program is writing can change on the way.</p>
 <li><a href="#machine-fs"><code>machine fs</code></a></li>
 <li><a href="#machine-output"><code>machine output</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-containers"><a href="#machine-containers" class="headerlink" title="machine containers"></a>machine containers</h2><p>List the containers, or stop, kill, crash, pause or limit one.</p>
 <p>The command prints each container with its Compose service, its state and its
 image. Stopped containers are listed too. A container that no service started
@@ -12641,6 +13139,10 @@ the container starts again.</p>
 <li><a href="#machine-containers-ports"><code>machine containers ports</code></a></li>
 <li><a href="#machine-inject-add"><code>machine inject add</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-net"><a href="#machine-net" class="headerlink" title="machine net"></a>machine net</h2><p>Show the faults of each container’s link, or put faults on one.</p>
 <p>A link connects a container to a peer. A fault acts on the packets the container
 sends. The command delays them, loses some, sends some twice, changes them,
@@ -13639,6 +14141,10 @@ packet the link delays already still leaves at its time.</p>
 <li><a href="#machine-net-delay"><code>machine net delay</code></a></li>
 <li><a href="#machine-net"><code>machine net</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-core"><a href="#machine-core" class="headerlink" title="machine core"></a>machine core</h2><p>Get a core dump of a process.</p>
 <p>The command tells a process to generate a core dump and copies it to your
 computer. A debugger reads the core with the program of the process. Use
@@ -13707,6 +14213,10 @@ machine run with it.</p>
 <li><a href="#machine-containers"><code>machine containers</code></a></li>
 <li><a href="#machine-fork"><code>machine fork</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-profile"><a href="#machine-profile" class="headerlink" title="machine profile"></a>machine profile</h2><p>Profile what the guest runs.</p>
 <p>The machine samples each CPU at every timer interrupt, 250 times a second.
 Nothing runs in the guest for it. The command prints the functions that ran.
@@ -13805,6 +14315,10 @@ written to the disk. The run records that program like any other.</p>
 <li><a href="#machine-syscalls"><code>machine syscalls</code></a></li>
 <li><a href="#machine-containers"><code>machine containers</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-irq"><a href="#machine-irq" class="headerlink" title="machine irq"></a>machine irq</h2><p>Inject an interrupt into the vCPUs.
 See <a href="#interrupts">Interrupts</a>.</p>
 <p>The command takes a vector, or <code>--nmi</code> alone for an NMI. Use irqs to list the
@@ -13861,6 +14375,10 @@ first to choose that instruction.</p>
 <li><a href="#machine-ints"><code>machine ints</code></a></li>
 <li><a href="#machine-vcpu"><code>machine vcpu</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-irqs"><a href="#machine-irqs" class="headerlink" title="machine irqs"></a>machine irqs</h2><p>List the interrupts of a machine.
 See <a href="#holding-interrupts">Holding interrupts</a>.</p>
 <p>The command lists every interrupt the machine owes or holds now, then the
@@ -13895,6 +14413,10 @@ vector.</p>
 <li><a href="#machine-run"><code>machine run</code></a></li>
 <li><a href="#machine-hash"><code>machine hash</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-inject"><a href="#machine-inject" class="headerlink" title="machine inject"></a>machine inject</h2><p>Inject faults into the guest’s system calls and kernel.</p>
 <p>A fault makes a system call fail with an error, or wait. A fault at a kernel
 site fails a disk request or drops its completion. It also fails an allocation
@@ -14748,6 +15270,10 @@ decisions and changes the same bytes.</p>
 <li><a href="#machine-inject"><code>machine inject</code></a></li>
 <li><a href="#machine-inject-delete"><code>machine inject delete</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-axis"><a href="#machine-axis" class="headerlink" title="machine axis"></a>machine axis</h2><p>Set the defaults of the draw axes a run uses.</p>
 <p>A default is a plan clause the run keeps. Every run, exec and plan draws from
 the defaults until they are removed. The axes are the ones a plan clause takes,
@@ -14862,6 +15388,10 @@ removes the defaults that have no condition.</p>
 <li><a href="#machine-axis"><code>machine axis</code></a></li>
 <li><a href="#machine-axis-unset"><code>machine axis unset</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-vtime"><a href="#machine-vtime" class="headerlink" title="machine vtime"></a>machine vtime</h2><p>Show and change machine time.
 See <a href="#machine-time">Machine time</a>.</p>
 <p>Machine time is the guest’s clock. It is derived from what the machine executes,
@@ -14986,6 +15516,10 @@ costs for that run alone.</p>
 <li><a href="#machine-run"><code>machine run</code></a></li>
 <li><a href="#machine-plan"><code>machine plan</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-clock"><a href="#machine-clock" class="headerlink" title="machine clock"></a>machine clock</h2><p>Show and change the guest’s date and each container’s.</p>
 <p>The command steps the date and sets it. It makes a container’s date drift, or
 slews it to a new value. It steps the date to a drawn offset each period, as NTP
@@ -15337,6 +15871,10 @@ date and the other containers stay as they are.</p>
 <li><a href="#machine-clock"><code>machine clock</code></a></li>
 <li><a href="#machine-clock-jump"><code>machine clock jump</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-rng"><a href="#machine-rng" class="headerlink" title="machine rng"></a>machine rng</h2><p>Show and seed the RNG device of a machine.
 See <a href="#random-numbers">Random numbers</a>.</p>
 <p>The RNG device gives the guest its random bytes from a seed. A run takes the
@@ -15395,6 +15933,10 @@ run records the seed, so a replay seeds the device at the same point.</p>
 <li><a href="#machine-fork"><code>machine fork</code></a></li>
 <li><a href="#machine-go"><code>machine go</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-regs"><a href="#machine-regs" class="headerlink" title="machine regs"></a>machine regs</h2><p>Show the registers of a task.</p>
 <p>The registers are the user registers of a task of the guest, by its tid. A task
 on a vCPU has them in the vCPU. A task off every vCPU has them where it saved
@@ -15454,6 +15996,10 @@ The selectors and the x87, SSE and AVX registers are not written.</p>
 <li><a href="#machine-tasks"><code>machine tasks</code></a></li>
 <li><a href="#machine-dump"><code>machine dump</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-mem"><a href="#machine-mem" class="headerlink" title="machine mem"></a>machine mem</h2><p>Show the memory of a tgid.</p>
 <p>The memory is the tgid’s own, through its page tables. The task names its tgid.
 Guest kernel memory is not shown.</p>
@@ -15546,6 +16092,10 @@ and is part of the run.</p>
 <li><a href="#machine-libs"><code>machine libs</code></a></li>
 <li><a href="#machine-dump"><code>machine dump</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-backtrace"><a href="#machine-backtrace" class="headerlink" title="machine backtrace"></a>machine backtrace</h2><p>Show the stack of a task.</p>
 <p>Each frame is a function the task is in, the innermost first. The frames are
 walked by the call frame information of the program files. Code with no call
@@ -15599,6 +16149,10 @@ program built with debug information names its source line.</p>
 <li><a href="#machine-symbols"><code>machine symbols</code></a></li>
 <li><a href="#machine-profile"><code>machine profile</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-call"><a href="#machine-call" class="headerlink" title="machine call"></a>machine call</h2><p>Call a function in a task.</p>
 <p>The task runs the function from where it stands. The arguments go in the
 registers the x86-64 ABI passes them in. An argument is an integer or a pointer.
@@ -15648,6 +16202,10 @@ too, and the call is abandoned.</p>
 <li><a href="#machine-return"><code>machine return</code></a></li>
 <li><a href="#machine-step"><code>machine step</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-return"><a href="#machine-return" class="headerlink" title="machine return"></a>machine return</h2><p>Return from a task’s innermost function.</p>
 <p>The task goes on at the instruction after the call, in its caller. The caller’s
 stack pointer and the registers the function saved are restored, as GDB’s return
@@ -15694,6 +16252,10 @@ changed.</p>
 <li><a href="#machine-step"><code>machine step</code></a></li>
 <li><a href="#machine-regs"><code>machine regs</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-print"><a href="#machine-print" class="headerlink" title="machine print"></a>machine print</h2><p>Print the value of an expression.</p>
 <p>An expression is a variable of the frame, a global or a $register. A member, an
 arrow, an index, a star and an ampersand apply to it as in C. The value is
@@ -15764,6 +16326,10 @@ write is part of the run, and a replay makes it again.</p>
 <li><a href="#machine-mem"><code>machine mem</code></a></li>
 <li><a href="#machine-symbols"><code>machine symbols</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-locals"><a href="#machine-locals" class="headerlink" title="machine locals"></a>machine locals</h2><p>List the local variables of a frame.</p>
 <p>Each local of the function is printed with its value, by its type. Use <code>--args</code>
 to list the function’s arguments instead. Use <code>--frame</code> to list a frame of a
@@ -15815,6 +16381,10 @@ variable the debug information places where it is not read is listed with why.</
 <li><a href="#machine-print"><code>machine print</code></a></li>
 <li><a href="#machine-backtrace"><code>machine backtrace</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-symbols"><a href="#machine-symbols" class="headerlink" title="machine symbols"></a>machine symbols</h2><p>Find the symbols of a tgid.</p>
 <p>A name finds the address of each symbol of that name. An address finds the
 symbol it is in. A symbol of one file is written PATH:NAME. A source line
@@ -15887,6 +16457,10 @@ come from the program files on the machine’s disk.</p>
 <li><a href="#machine-libs"><code>machine libs</code></a></li>
 <li><a href="#machine-backtrace"><code>machine backtrace</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-libs"><a href="#machine-libs" class="headerlink" title="machine libs"></a>machine libs</h2><p>List the program and the libraries a tgid maps.</p>
 <p>Each row is a file the tgid maps executable, at its range of addresses. The
 first row is the program. A file the machine’s disk does not have has no
@@ -15921,6 +16495,10 @@ symbols.</p>
 <li><a href="#machine-mem"><code>machine mem</code></a></li>
 <li><a href="#machine-tasks"><code>machine tasks</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-step"><a href="#machine-step" class="headerlink" title="machine step"></a>machine step</h2><p>Step a task.</p>
 <p>A step is one instruction of the task. Use <code>--line</code> to step a source line. Use
 <code>--over</code> to step over a call, so the function and all it calls are one step. Use
@@ -16007,6 +16585,10 @@ stops, and says the history ends there.</p>
 <li><a href="#machine-run"><code>machine run</code></a></li>
 <li><a href="#machine-backtrace"><code>machine backtrace</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-points"><a href="#machine-points" class="headerlink" title="machine points"></a>machine points</h2><p>List the breakpoints, watchpoints and catchpoints.</p>
 <p>The three share one table and its numbers. Each row has its number and its kind.
 Use break, watch or catch to change the row of its kind.</p>
@@ -16036,6 +16618,10 @@ Use break, watch or catch to change the row of its kind.</p>
 <li><a href="#machine-watch"><code>machine watch</code></a></li>
 <li><a href="#machine-catch"><code>machine catch</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-break"><a href="#machine-break" class="headerlink" title="machine break"></a>machine break</h2><p>List and manage breakpoints.</p>
 <p>A breakpoint stops the run when a task of its tgid reaches its location. The
 listing has the run’s breakpoints, each by its number. Use points to list them
@@ -16399,6 +16985,10 @@ ignore count lasts. A count of 0 stops at the next.</p>
 <li><a href="#machine-break"><code>machine break</code></a></li>
 <li><a href="#machine-break-condition"><code>machine break condition</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-watch"><a href="#machine-watch" class="headerlink" title="machine watch"></a>machine watch</h2><p>List and manage watchpoints.</p>
 <p>A watchpoint stops the run after a task of its tgid writes its bytes, or reads
 them with <code>--on</code> access. The listing has the run’s watchpoints, each by its
@@ -16724,6 +17314,10 @@ ignore count lasts. A count of 0 stops at the next.</p>
 <li><a href="#machine-watch"><code>machine watch</code></a></li>
 <li><a href="#machine-watch-condition"><code>machine watch condition</code></a></li>
 </ul>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="machine-catch"><a href="#machine-catch" class="headerlink" title="machine catch"></a>machine catch</h2><p>List and manage catchpoints.</p>
 <p>A catchpoint stops the run at an event of a task rather than at an address. The
 events are exec, exit, fork, system call, signal, fault, disk request, file
@@ -17084,6 +17678,10 @@ ignore count lasts. A count of 0 stops at the next.</p>
 
 <h1 id="python-sdk"><a href="#python-sdk" class="headerlink" title="Python SDK"></a>Python SDK</h1><p>The SDK does what the client does, from Python. If you can type it in a
 terminal, you can call it from a program.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="installing"><a href="#installing" class="headerlink" title="Installing"></a>Installing</h2><p>The SDK runs on the SDK Core, a proprietary compiled module licensed under the
 <a href="/machine/legal/client-eula/">Client EULA</a>. The SDK Core is not on PyPI. The
 client’s installer installs it with the client, so install the client first:</p>
@@ -17098,6 +17696,10 @@ and arm64, and Macs with Apple Silicon. If you need another platform,
 <p>Without the SDK Core, <code>import testflows.machine.v1</code> raises <code>ImportError</code> with
 the installer’s command. Running the installer again updates the client and
 the SDK Core together.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="hello-machine"><a href="#hello-machine" class="headerlink" title="Hello Machine"></a>Hello Machine</h2><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> testflows.machine.v1 <span class="keyword">as</span> machine</span><br><span class="line"></span><br><span class="line">client = machine.Client()</span><br><span class="line"></span><br><span class="line"><span class="keyword">with</span> client.sessions.create(cpus=<span class="number">1</span>) <span class="keyword">as</span> session:</span><br><span class="line">    client.sessions.use(session)</span><br><span class="line">    <span class="keyword">with</span> client.create(disk=<span class="string">&quot;hello&quot;</span>) <span class="keyword">as</span> run:</span><br><span class="line">        run.run(until=<span class="string">&quot;tasks&quot;</span>, timeout=<span class="number">300</span>)</span><br><span class="line">        <span class="keyword">for</span> line <span class="keyword">in</span> run.output(lines=-<span class="number">20</span>):</span><br><span class="line">            <span class="built_in">print</span>(line)</span><br></pre></td></tr></table></figure>
 
 <p>This creates a session, boots a run from the disk <code>hello</code> and prints the last
@@ -17107,6 +17709,10 @@ itself.</p>
 <p>Leaving a <code>with</code> block deletes what it created, whether the block ends normally
 or with an error. That is how you make sure a session never outlives your
 program.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="the-same-names"><a href="#the-same-names" class="headerlink" title="The same names"></a>The same names</h2><p>Every client command has a matching SDK call, and the names follow a simple
 rule.</p>
 <table>
@@ -17143,6 +17749,10 @@ rule.</p>
 </tbody></table>
 <p>So once you know the client, you know most of the SDK. <a href="#commands">Commands</a>
 lists them, and the client’s <code>--help</code> says what each call takes.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="signing-in"><a href="#signing-in" class="headerlink" title="Signing in"></a>Signing in</h2><p>The SDK signs in with an API key from <code>TESTFLOWS_MACHINE_API_KEY</code> if it is set.
 If it isn’t, it uses the login that <a href="#machine-login"><code>machine login</code></a> stored, which it shares
 with the client. Without a login, it uses the API key saved for the client with
@@ -17153,6 +17763,10 @@ email:</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine.login.start(<span class="string">&quot;me@example.com&quot;</span>)</span><br><span class="line">client = machine.login.verify(<span class="string">&quot;me@example.com&quot;</span>, code=<span class="string">&quot;123456&quot;</span>)</span><br></pre></td></tr></table></figure>
 
 <p><code>machine.login.logout()</code> signs out.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="sessions-1"><a href="#sessions-1" class="headerlink" title="Sessions"></a>Sessions</h2><p>A client has a current session, like the CLI does. You can set it when you
 create the client, or later.</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">client = machine.Client(session=<span class="string">&quot;ci-1&quot;</span>)      <span class="comment"># like -s ci-1</span></span><br><span class="line">client.sessions.use(<span class="string">&quot;ci-2&quot;</span>)                  <span class="comment"># for this client only</span></span><br></pre></td></tr></table></figure>
@@ -17189,6 +17803,10 @@ does. A session is a context manager, so leaving the <code>with</code> block del
 <td>renames or deletes one</td>
 </tr>
 </tbody></table>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="disks-1"><a href="#disks-1" class="headerlink" title="Disks"></a>Disks</h2><p><code>client.disks</code> builds and manages disks, as <a href="#machine-disks"><code>machine disks</code></a>
 does. A build takes the same sources: <code>binary</code>, <code>from_</code>, <code>image</code> or <code>compose</code>.</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">disk = client.disks.build(<span class="string">&quot;hello-py&quot;</span>, from_=<span class="string">&quot;python:3.12-slim&quot;</span>,</span><br><span class="line">                          add=[<span class="string">&quot;hello.py&quot;</span>], command=[<span class="string">&quot;python&quot;</span>, <span class="string">&quot;hello.py&quot;</span>])</span><br><span class="line">run = client.create(<span class="string">&quot;hello&quot;</span>, disk=disk.name)</span><br></pre></td></tr></table></figure>
@@ -17219,6 +17837,10 @@ does. A build takes the same sources: <code>binary</code>, <code>from_</code>, <
 <td>copies a disk into the session ahead of time, or drops the session’s copy; <code>preload_and_offload.py</code> shows both</td>
 </tr>
 </tbody></table>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="runs"><a href="#runs" class="headerlink" title="Runs"></a>Runs</h2><p>Here is a typical run, from creating it to branching and replaying.</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">run = client.create(<span class="string">&quot;app&quot;</span>, disk=<span class="string">&quot;app&quot;</span>, rng=<span class="literal">True</span>)</span><br><span class="line">run.run(until=<span class="string">&quot;tasks&quot;</span>)</span><br><span class="line">run.focus.add(<span class="string">&quot;/app&quot;</span>)</span><br><span class="line">run.run(until=<span class="string">&quot;/app:exit&quot;</span>)</span><br><span class="line"></span><br><span class="line">booted = run.checkpoint(<span class="string">&quot;booted&quot;</span>)</span><br><span class="line">branch = run.fork(at=<span class="string">&quot;^booted&quot;</span>, name=<span class="string">&quot;retry&quot;</span>)</span><br><span class="line">branch.replay()</span><br></pre></td></tr></table></figure>
 
@@ -17504,6 +18126,10 @@ focus too:</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> seed <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">10</span>):</span><br><span class="line">    branch = run.fork(at=<span class="string">&quot;^booted&quot;</span>, name=<span class="string">f&quot;seed-<span class="subst">&#123;seed&#125;</span>&quot;</span>)</span><br><span class="line">    done = branch.run(until=<span class="string">&quot;/app:exit&quot;</span>, within=<span class="string">&quot;60s&quot;</span>, mode=<span class="string">&quot;step,fast&quot;</span>,</span><br><span class="line">                      step=<span class="string">&quot;1:200&quot;</span>, task_sched=<span class="string">&quot;keep,hold,yield&quot;</span>, seed=seed)</span><br></pre></td></tr></table></figure>
 
 <p>The <code>explore_seeds.py</code> example keeps the branches that fail and marks them.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="faults"><a href="#faults" class="headerlink" title="Faults"></a>Faults</h2><p><code>run.inject</code> adds the faults <a href="#fault-injection">Fault injection</a>
 describes, with the same subsystems and options as keywords. Check the target
 first with <code>run.tasks.exist</code>, which raises <code>NotFound</code> when nothing runs it:</p>
@@ -17524,6 +18150,10 @@ example writes with <code>conv=fsync</code> and the request is dd’s own:</p>
 <code>run.inject.add(&quot;disk&quot;, in_=&quot;all&quot;, on=&quot;2s&quot;, off=&quot;5s&quot;)</code> fails every disk
 request for 2 seconds in every 7 of machine time. Each <code>Fault</code> says where it
 is in its cycle: <code>active</code>, and <code>left_ns</code>, the time left in that window.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="container-faults-1"><a href="#container-faults-1" class="headerlink" title="Container faults"></a>Container faults</h2><p><code>run.containers</code> puts a fault on one service of a Compose project, as
 <a href="#container-faults">Container faults</a> describes, while the
 others keep running. A crash loses what the service had not synced to the
@@ -17542,6 +18172,10 @@ too.</p>
 <p><code>run.containers()</code> lists the containers with the service, name, state and
 limits of each. The <code>container_crash.py</code> example builds a project, crashes one
 service and reads its volume after the restart.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="clock-faults-1"><a href="#clock-faults-1" class="headerlink" title="Clock faults"></a>Clock faults</h2><p><code>run.clock</code> changes the guest’s date or one container’s, as
 <a href="#clock-faults">Clock faults</a> describes. Each method returns the date as it
 is now, with the change pending until the run next executes:</p>
@@ -17558,6 +18192,12 @@ of the last batch the guest refused, with its errno and the reason:</p>
 <p>To find how much skew a system tolerates, fork one branch at a checkpoint for
 each skew:</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> skew_ms <span class="keyword">in</span> (<span class="number">50</span>, <span class="number">100</span>, <span class="number">200</span>, <span class="number">400</span>, <span class="number">800</span>):</span><br><span class="line">    branch = run.fork(at=<span class="string">&quot;^steady&quot;</span>)</span><br><span class="line">    branch.clock.jump(<span class="string">f&quot;+<span class="subst">&#123;skew_ms&#125;</span>ms&quot;</span>, container=<span class="string">&quot;node2&quot;</span>)</span><br><span class="line">    result = branch.run(within=<span class="string">&quot;2m&quot;</span>, until=<span class="string">&quot;console~two leaders&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(skew_ms, result.reached)</span><br></pre></td></tr></table></figure>
+
+
+
+</section>
+
+<section class="handbook-part">
 
 <h2 id="network-faults-1"><a href="#network-faults-1" class="headerlink" title="Network faults"></a>Network faults</h2><p><code>run.net</code> puts faults on the links between a run’s containers, as
 <a href="#network-faults">Network faults</a> describes. A fault acts on every packet a
@@ -17594,6 +18234,12 @@ aborted:</p>
 the table as <code>Neighbor</code> entries:</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">run.net.loss(<span class="string">&quot;db&quot;</span>, <span class="string">&quot;100%&quot;</span>, proto=<span class="string">&quot;arp&quot;</span>, to=<span class="string">&quot;api&quot;</span>)   <span class="comment"># db&#x27;s ARP to api lost</span></span><br><span class="line">run.net.arp.<span class="built_in">set</span>(<span class="string">&quot;api&quot;</span>, <span class="string">&quot;db&quot;</span>, <span class="string">&quot;02:42:ac:12:00:99&quot;</span>)   <span class="comment"># a wrong MAC for db</span></span><br><span class="line"><span class="keyword">for</span> entry <span class="keyword">in</span> run.net.arp.show(<span class="string">&quot;api&quot;</span>):</span><br><span class="line">    <span class="built_in">print</span>(entry.address, entry.peer, entry.mac, entry.state)</span><br><span class="line">run.net.arp.flush(<span class="string">&quot;api&quot;</span>)</span><br></pre></td></tr></table></figure>
 
+
+
+</section>
+
+<section class="handbook-part">
+
 <h2 id="stopping-at-an-event"><a href="#stopping-at-an-event" class="headerlink" title="Stopping at an event"></a>Stopping at an event</h2><p>A catchpoint stops the run at an event of a task, as
 <a href="#machine-catch"><code>machine catch</code></a> does. The drive that reaches it
 returns the hit in <code>hits</code>:</p>
@@ -17605,6 +18251,12 @@ takes <code>file=</code> and <code>op=</code>, and stops at a file’s disk requ
 fault decides on it:</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">run.breakpoints.catch(<span class="string">&quot;io&quot;</span>, file=<span class="string">&quot;/var/lib/db/*/data.bin&quot;</span>, op=<span class="string">&quot;write&quot;</span>)</span><br></pre></td></tr></table></figure>
 
+
+
+</section>
+
+<section class="handbook-part">
+
 <h2 id="debugging-a-task"><a href="#debugging-a-task" class="headerlink" title="Debugging a task"></a>Debugging a task</h2><p><code>run.task(tid)</code> returns the task with that tid, to debug while the machine is
 stopped. <a href="#debugging">Debugging</a> describes the same debugger on the command
 line:</p>
@@ -17613,6 +18265,10 @@ line:</p>
 <p>The <code>debug_task.py</code> example stops at a catchpoint, reads the registers of the
 task that hit it, reads the path it was opening from its memory, and prints
 its stack.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="points-in-a-run’s-history"><a href="#points-in-a-run’s-history" class="headerlink" title="Points in a run’s history"></a>Points in a run’s history</h2><p>Calls that take a point, such as <code>fork(at=...)</code>, <code>go</code>, <code>rewind</code>,
 <code>replay(to=...)</code> and <code>profile(from_=..., to=...)</code>, take it as text, <code>&quot;^booted&quot;</code>,
 <code>&quot;#300&quot;</code>, <code>&quot;1.194s&quot;</code> or <code>&quot;-10ms&quot;</code>, or as one of three records:</p>
@@ -17651,10 +18307,20 @@ point names.</p>
 <p>A place is one run’s entry, so once the parent and the branch have both run
 past the fork, <code>run.place(here)</code> is refused: the parent’s entry with that id
 is another state. Pass <code>here.point</code> to take the same time instead.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="watching-and-following"><a href="#watching-and-following" class="headerlink" title="Watching and following"></a>Watching and following</h2><p>A listing takes <code>watch=True</code> and then gives you a new list every time
 something changes. A log takes <code>follow=True</code> and gives you new lines as they
 come, like <code>tail -f</code>.</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> runs <span class="keyword">in</span> client.runs(states=[<span class="string">&quot;running&quot;</span>], watch=<span class="literal">True</span>, timeout=<span class="number">60</span>):</span><br><span class="line">    <span class="built_in">print</span>([r.name <span class="keyword">for</span> r <span class="keyword">in</span> runs])</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> line <span class="keyword">in</span> run.output(follow=<span class="literal">True</span>, timeout=<span class="number">60</span>):</span><br><span class="line">    <span class="built_in">print</span>(line)</span><br></pre></td></tr></table></figure>
+
+
+
+</section>
+
+<section class="handbook-part">
 
 <h2 id="choosing-entries"><a href="#choosing-entries" class="headerlink" title="Choosing entries"></a>Choosing entries</h2><p>Every call that reads entries accepts the same forms:</p>
 <table>
@@ -17697,11 +18363,19 @@ are refused.</p>
 <p><code>lines=</code> selects lines of output in the same grammar: <code>20</code> is line 20, <code>-20</code>
 the last 20, <code>&quot;-10:-2&quot;</code> the tenth line from the end through the second, and
 <code>0</code> none, which starts a follow at the end.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="cleaning-up"><a href="#cleaning-up" class="headerlink" title="Cleaning up"></a>Cleaning up</h2><p>A session costs from the moment you create it, and a run keeps its log and
 checkpoints until you delete it. Both are context managers, as in the first
 example. Deleting a run also deletes its branches.</p>
 <p>If you want to keep a run that found something, don’t wrap it in a <code>with</code>
 block. Nothing is deleted until you call <code>delete()</code>.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="errors"><a href="#errors" class="headerlink" title="Errors"></a>Errors</h2><p>Every exception the SDK raises is a <code>machine.Error</code>, and each one says what
 went wrong.</p>
 <table>
@@ -17780,6 +18454,10 @@ again:</p>
 <p>The <code>error_handling.py</code> example raises <code>NotFound</code>, <code>Forbidden</code>,
 <code>InvalidArgument</code>, <code>NotRunning</code>, <code>Conflict</code> and <code>Timeout</code>, and recovers from
 the last three.</p>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="examples"><a href="#examples" class="headerlink" title="Examples"></a>Examples</h2><p>Small example scripts are in
 <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/sdk/python/examples"><code>sdk/python/examples</code></a> of the TestFlows
 Machine repository. Each one creates its own session and
@@ -17875,6 +18553,10 @@ the disk at the end.</p>
 <td>stops at a catchpoint on <code>open</code>, reads the task’s registers, memory and stack</td>
 </tr>
 </tbody></table>
+</section>
+
+<section class="handbook-part">
+
 <h2 id="license"><a href="#license" class="headerlink" title="License"></a>License</h2><p>The SDK is licensed under Apache 2.0, and its source is in
 <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/sdk/python"><code>sdk/python</code></a> of the TestFlows Machine repository.
 The SDK Core it runs on is proprietary
@@ -17899,6 +18581,7 @@ and is not part of the SDK. It comes with the client, under the
     </div>
 </div>
 <script src="/js/docs-search.js" defer></script>
+<script src="/js/docs-parts.js" defer></script>
 <script>
     window.addEventListener("load", function(){
         var sidebar = document.getElementById("sidebar");
@@ -17997,9 +18680,9 @@ and is not part of the SDK. It comes with the client, under the
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796152300001"></script>
-<script src="/js/download-platforms.js?v=1796152300001"></script>
-<script src="/js/anchor-case.js?v=1796152300001"></script>
+<script src="/js/machine-hero-type.js?v=1796154771325"></script>
+<script src="/js/download-platforms.js?v=1796154771325"></script>
+<script src="/js/anchor-case.js?v=1796154771325"></script>
 
 
 
@@ -18028,29 +18711,35 @@ if (banner) {
 		}
 	}, false);
 }
-// codeblock copy
-function codeblock_copy() {
-    $("figure.highlight").hover(
-        function() {
-            var figure = $(this);
-            $( this ).append($("<button class=\"btn codeblock-copy\"><i class=\"fas fa-clipboard\"></i></button>"));
-        }, function() {
-            $( this ).find("button").first().remove();
-        }
-    );
-    $("figure.highlight").click(
-        function() {
-            var figure = $(this);
-            navigator.clipboard.writeText(figure.find(".code").first()[0].innerText.trimEnd()).then(
-                function() {
-                    figure.find(".codeblock-copy").find("i").removeClass("fa-clipboard").addClass("fa-clipboard-check");
-                }
-            )
-        }
-    );
-}
-// apply codeblock copy
-codeblock_copy()
+// Code block copy: a click on a code block copies its code. Its button is added the first time
+// the pointer reaches the block and is kept, shown by CSS on hover: one listener for the page,
+// and no element added and removed on every pass of the pointer, which on the docs, hundreds
+// of blocks in one long page, made a scroll under the pointer relayout the page again and again.
+(function () {
+    function figureOf(target) {
+        return target && target.closest ? target.closest("figure.highlight") : null;
+    }
+    document.addEventListener("mouseover", function (event) {
+        var figure = figureOf(event.target);
+        if (!figure || figure.querySelector(":scope > .codeblock-copy")) return;
+        var button = document.createElement("button");
+        button.className = "btn codeblock-copy";
+        button.type = "button";
+        button.setAttribute("aria-label", "Copy the code");
+        button.innerHTML = '<i class="fas fa-clipboard" aria-hidden="true"></i>';
+        figure.appendChild(button);
+    });
+    document.addEventListener("click", function (event) {
+        var figure = figureOf(event.target);
+        if (!figure || !navigator.clipboard) return;
+        var code = figure.querySelector(".code");
+        if (!code) return;
+        navigator.clipboard.writeText(code.innerText.trimEnd()).then(function () {
+            var icon = figure.querySelector(":scope > .codeblock-copy i");
+            if (icon) { icon.classList.remove("fa-clipboard"); icon.classList.add("fa-clipboard-check"); }
+        });
+    });
+})();
 
 // Netcup-style menu (Bootstrap collapse) — mobile overlay helpers
 $(function () {

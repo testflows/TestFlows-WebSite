@@ -350,27 +350,31 @@ blockquote::-webkit-scrollbar {
     }
 }
 
+/* Back to the top: a round button in the primary colours, white on the dark theme and black on
+   the light, so it stands out over the text; green under the pointer. */
 .handbook-jump-top {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.35rem;
-    height: 2.35rem;
-    border: 1px solid var(--tf-card-border);
-    border-radius: var(--tf-radius);
-    background: var(--tf-card-bg);
-    color: var(--tf-accent);
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--tf-primary);
+    border-radius: 50%;
+    background: var(--tf-primary);
+    color: var(--tf-ink-on-primary);
     font-family: var(--tf-font);
-    font-size: 1rem;
+    font-size: 1.05rem;
     line-height: 1;
     cursor: pointer;
-    box-shadow: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .handbook-jump-top:hover,
-.handbook-jump-top:focus {
-    color: var(--tf-text-strong);
-    border-color: var(--tf-card-border-hover);
+.handbook-jump-top:focus-visible {
+    background: var(--tf-cta);
+    border-color: var(--tf-cta);
+    color: var(--tf-ink-on-cta);
     outline: none;
 }
 
@@ -677,8 +681,20 @@ main.content :not(figure) > table { margin-bottom: 1rem; }
    The browser lays out and paints a part only when it nears the screen, so the Machine docs,
    about 40,000 elements, open as fast as a short page. Find in page and links to a heading
    still reach a part that is skipped. The height stands in for a part not laid out yet, and
-   auto keeps each part's real height once it has been. */
+   auto keeps each part's real height once it has been. js/docs-parts.js marks a part
+   is-ready once it comes within three screens of the reader, so it is laid out before it
+   shows and a quick scroll finds it drawn rather than blank. */
 .handbook-part {
     content-visibility: auto;
     contain-intrinsic-size: auto 2400px;
 }
+
+/* Laid out ahead, a part keeps its layout and style containment, so a change inside it, a copy
+   button or a search mark, is laid out within the part and not across the whole page. */
+.handbook-part.is-ready { content-visibility: visible; contain: layout style; }
+
+/* A docs page's text wraps as text does, line by line. The site's text-wrap: balance is meant
+   for headings: over the whole of the Machine docs it doubled the time Firefox took to lay them
+   out, 1.1 s against 0.56 s. Headings keep it. */
+.handbook-article { text-wrap: wrap; }
+.handbook-article :is(h1, h2, h3, h4, h5, h6) { text-wrap: balance; }
