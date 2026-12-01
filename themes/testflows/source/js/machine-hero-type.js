@@ -34,13 +34,6 @@
   }
 
   /**
-   * @param {HTMLElement} body
-   */
-  function scrollTerm(body) {
-    body.scrollTop = body.scrollHeight;
-  }
-
-  /**
    * @param {HTMLElement} el
    * @returns {boolean}
    */
@@ -94,7 +87,6 @@
    */
   function showInstant(pre, body, text) {
     pre.textContent = text;
-    scrollTerm(body);
   }
 
   /**
@@ -116,7 +108,6 @@
       }
       i += 1;
       textNode.nodeValue = text.slice(0, i);
-      scrollTerm(body);
 
       var ch = text.charAt(i - 1);
       var delay =
