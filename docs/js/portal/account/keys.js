@@ -5,11 +5,11 @@ import {
   tokenCreate,
   tokenRevoke,
   tokenUpdate,
-} from "../api.js?v=3f542f078ee7";
-import { setStatus, showSpinner } from "../ui.js?v=3f542f078ee7";
-import { compactDatetime, expiresWithDays } from "./format.js?v=3f542f078ee7";
-import { runConfirm, runPrompt } from "./modal.js?v=3f542f078ee7";
-import { runStepUp } from "./stepup.js?v=3f542f078ee7";
+} from "../api.js?v=4f89a0975601";
+import { setStatus, showSpinner } from "../ui.js?v=4f89a0975601";
+import { compactDatetime, expiresWithDays } from "./format.js?v=4f89a0975601";
+import { runConfirm, runPrompt } from "./modal.js?v=4f89a0975601";
+import { runStepUp } from "./stepup.js?v=4f89a0975601";
 
 /**
  * CLI-parity expiry: positive day count → ISO UTC, or null if invalid.

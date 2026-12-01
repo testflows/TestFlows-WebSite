@@ -43,10 +43,10 @@ You buy usage credits at €1 a credit. A credit has no cash value.
 Free credits end. The Free plan depends on available capacity, and its
 conditions may change with one week's notice.
 
-[Pricing](/machine/pricing/) lists the plans. Each plan is for one developer,
-priced per user a month, and an account is not shared. For machines reserved
-for your team alone, in our cloud or for your infrastructure, contact
-[sales@testflows.com](mailto:sales@testflows.com).
+[Pricing](/machine/pricing/) lists the plans and their prices per user a
+month. A plan belongs to one user's account, so a team takes a plan for each
+of its users. For machines reserved for your team alone, in our cloud or for
+your infrastructure, contact [sales@testflows.com](mailto:sales@testflows.com).
 
 A running session is charged an hour ahead. When it stops, the unused part
 of its last hour is given back. In the activity, a Charged row's TIME is the

@@ -7,7 +7,7 @@ import {
   since,
   titleCase,
   until,
-} from "./format.js?v=3f542f078ee7";
+} from "./format.js?v=4f89a0975601";
 
 /**
  * @param {HTMLElement} panel

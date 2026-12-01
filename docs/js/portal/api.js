@@ -13,9 +13,9 @@
  * fail() → friendlyApiError so the portal never shows raw API codes.
  */
 
-import { solve, currentBucket } from "./hashcash.js?v=3f542f078ee7";
-import { friendlyApiError, friendlyNetworkError } from "./errors.js?v=3f542f078ee7";
-import { setSession, clearSession } from "./session.js?v=3f542f078ee7";
+import { solve, currentBucket } from "./hashcash.js?v=4f89a0975601";
+import { friendlyApiError, friendlyNetworkError } from "./errors.js?v=4f89a0975601";
+import { setSession, clearSession } from "./session.js?v=4f89a0975601";
 
 const MAX_POW_ROUNDS = 5;
 

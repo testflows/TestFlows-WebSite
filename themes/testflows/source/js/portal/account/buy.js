@@ -185,7 +185,7 @@ export function renderBuy(panel, account, ctx) {
         const amount = document.createElement("span");
         amount.className = "portal-plan-amount";
         amount.textContent = amountMicros > 0 ? eur(amountMicros, 2) : "";
-        price.append(amount, interval ? ` a ${interval}` : "");
+        price.append(amount, interval ? ` per user / ${interval}` : "");
         const meta = document.createElement("p");
         meta.className = "portal-product-credits";
         meta.textContent = `${credits(micros, 3)} credits included each ${interval || "period"}`;

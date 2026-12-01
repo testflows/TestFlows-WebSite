@@ -7,10 +7,10 @@ import {
   getBillingOrder,
   getBillingProducts,
   newRequestId,
-} from "../api.js?v=3f542f078ee7";
-import { setStatus, showSpinner } from "../ui.js?v=3f542f078ee7";
-import { credits, eur, titleCase } from "./format.js?v=3f542f078ee7";
-import { RECOMMENDED_TIER, tierRank } from "./plans.js?v=3f542f078ee7";
+} from "../api.js?v=4f89a0975601";
+import { setStatus, showSpinner } from "../ui.js?v=4f89a0975601";
+import { credits, eur, titleCase } from "./format.js?v=4f89a0975601";
+import { RECOMMENDED_TIER, tierRank } from "./plans.js?v=4f89a0975601";
 
 /**
  * @param {string|undefined} url
@@ -185,7 +185,7 @@ export function renderBuy(panel, account, ctx) {
         const amount = document.createElement("span");
         amount.className = "portal-plan-amount";
         amount.textContent = amountMicros > 0 ? eur(amountMicros, 2) : "";
-        price.append(amount, interval ? ` a ${interval}` : "");
+        price.append(amount, interval ? ` per user / ${interval}` : "");
         const meta = document.createElement("p");
         meta.className = "portal-product-credits";
         meta.textContent = `${credits(micros, 3)} credits included each ${interval || "period"}`;
