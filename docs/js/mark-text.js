@@ -43,7 +43,10 @@
             var canvas = document.createElement("canvas");
             canvas.width = w; canvas.height = h;
             var ctx = canvas.getContext("2d");
-            ctx.drawImage(img, c[0], c[1], c[2], c[3], 0, 0, w, h);
+            // A whole image is drawn whole: Firefox draws an SVG at half its width when given a
+            // source rectangle, so the rectangle is for a crop alone.
+            if (crop) ctx.drawImage(img, c[0], c[1], c[2], c[3], 0, 0, w, h);
+            else ctx.drawImage(img, 0, 0, w, h);
             var data = ctx.getImageData(0, 0, w, h).data;
             pre.innerHTML = render(data, w, cols, rows, pre.hasAttribute("data-frame"));
             fit(pre);

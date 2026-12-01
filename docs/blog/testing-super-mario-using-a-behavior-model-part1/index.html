@@ -82,40 +82,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796148822364" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796149559411" media="screen" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796148822364" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796149559411" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796148822364" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796149559411" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796148822364" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796149559411" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796148822364" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796149559411" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796148822364" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796149559411" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796148822364" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796149559411" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796148822364" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796149559411" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796148822364" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796149559411" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796148822364" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796149559411" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796148822364" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796149559411" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796148822364" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796149559411" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796148822364" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796149559411" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796148822364" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796149559411" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796148822364" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796149559411" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796148822364" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796149559411" media="screen" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -339,7 +339,7 @@
 <p>A key advantage of this approach is that the model itself can be built incrementally, allowing it to be as simple or as comprehensive as needed. Once constructed, the model is <strong>universal</strong>—while its most advanced applications involve integration with autonomous state space exploration techniques, it can also be effectively used for manual and semi-automated test implementations.  </p>
 <p>In this Part 1, we’ll explore the game’s architecture, build a comprehensive testing framework with custom controls and vision systems, and create classic tests that reveal the fundamental challenges of testing stateful systems. This foundation will set us up for <a href="/blog/testing-super-mario-using-a-behavior-model-part2/">Part 2</a>, where we’ll dive into the theory behind behavior models and start implementing one to make our testing much more robust.</p>
 <h2 id="setting-up-the-super-mario-test-project"><a href="#setting-up-the-super-mario-test-project" class="headerlink" title="Setting up the Super Mario test project"></a>Setting up the Super Mario test project</h2><p>To write a behavior model, we need a reference implementation of the game. Fortunately, there is an open-source Python implementation of <em>Super Mario</em> available on GitHub: <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/marblexu/PythonSuperMario">PythonSuperMario</a>. This project includes two playable levels. For our test project, we’ll use a specific version of the repository, <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/marblexu/PythonSuperMario/commit/f34087e4cc47f6cc70b46ced758b1070e64c4dc2">f34087e4cc47f6cc70b46ced758b1070e64c4dc2</a>, and create a modified fork of it
-that you can find in our <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/tree/v1.0/SuperMario">Examples&#x2F;SuperMario</a> repository.</p>
+that you can find in our <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/tree/v1.0/SuperMario">Examples/SuperMario</a> repository.</p>
 <p>Clone the repository using the following command:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git <span class="built_in">clone</span> --branch v1.0 --single-branch https://github.com/testflows/Examples.git &amp;&amp; <span class="built_in">cd</span> Examples/SuperMario</span><br></pre></td></tr></table></figure>
 
@@ -359,7 +359,7 @@ that you can find in our <a target="_blank" rel="noopener external nofollow nore
 
 <p>The <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/main.py">main.py</a> file serves as the entry point for the game. Before diving into testing, let’s have fun and take a moment to <strong>play the game manually</strong> to get familiar with its mechanics.</p>
 <h4 id="game-controls"><a href="#game-controls" class="headerlink" title="Game Controls:"></a><strong>Game Controls:</strong></h4><ul>
-<li><strong>Arrow Keys (<code>←</code>&#x2F;<code>→</code>&#x2F;<code>↓</code>)</strong> – Move the player  </li>
+<li><strong>Arrow Keys (<code>←</code>/<code>→</code>/<code>↓</code>)</strong> – Move the player  </li>
 <li><strong><code>a</code> key</strong> – Jump  </li>
 <li><strong><code>s</code> key</strong> – Shoot fireballs or run</li>
 </ul>
@@ -379,7 +379,7 @@ exploration also serves as a valuable learning tool that will make development o
 more intuitive. As we develop the game’s behavior model, we will need to add basic test plumbing 
 to the source code to simplify the testing process, and we need to know where to plug it in.
 Additionally, we need to make a clear distinction between what a game developer considers a state and what constitutes a state from a testing perspective.</p>
-<p>The game’s execution starts in <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/main.py">source&#x2F;main.py</a>, where the <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/main.py#L8">main()</a> function initializes the game structure:</p>
+<p>The game’s execution starts in <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/main.py">source/main.py</a>, where the <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/main.py#L8">main()</a> function initializes the game structure:</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>():</span><br><span class="line">    game = tools.Control()</span><br><span class="line">    state_dict = &#123;c.MAIN_MENU: main_menu.Menu(),</span><br><span class="line">                  c.LOAD_SCREEN: load_screen.LoadScreen(),</span><br><span class="line">                  c.LEVEL: level.Level(),</span><br><span class="line">                  c.GAME_OVER: load_screen.GameOver(),</span><br><span class="line">                  c.TIME_OUT: load_screen.TimeOut()&#125;</span><br><span class="line">    game.setup_states(state_dict, c.MAIN_MENU)</span><br><span class="line">    game.main()</span><br></pre></td></tr></table></figure>
 
 <h3 id="game-as-a-state-machine"><a href="#game-as-a-state-machine" class="headerlink" title="Game as a state machine"></a>Game as a state machine</h3><p>The game is implemented as an explicit <strong>state-driven system</strong>, where different <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/tree/v1.0/SuperMario/source/states">states</a> represent major phases of execution. These include:</p>
@@ -1257,9 +1257,9 @@ In many cases, writing a good test...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796148822365"></script>
-<script src="/js/download-platforms.js?v=1796148822365"></script>
-<script src="/js/anchor-case.js?v=1796148822365"></script>
+<script src="/js/machine-hero-type.js?v=1796149559412"></script>
+<script src="/js/download-platforms.js?v=1796149559412"></script>
+<script src="/js/anchor-case.js?v=1796149559412"></script>
 
 
 

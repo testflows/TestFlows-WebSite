@@ -82,40 +82,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796148822344" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796149559396" media="screen" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796148822344" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796149559396" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796148822344" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796149559396" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796148822344" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796149559396" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796148822344" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796149559396" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796148822344" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796149559396" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796148822344" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796149559396" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796148822344" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796149559396" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796148822344" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796149559396" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796148822344" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796149559396" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796148822344" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796149559396" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796148822344" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796149559396" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796148822344" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796149559396" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796148822344" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796149559396" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796148822344" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796149559396" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796148822344" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796149559396" media="screen" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -374,9 +374,9 @@
 </div>
 
 <p>We used Bombadil 0.8.0 and its specifications, along with TigerBeetle 0.17.9. We left out the other examples because they either required internet access (the machine has none) or did not specify which program to test.</p>
-<p>Of the five examples, the TigerBeetle example needed a little extra work. It turns out that TigerBeetle does all of its disk and network I&#x2F;O through <code>io_uring</code>, and Docker’s default seccomp profile blocked those calls. But setting <code>seccomp:unconfined</code> for the service was enough to get it running.</p>
+<p>Of the five examples, the TigerBeetle example needed a little extra work. It turns out that TigerBeetle does all of its disk and network I/O through <code>io_uring</code>, and Docker’s default seccomp profile blocked those calls. But setting <code>seccomp:unconfined</code> for the service was enough to get it running.</p>
 <blockquote>
-<p>You can find the complete example in our public repository under <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples/compose/bombadil">examples&#x2F;compose&#x2F;bombadil</a>.</p>
+<p>You can find the complete example in our public repository under <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples/compose/bombadil">examples/compose/bombadil</a>.</p>
 </blockquote>
 <p>We put all five examples into a single Docker container, built a disk from it, and ran the examples unchanged, one after another, inside the machine using the following commands:</p>
 <figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> docker compose build</span><br><span class="line"><span class="term-mark">$</span> machine sessions create bombadil --cpus 2 --mem 4G</span><br><span class="line"><span class="term-mark">$</span> machine disks build --compose . bombadil</span><br><span class="line"><span class="term-mark">$</span> machine create bombadil --disk bombadil --cpus 2 --mem 2560</span><br><span class="line"><span class="term-mark">$</span> machine run bombadil --until halted --within 15m</span><br></pre></td></tr></table></figure>
@@ -1140,15 +1140,15 @@ In many cases, writing a good test...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796148822345"></script>
-<script src="/js/download-platforms.js?v=1796148822345"></script>
-<script src="/js/anchor-case.js?v=1796148822345"></script>
+<script src="/js/machine-hero-type.js?v=1796149559397"></script>
+<script src="/js/download-platforms.js?v=1796149559397"></script>
+<script src="/js/anchor-case.js?v=1796149559397"></script>
 
 
 
 
 
-<script src="/js/term-player.js?v=1796148822345"></script>
+<script src="/js/term-player.js?v=1796149559397"></script>
 
 
 <script defer src="/js/vendor/cloudflare-beacon-2026.10.1.min.js" data-cf-beacon='{"token": "ab95920418b1480e9f8458e94fe40615"}'></script>

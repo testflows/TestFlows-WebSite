@@ -82,40 +82,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796148822342" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796149559394" media="screen" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796148822342" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796149559394" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796148822342" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796149559394" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796148822342" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796149559394" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796148822342" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796149559394" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796148822342" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796149559394" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796148822342" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796149559394" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796148822342" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796149559394" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796148822342" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796149559394" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796148822342" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796149559394" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796148822342" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796149559394" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796148822342" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796149559394" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796148822342" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796149559394" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796148822342" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796149559394" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796148822342" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796149559394" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796148822342" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796149559394" media="screen" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -335,7 +335,7 @@
         
         <div class="post-content col-lg-9">
             <p>Did you know that <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil">Bombadil</a> tries to reach for the star? Given the mysterious fellow he is, one would expect so. A voidstar, to be exact, and whether he reaches it depends on where he runs. When Bombadil starts, it tries to load a library, <code>/usr/lib/libvoidstar.so</code>. If the library is not there, Bombadil runs as it would locally on your laptop and makes every decision itself. If it is there, Bombadil draws its random values from the library, and tells it the moments when the program it tests reaches a new state and the results of the properties it checks. When it finds the library, Bombadil says so on its standard error with one line: <code>libvoidstar dlopen successful!</code> In <a href="/blog/why-run-bombadil-in-a-deterministic-hypervisor/">Why Run Bombadil in a Deterministic Hypervisor?</a>, it never printed that line. In this post, we look at what Bombadil does with the library, and how we got it to exclaim that line inside <a href="/machine/">TestFlows Machine</a>.<span id="more"></span></p>
-<p>If you want to jump into the code before reading, see the complete example in our public repository under <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples/compose/bombadil-antithesis">examples&#x2F;compose&#x2F;bombadil-antithesis</a>. Now, let’s see what Bombadil has in store for us.</p>
+<p>If you want to jump into the code before reading, see the complete example in our public repository under <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples/compose/bombadil-antithesis">examples/compose/bombadil-antithesis</a>. Now, let’s see what Bombadil has in store for us.</p>
 <h2 id="how-bombadil-knows-where-it-is"><a href="#how-bombadil-knows-where-it-is" class="headerlink" title="How Bombadil knows where it is"></a>How Bombadil knows where it is</h2><p>Bombadil is an open-source project with core development supported by Antithesis, and <code>libvoidstar.so</code> is how programs talk to the Antithesis platform and its fuzzer. Inside Antithesis, that path holds the real library. Everywhere else, it usually holds nothing.</p>
 <p>Bombadil looks for two things. The first is the environment variable <code>ANTITHESIS_OUTPUT_DIR</code>. Its whole check fits in one line of <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/bombadil/src/antithesis.rs">antithesis.rs</a>:</p>
 <figure class="highlight rust"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">static</span> IS_IN_GUEST: LazyLock&lt;<span class="type">bool</span>&gt; =</span><br><span class="line">    LazyLock::<span class="title function_ invoke__">new</span>(|| std::env::<span class="title function_ invoke__">var</span>(<span class="string">&quot;ANTITHESIS_OUTPUT_DIR&quot;</span>).<span class="title function_ invoke__">is_ok</span>());</span><br></pre></td></tr></table></figure>
@@ -1009,9 +1009,9 @@ In many cases, writing a good test...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796148822343"></script>
-<script src="/js/download-platforms.js?v=1796148822343"></script>
-<script src="/js/anchor-case.js?v=1796148822343"></script>
+<script src="/js/machine-hero-type.js?v=1796149559395"></script>
+<script src="/js/download-platforms.js?v=1796149559395"></script>
+<script src="/js/anchor-case.js?v=1796149559395"></script>
 
 
 

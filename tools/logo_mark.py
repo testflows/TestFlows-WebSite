@@ -8,6 +8,8 @@ write it as every file the site uses:
 - logo-mark-bold-black.svg and logo-mark-bold-white.svg beside them, with the
   frame's stroke a golden step heavier, for the mark drawn small: beside the
   wordmark and as the favicons
+- logo-mark-bold-black.png, 512px, which js/mark-text.js draws in text: Firefox
+  draws an SVG on a canvas at the wrong width
 - the favicons, in FAVICON_GREEN, which reads on a light tab bar and a dark one:
   - themes/testflows/source/img/favicon.svg
   - source/favicon.ico: 16, 32, 48 and 64px, for browsers and crawlers that ask
@@ -129,6 +131,7 @@ def main():
     try:
         green = raster(mark_svg(FAVICON_GREEN, BOLD_STROKE), RASTER_SIZE, workdir)
         white = raster(mark_svg("#fff", BOLD_STROKE), RASTER_SIZE, workdir)
+        black = raster(mark_svg("#000", BOLD_STROKE), RASTER_SIZE, workdir)
     finally:
         for f in workdir.iterdir():
             f.unlink()
@@ -137,7 +140,8 @@ def main():
     for size in PNG_SIZES:
         green.resize((size, size), Image.LANCZOS).save(IMG / f"favicon-{size}.png", optimize=True)
     touch_icon(white).save(ROOT / "source/apple-touch-icon.png", optimize=True)
-    print("Wrote the mark, favicon.svg, favicon.ico, the PNG icons and apple-touch-icon.png")
+    black.save(IMG / "logo-mark-bold-black.png", optimize=True)
+    print("Wrote the mark, its PNG, favicon.svg, favicon.ico, the PNG icons and apple-touch-icon.png")
 
 
 if __name__ == "__main__":

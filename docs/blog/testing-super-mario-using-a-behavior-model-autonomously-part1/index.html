@@ -85,40 +85,40 @@
   <link rel="stylesheet" href="/css/math/hexo-math.css?v=1" type="text/css">
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796148822358" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796149559408" media="screen" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796148822358" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796149559408" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796148822358" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796149559408" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796148822358" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796149559408" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796148822358" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796149559408" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796148822358" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796149559408" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796148822358" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796149559408" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796148822358" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796149559408" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796148822358" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796149559408" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796148822358" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796149559408" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796148822358" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796149559408" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796148822358" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796149559408" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796148822358" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796149559408" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796148822358" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796149559408" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796148822358" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796149559408" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796148822358" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796149559408" media="screen" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -348,7 +348,7 @@
 <div class="text-secondary text-bold"><br>Autonomous exploration: Completing Level 1</div>
 </div><br>
 
-<p>The complete implementation is open source and available in our <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/tree/v2.0/SuperMario">Examples&#x2F;SuperMario</a> repository. Clone the code and let’s dive into how autonomous state space exploration works!</p>
+<p>The complete implementation is open source and available in our <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/tree/v2.0/SuperMario">Examples/SuperMario</a> repository. Clone the code and let’s dive into how autonomous state space exploration works!</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git <span class="built_in">clone</span> --branch v2.0 --single-branch https://github.com/testflows/Examples.git &amp;&amp; <span class="built_in">cd</span> Examples/SuperMario</span><br></pre></td></tr></table></figure>
 
 <h2 id="the-proposed-approach"><a href="#the-proposed-approach" class="headerlink" title="The proposed approach"></a>The proposed approach</h2><p>Antithesis’s article presents a surprisingly simple yet powerful algorithm for autonomous exploration of <em>Super Mario</em>. At its core is a mutation-based input generator that randomly flips input bits to create variations:</p>
@@ -491,7 +491,7 @@ Dead ends are evolutionary dead weight. By aggressively pruning any path that en
 <li><strong>Time</strong>: 23 seconds (999 - 976)</li>
 </ul>
 <p>This means Mario successfully progressed 2836 pixels into Level 1—approximately 70% of the level’s total distance—demonstrating that autonomous exploration can make substantial progress without domain knowledge.</p>
-<h2 id="performance-optimization-through-instrumentation"><a href="#performance-optimization-through-instrumentation" class="headerlink" title="Performance optimization through instrumentation"></a>Performance optimization through instrumentation</h2><p>Replaying paths to reach specific states for each exploration attempt introduces significant overhead. Since our reference implementation doesn’t include save&#x2F;resume functionality (checkpointing), we must replay from the beginning each time—a practical constraint that slows exploration.</p>
+<h2 id="performance-optimization-through-instrumentation"><a href="#performance-optimization-through-instrumentation" class="headerlink" title="Performance optimization through instrumentation"></a>Performance optimization through instrumentation</h2><p>Replaying paths to reach specific states for each exploration attempt introduces significant overhead. Since our reference implementation doesn’t include save/resume functionality (checkpointing), we must replay from the beginning each time—a practical constraint that slows exploration.</p>
 <p>To accelerate the process, we’ve instrumented the game with two key capabilities:</p>
 <ul>
 <li><strong>Level selection</strong> (<code>--start-level</code>): Start exploration directly at any level with full lives, allowing us to focus on specific level challenges without replaying earlier sections.</li>
@@ -1129,9 +1129,9 @@ In many cases, writing a good test...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796148822359"></script>
-<script src="/js/download-platforms.js?v=1796148822359"></script>
-<script src="/js/anchor-case.js?v=1796148822359"></script>
+<script src="/js/machine-hero-type.js?v=1796149559409"></script>
+<script src="/js/download-platforms.js?v=1796149559409"></script>
+<script src="/js/anchor-case.js?v=1796149559409"></script>
 
 
 
