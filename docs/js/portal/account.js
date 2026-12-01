@@ -1,3 +1,3 @@
-import { bootAccountDashboard } from "./account/shell.js?v=3ad7ff56b862";
+import { bootAccountDashboard } from "./account/shell.js?v=d08938f2bac9";
 
 bootAccountDashboard();

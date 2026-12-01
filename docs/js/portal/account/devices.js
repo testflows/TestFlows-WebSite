@@ -1,8 +1,8 @@
-import { ApiError, getDevices, logout, revokeDevice } from "../api.js?v=3ad7ff56b862";
-import { clearSession } from "../session.js?v=3ad7ff56b862";
-import { setStatus, showSpinner } from "../ui.js?v=3ad7ff56b862";
-import { ago } from "./format.js?v=3ad7ff56b862";
-import { runConfirm } from "./modal.js?v=3ad7ff56b862";
+import { ApiError, getDevices, logout, revokeDevice } from "../api.js?v=d08938f2bac9";
+import { clearSession } from "../session.js?v=d08938f2bac9";
+import { setStatus, showSpinner } from "../ui.js?v=d08938f2bac9";
+import { ago } from "./format.js?v=d08938f2bac9";
+import { runConfirm } from "./modal.js?v=d08938f2bac9";
 
 const LOGIN_HREF = "/machine/portal/login/";
 

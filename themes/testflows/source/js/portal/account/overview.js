@@ -3,6 +3,7 @@ import {
   fillPct,
   humanSize,
   renderFillBar,
+  renews,
   since,
   titleCase,
   until,
@@ -20,6 +21,10 @@ export function renderOverview(panel, account) {
   const resetsAt = account.credit_resets_at
     ? String(account.credit_resets_at)
     : "";
+  const freeUntil =
+    account.tier === "free" && account.free_credits_until
+      ? String(account.free_credits_until)
+      : "";
   const sessionsTotal = Number(account.max_sessions) || 0;
   const sessionsUsed = Number(account.sessions_used) || 0;
   const imagesTotal = Number(account.max_images) || 0;
@@ -56,8 +61,18 @@ export function renderOverview(panel, account) {
         },
         {
           label: "Renewal",
-          value: resetsAt ? until(resetsAt) : "—",
+          value: resetsAt && renews(resetsAt, freeUntil) ? until(resetsAt) : "—",
         },
+        ...(freeUntil
+          ? [
+              {
+                label: "Free until",
+                value: renews(new Date().toISOString(), freeUntil)
+                  ? until(freeUntil)
+                  : since(freeUntil),
+              },
+            ]
+          : []),
         {
           label: "Usage",
           value: credits(Number(account.usage_credit_balance_micros) || 0, 3),

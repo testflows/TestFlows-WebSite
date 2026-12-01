@@ -7,8 +7,8 @@
  * The link's magic rides the URL fragment, `#m=...`, which no server is sent.
  */
 
-import { signupAccept, termsCurrent, ApiError } from "./api.js?v=3ad7ff56b862";
-import { setStatus, showSpinner } from "./ui.js?v=3ad7ff56b862";
+import { signupAccept, termsCurrent, ApiError } from "./api.js?v=d08938f2bac9";
+import { setStatus, showSpinner } from "./ui.js?v=d08938f2bac9";
 
 const LINK_INVALID = "signup_link_invalid";
 const ACCOUNT_EXISTS = "account_exists";

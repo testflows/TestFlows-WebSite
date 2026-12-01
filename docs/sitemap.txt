@@ -1,3 +1,6 @@
+https://testflows.com/docs/machine/
+https://testflows.com/docs/machine.md
+https://testflows.com/machine/pricing/
 https://testflows.com/
 https://testflows.com/index.md
 https://testflows.com/machine/
@@ -36,7 +39,6 @@ https://testflows.com/blog/what-do-condition-proposition-predicate-property-and-
 https://testflows.com/blog/what-do-condition-proposition-predicate-property-and-invariant-really-mean.md
 https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful/
 https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful.md
-https://testflows.com/machine/pricing/
 https://testflows.com/machine/portal/signup/
 https://testflows.com/machine/portal/login/
 https://testflows.com/contact.html
@@ -49,8 +51,6 @@ https://testflows.com/docs/
 https://testflows.com/docs.md
 https://testflows.com/docs/framework/
 https://testflows.com/docs/framework.md
-https://testflows.com/docs/machine/
-https://testflows.com/docs/machine.md
 https://testflows.com/blog/working-with-requirements-just-like-with-code/
 https://testflows.com/blog/working-with-requirements-just-like-with-code.md
 https://testflows.com/blog/using-atomic-propositions-and-equivalence-classes-part1/

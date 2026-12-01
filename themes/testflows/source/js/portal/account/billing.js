@@ -1,6 +1,6 @@
 import { ApiError, billingPortal, getBillingProducts } from "../api.js";
 import { setStatus, showSpinner } from "../ui.js";
-import { titleCase, until } from "./format.js";
+import { renews, since, titleCase, until } from "./format.js";
 import { runConfirm, runPlanPick } from "./modal.js";
 import { TIER_RANK, tierRank } from "./plans.js";
 
@@ -153,11 +153,22 @@ export function renderBilling(panel, account, ctx) {
   const resetsAt = account.credit_resets_at
     ? String(account.credit_resets_at)
     : "";
-  if (resetsAt) {
+  const freeUntil =
+    tier === "free" && account.free_credits_until
+      ? String(account.free_credits_until)
+      : "";
+  if (resetsAt && renews(resetsAt, freeUntil)) {
     const ends = document.createElement("span");
     ends.className = "portal-muted portal-action-row-meta";
     // credit_resets_at is the credit-block renewal, same as Overview "Renewal".
     ends.textContent = `Credits renew ${until(resetsAt)}`;
+    currentLabel.append(ends);
+  } else if (freeUntil) {
+    const ends = document.createElement("span");
+    ends.className = "portal-muted portal-action-row-meta";
+    ends.textContent = renews(new Date().toISOString(), freeUntil)
+      ? `Free credits end ${until(freeUntil)}`
+      : `Free credits ended ${since(freeUntil)}`;
     currentLabel.append(ends);
   }
   const currentValue = document.createElement("span");

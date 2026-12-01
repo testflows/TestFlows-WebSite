@@ -11,7 +11,7 @@ keywords: deterministic simulation testing, DST, pricing, free plan, AI coding a
 
 <header class="pricing-header">
 <h1>Pricing</h1>
-<p>Start deterministic simulation testing for free, yourself or with AI coding agents. Every plan includes plan credits each month. Sessions use them at an hourly price. When you need more than your plan includes, buy usage credits on demand.</p>
+<p>Start deterministic simulation testing for free, yourself or with AI coding agents. The Free plan includes plan credits for your first 2 months, and the paid plans include them every month. Sessions use them at an hourly price. When you need more than your plan includes, buy usage credits on demand.</p>
 </header>
 
 <div class="pricing-plans">
@@ -21,8 +21,8 @@ keywords: deterministic simulation testing, DST, pricing, free plan, AI coding a
 <p class="pricing-for">Try Machine on your own programs.</p>
 <p class="pricing-price"><span class="pricing-amount">€0</span></p>
 <a class="btn banner-cta banner-cta-ghost pricing-cta" href="/machine/portal/signup/">Start for free</a>
-<p class="pricing-credits">₡3 credits included each month</p>
-<p class="pricing-hours">About 20 vCPU-hours</p>
+<p class="pricing-credits">₡3 credits a month for your first 2 months</p>
+<p class="pricing-hours">About 20 vCPU-hours a month</p>
 <p class="pricing-lead">Every feature of Machine:</p>
 <ul class="pricing-features">
 <li>Record a run, and replay it exactly</li>
@@ -35,6 +35,7 @@ keywords: deterministic simulation testing, DST, pricing, free plan, AI coding a
 <li>10GB of storage for runs and disk images</li>
 <li>Buy usage credits to get Starter's session sizes, idle time and vCPUs at once</li>
 </ul>
+<p class="pricing-note">After the first 2 months, your account stays on Free and runs on usage credits you buy. The Free plan depends on available capacity, and its conditions may change with one week's notice.</p>
 </article>
 
 <article class="pricing-plan">
@@ -112,7 +113,7 @@ keywords: deterministic simulation testing, DST, pricing, free plan, AI coding a
 </thead>
 <tbody>
 <tr><th scope="row">Price</th><td>€0</td><td>€10 a month</td><td>€25 a month</td><td>€50 a month</td></tr>
-<tr><th scope="row">Credits included each month</th><td>₡3</td><td>₡25</td><td>₡65</td><td>₡150</td></tr>
+<tr><th scope="row">Credits included each month</th><td>₡3 for the first 2 months</td><td>₡25</td><td>₡65</td><td>₡150</td></tr>
 <tr><th scope="row">vCPU-hours on <code>standard-ip</code></th><td>About 20</td><td>About 166</td><td>About 433</td><td>About 1,000</td></tr>
 <tr><th scope="row">Usage credits</th><td>€1 a credit</td><td>€1 a credit</td><td>€1 a credit</td><td>€1 a credit</td></tr>
 <tr><th scope="row">Max vCPUs per session</th><td>2</td><td>4</td><td>6</td><td>8</td></tr>
@@ -187,13 +188,18 @@ keywords: deterministic simulation testing, DST, pricing, free plan, AI coding a
 </details>
 
 <details>
+<summary>How long does the Free plan include credits?</summary>
+<p>The Free plan includes ₡3 of plan credits a month for the first 2 months after you sign up. That is enough to try Machine on your own programs. After that your account stays on Free, and its sessions run on usage credits you buy, or you can move to a paid plan. TestFlows is a self-funded company, and the compute behind every session is real hardware. Paying customers cover it and fund Machine's development, so we cannot offer free credits without an end. The Free plan depends on available capacity. Its conditions may change with one week's notice, and if capacity runs short we may shorten the period that includes credits.</p>
+</details>
+
+<details>
 <summary>How do I buy usage credits?</summary>
 <p>Usage credits are bought on top of any plan at €1 a credit, in packs of ₡5, ₡10, ₡25 and ₡50. Buy them on the account page or with <code>machine account buy-usage</code>.</p>
 </details>
 
 <details>
 <summary>Which plan is right for me?</summary>
-<p>Free shows what Machine does on your own programs. Starter fits one developer's everyday testing. Plus fits larger sessions and more of them. Pro fits long recordings and heavy exploration. For machines reserved for your team, contact sales@testflows.com.</p>
+<p>Free lets you start, and shows what Machine does on your own programs. Starter fits one developer's everyday testing. Plus fits larger sessions and more of them. Pro fits long recordings and heavy exploration. For machines reserved for your team, contact sales@testflows.com.</p>
 </details>
 
 <details>

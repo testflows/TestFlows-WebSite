@@ -35,8 +35,13 @@ Each vCPU comes with 2G of memory and 16G of disk. A session that asks for
 more memory or disk than that is charged for as many vCPUs as would come with
 it.
 [`machine sessions classes`](commands.md#machine-sessions-classes) lists the
-current price of each class. Your plan includes plan credits every month, and you buy usage credits
-at €1 a credit. A credit has no cash value.
+current price of each class. A paid plan includes plan credits every month.
+The Free plan includes them for the first 2 months after you sign up, and
+after that your account stays on Free and its sessions use usage credits.
+You buy usage credits at €1 a credit. A credit has no cash value.
+[`machine account show`](commands.md#machine-account-show) shows when your
+Free credits end. The Free plan depends on available capacity, and its
+conditions may change with one week's notice.
 
 [Pricing](/machine/pricing/) lists the plans. For machines reserved for your team
 alone, in our cloud or for your infrastructure, contact

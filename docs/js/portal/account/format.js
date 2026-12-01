@@ -90,7 +90,7 @@ function parseDt(ts) {
   // The API sends NAIVE UTC datetimes (no offset), matching the DB. JS parses a bare
   // "YYYY-MM-DDTHH:MM:SS" as LOCAL time, which skews every relative age by the viewer's
   // UTC offset (e.g. all "just now" on a machine behind UTC). Treat a naive value as
-  // UTC — the same convention the CLI/TUI _parse_dt uses.
+  // UTC — the same convention the CLI/TUI parse_dt uses.
   let value = String(ts).replace(" ", "T");
   if (!/(?:Z|[+-]\d\d:?\d\d)$/i.test(value)) {
     value += "Z";
@@ -145,6 +145,21 @@ export function titleCase(value) {
   const s = String(value || "").trim();
   if (!s) return "";
   return s.replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
+/**
+ * Whether the plan period starting at `start` is granted plan credits: a
+ * Free period starting at or after `freeUntil`, the end of the Free credits,
+ * is not. Mirrors client/core/account.py renews.
+ * @param {string} start
+ * @param {string} freeUntil
+ * @returns {boolean}
+ */
+export function renews(start, freeUntil) {
+  if (!freeUntil) return true;
+  const begins = parseDt(start);
+  const ends = parseDt(freeUntil);
+  return !begins || !ends || begins < ends;
 }
 
 /**
