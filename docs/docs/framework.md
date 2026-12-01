@@ -4,7 +4,7 @@
 
 > TestFlows Framework is an open-source Python library for writing test programs. You write tests and define the test flow explicitly as Python code, with everything treated as a test, for functional, integration, acceptance and unit testing. It produces test reports and ties tests to requirements for coverage.
 
-Install it with `pip3 install testflows`. It needs Python 3.8 or later and is known to run on Ubuntu 20.04 and on other systems such as macOS. Each page below is one part of the Framework docs, in Markdown. The text uses [bracketed] names as links, and their targets are listed in references.md.
+Install it with `pip3 install testflows`. It needs Python 3.8 or later on Linux, such as Ubuntu, and is known to run on other systems such as macOS. Each page below is one part of the Framework docs, in Markdown. The text uses [bracketed] names as links, and their targets are listed in references.md.
 
 In the Markdown files, `{% attention %}` starts a note, `{% katex %}` and `{% endkatex %}` wrap math, and `{% html %}` and `{% endhtml %}` wrap HTML.
 

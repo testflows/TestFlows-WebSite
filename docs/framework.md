@@ -12,7 +12,7 @@ Write full test programs with dynamic control, structured steps, parallel execut
 pip3 install testflows
 ```
 
-It needs Python 3.8 or later, and is known to run on Ubuntu 20.04 and on other systems such as macOS.
+It needs Python 3.8 or later on Linux, such as Ubuntu, and is known to run on other systems such as macOS.
 
 ## What sets it apart
 

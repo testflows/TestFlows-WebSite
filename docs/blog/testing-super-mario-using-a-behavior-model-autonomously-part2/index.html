@@ -63,7 +63,7 @@
 <meta property="article:author" content="Vitaliy Zakaznikov">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Testing Super Mario Using a Behavior Model Autonomously (Part 2)","description":"Plug the behavior model into the autonomous exploration of Super Mario, so every explored state is checked, and decide whether a failure is a bug in the game or in the model.","image":"https://testflows.com/images/testing-super-mario-using-a-behavior-model-autonomously-part2-card.jpg","datePublished":"2025-10-10T00:00:00-04:00","dateModified":"2026-11-30T19:09:39-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part2/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Testing Super Mario Using a Behavior Model Autonomously (Part 2)","description":"Plug the behavior model into the autonomous exploration of Super Mario, so every explored state is checked, and decide whether a failure is a bug in the game or in the model.","image":"https://testflows.com/images/testing-super-mario-using-a-behavior-model-autonomously-part2-card.jpg","datePublished":"2025-10-10T00:00:00-04:00","dateModified":"2026-12-01T13:55:02-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part2/"}</script>
 
   
   
@@ -82,40 +82,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796149559410" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796152300032" media="screen" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796149559410" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796152300032" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796149559410" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796152300032" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796149559410" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796152300032" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796149559410" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796152300032" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796149559410" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796152300033" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796149559410" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796152300033" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796149559410" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796152300033" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796149559410" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796152300033" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796149559410" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796152300033" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796149559410" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796152300033" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796149559410" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796152300033" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796149559410" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796152300033" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796149559410" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796152300033" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796149559410" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796152300033" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796149559410" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796152300033" media="screen" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -269,6 +269,20 @@
             </div>
         </div>
         <div class="navbar-github-slot">
+            <div class="navbar-ask">
+                <button type="button" class="navbar-ask-btn" id="ask-ai-toggle" aria-expanded="false" aria-controls="ask-ai-panel" title="Ask your AI about us">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>
+                    <span class="navbar-ask-label">Ask your AI</span>
+                </button>
+                <div class="ask-ai-panel" id="ask-ai-panel" role="dialog" aria-labelledby="ask-ai-title" hidden>
+                    <p class="ask-ai-title" id="ask-ai-title">Ask your AI</p>
+                    <p>Give your coding agent, such as Claude Code, Codex or Cursor, this prompt. It reads this site in Markdown and answers your questions from it.</p>
+                    <div class="ask-ai-prompt">
+                        <p class="ask-ai-text" id="ask-ai-text"></p>
+                        <button type="button" class="ask-ai-copy" id="ask-ai-copy" aria-label="Copy the prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/><path class="ask-ai-check" d="m10.5 14 2 2 4-4"/></svg></button>
+                    </div>
+                </div>
+            </div>
             <button type="button" class="navbar-theme" id="theme-toggle" aria-label="Switch to light theme" title="Theme">
                 <span class="fas fa-sun navbar-theme-sun" aria-hidden="true"></span>
                 <span class="fas fa-moon navbar-theme-moon" aria-hidden="true"></span>
@@ -277,11 +291,12 @@
                 <span class="fab fa-github" aria-hidden="true"></span>
                 <span class="navbar-github-label">GitHub</span>
             </a>
+            <a class="navbar-sales-btn" href="/contact.html?topic=Licensing%20or%20pricing">Contact sales</a>
             
             <a class="navbar-signin-btn" id="navbar-signin" href="/machine/portal/login/">Sign in</a>
             
             
-            <a class="navbar-signup-btn" id="navbar-signup" href="/machine/portal/signup/"><span class="navbar-signup-long">Create free account</span><span class="navbar-signup-short">Sign up</span></a>
+            <a class="navbar-signup-btn" id="navbar-download" href="/machine/download/">Download</a>
             
             <script>
             (function () {
@@ -291,13 +306,12 @@
                     a.textContent = "Account";
                     a.setAttribute("href", "/machine/portal/account/");
                 }
-                var s = document.getElementById("navbar-signup");
-                if (s) s.remove();
             })();
             </script>
         </div>
     </div>
 </nav>
+<script src="/js/ask-ai.js" defer></script>
 
   
   
@@ -314,7 +328,7 @@
         <p class="post-eyebrow">Behavior models</p>
         <h1>Testing Super Mario Using a Behavior Model Autonomously (Part 2)</h1>
         <div class="post-byline">
-            <span class="post-byline-meta"><span class="author-name">Vitaliy Zakaznikov</span><span class="post-byline-sep" aria-hidden="true">·</span><time datetime="2025-10-10T00:00:00-0000">Oct 10, 2025</time><span class="post-byline-sep" aria-hidden="true">·</span><span>10 min read</span></span>
+            <span class="post-byline-meta"><span class="author-name">Vitaliy Zakaznikov</span><span class="post-byline-sep" aria-hidden="true">·</span><time datetime="2025-10-10T00:00:00-0000">Oct 10, 2025</time><span class="post-byline-sep" aria-hidden="true">·</span><span>11 min read</span></span>
             
             
             <span class="post-byline-share" aria-label="Share">
@@ -366,10 +380,30 @@
 </li>
 </ul>
 <p>This creates a self-correcting feedback loop:</p>
-<div class="text-center">
-<img loading="lazy" decoding="async" alt="Bidirectional testing: the model tests the game and the game tests the model" style="width: 55%" src="/images/testing-super-mario-using-a-behavior-model-autonomously-pic-3.png">
-<div class="text-secondary text-bold"><br>Bidirectional testing</div>
-</div>
+<figure class="post-figure">
+<svg viewBox="0 0 760 400" role="img" aria-labelledby="bd-title bd-desc" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;font-family:inherit">
+<title id="bd-title">Bidirectional testing: the model tests the game and the game tests the model</title>
+<desc id="bd-desc">Two diamonds side by side, Model on the left and Game on the right. An arrow labelled Model tests the game curves over the top from Model to Game. An arrow labelled The game tests the model curves under the bottom from Game back to Model.</desc>
+<style>
+.bd-model{fill:color-mix(in srgb,var(--tf-dia-orange) 22%,var(--tf-card-bg));stroke:var(--tf-dia-orange);stroke-width:1.5;stroke-linejoin:round}
+.bd-game{fill:color-mix(in srgb,var(--tf-dia-purple) 22%,var(--tf-card-bg));stroke:var(--tf-dia-purple);stroke-width:1.5;stroke-linejoin:round}
+.bd-n{fill:var(--tf-text-strong);font-size:20px;font-weight:700}
+.bd-a{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.bd-h{fill:currentColor}
+.bd-l{fill:var(--tf-dia-teal);font-size:20px;font-weight:600}
+</style>
+<defs><marker id="bd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="bd-h" d="M0,0L10,5L0,10z"/></marker></defs>
+<path class="bd-model" d="M170,98L272,200L170,302L68,200Z"/>
+<path class="bd-game" d="M590,98L692,200L590,302L488,200Z"/>
+<text class="bd-n" x="170" y="207" text-anchor="middle">Model</text>
+<text class="bd-n" x="590" y="207" text-anchor="middle">Game</text>
+<path class="bd-a" d="M232,140Q380,0 528,140" marker-end="url(#bd-arrow)"/>
+<path class="bd-a" d="M528,260Q380,400 232,260" marker-end="url(#bd-arrow)"/>
+<text class="bd-l" x="380" y="46" text-anchor="middle">Model tests the game</text>
+<text class="bd-l" x="380" y="372" text-anchor="middle">The game tests the model</text>
+</svg>
+<figcaption>Bidirectional testing</figcaption>
+</figure>
 
 <ol>
 <li>If the game violates physics → game bug (model is correct)</li>
@@ -378,7 +412,7 @@
 <p>Both components improve through their disagreements. Fix a game bug, and the model becomes more reliable. Fix a model bug, and game validation becomes more accurate. Each fix makes the other component more trustworthy. </p>
 <h2 id="deciding-if-model-or-game-has-a-bug"><a href="#deciding-if-model-or-game-has-a-bug" class="headerlink" title="Deciding if model or game has a bug"></a>Deciding if model or game has a bug</h2><p>So how do we figure out which component has the bug? This is the classic test <a target="_blank" rel="noopener external nofollow noreferrer" href="https://en.wikipedia.org/wiki/Test_oracle">oracle problem</a>—how do you know what the correct behavior should be?</p>
 <p>The theoretical answer is sobering: deciding if a non-trivial model matches software is undecidable in general. For Turing-complete systems, there’s no algorithm that can always decide if the model and software agree for all possible inputs. Even for finite-state systems, you’d need to explore the entire state space, which is computationally infeasible for complex systems like our Mario game.</p>
-<p>But here’s the practical insight: autonomous testing is just as good at finding when the model’s expectations don’t match the game as it is at finding when the game doesn’t match the model. We can’t prove the model is correct in absolute terms, but autonomous testing excels at finding disagreements. When a failure occurs, we just use a pragmatic approach:</p>
+<p>In practice, though, autonomous testing is just as good at finding when the model’s expectations don’t match the game as it is at finding when the game doesn’t match the model. We can’t prove the model is correct in absolute terms, but autonomous testing excels at finding disagreements. When a failure occurs, we just use a pragmatic approach:</p>
 <ol>
 <li><strong>Analyze the failure</strong>: When a property fails, examine the saved path to understand what happened.</li>
 <li><strong>Determine the cause</strong>: Is the game violating a physical law? Or is the model missing context about a valid game mechanic?</li>
@@ -388,8 +422,8 @@
 <h2 id="deterministic-execution"><a href="#deterministic-execution" class="headerlink" title="Deterministic execution"></a>Deterministic execution</h2><p>The game’s execution is fully deterministic, so the same sequence of inputs always produces the same state. This makes failure analysis much simpler. We record the full path that led to the model’s disagreement with the game’s behavior, and we can replay it exactly.</p>
 <p>The value of deterministic execution can’t be overstated. Debugging weird corner cases found by autonomous exploration is already hard, but non-determinism and lack of reproducibility add significant complexity. With deterministic execution, we can replay the path as many times as we want and always hit the same failure. This makes failure analysis straightforward.</p>
 <p>Deterministic execution also makes validating fixes much easier. When we fix the model, it doesn’t affect the game’s deterministic behavior, so we can verify the fix by replaying the failed path. Fixes to the game itself are a little bit trickier. We get the same benefit of re-running and validating the fix using the same failed path—as long as the game fix didn’t change the path behavior up to the point of failure. If the game’s behavior changed before that point, the failed path doesn’t lead to the same state, making the fix harder to verify.</p>
-<p>The ability to save a failed path to a file was added in the <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v3.0/SuperMario/tests/autonomous_play.py#L93">v3.0</a> branch, which we’ll checkout and use it to see this process in action.</p>
-<h2 id="updating-the-model"><a href="#updating-the-model" class="headerlink" title="Updating the model"></a>Updating the model</h2><p>When we first ran autonomous exploration with the v2.0 model, failures started piling up. But here’s the thing: many of these failures weren’t game bugs—they were model bugs. The model’s expectations didn’t match the game’s actual behavior.</p>
+<p>The ability to save a failed path to a file was added in the <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v3.0/SuperMario/tests/autonomous_play.py#L93">v3.0</a> branch, which we’ll check out and use to see this process in action.</p>
+<h2 id="updating-the-model"><a href="#updating-the-model" class="headerlink" title="Updating the model"></a>Updating the model</h2><p>When we first ran autonomous exploration with the v2.0 model, failures started piling up. However, many of these failures weren’t game bugs—they were model bugs. The model’s expectations didn’t match the game’s actual behavior.</p>
 <p>Most failures came from horizontal or vertical position adjustments. The game engine adjusts Mario’s position when he collides with bricks, shells, boundaries, and other objects. These adjustments are normal game behavior, but the v2.0 model didn’t account for them.</p>
 <p>Let’s look at the original <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v2.0/SuperMario/tests/models/mario/movement.py#L266"><code>check_right_movement</code></a> causal property:</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">check_right_movement</span>(<span class="params">self, behavior</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Check if Mario&#x27;s right movement had a valid cause.&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">    actual_movement = behavior.actual_movement</span><br><span class="line">    velocity = behavior.velocity</span><br><span class="line">    right_pressed = self.right_pressed(behavior.keys)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> self.moved_right(actual_movement):</span><br><span class="line">        self.model.assert_with_success(</span><br><span class="line">            self.has_right_movement_cause(velocity, right_pressed),</span><br><span class="line">            <span class="string">f&quot;moved right because <span class="subst">&#123;<span class="string">f&#x27;velocity is <span class="subst">&#123;velocity&#125;</span>&#x27;</span> <span class="keyword">if</span> velocity &gt; <span class="number">0</span> <span class="keyword">else</span> <span class="string">&#x27;right key is pressed&#x27;</span>&#125;</span>&quot;</span>,</span><br><span class="line">        )</span><br></pre></td></tr></table></figure>
@@ -885,8 +919,8 @@
                                         <div class="card-body d-flex flex-column">
                                             <h3 class="card-title">Making Your Tests Better or How to Break Your Tests Into Steps</h3>
                                             <p class="card-text flex-grow-1">
-                                                Writing tests is not as easy task as it may seem at first glance.
-In many cases, writing a good test...
+                                                Writing tests is not as easy a task as it may seem at first glance.
+In many cases, writing a good te...
                                             </p>
                                         </div>
                                     </a>
@@ -1019,9 +1053,9 @@ In many cases, writing a good test...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796149559410"></script>
-<script src="/js/download-platforms.js?v=1796149559410"></script>
-<script src="/js/anchor-case.js?v=1796149559410"></script>
+<script src="/js/machine-hero-type.js?v=1796152300033"></script>
+<script src="/js/download-platforms.js?v=1796152300033"></script>
+<script src="/js/anchor-case.js?v=1796152300033"></script>
 
 
 

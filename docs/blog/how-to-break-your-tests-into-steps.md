@@ -4,7 +4,7 @@
 
 Published 2019-11-24 by Vitaliy Zakaznikov.
 
-Writing tests is not as easy task as it may seem at first glance.
+Writing tests is not as easy a task as it may seem at first glance.
 In many cases, writing a good test can be as hard as writing
 good application code.
 While readability and maintainability are both desirable features in application code, they are not always required.
@@ -43,7 +43,7 @@ With the requirement ready, we can proceed to write a test.
 There are plenty of test frameworks that we can use to write a test but
 of course, we will use TestFlows for this purpose as it
 has a convenient **Connect** module that provides a **Shell** class
-that will allow us to test `ls` utility in an intuitive way.
+that will allow us to test the `ls` utility in an intuitive way.
 
 Let's throw a few lines together into `test.py` to get us going.
 

@@ -184,10 +184,10 @@ with your changes to [handbook source file](https://github.com/testflows/TestFlo
 
 # Supported Environment
 
-* [Ubuntu] 20.04
-* [Python 3] >= 3.8
+* Linux, such as [Ubuntu]
+* [Python 3] 3.8 or later
 
-> **{% attention %}** Known to run on other systems such as MacOS.
+> **{% attention %}** Known to run on other systems such as macOS.
 
 # Installation
 

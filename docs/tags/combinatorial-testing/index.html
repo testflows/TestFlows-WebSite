@@ -75,40 +75,40 @@
   <link rel="stylesheet" href="/css/math/hexo-math.css?v=1" type="text/css">
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796149559449" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796152300074" media="screen" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796149559449" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796152300074" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796149559449" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796152300074" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796149559449" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796152300074" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796149559449" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796152300074" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796149559449" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796152300074" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796149559449" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796152300074" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796149559449" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796152300074" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796149559449" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796152300074" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796149559449" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796152300074" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796149559449" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796152300074" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796149559449" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796152300074" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796149559449" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796152300074" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796149559449" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796152300074" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796149559449" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796152300074" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796149559449" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796152300074" media="screen" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -262,6 +262,20 @@
             </div>
         </div>
         <div class="navbar-github-slot">
+            <div class="navbar-ask">
+                <button type="button" class="navbar-ask-btn" id="ask-ai-toggle" aria-expanded="false" aria-controls="ask-ai-panel" title="Ask your AI about us">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>
+                    <span class="navbar-ask-label">Ask your AI</span>
+                </button>
+                <div class="ask-ai-panel" id="ask-ai-panel" role="dialog" aria-labelledby="ask-ai-title" hidden>
+                    <p class="ask-ai-title" id="ask-ai-title">Ask your AI</p>
+                    <p>Give your coding agent, such as Claude Code, Codex or Cursor, this prompt. It reads this site in Markdown and answers your questions from it.</p>
+                    <div class="ask-ai-prompt">
+                        <p class="ask-ai-text" id="ask-ai-text"></p>
+                        <button type="button" class="ask-ai-copy" id="ask-ai-copy" aria-label="Copy the prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/><path class="ask-ai-check" d="m10.5 14 2 2 4-4"/></svg></button>
+                    </div>
+                </div>
+            </div>
             <button type="button" class="navbar-theme" id="theme-toggle" aria-label="Switch to light theme" title="Theme">
                 <span class="fas fa-sun navbar-theme-sun" aria-hidden="true"></span>
                 <span class="fas fa-moon navbar-theme-moon" aria-hidden="true"></span>
@@ -270,11 +284,12 @@
                 <span class="fab fa-github" aria-hidden="true"></span>
                 <span class="navbar-github-label">GitHub</span>
             </a>
+            <a class="navbar-sales-btn" href="/contact.html?topic=Licensing%20or%20pricing">Contact sales</a>
             
             <a class="navbar-signin-btn" id="navbar-signin" href="/machine/portal/login/">Sign in</a>
             
             
-            <a class="navbar-signup-btn" id="navbar-signup" href="/machine/portal/signup/"><span class="navbar-signup-long">Create free account</span><span class="navbar-signup-short">Sign up</span></a>
+            <a class="navbar-signup-btn" id="navbar-download" href="/machine/download/">Download</a>
             
             <script>
             (function () {
@@ -284,13 +299,12 @@
                     a.textContent = "Account";
                     a.setAttribute("href", "/machine/portal/account/");
                 }
-                var s = document.getElementById("navbar-signup");
-                if (s) s.remove();
             })();
             </script>
         </div>
     </div>
 </nav>
+<script src="/js/ask-ai.js" defer></script>
 
   
   
@@ -345,8 +359,8 @@
                         <a href="/blog/using-atomic-propositions-and-equivalence-classes-part1/">Using Atomic Propositions and Equivalence Classes (Part 1)</a>
                     </h2>
                     <div class="blog-card-excerpt">
-                        <p>Atomic propositions and equivalence classes offer a practical solution for making testing manageable when dealing with large or infinite input domains. While these concepts are widely used in formal verification—such as in <a target="_blank" rel="noopener external nofollow noreferrer" href="https://link.springer.com/chapter/10.1007/978-3-642-41707-8_4">Exhaustive Model-Based Equivalence Class Testing by W. Huang and J. Peleska, 2013</a>, from which we’ll borrow the formal definition of equivalence classes—they are extremely useful in everyday testing tasks.</p>
-<p>In this two-part post, we explore how atomic propositions and equivalence classes help us select “representative values” when input spaces are large. These representative values group inputs that behave equivalently, enabling thorough system testing without needing to cover every possible input within each group. Given that atomic propositions and equivalence classes are commonly used in formal verification, we also delve into the formal mathematical notation that defines these concepts.</p>
+                        <p>Atomic propositions and equivalence classes offer a practical solution for making testing manageable when dealing with large or infinite input domains. While these concepts are widely used in formal verification—such as in <a target="_blank" rel="noopener external nofollow noreferrer" href="https://link.springer.com/chapter/10.1007/978-3-642-41707-8_4">Exhaustive Model-Based Equivalence Class Testing by W. Huang and J. Peleska, 2013</a>, from which we’ll borrow the formal definition of equivalence classes—they are also extremely useful in everyday testing tasks.</p>
+<p>In this two-part post, we explore how atomic propositions and equivalence classes help us select “representative values” when input spaces are large. These representative values group inputs that behave equivalently, enabling thorough system testing without needing to cover every possible input within each group. Given that atomic propositions and equivalence classes are commonly used in formal verification, we also look at the formal mathematical notation that defines these concepts.</p>
                     </div>
                     <div class="blog-card-meta">
                         <span class="blog-card-author">Vitaliy Zakaznikov</span>
@@ -371,8 +385,7 @@
                         <a href="/blog/using-atomic-propositions-and-equivalence-classes-part2/">Using Atomic Propositions and Equivalence Classes (Part 2)</a>
                     </h2>
                     <div class="blog-card-excerpt">
-                        <p>Building on the foundations from <a href="/blog/using-atomic-propositions-and-equivalence-classes-part1">Part 1 🛸</a>, where we introduced atomic propositions and equivalence classes as mathematically rigorous techniques, this section will dive into applying these concepts in practice. Here, we’ll explore how to account for internal states, carefully select specific input values, and utilize a combinatorial sketch to cover all equivalence classes effectively.</p>
-<p>Ready to dive deeper? Let’s continue our journey into advanced testing strategies!</p>
+                        <p>Building on the foundations from <a href="/blog/using-atomic-propositions-and-equivalence-classes-part1">Part 1 🛸</a>, where we introduced atomic propositions and equivalence classes as mathematically rigorous techniques, this part applies these concepts in practice. Here, we’ll explore how to account for internal states, carefully select specific input values, and use a combinatorial sketch to cover all equivalence classes effectively.</p>
                     </div>
                     <div class="blog-card-meta">
                         <span class="blog-card-author">Vitaliy Zakaznikov</span>
@@ -428,7 +441,7 @@
 This requires that all the combination variables and their values are identified and combined with the code
 that creates possible combinations and loops through each one of them. However, it would be nice to simplify the process and
 enable testers to write combinatorial tests in a manner that is as close as possible to a test that checks
-just one combination. This is where combinatorial <a href="/docs/framework/#using-sketches">Sketch</a>‘es come in. A combinatorial
+just one combination. This is where combinatorial <a href="/docs/framework/#using-sketches">Sketch</a>es come in. A combinatorial
 sketch allows a tester to write combinatorial tests in an intuitive way without worrying about
 variable identification, calculation of combinations, and any explicit loops.</p>
 <div class="codeblock-image dark"><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@TestSketch(<span class="params">Scenario</span>)</span></span><br><span class="line"><span class="meta">@Flags(<span class="params">TE</span>)</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">test_add</span>(<span class="params">self</span>):</span><br><span class="line">    values = &#123;<span class="number">0</span>, <span class="number">1</span>, math.inf, math.nan, <span class="number">1</span> / <span class="number">3</span>, <span class="number">2</span>**-<span class="number">200</span>, <span class="number">2</span>**<span class="number">200</span>&#125;</span><br><span class="line">    sign = &#123;<span class="number">1</span>, -<span class="number">1</span>&#125;</span><br><span class="line">    check_add(</span><br><span class="line">        a=either(*values, i=<span class="string">&quot;a&quot;</span>) * either(*sign, i=<span class="string">&quot;sign_of_a&quot;</span>),</span><br><span class="line">        b=either(*values, i=<span class="string">&quot;b&quot;</span>) * either(*sign, i=<span class="string">&quot;sign_of_b&quot;</span>)</span><br><span class="line">    )</span><br></pre></td></tr></table></figure></div>
@@ -460,7 +473,7 @@ variable identification, calculation of combinations, and any explicit loops.</p
 and its applications in software engineering can be significant.
 This is not surprising, as combinatorial testing is the cornerstone of any type of software testing.
 In its simplest form, one can think of it as finding the correct combination for a padlock.
-But instead of looking for a combination that opens the lock, the quality assurance team looks for combinations that lead to a violation of one or more requirements—the bugs. The technique is simple and universal, and in theory, it provides the most sought-out feature in testing, which is complete test coverage.
+But instead of looking for a combination that opens the lock, the quality assurance team looks for combinations that lead to a violation of one or more requirements—the bugs. The technique is simple and universal, and in theory, it provides the most sought-after feature in testing, which is complete test coverage.
                     </div>
                     <div class="blog-card-meta">
                         <span class="blog-card-author">Vitaliy Zakaznikov</span>
@@ -661,9 +674,9 @@ number of all possibilities is <span class="katex"><span class="katex-mathml"><m
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796149559449"></script>
-<script src="/js/download-platforms.js?v=1796149559449"></script>
-<script src="/js/anchor-case.js?v=1796149559449"></script>
+<script src="/js/machine-hero-type.js?v=1796152300075"></script>
+<script src="/js/download-platforms.js?v=1796152300075"></script>
+<script src="/js/anchor-case.js?v=1796152300075"></script>
 
 
 

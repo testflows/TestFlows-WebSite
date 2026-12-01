@@ -531,8 +531,10 @@ blockquote::-webkit-scrollbar {
     line-height: 2.4rem;
     font-family: var(--tf-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
 }
+/* The caption names what the block is: its language, "terminal" for a session or shell
+   commands, "text" for plain text, and "code" for a language not named here. */
 .post-body figure.highlight::before {
-    content: "terminal";
+    content: "code";
     left: 0;
     padding: 0 1.1rem;
     font-size: 0.85rem;
@@ -545,7 +547,21 @@ blockquote::-webkit-scrollbar {
     right: 0;
     border-bottom: 1px solid color-mix(in srgb, var(--tf-accent) 50%, transparent);
 }
+.post-body figure.highlight.session::before,
+.post-body figure.highlight.bash::before,
+.post-body figure.highlight.shell::before,
+.post-body figure.highlight.sh::before,
+.post-body figure.highlight.console::before { content: "terminal"; }
+.post-body figure.highlight.plaintext:not(.session)::before,
+.post-body figure.highlight.text::before { content: "text"; }
 .post-body figure.highlight.python::before { content: "python"; }
+.post-body figure.highlight.rust::before { content: "rust"; }
+.post-body figure.highlight.typescript::before { content: "typescript"; }
+.post-body figure.highlight.javascript::before { content: "javascript"; }
+.post-body figure.highlight.dockerfile::before { content: "dockerfile"; }
+.post-body figure.highlight.markdown::before { content: "markdown"; }
+.post-body figure.highlight.go::before { content: "go"; }
+.post-body figure.highlight.toml::before { content: "toml"; }
 .post-body figure.highlight.c::before { content: "c"; }
 .post-body figure.highlight.diff::before { content: "diff"; }
 .post-body figure.highlight.yaml::before { content: "yaml"; }

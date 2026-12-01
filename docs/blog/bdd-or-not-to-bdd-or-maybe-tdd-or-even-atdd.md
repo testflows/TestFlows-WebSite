@@ -4,7 +4,7 @@
 
 Published 2023-10-03 by Vitaliy Zakaznikov.
 
-How do software development processes such as behavior-driven development (BDD), test-driven development (TDD), or even acceptance-test-driven development (ATDD) affect quality assurance team? To answer this question, we need to first note that all these terms end with “development” and not with “quality assurance”. But could we define behavior-driven quality assurance (BDQA), test-driven quality assurance (TDQA), or even acceptance-test-driven quality assurance (ATDQA)? If so, what would be the difference between them? Well, it would depend on the definitions of a behavior, a test, and an acceptance test.<!-- more -->
+How do software development processes such as behavior-driven development (BDD), test-driven development (TDD), or even acceptance-test-driven development (ATDD) affect the quality assurance team? To answer this question, we need to first note that all these terms end with “development” and not with “quality assurance”. But could we define behavior-driven quality assurance (BDQA), test-driven quality assurance (TDQA), or even acceptance-test-driven quality assurance (ATDQA)? If so, what would be the difference between them? Well, it would depend on the definitions of a behavior, a test, and an acceptance test.<!-- more -->
 
 A few days ago, I came across a thread on Reddit titled [How is BDD used in your team?](https://www.reddit.com/r/QualityAssurance/comments/16pis7x/how_is_bdd_used_in_your_team/?utm_campaign=Software%2BTesting%2BWeekly&utm_medium=web&utm_source=Software_Testing_Weekly_188) that mentioned BDD, TDD, and ATDD in the discussion. While quite a few people had negative comments regarding the BDD approach, I asked myself a single question. How can developers and testers make better decisions, and could there be less controversy around these different software development processes and how a quality assurance team participates in them?
 
@@ -36,7 +36,7 @@ Here is the definition that I prefer.
 
 #### What is behavior?
 
-A behavior can be precisely defined by using Leslie Laport's definition from his
+A behavior can be precisely defined by using Leslie Lamport's definition from his
 [TLA+, Specifying Systems](https://lamport.azurewebsites.net/tla/book.html?back-link=learning.html#book).
 
 {% blockquote Leslie Lamport, TLA+ - https://lamport.azurewebsites.net/tla/book.html?back-link=learning.html#book Specifying Systems %}
@@ -58,7 +58,7 @@ The answer is that if you use the definitions above, they are actually pretty mu
 
 > Tests exist only because there is some behavior that needs to be verified.
 
-What about ATDD? What does “acceptance” mean? It refers to acceptance criteria that need to be tested. What are the acceptance criteria? Whatever definition you’ve seen, you should convince yourself that an acceptance criteria is nothing but a requirement, which is a description of behavior. Therefore, acceptance criteria are just behaviors.
+What about ATDD? What does “acceptance” mean? It refers to acceptance criteria that need to be tested. What are the acceptance criteria? Whatever definition you’ve seen, you should convince yourself that an acceptance criterion is nothing but a requirement, which is a description of behavior. Therefore, acceptance criteria are just behaviors.
 
 Putting this together, we have that BDD and ATDD are at the same conceptual level, and TDD is using a lower-level concept but is related to BDD. Therefore, purely looking at the words used in these abbreviations, we can conclude that while BDD is more general than TDD, it is pretty close to ATDD. If I were to put them in order, I would have BDD, ATDD, and TDD.
 Nonetheless, conceptually, they are highly related.
@@ -69,7 +69,7 @@ Irrespective of the software development process, the quality assurance team mus
 Therefore, it really depends on how your QA team defines quality.
 
 For me, quality is satisfying requirements, where requirements are a description of a behavior.
-Thus, irrespective of the BDD, TDD, or ATDD, the quality assurance team needs descriptions of product behaviors, also known as requirements, in order to verify if a product meets them, has quality, or not, which means it does not have quality. Where and how these requirements are defined is secondary, as the most important part is that they are actually defined and written down!
+Thus, irrespective of the BDD, TDD, or ATDD, the quality assurance team needs descriptions of product behaviors, also known as requirements, in order to verify if a product meets them and has quality, or does not meet them and does not have quality. Where and how these requirements are defined is secondary, as the most important part is that they are actually defined and written down!
 
 It all makes sense if you use clear definitions and have a fundamental understanding of the underlying concepts.
 Software system, quality, behavior, and test. Define them precisely, and you will discover the beauty and challenges that developers and testers face every day implementing and testing real-world software systems.
@@ -77,5 +77,5 @@ Indeed, if behavior is an infinite sequence of states, we do have a challenging 
 
 # So should your team use BDD?
 
-Yes, and no. BDD gets many things right, starting with putting the concept of a behavior right up front of the development process as it should be. If the development team uses BDD, then the QA team inherits at least some form of formalization of the product behavior.
+Yes, and no. BDD gets many things right, starting with putting the concept of a behavior right up front in the development process as it should be. If the development team uses BDD, then the QA team inherits at least some form of formalization of the product behavior.
 This is definitely better than not having product behavior clearly defined. It also supports explicit and clear test procedures. However, one needs to decouple BDD as a concept from its implementations that are tied to Gherkin, but this is a topic for another article.

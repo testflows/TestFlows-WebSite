@@ -86,7 +86,7 @@ However, a deterministic hypervisor is only the foundation, and building a compl
 
 ## Get started
 
-We hope you are as excited about the future as we are. You can [create a free account](/machine/portal/signup/) and have your first run in [about five minutes](/docs/machine/getting-started.md#getting-started), either on your own or together with your AI coding agent. Then head over to our public [testflows/Machine](https://github.com/testflows/Machine) repository on GitHub, where you'll find the examples, the Python SDK, and the Machine skill for coding agents, and when you need more than the free plan gives you, take a look at our [pricing](/machine/pricing/). Sessions run in our Europe region today, and North America and Asia-Pacific are coming soon.
+We hope you are as excited about the future as we are. You can [create a free account](/machine/portal/signup/) and have your first run in [about five minutes](/docs/machine/getting-started.md#getting-started), either on your own or together with your AI coding agent. Then head over to our public [testflows/Machine](https://github.com/testflows/Machine) repository on GitHub, where you'll find the examples, the Python SDK, and the Machine skill for coding agents, and when you need more than the free plan gives you, take a look at our [pricing](/machine/pricing.md). Sessions run in our Europe region today, and North America and Asia-Pacific are coming soon.
 
 We'd love to hear what you find, so come and share it with us in the repository's [Discussions](https://github.com/testflows/Machine/discussions).
 

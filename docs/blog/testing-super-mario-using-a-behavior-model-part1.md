@@ -10,7 +10,7 @@ In this multi-part series, we tackle that challenge. Our approach is to apply a 
 
 A key advantage of this approach is that the model itself can be built incrementally, allowing it to be as simple or as comprehensive as needed. Once constructed, the model is **universal**—while its most advanced applications involve integration with autonomous state space exploration techniques, it can also be effectively used for manual and semi-automated test implementations.  
 
-In this Part 1, we'll explore the game's architecture, build a comprehensive testing framework with custom controls and vision systems, and create classic tests that reveal the fundamental challenges of testing stateful systems. This foundation will set us up for [Part 2](/blog/testing-super-mario-using-a-behavior-model-part2.md), where we'll dive into the theory behind behavior models and start implementing one to make our testing much more robust.
+In this Part 1, we'll explore the game's architecture, build a comprehensive testing framework with custom controls and vision systems, and create classic tests that reveal the fundamental challenges of testing stateful systems. This foundation will set us up for [Part 2](/blog/testing-super-mario-using-a-behavior-model-part2.md), where we'll look at the theory behind behavior models and start implementing one to make our testing much more robust.
 
 ## Setting up the Super Mario test project
 
@@ -112,16 +112,47 @@ The game is implemented as an explicit **state-driven system**, where different 
 </div><br>
 
 
-Each of these is a subclass of the [State](https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/tools.py#L15) class, that implements the state machine architecture. The transitions between states are managed using the [next](https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/tools.py#L20) attribute, which determines the next game state.
+Each of these is a subclass of the [State](https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/tools.py#L15) class, which implements the state machine architecture. The transitions between states are managed using the [next](https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/tools.py#L20) attribute, which determines the next game state.
 
 ### The actual game states
 
-However, these [state](https://github.com/testflows/Examples/tree/v1.0/SuperMario/source/states) classes actually present clusters of **states**, where each cluster contains its own **actual states**. These **actual states** are defined by the specific values of the attributes of these [State](https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/tools.py#L15) classes. You can think of them as shown in the following diagram. However, the transition edges between states are relative. In the real system, we don't really know which transitions are possible. Some of these states or state transitions might be a bug!
+However, these [state](https://github.com/testflows/Examples/tree/v1.0/SuperMario/source/states) classes actually represent clusters of **states**, where each cluster contains its own **actual states**. These **actual states** are defined by the specific values of the attributes of these [State](https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/tools.py#L15) classes. You can think of them as shown in the following diagram. However, the transition edges between states are illustrative. In the real system, we don't really know which transitions are possible. Some of these states or state transitions might be a bug!
 
-<div class="text-center">
-<img alt="The same five state classes drawn as clusters of connected states with random transition lines" style="width: 75%" src="/images/testing-super-mario-using-a-behavior-model-pic-3.png">
-<div class="text-secondary text-bold"><br>Super Mario: Clusters of States (transition lines are random)</div>
-</div><br>
+<figure class="post-figure">
+<svg viewBox="0 0 857 384" role="img" aria-labelledby="mc-title mc-desc" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;font-family:inherit">
+<title id="mc-title">Super Mario: clusters of states</title>
+<desc id="mc-desc">The same five state classes drawn as clusters of connected states with random transition lines. MAIN_MENU, LOAD_SCREEN and TIME_OUT are in the top row, LEVEL and GAME_OVER below. Each cluster holds seven states joined by lines, and a few lines connect states of different clusters.</desc>
+<style>
+.mc-b{stroke:none}
+.mc-mm{fill:color-mix(in srgb,var(--tf-dia-blue) 22%,transparent)}
+.mc-ls{fill:color-mix(in srgb,var(--tf-dia-purple) 22%,transparent)}
+.mc-to{fill:color-mix(in srgb,var(--tf-dia-amber) 22%,transparent)}
+.mc-lv{fill:color-mix(in srgb,var(--tf-dia-teal) 22%,transparent)}
+.mc-go{fill:color-mix(in srgb,var(--tf-dia-red) 22%,transparent)}
+.mc-e{fill:none;stroke:currentColor;stroke-opacity:.55;stroke-width:1.3;stroke-linecap:round}
+.mc-n{stroke:var(--tf-card-bg);stroke-width:1.5}
+.mc-mmn{fill:var(--tf-dia-blue)}.mc-lsn{fill:var(--tf-dia-purple)}.mc-ton{fill:var(--tf-dia-amber)}.mc-lvn{fill:var(--tf-dia-teal)}.mc-gon{fill:var(--tf-dia-red)}
+.mc-t{fill:var(--tf-text-strong);font-size:16px;font-weight:700;letter-spacing:.02em}
+</style>
+<rect class="mc-b mc-mm" x="16" y="16" width="233" height="150" rx="18"/>
+<rect class="mc-b mc-ls" x="313" y="16" width="233" height="150" rx="18"/>
+<rect class="mc-b mc-to" x="608" y="16" width="233" height="150" rx="18"/>
+<rect class="mc-b mc-lv" x="16" y="218" width="233" height="150" rx="18"/>
+<rect class="mc-b mc-go" x="313" y="218" width="233" height="150" rx="18"/>
+<path class="mc-e" d="M68,47L121,60M68,47L38,101M38,101L121,60M121,60L181,31M181,31L211,100M181,31L203,151M211,100L140,140M371,47L424,61M424,61L485,31M371,47L342,101M485,31L515,101M515,101L507,151M342,101L444,140M668,47L781,31M668,47L638,101M781,31L720,61M781,31L811,101M720,61L811,101M638,101L740,140M740,140L811,101M740,140L802,151M811,101L802,151M76,249L189,233M76,249L129,262M129,262L189,233M76,249L46,302M189,233L148,342M189,233L219,302M46,302L148,342M148,342L211,352M148,342L219,302M219,302L211,352M368,248L481,233M368,248L420,262M420,262L481,233M368,248L338,302M481,233L511,302M338,302L440,342M440,342L503,352M511,302L503,352M181,31L371,47M211,100L342,101M140,140L76,249M203,151L368,248M485,31L668,47M515,101L668,47M444,140L481,233M507,151L481,233M511,302L740,140"/>
+<circle class="mc-n mc-mmn" cx="68" cy="47" r="13"/><circle class="mc-n mc-mmn" cx="121" cy="60" r="13"/><circle class="mc-n mc-mmn" cx="181" cy="31" r="13"/><circle class="mc-n mc-mmn" cx="38" cy="101" r="13"/><circle class="mc-n mc-mmn" cx="211" cy="100" r="13"/><circle class="mc-n mc-mmn" cx="140" cy="140" r="13"/><circle class="mc-n mc-mmn" cx="203" cy="151" r="13"/>
+<circle class="mc-n mc-lsn" cx="371" cy="47" r="13"/><circle class="mc-n mc-lsn" cx="424" cy="61" r="13"/><circle class="mc-n mc-lsn" cx="485" cy="31" r="13"/><circle class="mc-n mc-lsn" cx="342" cy="101" r="13"/><circle class="mc-n mc-lsn" cx="515" cy="101" r="13"/><circle class="mc-n mc-lsn" cx="444" cy="140" r="13"/><circle class="mc-n mc-lsn" cx="507" cy="151" r="13"/>
+<circle class="mc-n mc-ton" cx="668" cy="47" r="13"/><circle class="mc-n mc-ton" cx="720" cy="61" r="13"/><circle class="mc-n mc-ton" cx="781" cy="31" r="13"/><circle class="mc-n mc-ton" cx="638" cy="101" r="13"/><circle class="mc-n mc-ton" cx="811" cy="101" r="13"/><circle class="mc-n mc-ton" cx="740" cy="140" r="13"/><circle class="mc-n mc-ton" cx="802" cy="151" r="13"/>
+<circle class="mc-n mc-lvn" cx="76" cy="249" r="13"/><circle class="mc-n mc-lvn" cx="129" cy="262" r="13"/><circle class="mc-n mc-lvn" cx="189" cy="233" r="13"/><circle class="mc-n mc-lvn" cx="46" cy="302" r="13"/><circle class="mc-n mc-lvn" cx="219" cy="302" r="13"/><circle class="mc-n mc-lvn" cx="148" cy="342" r="13"/><circle class="mc-n mc-lvn" cx="211" cy="352" r="13"/>
+<circle class="mc-n mc-gon" cx="368" cy="248" r="13"/><circle class="mc-n mc-gon" cx="420" cy="262" r="13"/><circle class="mc-n mc-gon" cx="481" cy="233" r="13"/><circle class="mc-n mc-gon" cx="338" cy="302" r="13"/><circle class="mc-n mc-gon" cx="511" cy="302" r="13"/><circle class="mc-n mc-gon" cx="440" cy="342" r="13"/><circle class="mc-n mc-gon" cx="503" cy="352" r="13"/>
+<text class="mc-t" x="132" y="97" text-anchor="middle">MAIN_MENU</text>
+<text class="mc-t" x="429" y="97" text-anchor="middle">LOAD_SCREEN</text>
+<text class="mc-t" x="724" y="97" text-anchor="middle">TIME_OUT</text>
+<text class="mc-t" x="126" y="299" text-anchor="middle">LEVEL</text>
+<text class="mc-t" x="429" y="299" text-anchor="middle">GAME_OVER</text>
+</svg>
+<figcaption>Super Mario: Clusters of States (transition lines are random)</figcaption>
+</figure>
 
 #### The crucial detail
 
@@ -182,7 +213,7 @@ Here is a peek at the [startup()](https://github.com/testflows/Examples/blob/v1.
     self.setup_sprite_groups()
 ```
 
-The brief overview of its key functions:
+Here is a brief overview of its key functions:
 
 * **Initialize Game Information**: It assigns the `persist` dictionary to both `self.game_info` and `self.persist`, ensuring that persistent game data is maintained and can be passed across states.
 
@@ -204,13 +235,13 @@ The brief overview of its key functions:
     * `setup_enemies()`: Spawns enemies in the level.
     * `setup_checkpoints()`: Establishes checkpoints for progress tracking.
     * `setup_flagpole()`: Sets up the flagpole at the end of the level.
-    * `setup_sprite_groups()`: Organizes sprites into groups for efficient management. Where a **sprite** is a 2D image or animation used in video games to represent characters, objects, and other visual elements. 
+    * `setup_sprite_groups()`: Organizes sprites into groups for efficient management. A **sprite** is a 2D image or animation used in video games to represent characters, objects, and other visual elements. 
 
-By executing these steps, the startup method ensures that all necessary game components are properly initialized defining the initial state. The large number of attributes and possible values for each attribute allowed by the **LEVEL** state class is what makes testing the game a challenge. Nonetheless, the state-driven architecture of the game is clearly evident. 
+By executing these steps, the startup method ensures that all necessary game components are properly initialized, defining the initial state. The large number of attributes and possible values for each attribute allowed by the **LEVEL** state class is what makes testing the game a challenge. Nonetheless, the state-driven architecture of the game is clearly evident. 
 
 ### Aligning architecture to behavior model
 
-The game's state-driven code architecture is well-aligned with **behavior model-based testing**, where **behavior** is defined as a sequence of states. Our model must compute the expected values in the **current state** based on the sequence of **previous states** (the system’s history). By leveraging this structure, we can systematically validate that the game behaves as intended as the game transitions between states.
+The game's state-driven code architecture is well-aligned with **behavior model-based testing**, where **behavior** is defined as a sequence of states. Our model must compute the expected values in the **current state** based on the sequence of **previous states** (the system’s history). By using this structure, we can systematically validate that the game behaves as intended as it transitions between states.
 
 > Note that state machine representation applies in general to any software even when the implementation
 is not explicitly defined using state-driven code.
@@ -242,7 +273,7 @@ This is crucial for testing because the game’s behavior at any moment is fully
 ## Wiring up test actions
 
 Now, having a good understanding of the underlying game code architecture,
-we are ready to wire up test actions that we'll enable us to test the game.
+we are ready to wire up test actions that will enable us to test the game.
 Let's compile a list of actions that we need for testing!
 
 ### Starting and stopping the game
@@ -254,7 +285,7 @@ enter the first `LEVEL` state. It also makes sense to always cleanly
 stop the game using `pygame.quit()` call, so we'll define this action as
 a [Given with yield](/docs/framework/contexts-and-setups.md#given-with-yield) step that supports combining setup and clean up in one step.  
 
-Most of the code to implement this action will be similar to the game's [main()](https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/main.py#L8) function. We'll just add `yield`ing the game's object, clean up using `pygame.quit()` call and call to `wait_ready(game)` to enter playable state with the default Mario player selected. The stubs for the `start()` and `wait_ready()` actions will be the following: 
+Most of the code to implement this action will be similar to the game's [main()](https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/main.py#L8) function. We'll just add a `yield` of the game's object, a clean up using a `pygame.quit()` call, and a call to `wait_ready(game)` to enter playable state with the default Mario player selected. The stubs for the `start()` and `wait_ready()` actions will be the following: 
 
 ```python
 @TestStep(When)
@@ -270,7 +301,7 @@ def start(self, ready=True):
 
 ### Controlling the game
 
-When we actually try implementing the above actions, we'll quickly come to a realization that the default game's **[Control](https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/tools.py#L35)** will need to be modified to allow testing the game at frame by frame level. This is because we need the ability to do the following:
+When we actually try implementing the above actions, we'll quickly come to a realization that the default game's **[Control](https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/tools.py#L35)** will need to be modified to allow testing the game at the frame-by-frame level. This is because we need the ability to do the following:
 
 - Control and capture **frame-by-frame game states**, advancing and storing states for validation.
 - Manage **keypress events**, allowing programmatic as well as manual control of the player.
@@ -278,13 +309,13 @@ When we actually try implementing the above actions, we'll quickly come to a rea
 
 We'll accomplish this using the custom **[Control](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L101)** that will use the original class as the base, and create the new **[Vision](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/vision.py#L13)** to handle graphical object detection and overlaying on the screen.
 
-Here is shortened version of custom **[Control](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L101)** class `__init__` method that adds extra attributes:
+Here is a shortened version of the custom **[Control](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L101)** class `__init__` method that adds extra attributes:
 
 - **`fps`** ability to set custom frame rate
 - **`keys`** set to our custom **[Keys](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L54)** class to store and look up pressed keys
-- **`vision`** instance of the **[Vision](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/vision.py#L13)** class to detect objects draw on the screen
+- **`vision`** instance of the **[Vision](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/vision.py#L13)** class to detect objects drawn on the screen
 - **`behavior`** list of frame states, previous and current, that tests and **behavior model** can use
-- **`play`** handle to the generator function that allows to control game advancement at the frame level
+- **`play`** handle to the generator function that allows us to control game advancement at the frame level
 - **`manual`** flag to enable manual game play inside a test that we'll use to allow manual testing of the **behavior model**
 
 Here is the **[Control](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L101)** class `__init__` method:
@@ -304,7 +335,7 @@ class Control(tools.Control):
 
 The other important part is the customized **[main()](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L135)** method that is converted to be a generator to control the game loop and
 advance it step by step using the standard **[next](https://docs.python.org/3/library/functions.html#next)** function applied to the **[play](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L109)** attribute that stores game loop generator object.
-Therefore, **`next(game.play)`** will allow us move the game to the next frame.
+Therefore, **`next(game.play)`** will allow us to move the game to the next frame.
 It also calls the **[Vision](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/vision.py#L13)** class instance's **[detect()](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/vision.py#L208)** method to detect currently visible game objects. 
 
 The customized **[main()](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L135)** method also [appends](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L144) the new **[BehaviorState](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L82)** to the **[behavior](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L108)** list to store previous and current frame states forming current game history. 
@@ -384,9 +415,9 @@ was detected then the **[viewport](https://github.com/testflows/Examples/blob/v1
 
 In order to obtain the list of visible objects, the **[get_visible()](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/vision.py#L52)** method
 introspects the **[self.game.state](https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/tools.py#L45)** and pulls out any attribute
-that is of **[pygame.sprite.Sprite](https://www.pygame.org/docs/ref/sprite.html#pygame.sprite.Sprite)** or **[pygame.sprite.Group](https://www.pygame.org/docs/ref/sprite.html#pygame.sprite.Group)** type. Where in PyGame, the **sprite.Sprite** is used for visible game objects and **sprite.Group** is used for holding and managing a group of Sprite objects.
+that is of **[pygame.sprite.Sprite](https://www.pygame.org/docs/ref/sprite.html#pygame.sprite.Sprite)** or **[pygame.sprite.Group](https://www.pygame.org/docs/ref/sprite.html#pygame.sprite.Group)** type. In PyGame, the **sprite.Sprite** is used for visible game objects and **sprite.Group** is used for holding and managing a group of Sprite objects.
 
-The detected objects are saved in **[boxes](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L85)** attribute of the **[BehaviorState](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L82)** objects which are added to the **[game.behavior](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L108)** attribute, where the **`game`** is an instance of the **[Control](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L101)** class,  which holds a list of them.
+The detected objects are saved in **[boxes](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L85)** attribute of the **[BehaviorState](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L82)** objects which are added to the **[game.behavior](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L108)** attribute, which holds a list of them. Here, **`game`** is an instance of the **[Control](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L101)** class.
 
 All this machinery is used to implement the **[get_elements](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L211)** and **[get_element](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L216)** actions. 
 
@@ -590,7 +621,7 @@ Compare this to when you run **move right** and **move left** tests together, wh
 This is what makes testing stateful systems like games a lot of fun! The challenge is that to
 properly test the **move left** action inside the game, you need to try to move left in every possible game state,
 observe the result and check if it is correct. This is not possible with simple targeted classic tests.
-Actually, complete test coverage is impossible due to **every possible game state** being practically untraceable.
+Actually, complete test coverage is impossible due to **every possible game state** being practically intractable.
 However, autonomous testing that uses a behavior model can cover orders of magnitude more **move left** actions across random game states than would otherwise be possible. Every time the action is attempted, the behavior model can run assertions about the correctness of the behavior at that particular state.
 
 
@@ -599,7 +630,7 @@ However, autonomous testing that uses a behavior model can cover orders of magni
 By now you get the idea of how classical tests can be written. But for fun, I can't resist, so let's quickly look at the **[jump](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/move_jump.py)** test. We'd love to see Mario jump!
 
 Here is the test when we press the jump key for `1` second and then assert
-that the end **y-coordinate** is smaller that the start **y-coordinate**.
+that the end **y-coordinate** is smaller than the start **y-coordinate**.
 Why? Because screen's **y-coordinates** start at `0` on the top and increase going down. 
 
 ```python
@@ -629,16 +660,16 @@ Here is the video of the test:
 <div class="text-secondary text-bold"><br>Super Mario: Jump For 1 Second Classic Test</div>
 </div><br>
 
-Wait, but the Mario's end position looks like is a ground level because he
-hits the left level boundary because he had an initial left velocity (because of the previous **move left** test) and moreover the jump movement does not mean that
+Wait, but Mario's end position looks like it is at ground level. He
+hits the left level boundary because he had an initial left velocity (because of the previous **move left** test), and moreover the jump movement does not mean that
 Mario will stay up in the air if we press the jump key for some time.
 Press it long enough and Mario will be pulled by the game's physics (the gravity)
 back down! So why does the test pass? It just happens that the end position
 is 2 y-pixels off from the starting position. This means that testing the jump move is tricky! The behavior is actually more complex. Also, note that Mario is jumping to the left because of the velocity in the left direction given by the previous **move left**
-test. This means that there is `x` and `y` velocity that needs to be considered, and the gravity pull causes Mario's position in the air to change. This behavior is more complex that one would initially would think.
+test. This means that there is `x` and `y` velocity that needs to be considered, and the gravity pull causes Mario's position in the air to change. This behavior is more complex than one would initially think.
 
 Having identified these issues, but still wanting to keep our assertion simple,
-we modify test's action to hold the jump key for `0.2` seconds instead of `1`.
+we modify the test's action to hold the jump key for `0.2` seconds instead of `1`.
 
 ```python
         with When("press the jump key for 0.2 seconds"):

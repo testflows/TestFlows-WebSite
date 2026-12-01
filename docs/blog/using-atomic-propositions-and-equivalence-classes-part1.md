@@ -4,9 +4,9 @@
 
 Published 2024-10-17 by Vitaliy Zakaznikov.
 
-Atomic propositions and equivalence classes offer a practical solution for making testing manageable when dealing with large or infinite input domains. While these concepts are widely used in formal verification—such as in [Exhaustive Model-Based Equivalence Class Testing by W. Huang and J. Peleska, 2013](https://link.springer.com/chapter/10.1007/978-3-642-41707-8_4), from which we'll borrow the formal definition of equivalence classes—they are extremely useful in everyday testing tasks.
+Atomic propositions and equivalence classes offer a practical solution for making testing manageable when dealing with large or infinite input domains. While these concepts are widely used in formal verification—such as in [Exhaustive Model-Based Equivalence Class Testing by W. Huang and J. Peleska, 2013](https://link.springer.com/chapter/10.1007/978-3-642-41707-8_4), from which we'll borrow the formal definition of equivalence classes—they are also extremely useful in everyday testing tasks.
 
-In this two-part post, we explore how atomic propositions and equivalence classes help us select "representative values" when input spaces are large. These representative values group inputs that behave equivalently, enabling thorough system testing without needing to cover every possible input within each group. Given that atomic propositions and equivalence classes are commonly used in formal verification, we also delve into the formal mathematical notation that defines these concepts.
+In this two-part post, we explore how atomic propositions and equivalence classes help us select "representative values" when input spaces are large. These representative values group inputs that behave equivalently, enabling thorough system testing without needing to cover every possible input within each group. Given that atomic propositions and equivalence classes are commonly used in formal verification, we also look at the formal mathematical notation that defines these concepts.
 
 <!-- more -->
 
@@ -129,7 +129,7 @@ Since we are performing black box testing, this decomposition of {%katex%} AP {%
 
 # Definition of Equivalence classes {%katex%} \mathcal{I} {%endkatex%}
 
-We can informally define equivalent classes as a group of inputs that
+We can informally define equivalence classes as a group of inputs that
 produce equivalent system behavior. A formal definition can be taken
 from the paper [Exhaustive Model-Based Equivalence Class Testing by W. Huang and J. Peleska, 2013](https://link.springer.com/chapter/10.1007/978-3-642-41707-8_4), where
 input equivalence class partitions (IECP) are defined as follows:
@@ -262,7 +262,7 @@ Having a set of our four simple high-level atomic propositions in hand, we can u
 
 Note that {%katex%}\land{%endkatex%} (logical `AND`) operation is implied between all the columns. For example, Class 2, {%katex%} p_1, p_2, p_3, \neg p_4 {%endkatex%} means that `addr` is valid, `value` is valid, `mode` is valid, but `default` value is invalid.
 
-You can also recognize that equivalence classes are generated similar to how you count in binary and the invalid input is **automatically** considered by negation of each proposition. This means defining a proposition like {%katex%} p_{1a}: addr\,is\,invalid {%endkatex%} would be redundant because {%katex%}\neg p_1 {%endkatex%} logically means that and {%katex%}\neg p_{1a} {%endkatex%} would be just {%katex%}p_1{%endkatex%}.
+You can also recognize that equivalence classes are generated similarly to how you count in binary and the invalid input is **automatically** considered by negation of each proposition. This means defining a proposition like {%katex%} p_{1a}: addr\,is\,invalid {%endkatex%} would be redundant because {%katex%}\neg p_1 {%endkatex%} logically means that and {%katex%}\neg p_{1a} {%endkatex%} would be just {%katex%}p_1{%endkatex%}.
 
 In Python, we can calculate this simply by using the Cartesian product (`testflows.combinatorics.product` or `itertools.product`) function as follows:
 
@@ -303,7 +303,7 @@ def combinatorial_test(self):
 
 ## Defining the meaning of each proposition and its negation
 
-Having defined the first four high-level propositions and the equivalent classes derived from them, we need to give meaning to what it actually means for a given input to be valid or invalid. For this, we need to look at each input individually, as what it means to be valid or invalid for one input does not apply to another. We'll define an input to be invalid when the memory function raises an exception; otherwise, we'll consider any value that does not lead to an exception to be valid. Therefore, now we just need to think if there are any values for each input that would cause the memory function to raise an exception.
+Having defined the first four high-level propositions and the equivalence classes derived from them, we need to give meaning to what it actually means for a given input to be valid or invalid. For this, we need to look at each input individually, as what it means to be valid or invalid for one input does not apply to another. We'll define an input to be invalid when the memory function raises an exception; otherwise, we'll consider any value that does not lead to an exception to be valid. Therefore, now we just need to think if there are any values for each input that would cause the memory function to raise an exception.
 
 After a quick examination of the [memory function](#the-memory-function) implementation, we can conclude the following:
 
@@ -317,7 +317,7 @@ After a quick examination of the [memory function](#the-memory-function) impleme
 
 ## Filtering out invalid classes
 
-Given that both `value` and `default` inputs don't have invalid values, we reduce the equivalent classes to just four. This is because `value` and `default` propositions must always be true, and only propositions for `addr` and `mode` can vary.
+Given that both `value` and `default` inputs don't have invalid values, we reduce the equivalence classes to just four. This is because `value` and `default` propositions must always be true, and only propositions for `addr` and `mode` can vary.
 
 {% html div class="styled-table compact" %}
 
@@ -333,17 +333,17 @@ Given that both `value` and `default` inputs don't have invalid values, we reduc
 
 # Refining atomic propositions
 
-We've started with high-level input validity propositions and after analysis of what valid and invalid values can be for each input, we've narrowed down our equivalence classes to just four. However, as intuition tells us, this is not enough to test the memory function. This is because we need to think about if all values that fall into the valid or invalid class for a given variable would lead to the same behavior, or if some values would cause the behavior to be different. 
+We've started with high-level input validity propositions and after analysis of what valid and invalid values can be for each input, we've narrowed down our equivalence classes to just four. However, as intuition tells us, this is not enough to test the memory function. This is because we need to think about whether all values that fall into the valid or invalid class for a given variable would lead to the same behavior, or if some values would cause the behavior to be different. 
 
 Let's start with the `mode` and add additional atomic propositions that would cause differences in behavior. When `mode` is invalid, the only behavior that we expect is an exception, so we don't need to add an additional proposition to differentiate behavior when `mode` is invalid. However, this is not the case when `mode` is valid. When the `mode` is valid, the behavior of the system will depend on the presence or absence of each mode flag `r`, `w`, and `e`. Therefore, we need to add additional propositions
-to account for difference in the behavior when these flags are set. This gives us
+to account for differences in the behavior when these flags are set. This gives us
 three new propositions:
 
 > * {%katex%} p_{3a} {%endkatex%}: `r` in `mode`
 > * {%katex%} p_{3b} {%endkatex%}: `w` in `mode`
 > * {%katex%} p_{3c} {%endkatex%}: `e` in `mode`
 
-Next, let's think about the `addr`. If `addr` is invalid, meaning the value is non-hashable, we expect the behavior to be the same - an exception will be raised. Now, what about when `addr` is valid? Can we say that for any valid value of `addr` the behavior is the same? The answer is obviously, no. It is a memory function after all, so the behavior of the system depends on the actual value of the `addr`. Therefore, we need to add an additional proposition to cover this.
+Next, let's think about the `addr`. If `addr` is invalid, meaning the value is non-hashable, we expect the behavior to be the same - an exception will be raised. Now, what about when `addr` is valid? Can we say that for any valid value of `addr` the behavior is the same? The answer is, obviously, no. It is a memory function after all, so the behavior of the system depends on the actual value of the `addr`. Therefore, we need to add an additional proposition to cover this.
 
 > * {%katex%} p_{1a} {%endkatex%}: `addr` is set to valid value `A` 
 
@@ -375,7 +375,7 @@ For the memory function, the full set of atomic propositions {%katex%}AP_I{%endk
 > * {%katex%} p_{3c} {%endkatex%}: `e` in `mode`
 > * {%katex%} p_4 {%endkatex%}: `default` is valid
 
-We can scratch our heads now and ask if we've defined enough propositions? What does it mean to be enough? Well, enough is simply the smallest set of propositions that cover all possible differences in system's behavior. Remember that the negations of these propositions are included by default.
+We can scratch our heads now and ask if we've defined enough propositions? What does it mean to be enough? Well, enough is simply the smallest set of propositions that cover all possible differences in the system's behavior. Remember that the negations of these propositions are included by default.
 
 
 # Equivalence classes from refined propositions
@@ -430,7 +430,7 @@ Lastly, we only have one proposition for `default`, which is {%katex%}p_4{%endka
 
 {% endhtml %}
 
-Therefore, the total number of equivalent classes that we need to consider is:
+Therefore, the total number of equivalence classes that we need to consider is:
 
 > {%katex%}3 \times 2 \times 9 \times 1 = 54 {%endkatex%}
 
@@ -443,7 +443,7 @@ Here are all the {%katex%}54{%endkatex%} classes and the description for each:
 
 {% html div class="styled-table compact" %}
 
-###### **Table:** Equivalent Classes
+###### **Table:** Equivalence Classes
 
 | Class | {%katex%} \textbf p_1 {%endkatex%} | {%katex%}\textbf p_{1a} {%endkatex%} | {%katex%}\textbf p_2{%endkatex%} | {%katex%}\textbf p_{2a}{%endkatex%} | {%katex%}\textbf p_3{%endkatex%} | {%katex%}\textbf p_{3a} {%endkatex%} | {%katex%}\textbf p_{3b}{%endkatex%} | {%katex%}\textbf p_{3c}{%endkatex%} | {%katex%}\textbf p_4{%endkatex%} | Description |
 |:-----:|:---------------------------------:|:------------------------------------:|:---------------------------------:|:------------------------------------:|:---------------------------------:|:------------------------------------:|:------------------------------------:|:------------------------------------:|:---------------------------------:|-------------|

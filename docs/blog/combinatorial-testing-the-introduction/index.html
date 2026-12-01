@@ -63,7 +63,7 @@
 <meta property="article:author" content="Vitaliy Zakaznikov">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Combinatorial Testing: The Introduction","description":"What combinatorial testing is, how the Cartesian product computes combinations, and why testing every combination runs into the combinatorial explosion.","image":"https://testflows.com/images/combinatorial-testing-the-introduction-card.jpg","datePublished":"2023-10-10T00:00:00-04:00","dateModified":"2026-11-30T15:58:32-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/combinatorial-testing-the-introduction/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Combinatorial Testing: The Introduction","description":"What combinatorial testing is, how the Cartesian product computes combinations, and why testing every combination runs into the combinatorial explosion.","image":"https://testflows.com/images/combinatorial-testing-the-introduction-card.jpg","datePublished":"2023-10-10T00:00:00-04:00","dateModified":"2026-12-01T13:54:35-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/combinatorial-testing-the-introduction/"}</script>
 
   
   
@@ -85,40 +85,40 @@
   <link rel="stylesheet" href="/css/math/hexo-math.css?v=1" type="text/css">
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796149559439" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796152300063" media="screen" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796149559439" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796152300063" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796149559439" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796152300063" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796149559439" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796152300063" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796149559439" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796152300063" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796149559439" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796152300063" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796149559439" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796152300063" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796149559439" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796152300063" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796149559439" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796152300063" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796149559439" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796152300063" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796149559439" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796152300063" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796149559439" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796152300063" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796149559439" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796152300063" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796149559439" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796152300063" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796149559439" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796152300063" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796149559439" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796152300063" media="screen" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -272,6 +272,20 @@
             </div>
         </div>
         <div class="navbar-github-slot">
+            <div class="navbar-ask">
+                <button type="button" class="navbar-ask-btn" id="ask-ai-toggle" aria-expanded="false" aria-controls="ask-ai-panel" title="Ask your AI about us">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>
+                    <span class="navbar-ask-label">Ask your AI</span>
+                </button>
+                <div class="ask-ai-panel" id="ask-ai-panel" role="dialog" aria-labelledby="ask-ai-title" hidden>
+                    <p class="ask-ai-title" id="ask-ai-title">Ask your AI</p>
+                    <p>Give your coding agent, such as Claude Code, Codex or Cursor, this prompt. It reads this site in Markdown and answers your questions from it.</p>
+                    <div class="ask-ai-prompt">
+                        <p class="ask-ai-text" id="ask-ai-text"></p>
+                        <button type="button" class="ask-ai-copy" id="ask-ai-copy" aria-label="Copy the prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/><path class="ask-ai-check" d="m10.5 14 2 2 4-4"/></svg></button>
+                    </div>
+                </div>
+            </div>
             <button type="button" class="navbar-theme" id="theme-toggle" aria-label="Switch to light theme" title="Theme">
                 <span class="fas fa-sun navbar-theme-sun" aria-hidden="true"></span>
                 <span class="fas fa-moon navbar-theme-moon" aria-hidden="true"></span>
@@ -280,11 +294,12 @@
                 <span class="fab fa-github" aria-hidden="true"></span>
                 <span class="navbar-github-label">GitHub</span>
             </a>
+            <a class="navbar-sales-btn" href="/contact.html?topic=Licensing%20or%20pricing">Contact sales</a>
             
             <a class="navbar-signin-btn" id="navbar-signin" href="/machine/portal/login/">Sign in</a>
             
             
-            <a class="navbar-signup-btn" id="navbar-signup" href="/machine/portal/signup/"><span class="navbar-signup-long">Create free account</span><span class="navbar-signup-short">Sign up</span></a>
+            <a class="navbar-signup-btn" id="navbar-download" href="/machine/download/">Download</a>
             
             <script>
             (function () {
@@ -294,13 +309,12 @@
                     a.textContent = "Account";
                     a.setAttribute("href", "/machine/portal/account/");
                 }
-                var s = document.getElementById("navbar-signup");
-                if (s) s.remove();
             })();
             </script>
         </div>
     </div>
 </nav>
+<script src="/js/ask-ai.js" defer></script>
 
   
   
@@ -341,11 +355,11 @@
 and its applications in software engineering can be significant.
 This is not surprising, as combinatorial testing is the cornerstone of any type of software testing.
 In its simplest form, one can think of it as finding the correct combination for a padlock.
-But instead of looking for a combination that opens the lock, the quality assurance team looks for combinations that lead to a violation of one or more requirements—the bugs. The technique is simple and universal, and in theory, it provides the most sought-out feature in testing, which is complete test coverage. <span id="more"></span></p>
+But instead of looking for a combination that opens the lock, the quality assurance team looks for combinations that lead to a violation of one or more requirements—the bugs. The technique is simple and universal, and in theory, it provides the most sought-after feature in testing, which is complete test coverage. <span id="more"></span></p>
 <blockquote><p>Combinatorial methods can reduce costs for software testing and have significant applications in software engineering.</p>
 <footer><strong>US National Institute of Standards and Technology (NIST),</strong><cite><a target="_blank" rel="noopener external nofollow noreferrer" href="https://csrc.nist.gov/projects/automated-combinatorial-testing-for-software">Combinatorial Testing</a></cite></footer></blockquote>
 
-<h1 id="what-is-combinatorial-testing"><a href="#what-is-combinatorial-testing" class="headerlink" title="What is combinatorial testing?"></a>What is combinatorial testing?</h1><p>Combinatorial testing is a technique that checks all, the exhaustive case, or just some combinations of system inputs. The most common application of combinatorial testing is to check combinations of input parameters or configuration options. Checking combinations of the system’s input parameters is the simplest form of application. A system can either be complex or be as simple as a function.</p>
+<h1 id="what-is-combinatorial-testing"><a href="#what-is-combinatorial-testing" class="headerlink" title="What is combinatorial testing?"></a>What is combinatorial testing?</h1><p>Combinatorial testing is a technique that checks all combinations of system inputs, the exhaustive case, or just some of them. The most common application of combinatorial testing is to check combinations of input parameters or configuration options. Checking combinations of the system’s input parameters is the simplest form of application. A system can either be complex or be as simple as a function.</p>
 <h1 id="applying-combinatorial-testing"><a href="#applying-combinatorial-testing" class="headerlink" title="Applying combinatorial testing"></a>Applying combinatorial testing</h1><p>For example, here is a function that defines a pressure switch. This function has bugs for some specific
 combinations of values for the pressure and volume input parameters.
 Combinatorial testing would check the pressure switch function against all possible combinations of
@@ -362,7 +376,7 @@ has <code>7</code> possible values, the total number of all combinations is <cod
 <p>We can write a simple test scenario to check all of these combinations using a simple nested for-loop.</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@TestScenario</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">check_pressure_switch</span>(<span class="params">self</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Check all combinations of pressure and volume.</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    pressures = [<span class="number">0</span>, <span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>, <span class="number">40</span>]</span><br><span class="line">    volumes = [<span class="number">0</span>, <span class="number">50</span>, <span class="number">100</span>, <span class="number">150</span>, <span class="number">200</span>, <span class="number">250</span>, <span class="number">300</span>]</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> pressure <span class="keyword">in</span> pressures:</span><br><span class="line">        <span class="keyword">for</span> volume <span class="keyword">in</span> volumes:</span><br><span class="line">            <span class="keyword">with</span> Check(<span class="string">f&quot;pressure=<span class="subst">&#123;pressure&#125;</span>,volume=<span class="subst">&#123;volume&#125;</span>&quot;</span>, flags=TE):</span><br><span class="line">                pressure_switch(pressure=pressure, volume=volume)</span><br></pre></td></tr></table></figure>
 
-<p>In general, the total number of combinations, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span>, is simply the product of number of values
+<p>In general, the total number of combinations, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span>, is simply the product of the number of values
 for each parameter.</p>
 <blockquote><p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mo>∗</mo><msub><mi>v</mi><mn>1</mn></msub><mo>∗</mo><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mo>∗</mo><msub><mi>v</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">N = v_0 * v_1 <em>…</em> v_n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6153em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∗</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6153em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∗</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4653em;"></span><span class="mord">…</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∗</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></p>
 </blockquote>
@@ -426,7 +440,7 @@ but still ran into problems with combinatorial explosion when the number of inpu
 exhaustive testing of all possible combinations became infeasible. Nonetheless,
 the principles of combinatorial testing were applied successfully. Working around the combinatorial explosion problem is not trivial, but techniques such as using covering arrays can help us make combinatorial testing practical.</p>
 <p>If you want to know more, read our introductory article on covering arrays titled <a href="/blog/get-your-software-covered-using-covering-arrays/">Get Your Software Covered Using Covering Arrays</a>.
-For more in-depth overview of combinatorial testing, please read an excellent article provided by NIST titled <a target="_blank" rel="noopener external nofollow noreferrer" href="https://csrc.nist.gov/pubs/sp/800/142/final">Practical Combinatorial Testing</a>. Also, read the <a href="/docs/framework/#combinatorial-tests">Combinatorial Tests</a> section in the <a href="/docs/framework">Handbook</a> to find out more about how TestFlows supports combinatorial tests.</p>
+For a more in-depth overview of combinatorial testing, please read an excellent article provided by NIST titled <a target="_blank" rel="noopener external nofollow noreferrer" href="https://csrc.nist.gov/pubs/sp/800/142/final">Practical Combinatorial Testing</a>. Also, read the <a href="/docs/framework/#combinatorial-tests">Combinatorial Tests</a> section in the <a href="/docs/framework">Handbook</a> to find out more about how TestFlows supports combinatorial tests.</p>
 
         </div>
         
@@ -872,8 +886,8 @@ For more in-depth overview of combinatorial testing, please read an excellent ar
                                         <div class="card-body d-flex flex-column">
                                             <h3 class="card-title">Making Your Tests Better or How to Break Your Tests Into Steps</h3>
                                             <p class="card-text flex-grow-1">
-                                                Writing tests is not as easy task as it may seem at first glance.
-In many cases, writing a good test...
+                                                Writing tests is not as easy a task as it may seem at first glance.
+In many cases, writing a good te...
                                             </p>
                                         </div>
                                     </a>
@@ -1006,9 +1020,9 @@ In many cases, writing a good test...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796149559440"></script>
-<script src="/js/download-platforms.js?v=1796149559440"></script>
-<script src="/js/anchor-case.js?v=1796149559440"></script>
+<script src="/js/machine-hero-type.js?v=1796152300064"></script>
+<script src="/js/download-platforms.js?v=1796152300064"></script>
+<script src="/js/anchor-case.js?v=1796152300064"></script>
 
 
 

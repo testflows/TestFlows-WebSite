@@ -40,6 +40,15 @@
     /* The free-start call to action: one green button per view */
     --tf-cta: #3dd6a0;
     --tf-ink-on-cta: #0b1410;
+    /* Diagram colours, beside the green: states, zones and groups that need a hue of their
+       own. Each theme has its own shade, so a fill or a stroke reads on its ground. */
+    --tf-dia-yellow: #e8c547;
+    --tf-dia-amber: #e0a030;
+    --tf-dia-orange: #e0883a;
+    --tf-dia-red: #e0533d;
+    --tf-dia-blue: #5b9bd5;
+    --tf-dia-purple: #9a80d8;
+    --tf-dia-teal: #3aa6b0;
 
     --tf-card-border: rgba(var(--tf-fg-rgb), 0.1);
     --tf-card-border-hover: rgba(var(--tf-fg-rgb), 0.22);
@@ -110,6 +119,13 @@
     --tf-ink-on-primary: #f3f5f2;
     --tf-cta: #17855f;
     --tf-ink-on-cta: #ffffff;
+    --tf-dia-yellow: #b8970f;
+    --tf-dia-amber: #c4830d;
+    --tf-dia-orange: #c8661e;
+    --tf-dia-red: #c63d2a;
+    --tf-dia-blue: #3576b8;
+    --tf-dia-purple: #7458c0;
+    --tf-dia-teal: #248891;
 
     --tf-card-border: rgba(var(--tf-fg-rgb), 0.1);
     --tf-card-border-hover: rgba(var(--tf-fg-rgb), 0.18);

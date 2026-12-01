@@ -70,10 +70,30 @@ This is where bidirectional testing comes in. Unlike traditional testing where o
 
 This creates a self-correcting feedback loop:
 
-<div class="text-center">
-<img alt="Bidirectional testing: the model tests the game and the game tests the model" style="width: 55%" src="/images/testing-super-mario-using-a-behavior-model-autonomously-pic-3.png">
-<div class="text-secondary text-bold"><br>Bidirectional testing</div>
-</div>
+<figure class="post-figure">
+<svg viewBox="0 0 760 400" role="img" aria-labelledby="bd-title bd-desc" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;font-family:inherit">
+<title id="bd-title">Bidirectional testing: the model tests the game and the game tests the model</title>
+<desc id="bd-desc">Two diamonds side by side, Model on the left and Game on the right. An arrow labelled Model tests the game curves over the top from Model to Game. An arrow labelled The game tests the model curves under the bottom from Game back to Model.</desc>
+<style>
+.bd-model{fill:color-mix(in srgb,var(--tf-dia-orange) 22%,var(--tf-card-bg));stroke:var(--tf-dia-orange);stroke-width:1.5;stroke-linejoin:round}
+.bd-game{fill:color-mix(in srgb,var(--tf-dia-purple) 22%,var(--tf-card-bg));stroke:var(--tf-dia-purple);stroke-width:1.5;stroke-linejoin:round}
+.bd-n{fill:var(--tf-text-strong);font-size:20px;font-weight:700}
+.bd-a{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.bd-h{fill:currentColor}
+.bd-l{fill:var(--tf-dia-teal);font-size:20px;font-weight:600}
+</style>
+<defs><marker id="bd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="bd-h" d="M0,0L10,5L0,10z"/></marker></defs>
+<path class="bd-model" d="M170,98L272,200L170,302L68,200Z"/>
+<path class="bd-game" d="M590,98L692,200L590,302L488,200Z"/>
+<text class="bd-n" x="170" y="207" text-anchor="middle">Model</text>
+<text class="bd-n" x="590" y="207" text-anchor="middle">Game</text>
+<path class="bd-a" d="M232,140Q380,0 528,140" marker-end="url(#bd-arrow)"/>
+<path class="bd-a" d="M528,260Q380,400 232,260" marker-end="url(#bd-arrow)"/>
+<text class="bd-l" x="380" y="46" text-anchor="middle">Model tests the game</text>
+<text class="bd-l" x="380" y="372" text-anchor="middle">The game tests the model</text>
+</svg>
+<figcaption>Bidirectional testing</figcaption>
+</figure>
 
 1. If the game violates physics → game bug (model is correct)
 2. If the model's expectations are wrong → model bug (game is correct)
@@ -86,7 +106,7 @@ So how do we figure out which component has the bug? This is the classic test [o
 
 The theoretical answer is sobering: deciding if a non-trivial model matches software is undecidable in general. For Turing-complete systems, there's no algorithm that can always decide if the model and software agree for all possible inputs. Even for finite-state systems, you'd need to explore the entire state space, which is computationally infeasible for complex systems like our Mario game.
 
-But here's the practical insight: autonomous testing is just as good at finding when the model's expectations don't match the game as it is at finding when the game doesn't match the model. We can't prove the model is correct in absolute terms, but autonomous testing excels at finding disagreements. When a failure occurs, we just use a pragmatic approach:
+In practice, though, autonomous testing is just as good at finding when the model's expectations don't match the game as it is at finding when the game doesn't match the model. We can't prove the model is correct in absolute terms, but autonomous testing excels at finding disagreements. When a failure occurs, we just use a pragmatic approach:
 
 1. **Analyze the failure**: When a property fails, examine the saved path to understand what happened.
 2. **Determine the cause**: Is the game violating a physical law? Or is the model missing context about a valid game mechanic?
@@ -101,11 +121,11 @@ The value of deterministic execution can't be overstated. Debugging weird corner
 
 Deterministic execution also makes validating fixes much easier. When we fix the model, it doesn't affect the game's deterministic behavior, so we can verify the fix by replaying the failed path. Fixes to the game itself are a little bit trickier. We get the same benefit of re-running and validating the fix using the same failed path—as long as the game fix didn't change the path behavior up to the point of failure. If the game's behavior changed before that point, the failed path doesn't lead to the same state, making the fix harder to verify.
 
-The ability to save a failed path to a file was added in the [v3.0](https://github.com/testflows/Examples/blob/v3.0/SuperMario/tests/autonomous_play.py#L93) branch, which we'll checkout and use it to see this process in action.
+The ability to save a failed path to a file was added in the [v3.0](https://github.com/testflows/Examples/blob/v3.0/SuperMario/tests/autonomous_play.py#L93) branch, which we'll check out and use to see this process in action.
 
 ## Updating the model
 
-When we first ran autonomous exploration with the v2.0 model, failures started piling up. But here's the thing: many of these failures weren't game bugs—they were model bugs. The model's expectations didn't match the game's actual behavior.
+When we first ran autonomous exploration with the v2.0 model, failures started piling up. However, many of these failures weren't game bugs—they were model bugs. The model's expectations didn't match the game's actual behavior.
 
 Most failures came from horizontal or vertical position adjustments. The game engine adjusts Mario's position when he collides with bricks, shells, boundaries, and other objects. These adjustments are normal game behavior, but the v2.0 model didn't account for them.
 

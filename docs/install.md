@@ -101,7 +101,7 @@ Check it:
 machine --version
 ```
 
-On a Mac this can run the system's own `/usr/bin/machine` instead, which prints a processor type such as `arm64` and not a version. `which machine` says which one you get: `~/.local/bin/machine` is the client. The installer writes `machine-env` beside the client for that. Run the check through it, and run every later `machine` command the same way, as `machine-env -- machine <arguments>`:
+On a Mac this runs the system's own `/usr/bin/machine` instead, which prints a processor type such as `arm64` and not a version. The installer keeps the client off the PATH there, at `~/.local/share/machine/bin/machine`, and writes `machine-env` to `~/.local/bin`, a shell in which `machine` is the client. Run the check through it, and run every later `machine` command the same way, as `machine-env -- machine <arguments>`:
 
 ```bash
 machine-env -- machine --version

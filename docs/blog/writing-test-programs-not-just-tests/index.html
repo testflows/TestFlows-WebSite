@@ -63,7 +63,7 @@
 <meta property="article:author" content="Vitaliy Zakaznikov">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Writing Test Programs — Not Just Tests","description":"Exploring how writing test programs with TestFlows puts testers back in control — an alternative to runner-centric frameworks.","image":"https://testflows.com/images/writing-test-programs-not-just-tests-card.jpg","datePublished":"2025-09-12T00:00:00-04:00","dateModified":"2026-11-30T12:35:43-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/writing-test-programs-not-just-tests/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Writing Test Programs — Not Just Tests","description":"Exploring how writing test programs with TestFlows puts testers back in control — an alternative to runner-centric frameworks.","image":"https://testflows.com/images/writing-test-programs-not-just-tests-card.jpg","datePublished":"2025-09-12T00:00:00-04:00","dateModified":"2026-12-01T13:54:30-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/writing-test-programs-not-just-tests/"}</script>
 
   
   
@@ -82,40 +82,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796149559415" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796152300039" media="screen" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796149559415" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796152300039" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796149559415" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796152300039" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796149559415" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796152300039" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796149559415" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796152300039" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796149559415" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796152300039" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796149559415" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796152300039" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796149559415" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796152300039" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796149559416" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796152300039" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796149559416" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796152300039" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796149559416" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796152300039" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796149559416" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796152300039" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796149559416" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796152300039" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796149559416" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796152300039" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796149559416" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796152300039" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796149559416" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796152300039" media="screen" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -269,6 +269,20 @@
             </div>
         </div>
         <div class="navbar-github-slot">
+            <div class="navbar-ask">
+                <button type="button" class="navbar-ask-btn" id="ask-ai-toggle" aria-expanded="false" aria-controls="ask-ai-panel" title="Ask your AI about us">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>
+                    <span class="navbar-ask-label">Ask your AI</span>
+                </button>
+                <div class="ask-ai-panel" id="ask-ai-panel" role="dialog" aria-labelledby="ask-ai-title" hidden>
+                    <p class="ask-ai-title" id="ask-ai-title">Ask your AI</p>
+                    <p>Give your coding agent, such as Claude Code, Codex or Cursor, this prompt. It reads this site in Markdown and answers your questions from it.</p>
+                    <div class="ask-ai-prompt">
+                        <p class="ask-ai-text" id="ask-ai-text"></p>
+                        <button type="button" class="ask-ai-copy" id="ask-ai-copy" aria-label="Copy the prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/><path class="ask-ai-check" d="m10.5 14 2 2 4-4"/></svg></button>
+                    </div>
+                </div>
+            </div>
             <button type="button" class="navbar-theme" id="theme-toggle" aria-label="Switch to light theme" title="Theme">
                 <span class="fas fa-sun navbar-theme-sun" aria-hidden="true"></span>
                 <span class="fas fa-moon navbar-theme-moon" aria-hidden="true"></span>
@@ -277,11 +291,12 @@
                 <span class="fab fa-github" aria-hidden="true"></span>
                 <span class="navbar-github-label">GitHub</span>
             </a>
+            <a class="navbar-sales-btn" href="/contact.html?topic=Licensing%20or%20pricing">Contact sales</a>
             
             <a class="navbar-signin-btn" id="navbar-signin" href="/machine/portal/login/">Sign in</a>
             
             
-            <a class="navbar-signup-btn" id="navbar-signup" href="/machine/portal/signup/"><span class="navbar-signup-long">Create free account</span><span class="navbar-signup-short">Sign up</span></a>
+            <a class="navbar-signup-btn" id="navbar-download" href="/machine/download/">Download</a>
             
             <script>
             (function () {
@@ -291,13 +306,12 @@
                     a.textContent = "Account";
                     a.setAttribute("href", "/machine/portal/account/");
                 }
-                var s = document.getElementById("navbar-signup");
-                if (s) s.remove();
             })();
             </script>
         </div>
     </div>
 </nav>
+<script src="/js/ask-ai.js" defer></script>
 
   
   
@@ -335,11 +349,11 @@
         
         <div class="post-content col-lg-9">
             <p>Have you ever found yourself fighting your test framework? Wasting hours searching for the right plugin just to run a test conditionally or in a dynamic loop? If so, you’re not alone. The problem might not be your tests, but the dominant “runner mentality” that governs them.
-For years, the software testing landscape has relied on this model. We diligently write tests as passive objects, only to hand them over to a separate runner that dictates their execution. This approach, popularized by frameworks like <em>Pytest</em>, and many others, certainly has its merits. Runners offer convention over configuration, and features like auto-discovery make it incredibly easy for beginners to get started. They provide a standardized way to execute tests, which is valuable. However, this convenience comes at a cost.<span id="more"></span></p>
+For years, the software testing landscape has relied on this model. We diligently write tests as passive objects, only to hand them over to a separate runner that dictates their execution. This approach, popularized by frameworks like <em>Pytest</em> and many others, certainly has its merits. Runners offer convention over configuration, and features like auto-discovery make it incredibly easy for beginners to get started. They provide a standardized way to execute tests, which is valuable. However, this convenience comes at a cost.<span id="more"></span></p>
 <blockquote>
 <p>The separation of what to run (the tests) from how it runs (the order) creates a fundamental disconnect, leading to awkward workarounds and limitations.</p>
 </blockquote>
-<p>This article explores a more powerful alternative: writing test programs instead of just tests. We’ll show how unifying tests and their order empowers you with complete programmatic control, turning your testing from a constrained activity into a creative one.</p>
+<p>This article explores a more powerful alternative: writing test programs instead of just tests. We’ll show how unifying tests and their order gives you complete programmatic control, turning your testing from a constrained activity into a creative one.</p>
 <h1 id="the-pain-of-the-runner-centric-world"><a href="#the-pain-of-the-runner-centric-world" class="headerlink" title="The pain of the runner-centric world"></a>The pain of the runner-centric world</h1><p>The core design choice of separating the test from the runner leads to real-world pain. The moment you need dynamic control, you hit a wall.
 Have you ever tried to:</p>
 <ul>
@@ -369,7 +383,7 @@ The real magic isn’t the tree itself—it’s that you have explicit control o
 <p>For example, consider this simple test program:</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> testflows.core <span class="keyword">import</span> *</span><br><span class="line"></span><br><span class="line"><span class="meta">@TestScenario</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">test_a</span>(<span class="params">self</span>):</span><br><span class="line">    <span class="keyword">with</span> Step(<span class="string">&quot;Step A&quot;</span>):</span><br><span class="line">        <span class="keyword">pass</span></span><br><span class="line">    <span class="keyword">with</span> Step(<span class="string">&quot;Step B&quot;</span>):</span><br><span class="line">        <span class="keyword">pass</span></span><br><span class="line"></span><br><span class="line"><span class="meta">@TestScenario</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">test_b</span>(<span class="params">self</span>):</span><br><span class="line">    <span class="keyword">with</span> Step(<span class="string">&quot;Step A&quot;</span>):</span><br><span class="line">        <span class="keyword">pass</span></span><br><span class="line">    <span class="keyword">with</span> Step(<span class="string">&quot;Step B&quot;</span>):</span><br><span class="line">        <span class="keyword">pass</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">with</span> Module(<span class="string">&quot;Top Test&quot;</span>):</span><br><span class="line">    <span class="keyword">with</span> Suite(<span class="string">&quot;Suite A&quot;</span>):</span><br><span class="line">        Scenario(<span class="string">&quot;Test A&quot;</span>, run=test_a)</span><br><span class="line">        Scenario(<span class="string">&quot;Test B&quot;</span>, run=test_b)</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 
-<p>When executed, will form this tree structure.</p>
+<p>When executed, it will form this tree structure.</p>
 <img loading="lazy" decoding="async" alt="Test program tree: a top test, Suite A, Test A and Test B, and their steps, each labelled with its path" style="width: 75%" src="/images/writing-test-programs-not-just-tests-pic-1.png">
 
 <p>This structure isn’t discovered by magic—it’s directed by your test program code.</p>
@@ -449,7 +463,7 @@ It can also extend to working with formal system descriptions, as in <a href="/b
 <li><p>Learning curve and perception – New contributors must learn your test order, and some teams may see programmatic tests as unconventional.</p>
 </li>
 </ul>
-<p>At the same time, for teams moving into advanced testing techniques—like autonomous testing with property-based or behavior models—test programs open the freedom to explore approaches that would be difficult or impossible under a runner’s constraints.</p>
+<p>At the same time, for teams moving into advanced testing techniques—like autonomous testing with property-based or behavior models—test programs give the freedom to explore approaches that would be difficult or impossible under a runner’s constraints.</p>
 <p>In short, you trade the convenience of implicit frameworks for the explicit power of code. For teams hitting the ceiling of what their runner can do,
 that trade can be liberating and sometimes unavoidable.</p>
 <h1 id="get-started"><a href="#get-started" class="headerlink" title="Get started"></a>Get started</h1><p>If this idea of freedom and control resonates with you, I encourage you to explore it further.
@@ -906,8 +920,8 @@ And remember: no runner required—it’s just Python.</p>
                                         <div class="card-body d-flex flex-column">
                                             <h3 class="card-title">Making Your Tests Better or How to Break Your Tests Into Steps</h3>
                                             <p class="card-text flex-grow-1">
-                                                Writing tests is not as easy task as it may seem at first glance.
-In many cases, writing a good test...
+                                                Writing tests is not as easy a task as it may seem at first glance.
+In many cases, writing a good te...
                                             </p>
                                         </div>
                                     </a>
@@ -1040,9 +1054,9 @@ In many cases, writing a good test...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796149559416"></script>
-<script src="/js/download-platforms.js?v=1796149559416"></script>
-<script src="/js/anchor-case.js?v=1796149559416"></script>
+<script src="/js/machine-hero-type.js?v=1796152300040"></script>
+<script src="/js/download-platforms.js?v=1796152300040"></script>
+<script src="/js/anchor-case.js?v=1796152300040"></script>
 
 
 

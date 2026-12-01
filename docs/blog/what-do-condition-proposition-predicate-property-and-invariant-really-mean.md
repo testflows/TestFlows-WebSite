@@ -25,7 +25,7 @@ The possible actions and the resulting states are:
 | Fill the 3-gallon jug                       | {%katex%}(small=3, big=big){%endkatex%} |
 | Fill the 5-gallon jug                       | {%katex%}(small=small, big=5){%endkatex%} |
 | Empty the 3-gallon jug                      | {%katex%}(small=0, big=big){%endkatex%} |
-| Empty the 5-gallon jug                      | {%katex%}(small=small, big=big){%endkatex%} |
+| Empty the 5-gallon jug                      | {%katex%}(small=small, big=0){%endkatex%} |
 | Pour from the 5-gallon jug into the 3-gallon jug | {%katex%}(small=min(small + big, 3), big=max(0, small + big - 3)){%endkatex%} |
 | Pour from the 3-gallon jug into the 5-gallon jug | {%katex%}(small=max(0, small + big - 5), big=min(small + big, 5)){%endkatex%} |
 
@@ -37,10 +37,95 @@ The initial state is {%katex%}(small=0, big=0){%endkatex%}.
 
 To help us understand states better we can visualize the *"Die Hard water jug problem"* using the following state diagram that shows all the reachable states and all possible state transitions:
 
-<div class="text-center">
-<img alt="State diagram of the Die Hard water jug problem, with each state shown as a pair of jug volumes" style="width: 90%" src="/images/die-hard-states.png">
-<div class="text-secondary text-bold"><br>The Die Hard Water Jug Problem: State Diagram</div>
-</div><br>
+<figure class="post-figure">
+<svg viewBox="0 8 674 506" role="img" aria-labelledby="dh-title dh-desc" style="width:100%;height:auto;max-width:674px;display:block;margin:0 auto;font-family:inherit">
+<title id="dh-title">State diagram of the Die Hard water jug problem</title>
+<desc id="dh-desc">All 16 reachable states of the water jug problem, each shown as a pair of jug volumes, small and big, laid out like the table of all possible states: the 3-gallon jug from left to right and the 5-gallon jug from top to bottom. Every arrow is a transition made by one of the six actions: fill, empty or pour. Every state also has a transition back to itself. The two states with 4 gallons in the big jug, 0,4 and 3,4, are highlighted.</desc>
+<defs><marker id="dh-ah" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dh-ahp" d="M0,1 L8,4 L0,7 z"/></marker><marker id="dh-am" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="dh-ahp" d="M0,1 L8,4 L0,7 z"/></marker></defs>
+<style>
+.dh-e{fill:none;stroke:currentColor;stroke-opacity:.42;stroke-width:1.2}
+.dh-ahp{fill:currentColor;fill-opacity:.7}
+.dh-n{fill:var(--tf-card-bg);stroke:currentColor;stroke-opacity:.55;stroke-width:1.4}
+.dh-n.dh-goal{fill:color-mix(in srgb,var(--tf-cta) 32%,var(--tf-card-bg));stroke:var(--tf-cta);stroke-width:1.6}
+.dh-t{fill:var(--tf-text-strong);font-size:14px;font-weight:600}
+.dh-t.dh-goalt{fill:var(--tf-text-strong);font-weight:700}
+</style>
+<path class="dh-e" d="M84,66 A71,198 0 0 0 84,462" marker-end="url(#dh-ah)" marker-start="url(#dh-ah)"/>
+<path class="dh-e" d="M99,62 A238,40.8 0 0 1 575,62" marker-end="url(#dh-ah)" marker-start="url(#dh-ah)"/>
+<path class="dh-e" d="M84,146 A27,27 0 0 1 57,119 A27,27 0 0 1 84,92" marker-mid="url(#dh-am)"/>
+<path class="dh-e" d="M84,160 A60,147.8 0 0 0 24,307.8 A60,147.8 0 0 0 84,455.5" marker-mid="url(#dh-am)"/>
+<path class="dh-e" d="M84,220 A38,67.2 0 0 1 46,152.8 A38,67.2 0 0 1 84,85.5" marker-mid="url(#dh-am)"/>
+<path class="dh-e" d="M84,234 A49,107.5 0 0 0 35,341.5 A49,107.5 0 0 0 84,449" marker-mid="url(#dh-am)"/>
+<path class="dh-e" d="M84,294 A49,107.5 0 0 1 35,186.5 A49,107.5 0 0 1 84,79" marker-mid="url(#dh-am)"/>
+<path class="dh-e" d="M84,308 A38,67.2 0 0 0 46,375.2 A38,67.2 0 0 0 84,442.5" marker-mid="url(#dh-am)"/>
+<path class="dh-e" d="M84,368 A60,147.8 0 0 1 24,220.2 A60,147.8 0 0 1 84,72.5" marker-mid="url(#dh-am)"/>
+<path class="dh-e" d="M84,382 A27,27 0 0 0 57,409 A27,27 0 0 0 84,436" marker-mid="url(#dh-am)"/>
+<path class="dh-e" d="M99,466 A238,40.8 0 0 0 575,466" marker-end="url(#dh-ah)" marker-start="url(#dh-ah)"/>
+<path class="dh-e" d="M255,62 A65,24.2 0 0 0 190,37.8 A65,24.2 0 0 0 125,62" marker-mid="url(#dh-am)"/>
+<path class="dh-e" d="M269,62 A146.5,32.5 0 0 1 415.5,29.5 A146.5,32.5 0 0 1 562,62" marker-mid="url(#dh-am)"/>
+<path class="dh-e" d="M255,466 A65,24.2 0 0 1 190,490.2 A65,24.2 0 0 1 125,466" marker-mid="url(#dh-am)"/>
+<path class="dh-e" d="M269,466 A146.5,32.5 0 0 0 415.5,498.5 A146.5,32.5 0 0 0 562,466" marker-mid="url(#dh-am)"/>
+<path class="dh-e" d="M405,62 A146.5,32.5 0 0 0 258.5,29.5 A146.5,32.5 0 0 0 112,62" marker-mid="url(#dh-am)"/>
+<path class="dh-e" d="M419,62 A65,24.2 0 0 1 484,37.8 A65,24.2 0 0 1 549,62" marker-mid="url(#dh-am)"/>
+<path class="dh-e" d="M405,466 A146.5,32.5 0 0 1 258.5,498.5 A146.5,32.5 0 0 1 112,466" marker-mid="url(#dh-am)"/>
+<path class="dh-e" d="M419,466 A65,24.2 0 0 0 484,490.2 A65,24.2 0 0 0 549,466" marker-mid="url(#dh-am)"/>
+<path class="dh-e" d="M590,66 A71,198 0 0 1 590,462" marker-end="url(#dh-ah)" marker-start="url(#dh-ah)"/>
+<path class="dh-e" d="M590,146 A27,27 0 0 0 617,119 A27,27 0 0 0 590,92" marker-mid="url(#dh-am)"/>
+<path class="dh-e" d="M590,160 A60,147.8 0 0 1 650,307.8 A60,147.8 0 0 1 590,455.5" marker-mid="url(#dh-am)"/>
+<path class="dh-e" d="M590,220 A38,67.2 0 0 0 628,152.8 A38,67.2 0 0 0 590,85.5" marker-mid="url(#dh-am)"/>
+<path class="dh-e" d="M590,234 A49,107.5 0 0 1 639,341.5 A49,107.5 0 0 1 590,449" marker-mid="url(#dh-am)"/>
+<path class="dh-e" d="M590,294 A49,107.5 0 0 0 639,186.5 A49,107.5 0 0 0 590,79" marker-mid="url(#dh-am)"/>
+<path class="dh-e" d="M590,308 A38,67.2 0 0 1 628,375.2 A38,67.2 0 0 1 590,442.5" marker-mid="url(#dh-am)"/>
+<path class="dh-e" d="M590,368 A60,147.8 0 0 0 650,220.2 A60,147.8 0 0 0 590,72.5" marker-mid="url(#dh-am)"/>
+<path class="dh-e" d="M590,382 A27,27 0 0 1 617,409 A27,27 0 0 1 590,436" marker-mid="url(#dh-am)"/>
+<path class="dh-e" d="M141.5,138.4 L232.5,93.6" marker-end="url(#dh-ah)" marker-start="url(#dh-ah)"/>
+<path class="dh-e" d="M141.5,153 L532.5,153" marker-end="url(#dh-ah)" marker-start="url(#dh-ah)"/>
+<path class="dh-e" d="M141.5,212.4 L382.5,93.6" marker-end="url(#dh-ah)" marker-start="url(#dh-ah)"/>
+<path class="dh-e" d="M141.5,227 L532.5,227" marker-end="url(#dh-ah)" marker-start="url(#dh-ah)"/>
+<path class="dh-e" d="M141.5,286.4 L532.5,93.6" marker-end="url(#dh-ah)" marker-start="url(#dh-ah)"/>
+<path class="dh-e" d="M141.5,301 L532.5,301" marker-end="url(#dh-ah)" marker-start="url(#dh-ah)"/>
+<path class="dh-e" d="M141.5,360.4 L532.5,167.6" marker-end="url(#dh-ah)" marker-start="url(#dh-ah)"/>
+<path class="dh-e" d="M141.5,375 L532.5,375" marker-end="url(#dh-ah)" marker-start="url(#dh-ah)"/>
+<path class="dh-e" d="M141.5,434.4 L532.5,241.6" marker-end="url(#dh-ah)" marker-start="url(#dh-ah)"/>
+<path class="dh-e" d="M262,97.5 L262,430.5" marker-end="url(#dh-ah)" marker-start="url(#dh-ah)"/>
+<path class="dh-e" d="M291.5,434.4 L532.5,315.6" marker-end="url(#dh-ah)" marker-start="url(#dh-ah)"/>
+<path class="dh-e" d="M412,97.5 L412,430.5" marker-end="url(#dh-ah)" marker-start="url(#dh-ah)"/>
+<path class="dh-e" d="M441.5,434.4 L532.5,389.6" marker-end="url(#dh-ah)" marker-start="url(#dh-ah)"/>
+<path class="dh-e" d="M103,96 C95,120 129,120 121,97.5" marker-end="url(#dh-ah)"/>
+<path class="dh-e" d="M103,170 C95,194 129,194 121,171.5" marker-end="url(#dh-ah)"/>
+<path class="dh-e" d="M103,244 C95,268 129,268 121,245.5" marker-end="url(#dh-ah)"/>
+<path class="dh-e" d="M103,318 C95,342 129,342 121,319.5" marker-end="url(#dh-ah)"/>
+<path class="dh-e" d="M103,392 C95,416 129,416 121,393.5" marker-end="url(#dh-ah)"/>
+<path class="dh-e" d="M140,442 C164,434 164,464 141.5,456" marker-end="url(#dh-ah)"/>
+<path class="dh-e" d="M234,86 C210,94 210,64 232.5,72" marker-end="url(#dh-ah)"/>
+<path class="dh-e" d="M290,442 C314,434 314,464 291.5,456" marker-end="url(#dh-ah)"/>
+<path class="dh-e" d="M384,86 C360,94 360,64 382.5,72" marker-end="url(#dh-ah)"/>
+<path class="dh-e" d="M440,442 C464,434 464,464 441.5,456" marker-end="url(#dh-ah)"/>
+<path class="dh-e" d="M534,86 C510,94 510,64 532.5,72" marker-end="url(#dh-ah)"/>
+<path class="dh-e" d="M571,136 C579,112 545,112 553,134.5" marker-end="url(#dh-ah)"/>
+<path class="dh-e" d="M571,210 C579,186 545,186 553,208.5" marker-end="url(#dh-ah)"/>
+<path class="dh-e" d="M571,284 C579,260 545,260 553,282.5" marker-end="url(#dh-ah)"/>
+<path class="dh-e" d="M571,358 C579,334 545,334 553,356.5" marker-end="url(#dh-ah)"/>
+<path class="dh-e" d="M571,432 C579,408 545,408 553,430.5" marker-end="url(#dh-ah)"/>
+<rect class="dh-n" x="84" y="62" width="56" height="34" rx="9"/><text class="dh-t" x="112" y="84" text-anchor="middle">0,0</text>
+<rect class="dh-n" x="234" y="62" width="56" height="34" rx="9"/><text class="dh-t" x="262" y="84" text-anchor="middle">1,0</text>
+<rect class="dh-n" x="384" y="62" width="56" height="34" rx="9"/><text class="dh-t" x="412" y="84" text-anchor="middle">2,0</text>
+<rect class="dh-n" x="534" y="62" width="56" height="34" rx="9"/><text class="dh-t" x="562" y="84" text-anchor="middle">3,0</text>
+<rect class="dh-n" x="84" y="136" width="56" height="34" rx="9"/><text class="dh-t" x="112" y="158" text-anchor="middle">0,1</text>
+<rect class="dh-n" x="534" y="136" width="56" height="34" rx="9"/><text class="dh-t" x="562" y="158" text-anchor="middle">3,1</text>
+<rect class="dh-n" x="84" y="210" width="56" height="34" rx="9"/><text class="dh-t" x="112" y="232" text-anchor="middle">0,2</text>
+<rect class="dh-n" x="534" y="210" width="56" height="34" rx="9"/><text class="dh-t" x="562" y="232" text-anchor="middle">3,2</text>
+<rect class="dh-n" x="84" y="284" width="56" height="34" rx="9"/><text class="dh-t" x="112" y="306" text-anchor="middle">0,3</text>
+<rect class="dh-n" x="534" y="284" width="56" height="34" rx="9"/><text class="dh-t" x="562" y="306" text-anchor="middle">3,3</text>
+<rect class="dh-n dh-goal" x="84" y="358" width="56" height="34" rx="9"/><text class="dh-t dh-goalt" x="112" y="380" text-anchor="middle">0,4</text>
+<rect class="dh-n dh-goal" x="534" y="358" width="56" height="34" rx="9"/><text class="dh-t dh-goalt" x="562" y="380" text-anchor="middle">3,4</text>
+<rect class="dh-n" x="84" y="432" width="56" height="34" rx="9"/><text class="dh-t" x="112" y="454" text-anchor="middle">0,5</text>
+<rect class="dh-n" x="234" y="432" width="56" height="34" rx="9"/><text class="dh-t" x="262" y="454" text-anchor="middle">1,5</text>
+<rect class="dh-n" x="384" y="432" width="56" height="34" rx="9"/><text class="dh-t" x="412" y="454" text-anchor="middle">2,5</text>
+<rect class="dh-n" x="534" y="432" width="56" height="34" rx="9"/><text class="dh-t" x="562" y="454" text-anchor="middle">3,5</text>
+</svg>
+<figcaption>The Die Hard Water Jug Problem: State Diagram</figcaption>
+</figure>
 
 As we can see, the state diagram becomes quite complex, since at each state the user can execute one of six possible actions, each resulting in different state transitions. Furthermore, the graphical representation of state machines using state diagrams can quickly become messy, even for relatively small systems. Therefore, we will show that mathematics can help us describe this problem in a much more concise and elegant way.
 
@@ -62,11 +147,11 @@ As we can see, the state diagram becomes quite complex, since at each state the 
 {% endhtml %}
 </div>
 
-<br>Nonetheless, the state diagram shows that there are {%katex%}24{%endkatex%} possible states. Why? Because we have {%katex%}4{%endkatex%} possible values for the small jug ({%katex%}[0, 1, 2, 3]{%endkatex%}) and {%katex%}6{%endkatex%} possible values for the big jug ({%katex%}[0, 1, 2, 3, 4, 5]{%endkatex%}), giving us {%katex%}4 \times 6 = 24{%endkatex%}. However, only {%katex%}16{%endkatex%} of these states are reachable. The states (1,1), (2,1), (1,2), (2,2), (1,3), (2,3), (1,4), (2,4) are not reachable, no matter what sequence of actions we perform. Nonetheless, we can see that using these two jugs, we can measure 0, 1, 2, 3, 4, or 5 gallons of water.
+<br>Nonetheless, the table above shows that there are {%katex%}24{%endkatex%} possible states. Why? Because we have {%katex%}4{%endkatex%} possible values for the small jug ({%katex%}[0, 1, 2, 3]{%endkatex%}) and {%katex%}6{%endkatex%} possible values for the big jug ({%katex%}[0, 1, 2, 3, 4, 5]{%endkatex%}), giving us {%katex%}4 \times 6 = 24{%endkatex%}. However, only {%katex%}16{%endkatex%} of these states are reachable. The states (1,1), (2,1), (1,2), (2,2), (1,3), (2,3), (1,4), (2,4) are not reachable, no matter what sequence of actions we perform. Nonetheless, we can see that using these two jugs, we can measure 0, 1, 2, 3, 4, or 5 gallons of water.
 
 ## What's a state?
 
-A **state** is defined as **assignment of values to variables** and this means that any state is defined by its variables
+A **state** is defined as an **assignment of values to variables** and this means that any state is defined by its variables
 and the values that those variables have.
 
 > A **state** is an assignment of values to variables.
@@ -74,7 +159,7 @@ and the values that those variables have.
 Therefore, for any system there are only two questions you really need to ask:
 
 * **What are the variables that define the state of the system?**
-* **What possible values each state variable can have?**
+* **What possible values can each state variable have?**
 
 A *state* in the *Die Hard water jug problem* is simply a snapshot of how much water is in each jug at a given moment. We can represent a state as a pair {%katex%}(small, big){%endkatex%}, where:
 
@@ -86,7 +171,7 @@ A *state* in the *Die Hard water jug problem* is simply a snapshot of how much w
 
 - **Goal State**: The 5-gallon jug contains exactly 4 gallons: {%katex%}(small, big=4){%endkatex%}, where {%katex%}small{%endkatex%} can be any integer value from 0 to 3.
 
-We, can also write the initial state using matrix-like notation:
+We can also write the initial state using matrix-like notation:
 
 {%katex%}
 \begin{bmatrix} 
@@ -238,7 +323,7 @@ For example, consider the *Fill the 5-gallon jug* action. In this case, the acti
 We can write this as:
 
 {%katex%}
-\begin{bmatrix} \text{small}' = \text{small} \\ \text{big} = 5 \end{bmatrix}
+\begin{bmatrix} \text{small}' = \text{small} \\ \text{big}' = 5 \end{bmatrix}
 {%endkatex%}
 
 <br>Sometimes, you'll read or hear someone define an action as
@@ -278,7 +363,7 @@ The last thing we need to understand is that a program—just like any state mac
 
 <br>Where we've added the {%katex%}action{%endkatex%} input variable to help select the action to be performed. While the formula might look intimidating at first, don't be worried—the {%katex%}\land{%endkatex%} represents a logical *`AND`* operation, and {%katex%}\lor{%endkatex%} represents a logical *`OR`* operation. Also, note that since this is a mathematical formula, {%katex%}={%endkatex%} is the equality operator, not an assignment.
 
-Just because a formula representaion might be more concise, why do we need it to define **condition**, **proposition**, **predicate**, **property**, and **invariant**? In short, without a precise mathematical representation of the system, these terms would remain abstract. By expressing the system as a collection of states, actions, and transitions in a formula, we can pinpoint exactly **where** and **how** each concept applies.
+Just because a formula representation might be more concise, why do we need it to define **condition**, **proposition**, **predicate**, **property**, and **invariant**? In short, without a precise mathematical representation of the system, these terms would remain abstract. By expressing the system as a collection of states, actions, and transitions in a formula, we can pinpoint exactly **where** and **how** each concept applies.
 
 
 # Defining the terms precisely
@@ -288,7 +373,7 @@ Having laid the foundation with our *Die Hard water jug problem* example, we are
 ## What's a **condition**?
 
 A **condition** is a **boolean expression that serves as a guard for a state transition**.
-It is the simple yes/no question (that's why it is *boolean*) that determines whether a particular action (act of assinging values to state variables) is applicable in the current state.
+It is the simple yes/no question (that's why it is *boolean*) that determines whether a particular action (act of assigning values to state variables) is applicable in the current state.
 
 > A **condition** is a **boolean expression that serves as a guard for a state transition**.
 
@@ -342,7 +427,7 @@ Consider the **fill_big** transition:
 T\big((\text{small}, \text{big}), (\text{small}', \text{big}'), \text{action}\big) \iff \big(\text{action} = \text{"fill\_big"}\big) \land \big(\text{small}' = \text{small} \land \text{big}' = 5\big)
 {%endkatex%}
 
-<br>This is predicate because it has free variables:
+<br>This is a predicate because it has free variables:
 
 - {%katex%}\text{small}{%endkatex%} and {%katex%}\text{big}{%endkatex%}: These represent the values in the current state.
 - {%katex%}\text{small}'{%endkatex%} and {%katex%}\text{big}'{%endkatex%}: These represent the values in the next state.
@@ -429,7 +514,7 @@ Because an invariant must hold for every reachable state, we'll enforce that suc
 
 ## How can a property and invariant be a condition?
 
-Wait a second—why do we say that a property or invariant can act as a condition? We defined a **condition** as a Boolean expression that serves as a guard for a state transition. So, where is the state transition that a property serves as a guard?
+Wait a second—why do we say that a property or invariant can act as a condition? We defined a **condition** as a Boolean expression that serves as a guard for a state transition. So, where is the state transition that a property serves as a guard for?
 
 A correct way to think about it is to view a property as a mechanism that sets other state variables.
 Remember that [you can always add more variables](#you-can-always-add-more-variables)! For example, consider the invariant:
@@ -468,7 +553,7 @@ Properties and invariants are global constraints on your system's states. For in
 
 <br>This assertion checks that the current state adheres to the invariant. If it doesn’t, the assertion fails, alerting you that something unexpected has occurred.
 
-In short, while properties and invariants define what the system should always satisfy, assertions actively check these conditions at runtime—helping catch errors early and reinforcing the overall reliability and correctness of the system.
+In short, while properties and invariants define what the system should always satisfy, assertions actively check these conditions at runtime—helping catch errors early.
 
 ## Comparing the terms
 
@@ -482,7 +567,7 @@ Now, let's compare all the terms that we've defined:
 | **Proposition**  | A declarative statement about a single state that is either true or false. It has no free variables once the state is fixed.                                                                                                                                     | {%katex%}\text{big} = 4{%endkatex%}                                                                                                                                                | Asserts a fact about one state (e.g., in a given state, the big jug contains exactly 4 gallons).                                                                     |
 | **Predicate**    | A logical formula that may contain free variables and evaluates to true or false once the variables are instantiated. It becomes a proposition when all its variables are assigned.                                                                              | {%katex%}P(\text{big}) = (\text{big} = 4){%endkatex%}                                                                                                                            | Used to define conditions or properties that depend on state variables.                                                                                             |
 | **Property**     | A predicate that expresses a constraint or rule expected to hold over a set of states or along an execution path. It is not confined to a single state but applies to many states in the system.                                                                 | {%katex%}0 \le \text{small} \le 3 \land 0 \le \text{big} \le 5{%endkatex%}                                                                                                        | Describes global constraints (e.g., jug capacities) that guide the system’s behavior over many states.                                                               |
-| **Invariant**    | A property that must hold in every reachable state of the system throughout its execution. It is a global, unchanging constraint that prevents the system from entering an invalid state.                                                                        | {%katex%}\big(\text{if } \text{small} \in \{1,2\} \text{ then } \text{big} \in \{0,5\}\big){%endkatex%}                                                                          | Ensures the system never enters an invalid state (e.g., excludes states like (1,1) or (2,4) that violate the jugs’ physical limits).                                  |
+| **Invariant**    | A property that must hold in every reachable state of the system throughout its execution. It is a global, unchanging constraint that prevents the system from entering an invalid state.                                                                        | {%katex%}\big(\text{if } \text{small} \in \{1,2\} \text{ then } \text{big} \in \{0,5\}\big){%endkatex%}                                                                          | Ensures the system never enters an invalid state (e.g., excludes states like (1,1) or (2,4) that no sequence of actions can reach).                                  |
 | **Assertion**    | A runtime check that verifies a particular condition (often a property or invariant) holds at a specific point in the execution. If the condition is false, the assertion fails.                                                                                | {%katex%}\text{assert } (0 \le \text{small} \le 3 \land 0 \le \text{big} \le 5){%endkatex%}                                                                                      | Enforces that the system adheres to the stated condition at runtime, helping detect errors early if the condition (property or invariant) is violated.              | 
 
 {% endhtml %}

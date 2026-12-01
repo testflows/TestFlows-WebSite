@@ -6,7 +6,7 @@ Published 2024-11-03 by Vitaliy Zakaznikov.
 
 In our previous post, [Decoding Formal Description of a Simple Train Control System](/blog/decoding-formal-description-simple-train-control-system.md), we examined how to interpret a formal model defined through a [Kripke structure](/blog/decoding-formal-description-simple-train-control-system.md) for a simple train control system—the Ceiling Speed Monitoring Controller (CSMC). Now, we’re taking the next step by using this model to build a powerful test suite to verify an AI-generated Python implementation of the controller.
 
-With AI tools like ChatGPT increasingly involved in code generation, rigorously testing this code is essential. So, we'll develop the test suite and see how good the AI-generated code really is—buckle up, and let's start testing!
+With AI tools like ChatGPT increasingly involved in code generation, rigorously testing this code is essential. So, we'll develop the test suite and see how good the AI-generated code really is.
 
 <!-- more -->
 
@@ -184,7 +184,56 @@ IECP = \{ V_{\text{est}} = 0, \neg(V_{\text{est}} = 0) \} \times \\
 
 Now, we can construct a table explicitly listing all {%katex%} 2^5 = 32 {%endkatex%} possible classes. From this set, we can then filter out combinations that have logical conflicts and select specific values for {%katex%} V_{\text{est}} {%endkatex%} and {%katex%} V_{\text{MRSP}} {%endkatex%} that satisfy each class. Alternatively, we could visualize these combinations graphically, as shown below.
 
-<img alt="Two speed scales split into green, yellow, orange and red zones, each with a marker at 110 in a different position" class="img-fluid" src="/images/testing-simple-train-control-system-v_est.png">
+<figure class="post-figure">
+<svg viewBox="0 0 760 290" role="img" aria-labelledby="vest-title vest-desc" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;font-family:inherit">
+<title id="vest-title">Two speed scales split into green, yellow, orange and red zones, each with a marker at 110 in a different position</title>
+<desc id="vest-desc">Two V_est scales from 0. Each is green from 0 to V_MRSP, yellow from V_MRSP to V_MRSP + 7.5, orange from V_MRSP + 7.5 to V_MRSP + 15, and red above V_MRSP + 15. For V_MRSP > 110, the marker at 110 is in the green zone, below V_MRSP. For V_MRSP ≤ 110, the marker at 110 is in the orange zone, between V_MRSP + 7.5 and V_MRSP + 15.</desc>
+<defs><clipPath id="vest-clip"><rect x="20" y="0" width="720" height="24" rx="5"/></clipPath></defs>
+<style>
+.vest-g{fill:color-mix(in srgb,var(--tf-cta) 25%,transparent)}
+.vest-y{fill:color-mix(in srgb,var(--tf-dia-yellow) 42%,transparent)}
+.vest-o{fill:color-mix(in srgb,var(--tf-dia-orange) 45%,transparent)}
+.vest-r{fill:color-mix(in srgb,var(--tf-dia-red) 45%,transparent)}
+.vest-bar{fill:none;stroke:var(--tf-card-border-hover);stroke-width:1.2}
+.vest-tg{stroke:var(--tf-cta);stroke-width:2}
+.vest-ty{stroke:var(--tf-dia-yellow);stroke-width:2}
+.vest-to{stroke:var(--tf-dia-orange);stroke-width:2}
+.vest-tr{stroke:var(--tf-dia-red);stroke-width:2}
+.vest-m{stroke:var(--tf-text-strong);stroke-width:2.2}
+.vest-mt{fill:var(--tf-text-strong);font-size:15px;font-weight:700}
+.vest-head{fill:var(--tf-text-strong);font-size:16px;font-weight:700}
+.vest-tick{fill:var(--tf-text);font-size:15px}
+.vest-axis{fill:var(--tf-text-muted);font-size:14px}
+.vest-sub{font-size:11px}
+</style>
+<text class="vest-head" x="380" y="20" text-anchor="middle">V<tspan class="vest-sub" dy="4">MRSP</tspan><tspan dy="-4"> &gt; 110</tspan></text>
+<text class="vest-tick" x="16" y="58">0</text>
+<text class="vest-tick" x="392" y="58" text-anchor="middle">V<tspan class="vest-sub" dy="4">MRSP</tspan></text>
+<text class="vest-tick" x="478" y="58" text-anchor="middle">+7.5</text>
+<text class="vest-tick" x="598" y="58" text-anchor="middle">+15</text>
+<text class="vest-mt" x="315" y="58" text-anchor="middle">110</text>
+<g transform="translate(0,74)"><g clip-path="url(#vest-clip)"><rect class="vest-g" x="20" y="0" width="372" height="24"/><rect class="vest-y" x="392" y="0" width="86" height="24"/><rect class="vest-o" x="478" y="0" width="120" height="24"/><rect class="vest-r" x="598" y="0" width="142" height="24"/></g><rect class="vest-bar" x="20" y="0" width="720" height="24" rx="5"/></g>
+<line class="vest-tg" x1="21" y1="64" x2="21" y2="98"/>
+<line class="vest-ty" x1="392" y1="64" x2="392" y2="98"/>
+<line class="vest-to" x1="478" y1="64" x2="478" y2="98"/>
+<line class="vest-tr" x1="598" y1="64" x2="598" y2="98"/>
+<line class="vest-m" x1="315" y1="64" x2="315" y2="106"/>
+<text class="vest-axis" x="20" y="124">V<tspan class="vest-sub" dy="4">est</tspan></text>
+<text class="vest-head" x="380" y="170" text-anchor="middle">V<tspan class="vest-sub" dy="4">MRSP</tspan><tspan dy="-4"> ≤ 110</tspan></text>
+<text class="vest-tick" x="16" y="208">0</text>
+<text class="vest-tick" x="392" y="208" text-anchor="middle">V<tspan class="vest-sub" dy="4">MRSP</tspan></text>
+<text class="vest-tick" x="478" y="208" text-anchor="middle">+7.5</text>
+<text class="vest-tick" x="598" y="208" text-anchor="middle">+15</text>
+<text class="vest-mt" x="540" y="208" text-anchor="middle">110</text>
+<g transform="translate(0,224)"><g clip-path="url(#vest-clip)"><rect class="vest-g" x="20" y="0" width="372" height="24"/><rect class="vest-y" x="392" y="0" width="86" height="24"/><rect class="vest-o" x="478" y="0" width="120" height="24"/><rect class="vest-r" x="598" y="0" width="142" height="24"/></g><rect class="vest-bar" x="20" y="0" width="720" height="24" rx="5"/></g>
+<line class="vest-tg" x1="21" y1="214" x2="21" y2="248"/>
+<line class="vest-ty" x1="392" y1="214" x2="392" y2="248"/>
+<line class="vest-to" x1="478" y1="214" x2="478" y2="248"/>
+<line class="vest-tr" x1="598" y1="214" x2="598" y2="248"/>
+<line class="vest-m" x1="540" y1="214" x2="540" y2="256"/>
+<text class="vest-axis" x="20" y="274">V<tspan class="vest-sub" dy="4">est</tspan></text>
+</svg>
+</figure>
 
 <br><br>
 For {%katex%} V_{\text{MRSP}} > 110 {%endkatex%}, we can use the following values:
@@ -263,7 +312,7 @@ class State:
 
 @TestStep(Given)
 def start_program(self):
-    """Start the train controm system program."""
+    """Start the train control system program."""
     with Shell() as bash:
         with bash("python train_control_system.py", asynchronous=True) as controller:
             self.context.app = controller.app
@@ -371,7 +420,7 @@ R((V_{\text{est}}, V_{\text{MRSP}}, \ell, W, EB), (V'_{\text{est}}, V'_{\text{MR
 
 ```python
 class Model:
-    """Ceiling Speed Monitoring Contoller (CSMC) behavior model."""
+    """Ceiling Speed Monitoring Controller (CSMC) behavior model."""
 
     def __init__(self, V_MRSP_threshold=110, g_ebi1_threshold=15, g_ebi2_threshold=7.5):
         self.V_MRSP_threshold = V_MRSP_threshold
@@ -543,7 +592,7 @@ class State:
 
 @TestStep(Given)
 def start_program(self):
-    """Start the train controm system program."""
+    """Start the train control system program."""
     with Shell() as bash:
         with bash("python train_control_system.py", asynchronous=True) as controller:
             self.context.app = controller.app
@@ -635,7 +684,7 @@ def check_result(self, behavior, model):
 
 
 class Model:
-    """Ceiling Speed Monitoring Contoller (CSMC) behavior model."""
+    """Ceiling Speed Monitoring Controller (CSMC) behavior model."""
 
     def __init__(self, V_MRSP_threshold=110, g_ebi1_threshold=15, g_ebi2_threshold=7.5):
         self.V_MRSP_threshold = V_MRSP_threshold
@@ -767,7 +816,7 @@ if main():
 
 The moment of truth has arrived! Is ChatGPT’s implementation of the controller correct? Let’s run our comprehensive test program:
 
-```
+```bash
 python3 test_train_control_system.py -o slick
 ```
 
@@ -834,7 +883,7 @@ It turns out the same block of code is to blame again—it had two bugs!
                 self.state, self.W = "WS", 1  # phi_1
             # BUG: this needs to be checked before self.V_est > self.V_MRSP!
             elif gebi1 or gebi2: 
-                # BUG: warning singal self.W is not set to 1 when moving to the IS state!
+                # BUG: warning signal self.W is not set to 1 when moving to the IS state!
                 self.state, self.EB = "IS", 1  # phi_2
 ```
 

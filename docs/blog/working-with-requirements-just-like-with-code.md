@@ -27,17 +27,17 @@ Testing Qualifications Board) [glossary](https://glossary.istqb.org/en_US/search
 
 First, let’s see how the term tester is defined. ISTQB defines a [tester](https://glossary.istqb.org/en_US/search?term=tester%20&exact_matches_first=true) as "a person who
 performs testing". Where [testing](https://glossary.istqb.org/en_US/search?term=testing&exact_matches_first=true) is defined as "the process within the software development lifecycle that evaluates the quality of
-a component or a system". The key part of the definition, is that testing is related to evaluating quality. What is quality?
+a component or a system". The key part of the definition is that testing is related to evaluating quality. What is quality?
 [Quality](https://glossary.istqb.org/en_US/term/quality-4) is defined as "a degree to which a work product satisfies
 stated and implied needs of its stakeholders". No direct mention of
-requirements so far. So, how does ISTQB defines a requirement? Well, it says that [a requirement](https://glossary.istqb.org/en_US/term/requirement-4-2) is "a provision that contains criteria to be fulfilled".
+requirements so far. So, how does ISTQB define a requirement? Well, it says that [a requirement](https://glossary.istqb.org/en_US/term/requirement-4-2) is "a provision that contains criteria to be fulfilled".
 
-Well, that's interesting, there is no straight path from tester to requirements here on the surface. This may be one of the problems. Requirements are not highlighted enough, and the connection between what you are doing and the requirements might not be as obvious as it should be, given that remember what Nicolas D. Kefalas said: “Requirements are the starting point of any design”. If requirements are at the starting
+Well, that's interesting, there is no straight path from tester to requirements here on the surface. This may be one of the problems. Requirements are not highlighted enough, and the connection between what you are doing and the requirements might not be as obvious as it should be, given what Nicholas D. Kefalas said: “Requirements are the starting point of any design”. If requirements are at the starting
 point, surely they should be given their place at the end of the design implementation process, where testing is performed, but testing can only be performed after implementation, and implementation follows after the design. Did we lose it somehow
 in the process? We all know that in most cases, requirements are lost and are not clearly present or driving either design,
 development, or testing.
 
-Let's take the liberty of redefining these terms close to how TestFlows uses them to fully implement enterprise-level software quality assurance process. First of all, a tester for me at the beginning of my career was not a person but a multi-millionaire
+Let's take the liberty of redefining these terms close to how TestFlows uses them to fully implement enterprise-level software quality assurance process. First of all, a tester for me at the beginning of my career was not a person but a multi-million-dollar
 large piece of advanced test equipment sitting on a factory production floor. So with this in mind, a more general definition of a tester
 is anything that performs testing, and a person would be a special case of that. It's not a big deal. What about
 testing that a tester performs? We can shorten it and simply define testing as an act of evaluating quality, where the key part is quality.
@@ -63,7 +63,7 @@ The critical part is that testing is the act of evaluating if a product satisfie
 Given that we've already defined a requirement as a description of a behavior, we can take a step further and define
 precisely what behavior is. For this, we can leverage definitions provided by Leslie Lamport
 in his book [Specifying Systems for TLA+](https://lamport.azurewebsites.net/tla/book.html?back-link=learning.html#book) where he defines a behavior as "an infinite sequence of states” and a state as "an assignment of values to variables". For those of you who have never heard of TLA+ or Leslie Lamport
-I encourage you to look him up. TLA stands for Temporal Logic of Actions which, is a formal specification language designed by Leslie Lamport
+I encourage you to look him up. TLA stands for Temporal Logic of Actions, which is a formal specification language designed by Leslie Lamport
 for specifying system behavior. He has an excellent [video course](https://www.youtube.com/@tlavideocourse8540/videos)
 that provides an introduction to TLA+.
 
@@ -72,7 +72,7 @@ that provides an introduction to TLA+.
 "State is an assignment of values to variables."
 {% endblockquote %}
 
-We already tied requirements to behaviors, and definition of a behavior and a state has taken us to formal
+We already tied requirements to behaviors, and the definition of a behavior and a state has taken us to formal
 specifications. If you look back at our definitions, we went from defining what a tester is to formal specifications.
 I find it elegant and powerful, and that’s why we use these definitions instead of what ISTQB uses.
 
@@ -125,7 +125,7 @@ It is also important to note that the requirement implies that the color of the 
 That's the infinite part of the definition of the behavior. This
 means that to verify this requirement using a test, the test will have to continuously
 check the color property of the login button to make sure it is blue and stays blue. Of course, this is not
-practical, nonetheless, if your users notice that your login button starts changing colors after a few seconds
+practical; nonetheless, if your users notice that your login button starts changing colors after a few seconds
 once the login page is loaded, they will definitely consider that to be a bug in your web application.
 Therefore, the definition of a behavior as an infinite sequence of states has very practical implications
 and puts a limit on what a test can actually verify.
@@ -217,7 +217,7 @@ be *true* or *false*.
 The last part, where requirements must be testable, is critical; this establishes a connection between testing and requirements.
 When you are writing requirements, you should think about how they will be tested, and when you are writing a test, you should
 think about the requirements that you are testing. Next time you are writing a test, think about which requirement is being
-tested and how that requirement is defined. Was it a JIRA, the developer told you, a customer, and was even written down?
+tested and how that requirement is defined. Was it a JIRA ticket, something the developer told you, or a customer, and was it even written down?
 
 Ideally, we want to have a one-to-one relationship between requirements and tests. However, in general, a requirement can be
 verified by one or more tests, and a test can verify one or more requirements. For example, some requirements are generic and
@@ -229,14 +229,14 @@ The important part of understanding requirements is that they live above the imp
 It is hard to convince some developers that code is not documenting the behavior - it is implementing it.
 This is evident from the standard Hello World program.
 The requirements for the Hello World program can be implemented in many programming languages.
-Therefore, requirements force you to think above the code level. This is very useful; senior software developers understand it beacuse they’ve been bitten
+Therefore, requirements force you to think above the code level. This is very useful; senior software developers understand it because they’ve been bitten
 by experience dealing with errors from trying to do something before thinking about it. Either measure seven times and cut one time, or don’t measure and
 cut seven times. Which one do you prefer?
 
 # Why work with requirements?
 
 One would generally find requirements being formalized in regulated industries where, by law, you are forced to structure your software
-development process around them. There are good reasons for it, would you want the airplane to fly with the software you have written or tested?
+development process around them. There are good reasons for it: would you want the airplane to fly with the software you have written or tested?
 Is it good enough? Most likely not. So why do we find that working with requirements is useful? Again, first by definition of
 testing and quality. If you want to get rid of requirements, you most likely have to live in a different universe. This one needs them for
 any design. Remember, *"requirements are the starting point of any design"*.
@@ -244,8 +244,8 @@ any design. Remember, *"requirements are the starting point of any design"*.
 The first step to making them practical is to trim anything that we don’t need. I have shown you an example when I provided alternative definitions
 of key concepts that were short and precise. Given that we know that requirements are at the core of testing and quality, we have no
 choice but to deal with them. We found that, funny enough, having requirements for a given feature makes “context switching” between features
-a much less painlful process. I can bring a new engineer and throw them at the task and the requirements will provide a guide for them.
-They organize the whole quality assurance process. What needs to be done is easy to know and simple, what is the next requirement that needs to be covered?
+a much less painful process. I can bring a new engineer and throw them at the task and the requirements will provide a guide for them.
+They organize the whole quality assurance process. What needs to be done is easy to know and simple: what is the next requirement that needs to be covered?
 Requirements improve communication, as you can share requirements with developers, customers, and management to precisely communicate expected functionality.
 
 Quality assurance team can now actually provide meaningful reports. The most important report is not how many tests have passed or failed, or lines of code
@@ -270,13 +270,13 @@ and they actually work really well! Even today, most of the information that is 
 
 # Writing software requirements specification documents
 
-Now, the most important question is: who writes the software requirements specification documents? Well, at the end, the quality assurance team ends up writing them, given that it is usually not done by other teams. Again, remember, *"requirements are the starting point of any design"*, yes, but in most
+Now, the most important question is: who writes the software requirements specification documents? Well, in the end, the quality assurance team ends up writing them, given that it is usually not done by other teams. Again, remember, *"requirements are the starting point of any design"*, yes, but in most
 projects, this is not followed. However, a professional quality assurance team that understands what needs to be done can’t function without requirements,
 so if they are not given, we need to write them. At the end of the day, each one of us is responsible for keeping things organized; if the
 functionality is not organized then we have to do it ourselves. Why? To make our lives easier.
 
-Now, how do we write these specifications that contain requirements? The first stage is discovery, like a sponge, we need to suck in all the
-information that is available for a given feature and put it all into the SRS. The SRS itself is written in [Markdown](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) and wait Markdown is
+Now, how do we write these specifications that contain requirements? The first stage is discovery: like a sponge, we need to suck in all the
+information that is available for a given feature and put it all into the SRS. The SRS itself is written in [Markdown](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) and, wait, Markdown is
 code! So working with requirements just like with code means that by defining requirements in a document written in Markdown, we are working with
 requirements just like with code. We use the same tools, like our favorite integrated development environment (IDE) and git repositories
 on GitHub or GitLab. We get full traceability of origin and modifications, and it naturally ties in with automated test development. Add or modify a requirement, then commit. Diff, blame, history, you get it all for free!
@@ -316,9 +316,9 @@ of contents to help us navigate it. Here is an example of the first part of the 
 
 Given that it is a document, we can add any information to it as we like.
 Introduction, references with links to relevant resources, pictures, and charts, anything that
-is relevant to the functionality; we put it all here. It is more than a dry list of requirements; it is a document that, after reading
+is relevant to the functionality; we put it all here. It is more than a dry list of requirements; it is a document that, after reading,
 should fully describe the functionality of the feature or product at hand. In this case, Google Calculator. There is *Introduction*,
-and sections that group different functionality together, such *Opening The Calculator*, and *User Interface*, as well as many others.
+and sections that group different functionality together, such as *Opening The Calculator*, and *User Interface*, as well as many others.
 There is a lot of similarity with user documentation, but the requirements are
 usually much more detailed and meet their own requirements, like being unique, having a unique identifier and a version, using SHALL, and being testable.
 
@@ -360,7 +360,7 @@ the version so that tests can be updated as needed. Also, note that we prefer no
 Instead, the dot notation is used. The dot notation also defines hierarchy. Using dot notation instead of numbers facilitates moving requirements
 around as needed. Also, renaming requirement prefixes using search and replace is convenient when the structure needs to be updated.
 
-The first requirement talks about when calculator application should be displayed to the user. In this case, it says if you search for the "calculator"
+The first requirement talks about when the calculator application should be displayed to the user. In this case, it says if you search for the "calculator"
 or similar terms. If you work with requirements, you will  immediately notice that “similar terms” is not defined. This means this requirement
 will have to be updated, and “similar terms” will have to be defined as it will be needed for testing. We can add a table with example search terms.
 

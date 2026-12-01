@@ -506,6 +506,24 @@
     text-align: center;
 }
 
+/* On a phone a diagram keeps 560px of width, so its labels stay readable, and scrolls
+   sideways; a shadow at the right edge, which the scroll covers at the end, says so. */
+@media (max-width: 575.98px) {
+    .post-body .post-figure:has(> svg) {
+        overflow-x: auto;
+        background:
+            linear-gradient(to left, var(--tf-bg) 30%, transparent) right / 2.5rem 100% no-repeat local,
+            radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--tf-text-strong) 30%, transparent), transparent) right / 0.9rem 100% no-repeat scroll;
+    }
+
+    .post-body .post-figure > svg { min-width: 560px; }
+
+    .post-body .post-figure:has(> svg) figcaption {
+        position: sticky;
+        left: 0;
+    }
+}
+
 .post-body h2 {
     color: #c2410c;
 }

@@ -85,40 +85,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796149559361" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796152299986" media="screen" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796149559361" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796152299986" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796149559361" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796152299986" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796149559361" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796152299986" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796149559361" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796152299986" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796149559361" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796152299986" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796149559361" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796152299986" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796149559361" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796152299986" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796149559361" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796152299986" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796149559361" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796152299986" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796149559361" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796152299986" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796149559361" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796152299986" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796149559361" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796152299986" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796149559361" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796152299986" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796149559361" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796152299986" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796149559361" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796152299986" media="screen" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -272,6 +272,20 @@
             </div>
         </div>
         <div class="navbar-github-slot">
+            <div class="navbar-ask">
+                <button type="button" class="navbar-ask-btn" id="ask-ai-toggle" aria-expanded="false" aria-controls="ask-ai-panel" title="Ask your AI about us">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>
+                    <span class="navbar-ask-label">Ask your AI</span>
+                </button>
+                <div class="ask-ai-panel" id="ask-ai-panel" role="dialog" aria-labelledby="ask-ai-title" hidden>
+                    <p class="ask-ai-title" id="ask-ai-title">Ask your AI</p>
+                    <p>Give your coding agent, such as Claude Code, Codex or Cursor, this prompt. It reads this site in Markdown and answers your questions from it.</p>
+                    <div class="ask-ai-prompt">
+                        <p class="ask-ai-text" id="ask-ai-text"></p>
+                        <button type="button" class="ask-ai-copy" id="ask-ai-copy" aria-label="Copy the prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/><path class="ask-ai-check" d="m10.5 14 2 2 4-4"/></svg></button>
+                    </div>
+                </div>
+            </div>
             <button type="button" class="navbar-theme" id="theme-toggle" aria-label="Switch to light theme" title="Theme">
                 <span class="fas fa-sun navbar-theme-sun" aria-hidden="true"></span>
                 <span class="fas fa-moon navbar-theme-moon" aria-hidden="true"></span>
@@ -280,11 +294,12 @@
                 <span class="fab fa-github" aria-hidden="true"></span>
                 <span class="navbar-github-label">GitHub</span>
             </a>
+            <a class="navbar-sales-btn" href="/contact.html?topic=Licensing%20or%20pricing">Contact sales</a>
             
             <a class="navbar-signin-btn" id="navbar-signin" href="/machine/portal/login/">Sign in</a>
             
             
-            <a class="navbar-signup-btn" id="navbar-signup" href="/machine/portal/signup/"><span class="navbar-signup-long">Create free account</span><span class="navbar-signup-short">Sign up</span></a>
+            <a class="navbar-signup-btn" id="navbar-download" href="/machine/download/">Download</a>
             
             <script>
             (function () {
@@ -294,13 +309,12 @@
                     a.textContent = "Account";
                     a.setAttribute("href", "/machine/portal/account/");
                 }
-                var s = document.getElementById("navbar-signup");
-                if (s) s.remove();
             })();
             </script>
         </div>
     </div>
 </nav>
+<script src="/js/ask-ai.js" defer></script>
 
   
   
@@ -649,9 +663,9 @@
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796149559364"></script>
-<script src="/js/download-platforms.js?v=1796149559364"></script>
-<script src="/js/anchor-case.js?v=1796149559364"></script>
+<script src="/js/machine-hero-type.js?v=1796152299989"></script>
+<script src="/js/download-platforms.js?v=1796152299989"></script>
+<script src="/js/anchor-case.js?v=1796152299989"></script>
 
 
 

@@ -4,9 +4,7 @@
 
 Published 2024-10-17 by Vitaliy Zakaznikov.
 
-Building on the foundations from [Part 1 🛸](/blog/using-atomic-propositions-and-equivalence-classes-part1), where we introduced atomic propositions and equivalence classes as mathematically rigorous techniques, this section will dive into applying these concepts in practice. Here, we’ll explore how to account for internal states, carefully select specific input values, and utilize a combinatorial sketch to cover all equivalence classes effectively.
-
-Ready to dive deeper? Let’s continue our journey into advanced testing strategies!
+Building on the foundations from [Part 1 🛸](/blog/using-atomic-propositions-and-equivalence-classes-part1), where we introduced atomic propositions and equivalence classes as mathematically rigorous techniques, this part applies these concepts in practice. Here, we’ll explore how to account for internal states, carefully select specific input values, and use a combinatorial sketch to cover all equivalence classes effectively.
 
 <!-- more -->
 
@@ -110,7 +108,7 @@ Thus, we abstract the memory function to have only {%katex%} 3 {%endkatex%} inte
 
 # Selecting input values to build concrete equivalence classes
 
-Before we can use the equivalence classes defined in the [Table: Equivalent Classes](/blog/using-atomic-propositions-and-equivalence-classes-part1.md), we need to define each atomic proposition concretely by assigning actual input values.
+Before we can use the equivalence classes defined in the [Table: Equivalence Classes](/blog/using-atomic-propositions-and-equivalence-classes-part1.md), we need to define each atomic proposition concretely by assigning actual input values.
 
 This involves reviewing combinations of [refined propositions](/blog/using-atomic-propositions-and-equivalence-classes-part1.md) and specifying them with precise input values.
 
@@ -177,7 +175,7 @@ With these concrete input values assigned to combinations of atomic propositions
 
 # Implementing equivalence class testing using combinatorial sketch
 
-With our selected input values forming concrete equivalence classes, we’re now ready to apply them to comprehensively test the memory function. How do we achieve this? By creating all possible combinations of these input values, we can generate test inputs that cover every equivalence class defined in the [Table: Equivalent Classes](/blog/using-atomic-propositions-and-equivalence-classes-part1.md).
+With our selected input values forming concrete equivalence classes, we’re now ready to apply them to comprehensively test the memory function. How do we achieve this? By creating all possible combinations of these input values, we can generate test inputs that cover every equivalence class defined in the [Table: Equivalence Classes](/blog/using-atomic-propositions-and-equivalence-classes-part1.md).
 
 The value sets for each variable — `addr`, `value`, `mode`, and `default` — are as follows:
 
@@ -217,9 +215,9 @@ The total number of combinations in {%katex%} \mathcal{I_{inputs}} {%endkatex%}:
 |\mathcal{I_{inputs}}| = 3 \times 2 \times 9 \times 1 = 54
 {%endkatex%}
 
-This yields 54 unique input combinations, as expected. Each tuple in {%katex%} \mathcal{I_{inputs}} {%endkatex%} represents an input vector that satisfies exactly one equivalence class in the [Table: Equivalent Classes](/blog/using-atomic-propositions-and-equivalence-classes-part1.md).
+This yields 54 unique input combinations, as expected. Each tuple in {%katex%} \mathcal{I_{inputs}} {%endkatex%} represents an input vector that satisfies exactly one equivalence class in the [Table: Equivalence Classes](/blog/using-atomic-propositions-and-equivalence-classes-part1.md).
 
-## Mapping input vectors back to equivalent classes
+## Mapping input vectors back to equivalence classes
 
 Let's map each input vector in {%katex%} \mathcal{I_{inputs}} {%endkatex%} to its corresponding equivalence class:
 
@@ -319,7 +317,7 @@ This matches our selected values to build the equivalence classes defined using 
 
 Here, the `valid_modes()` function simply computes all possible combinations of flags `r`, `w`, `e` and returns `['r', 'w', 'e', 'rw', 're', 'we', 'rwe']`. We then add "" (empty string) to cover the case where no flags are set, and None to cover the case when mode is invalid (non-iterable).
 
-Let’s take the test program from [Combinatorial Testing: Writing Behavior Model](/blog/combinatorial-testing-behavior-model) and update to execute our modified
+Let’s take the test program from [Combinatorial Testing: Writing Behavior Model](/blog/combinatorial-testing-behavior-model) and update it to execute our modified
 `check_memory` test:
 
 ```python
@@ -779,8 +777,8 @@ This confirms that all {%katex%} 54 \times 54 \times 54 = 54^3 = 157,464 {%endka
 
 # Conclusion
 
-Using atomic propositions and equivalence classes has brought us closer to formal methods and introduced the mathematical rigor needed to elevate our testing to the next level. We examined formal mathematical notation and a formal definition of input equivalence class partitions (IECP), applying them to our memory function and bringing theory into practice. Leveraging our previous work in [Combinatorial Testing: Writing Behavior Model](/blog/combinatorial-testing-behavior-model), we reused much of the code, including the behavior model. This approach shows that combinatorial testing aligns naturally with equivalence class testing, both requiring a model to compute expected results across thousands of combinations, providing near-exhaustive test coverage.
+Using atomic propositions and equivalence classes has brought us closer to formal methods and added mathematical rigor to our testing. We examined formal mathematical notation and a formal definition of input equivalence class partitions (IECP), applying them to our memory function and bringing theory into practice. Building on our previous work in [Combinatorial Testing: Writing Behavior Model](/blog/combinatorial-testing-behavior-model), we reused much of the code, including the behavior model. This approach shows that combinatorial testing aligns naturally with equivalence class testing, both requiring a model to compute expected results across thousands of combinations, providing near-exhaustive test coverage.
 
-Achieving this level of rigor is no small feat, underscoring that testing and formal mathematics go hand-in-hand. Concepts from formal methods are essential knowledge for every tester dedicated to mastering their craft.
+Achieving this level of rigor is no small feat, and it shows that testing and formal mathematics go hand-in-hand. Concepts from formal methods are essential knowledge for every tester dedicated to mastering their craft.
 
 > "Concepts from formal methods are essential knowledge for every tester dedicated to mastering their craft."

@@ -18,7 +18,7 @@ Here's what we're aiming for—implement our own autonomous state space explorat
 <div class="text-secondary text-bold"><br>Autonomous exploration: Completing Level 1</div>
 </div><br>
 
-The complete implementation is open source and available in our [Examples/SuperMario](https://github.com/testflows/Examples/tree/v2.0/SuperMario) repository. Clone the code and let's dive into how autonomous state space exploration works!
+The complete implementation is open source and available in our [Examples/SuperMario](https://github.com/testflows/Examples/tree/v2.0/SuperMario) repository. Clone the code and let's look at how autonomous state space exploration works!
 
 ```bash
 git clone --branch v2.0 --single-branch https://github.com/testflows/Examples.git && cd Examples/SuperMario
@@ -54,7 +54,7 @@ This random mutation approach treats game inputs (right, left, jump, action, dow
 
 The reason behind choosing this input generation algorithm is that it better mimics how the game is meant to be played: the currently pressed key is likely to remain pressed in the next frame while another key can be added at the same time. For example, you hold down the right key while also pressing the jump or action buttons.
 
-However, the random input generation is not enough. The reason is that Mario moving randomly will inevitably cause it to die by running into enemies or falling into pits.
+However, the random input generation is not enough. The reason is that Mario moving randomly will inevitably cause him to die by running into enemies or falling into pits.
 Therefore, the exploration itself can never be one-shot. Instead, you have to store traveled paths (input sequences) and have a strategy to pick a sequence for the next iteration. These travel paths effectively define Mario's state because the game is **deterministic**.
 
 > The system is said to be **deterministic** only if given the same input you will always get the same output.
@@ -156,7 +156,7 @@ Here is the top level loop of the algorithm:
         path = self.context.paths.select()  # Select next path (favoring higher scores)
 ```
 
-This elegant loop captures the essence of systematic state space exploration, organized into exploration intervals (epochs) that structure the discovery process. Within each epoch: **select** a path based on its score, **replay** it to a chosen state, **extend** it with generated inputs, then **evaluate** the results. Paths that lead to death are immediately pruned from the population, focusing effort on viable states. At each epoch boundary, the population of the stored paths is cleaned to remove redundant paths, and a new path is selected—this periodic reassessment prevents the algorithm from getting stuck while ensuring each promising path gets multiple attempts. This structure embodies the core Genetic Algorithm cycle: maintaining a population (stored paths), scoring fitness, selecting promising candidates, introducing variation through mutation (varying the resume point and generated inputs, without crossover), and letting natural selection (death pruning) drive evolution toward increasingly successful paths.
+This loop captures the essence of systematic state space exploration, organized into exploration intervals (epochs) that structure the discovery process. Within each epoch: **select** a path based on its score, **replay** it to a chosen state, **extend** it with generated inputs, then **evaluate** the results. Paths that lead to death are immediately pruned from the population, focusing effort on viable states. At each epoch boundary, the population of the stored paths is cleaned to remove redundant paths, and a new path is selected—this periodic reassessment prevents the algorithm from getting stuck while ensuring each promising path gets multiple attempts. This structure embodies the core Genetic Algorithm cycle: maintaining a population (stored paths), scoring fitness, selecting promising candidates, introducing variation through mutation (varying the resume point and generated inputs, without crossover), and letting natural selection (death pruning) drive evolution toward increasingly successful paths.
 
 Let's examine each component in detail.
 
@@ -209,7 +209,7 @@ With the above autonomous test in place we can start exploring
 
 Here is the basic command to run our autonomous play test:
 
-```
+```bash
 python3 tests/run.py --autonomous --play-seconds 300
 ```
 
@@ -226,9 +226,9 @@ Here's an example run that completed in 22 minutes:
 ```
 
 The population contains 16 paths with varying scores, demonstrating the diversity maintained by our cleaning strategy. Our best score of `1002836976` decodes as:
-- **Level**: 1 (first 3 left digits)
-- **X-position**: 2836 pixels (middle 5 digits)
-- **Time**: 23 seconds (999 - 976)
+- **Level**: 1 (the first digit)
+- **X-position**: 2836 pixels (the next 6 digits, `002836`)
+- **Time**: 23 seconds (999 - 976, the last 3 digits)
 
 This means Mario successfully progressed 2836 pixels into Level 1—approximately 70% of the level's total distance—demonstrating that autonomous exploration can make substantial progress without domain knowledge.
 
@@ -281,11 +281,11 @@ python3 tests/run.py --autonomous --play-seconds 3000 --fps 300 --always-pick-be
   Your browser does not support the video tag.
 </video>
 
-Level 2 proved more challenging due to increased presence of pits, diverse enemies (Goombas, Koopas, Piranha Plants), and moving platforms. The high fps setting provided an unexpected advantage—Mario's invincibility period appeared extended, allowing rapid progress through dangerous sections. Despite the difficulty, our exploitation-focused strategy (always picking the best path with stop-index mutation, no backtracking) successfully discovered a winning path.
+Level 2 proved more challenging due to the increased presence of pits, diverse enemies (Goombas, Koopas, Piranha Plants), and moving platforms. The high fps setting provided an unexpected advantage—Mario's invincibility period appeared extended, allowing rapid progress through dangerous sections. Despite the difficulty, our exploitation-focused strategy (always picking the best path with stop-index mutation, no backtracking) successfully discovered a winning path.
 
 ## Finding a path to complete Level 3
 
-Continuing with Level 3, which was the harder level to complete.
+We continued with Level 3, which was harder to complete.
 
 ```bash
 python3 tests/run.py --autonomous --play-seconds 3000 --fps 300 --always-pick-best-path --start-level 3 --paths-file level3_paths.json --backtrack 0

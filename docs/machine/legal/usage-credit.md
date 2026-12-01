@@ -3,6 +3,7 @@
 # Usage Credit Terms
 
 <p class="legal-updated">Last updated: 7 November 2026</p>
+<p class="legal-updated">Agreement version: 2026-12-01.1</p>
 
 Katteli Inc. (“**Katteli**,” “**we**,” “**us**,” or “**our**”)
 
