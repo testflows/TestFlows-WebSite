@@ -13,7 +13,7 @@ icon: fas fa-glasses pt-5 pb-5
 
 In [Part 1](/blog/testing-super-mario-using-a-behavior-model-autonomously-part1/), we built an autonomous system that beat all four levels of *Super Mario Bros.* without any human guidance. We treated the exploration as a mutation-based Genetic Algorithm, and it worked: the system discovered winning paths by exploring, replaying, and mutating input sequences. It found shortcuts, navigated complex enemy patterns, and even uncovered unexpected behaviors like [the Level 4 collision bug](/blog/testing-super-mario-using-a-behavior-model-autonomously-part1/#finding-a-path-to-complete-level-4). However, the exploration only validated one dimension of correctness: *Mario's progress*. Our fitness function measured how far Mario advanced (x-position, level completion, and time), but the exploration couldn't tell us whether the game actually behaved correctly. Did Mario's velocity follow expected constraints? Were jumps causally justified? Did falling only occur when Mario lacked ground support? We had no way to know. This shows that autonomous testing by itself is not enough. To address this problem, we need a way to actually check state correctness. What we need is to plug in a behavior model!<!-- more -->
 
-## Plugging the Behavior Model
+## Plugging in the behavior model
 
 We already had a behavior model from our earlier series ([Part 1](/blog/testing-super-mario-using-a-behavior-model-part1/) and [Part 2](/blog/testing-super-mario-using-a-behavior-model-part2/))—a model with **causal**, **safety**, and **liveness** properties that enforce game correctness frame-by-frame. The original model is available in the v2.0 branch:
 
@@ -107,7 +107,7 @@ This creates a self-correcting feedback loop:
 
 Both components improve through their disagreements. Fix a game bug, and the model becomes more reliable. Fix a model bug, and game validation becomes more accurate. Each fix makes the other component more trustworthy. 
 
-## Deciding if model or game has a bug
+## Deciding whether the model or the game has a bug
 
 So how do we figure out which component has the bug? This is the classic test [oracle problem](https://en.wikipedia.org/wiki/Test_oracle)—how do you know what the correct behavior should be?
 
@@ -182,7 +182,7 @@ git fetch origin v3.0 && git checkout v3.0
 git clone --branch v3.0 --single-branch https://github.com/testflows/Examples.git && cd Examples/SuperMario
 ```
 
-## Expanding game's observability
+## Expanding the game's observability
 
 To give the model ground truth, we added observability directly to the game engine. The key addition is the [`CollisionInfo`](https://github.com/testflows/Examples/blob/v3.0/SuperMario/source/components/player.py#L10) class that tracks when the engine adjusts Mario's position due to collisions. The [`Player`](https://github.com/testflows/Examples/blob/v3.0/SuperMario/source/components/player.py#L27) class now has a [`collision_info`](https://github.com/testflows/Examples/blob/v3.0/SuperMario/source/components/player.py#L47) attribute with `x_adjusted` and `y_adjusted` flags that get reset each frame and set whenever the engine snaps Mario's position. This information flows into [`BehaviorState`](https://github.com/testflows/Examples/blob/v3.0/SuperMario/tests/actions/game.py#L112) so the model can access it directly.
 

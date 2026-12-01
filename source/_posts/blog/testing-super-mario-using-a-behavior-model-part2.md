@@ -104,7 +104,7 @@ it becomes a safety property because we're now saying "it should never take more
 
 ### Causal properties
 
-A special type of **safety** property is **causal properties**, and they deserve special attention because they offer a uniquely powerful and practical approach to validation. Causal properties flip the logic of traditional assertions by reasoning backwards from effects to causes.
+**Causal properties** are a special type of **safety** property, and they deserve special attention because they offer a uniquely powerful and practical approach to validation. Causal properties flip the logic of traditional assertions by reasoning backwards from effects to causes.
 
 **Traditional forward logic:**
   * "If the right key is pressed, then Mario should move right."
@@ -123,7 +123,7 @@ This causal approach only validates what actually happened. You observe Mario mo
 
 Causal properties are particularly powerful for complex systems like games where predicting exact behavior could be impractical, but validating that observed behavior has proper justification is straightforward.
 
-## Why properties alone are not enough?
+## Why properties alone are not enough
 
 Even though we can start implementing our model by adding properties, it's crucial to understand that while properties are powerful, they are an incomplete description of correct behavior. They set boundaries and enforce laws, but they don't specify the complete picture. The detailed, moment-to-moment correctness is defined by the transition relation {%katex%}R{%endkatex%}.
 
@@ -2253,7 +2253,7 @@ Run it with:
 
 The moment you start playing, something magical happens. Every movement, every jump, every collision is being analyzed by each of our properties!
 
-### Discovering model's limits
+### Discovering the model's limits
 
 We can try running the manual play longer. Let's say for 5 minutes:
 

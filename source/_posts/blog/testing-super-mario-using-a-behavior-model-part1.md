@@ -122,7 +122,7 @@ Each of these is a subclass of the [State](https://github.com/testflows/Examples
 
 ### The actual game states
 
-However, these [state](https://github.com/testflows/Examples/tree/v1.0/SuperMario/source/states) classes actually represent clusters of **states**, where each cluster contains its own **actual states**. These **actual states** are defined by the specific values of the attributes of these [State](https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/tools.py#L15) classes. You can think of them as shown in the following diagram. However, the transition edges between states are illustrative. In the real system, we don't really know which transitions are possible. Some of these states or state transitions might be a bug!
+However, these [state](https://github.com/testflows/Examples/tree/v1.0/SuperMario/source/states) classes actually represent clusters of **states**, where each cluster contains its own **actual states**. These **actual states** are defined by the specific values of the attributes of these [State](https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/tools.py#L15) classes. You can think of them as shown in the following diagram, where the transition edges between states are only illustrative. In the real system, we don't really know which transitions are possible. Some of these states or state transitions might be a bug!
 
 <figure class="post-figure">
 <svg viewBox="0 0 857 384" role="img" aria-labelledby="mc-title mc-desc" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;font-family:inherit">
@@ -189,8 +189,8 @@ These attributes are primarily initialized in the [`startup()`](https://github.c
 
 #### The LEVEL state class
 
-As we see, the **[MAIN_MENU](https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/states/main_menu.py#L9)** has a lot of attributes, but as expected the **[LEVEL](https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/states/level.py#L11)** state class which implements the actual
-gameplay is even more complex as can be judged by its [startup()](https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/states/level.py#L16) method that initializes this class and sets the initial values of its attributes that implement all possible game states.
+As we see, the **[MAIN_MENU](https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/states/main_menu.py#L9)** has a lot of attributes, but as expected, the **[LEVEL](https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/states/level.py#L11)** state class, which implements the actual
+gameplay, is even more complex. Its [startup()](https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/states/level.py#L16) method initializes the class and sets the initial values of the attributes that implement all possible game states.
 
 Here is a peek at the [startup()](https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/states/level.py#L16) method:
 
@@ -379,8 +379,8 @@ def play(game, seconds=1, frames=None, model=None):
             model.expect(game.behavior)
 ```
 
-Note that the **[play()](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L200)** action can take an optional **`model`** parameter which will allow us to pass a behavior model object,
-which will provide the **expect()** method that will take the current game behavior and perform assertions about
+Note that the **[play()](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/actions/game.py#L200)** action can take an optional **`model`** parameter, a behavior model object.
+Its **expect()** method takes the current game behavior and performs assertions about
 the correctness of the current game state.
 
 ### Detecting game objects and drawing boxes around them
@@ -627,7 +627,7 @@ Compare this to when you run **move right** and **move left** tests together, wh
 This is what makes testing stateful systems like games a lot of fun! The challenge is that to
 properly test the **move left** action inside the game, you need to try to move left in every possible game state,
 observe the result and check if it is correct. This is not possible with simple targeted classic tests.
-Actually, complete test coverage is impossible due to **every possible game state** being practically intractable.
+Actually, complete test coverage is impossible, because covering **every possible game state** is practically intractable.
 However, autonomous testing that uses a behavior model can cover orders of magnitude more **move left** actions across random game states than would otherwise be possible. Every time the action is attempted, the behavior model can run assertions about the correctness of the behavior at that particular state.
 
 

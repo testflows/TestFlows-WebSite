@@ -118,7 +118,7 @@ Let's address the genotype question first. In traditional GAs, genotypes often e
 
 As for the absence of crossover, it's important to understand what crossover actually is: an evolutionary optimization technique that progresses the population by recombining currently present genetic material. Crossover combines beneficial traits from different individuals to potentially create better offspring without requiring new mutations. However, crossover is not strictly required—it's an evolutionary optimization, not a fundamental requirement. Mutation alone can effectively explore the state space, particularly when paths build incrementally as in our case. Therefore, the proposed approach remains a valid GA, just one that currently relies solely on mutation for variation rather than using both mutation and crossover for evolution.
 
-## Why this maps to Genetic Algorithms?
+## Why this maps to Genetic Algorithms
 
 The fact that this state space exploration technique maps perfectly to a Genetic Algorithm is **not a coincidence**—it reveals something fundamental about both testing and evolution.
 
@@ -138,7 +138,7 @@ Recognizing the approach as a mutation-based Genetic Algorithm unlocks decades o
 
 Unfortunately, the original article did not present a concrete implementation. Since the approach is essentially a Genetic Algorithm, there are countless variations to explore in how we generate inputs, select paths, score progress, and manage stored paths. After some trial and error, we've settled on the following implementation—by no means optimal, but sufficient to demonstrate that the approach works.
 
-The core state exploration loop is implemented in [`autonomous play`](https://github.com/testflows/Examples/blob/v2.0/SuperMario/tests/autonomous_play.py#L92) test, which orchestrates the entire process. The test repeatedly selects promising paths from stored paths, replays them to specific game states, then extends them with new generated inputs—continuously discovering and expanding reachable regions of the state space.
+The core state exploration loop is implemented in the [`autonomous play`](https://github.com/testflows/Examples/blob/v2.0/SuperMario/tests/autonomous_play.py#L92) test, which orchestrates the entire process. The test repeatedly selects promising paths from stored paths, replays them to specific game states, then extends them with new generated inputs—continuously discovering and expanding reachable regions of the state space.
 
 Here is the top level loop of the algorithm:
 
@@ -212,7 +212,7 @@ Path cleaning is performed by the [cleaning](https://github.com/testflows/Exampl
 ## Autonomous exploration in action
 
 With the above autonomous test in place we can start exploring
-*Super Mario* state space. 
+*Super Mario*'s state space. 
 
 Here is the basic command to run our autonomous play test:
 
@@ -246,7 +246,7 @@ Replaying paths to reach specific states for each exploration attempt introduces
 To accelerate the process, we've instrumented the game with two key capabilities:
 
 - **Level selection** (`--start-level`): Start exploration directly at any level with full lives, allowing us to focus on specific level challenges without replaying earlier sections.
-- **Accelerated speed** (`--fps 300`): Run the game 5× faster than the default 60 fps—dramatically speeding up path evaluation. The algorithm works at normal speed too, but without checkpointing support, the replay overhead makes higher frame rates practical for faster iteration.
+- **Accelerated speed** (`--fps 300`): Run the game 5× faster than the default 60 fps—dramatically speeding up path evaluation. The algorithm works at normal speed too, but without checkpointing support, the replay overhead makes a higher frame rate worth it for faster iteration.
 
 These test instrumentation techniques are standard practice in real-world testing scenarios and essential for making autonomous exploration practical. In production testing environments, we routinely instrument systems to control initial states, accelerate time, inject faults, and manipulate conditions—it's how effective testing gets done.
 
