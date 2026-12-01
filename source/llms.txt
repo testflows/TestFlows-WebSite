@@ -14,6 +14,7 @@
 - [Machine](https://testflows.com/machine.md): What Machine is: deterministic simulation testing with fault injection, forced data races, custom fuzzers, retroactive logging, time travel and debugging.
 - [Framework](https://testflows.com/framework.md): What the Framework is, what sets it apart, and a first test.
 - [Download the client](https://testflows.com/machine/download.md): Install the `machine` client, supported systems and how to check the download.
+- [Pricing](https://testflows.com/machine/pricing.md): The plans and their prices per user a month, the credits and vCPU-hours each includes, the compute rates, and what the Free 60-day plan includes.
 - [Documentation](https://testflows.com/docs.md): The Machine and Framework docs, and where each is in Markdown.
 - [Blog](https://testflows.com/blog.md): An index of the blog, one Markdown page per article.
 - [Contact](https://testflows.com/contact.md): How to reach us.
