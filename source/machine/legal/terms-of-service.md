@@ -8,8 +8,8 @@ permalink: machine/legal/terms-of-service/index.html
 
 # Terms of Service
 
-<p class="legal-updated">Last updated: 9 November 2026</p>
-<p class="legal-updated">Agreement version: 2026-11-09.1</p>
+<p class="legal-updated">Last updated: 1 December 2026</p>
+<p class="legal-updated">Agreement version: 2026-12-01.1</p>
 
 Katteli Inc. (“**Katteli**,” “**we**,” “**us**,” or “**our**”)
 
@@ -48,7 +48,9 @@ during your account term. The Client and the SDK Core are not part of the
 Services for the purposes of this grant and are licensed under the Client EULA.
 
 We may modify, suspend, or discontinue features (including Free-tier
-allowances) with reasonable notice when practicable. Preview or beta features
+allowances) with reasonable notice when practicable. A change to the Free
+plan's credits or conditions, including the period in which it includes
+credits, takes effect with at least one week's notice. Preview or beta features
 are provided as-is and may change or end without notice. We do not provide
 legal, financial, or other professional advice; workload outputs are yours.
 

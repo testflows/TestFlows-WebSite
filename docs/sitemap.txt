@@ -1,3 +1,9 @@
+https://testflows.com/machine/legal/terms-of-service/
+https://testflows.com/machine/legal/terms-of-service.md
+https://testflows.com/machine/legal/acceptable-use/
+https://testflows.com/machine/legal/acceptable-use.md
+https://testflows.com/machine/legal/client-eula/
+https://testflows.com/machine/legal/client-eula.md
 https://testflows.com/machine/pricing/
 https://testflows.com/docs/machine/
 https://testflows.com/docs/machine.md
@@ -82,12 +88,6 @@ https://testflows.com/blog/a-deterministic-hypervisor-how-many-vcpus-can-you-run
 https://testflows.com/casts/why-run-bombadil-nano.json
 https://testflows.com/machine/legal/privacy-policy/
 https://testflows.com/machine/legal/privacy-policy.md
-https://testflows.com/machine/legal/acceptable-use/
-https://testflows.com/machine/legal/acceptable-use.md
-https://testflows.com/machine/legal/client-eula/
-https://testflows.com/machine/legal/client-eula.md
-https://testflows.com/machine/legal/terms-of-service/
-https://testflows.com/machine/legal/terms-of-service.md
 https://testflows.com/machine/legal/usage-credit/
 https://testflows.com/machine/legal/usage-credit.md
 https://testflows.com/legal/privacy-policy/
