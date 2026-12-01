@@ -2,11 +2,12 @@
 
 # Trademark Policy
 
-<p class="legal-updated">Last updated: 12 November 2026</p>
+<p class="legal-updated">Last updated: 1 December 2026</p>
 
 TestFlows® is a registered trademark of Katteli Inc. in the United States.
-The TestFlows logo is also a trademark of Katteli Inc. In this policy, the
-name and the logo are “**our Marks**”.
+Our logos are also trademarks of Katteli Inc.: the TestFlows symbol and the
+TestFlows wordmark, used alone or together and in any form, including drawn in
+text characters. In this policy, the name and the logos are “**our Marks**”.
 
 A developer who sees the name TestFlows should be able to trust that the
 software or service behind it comes from us. This policy says how others can
@@ -19,7 +20,7 @@ or not a particular use is covered by a registration.
 The TestFlows Framework, the TestFlows Machine SDKs and the TestFlows Machine
 examples are published under the Apache License 2.0. That license lets you
 use, change and share the code. It gives no rights in our Marks, as its
-Section 6 states. This policy is what governs the name and the logo,
+Section 6 states. This policy is what governs the name and the logos,
 including in copies of that code.
 
 ## 2. Talking about our products
@@ -30,7 +31,7 @@ You may name our products to describe them truthfully. For example:
 - “This plugin works with the TestFlows Framework.”
 - A blog post, book, course, talk or review about our products.
 
-Use the name for this, not the logo. Nothing you say may suggest that we made,
+Use the name for this, not a logo. Nothing you say may suggest that we made,
 sponsor or approve your product, service or event when we did not.
 
 ## 3. Copies, packages, changes and forks of our open-source code
@@ -50,7 +51,7 @@ sponsor or approve your product, service or event when we did not.
   as PyPI, npm or Docker Hub; only we publish packages of our software there
   under our Marks.
 - **A changed version** is your own project. Give it a name of its own that
-  does not contain TestFlows, and take our logo out of it, including from its
+  does not contain TestFlows, and take our logos out of it, including from its
   source files. You may describe where it came from, for example “derived
   from the TestFlows Framework”.
 - **A fork made to contribute** to one of our repositories may keep the
@@ -96,12 +97,12 @@ contribute, under Section 3, and a community group, under Section 5.
   mention on each page or in each document, and include this notice:
   “TestFlows is a registered trademark of Katteli Inc. in the United States.”
 
-## 7. Our logo
+## 7. Our logos
 
-Our logo is used only where we have agreed to it in writing, and only in the
-files we provide. It may be resized, and shown in a single color where color
-is not available. It may not otherwise be redrawn, recolored, cropped,
-animated or placed inside another logo.
+Our logos are used only where we have agreed to their use in writing, and only
+in the files we provide. A logo may be resized, and shown in a single color
+where color is not available. It may not otherwise be redrawn, recolored,
+cropped, animated or placed inside another logo.
 
 ## 8. Contact
 

@@ -2,7 +2,7 @@
 
 # Copyright and Content Use
 
-<p class="legal-updated">Last updated: 12 November 2026</p>
+<p class="legal-updated">Last updated: 1 December 2026</p>
 
 © 2026 Katteli Inc. All rights reserved.
 
@@ -34,8 +34,8 @@ it in a way that implies an endorsement or affiliation that does not exist.
 ## 4. Trademarks
 
 TestFlows® is a registered trademark of Katteli Inc. in the United States.
-The TestFlows name and logo may be used only as the
-[Trademark Policy](/legal/trademark-policy.md) allows. Other names on the Site may
+The TestFlows name and logos, the symbol and the wordmark in any form, may be
+used only as the [Trademark Policy](/legal/trademark-policy.md) allows. Other names on the Site may
 be trademarks of their respective owners.
 
 ## 5. Copyright concerns

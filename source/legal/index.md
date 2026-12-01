@@ -31,7 +31,7 @@ handbook and blog.
 </li>
 <li>
 <a href="/legal/trademark-policy/">Trademark Policy</a>
-<p>How you may use the TestFlows name and logo.</p>
+<p>How you may use the TestFlows name and logos.</p>
 </li>
 </ul>
 
