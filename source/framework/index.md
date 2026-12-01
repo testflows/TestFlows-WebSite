@@ -413,7 +413,7 @@ def my_scenario(self):
 <section class="close-try">
     <div class="container">
         <div class="close-logo" aria-hidden="true">
-            <pre class="close-mark" data-src="/img/logo-mark-bold-black.svg" data-rows="24" data-frame></pre>
+            <pre class="close-mark" data-src="/img/logo-mark-bold-black.svg?v=2" data-rows="24" data-frame></pre>
         </div>
         <h2>Start testing <em>today</em>.</h2>
         <p class="close-sub">Test programs in Python, not just tests. Open source under Apache 2.0.</p>
@@ -423,4 +423,4 @@ def my_scenario(self):
         </div>
     </div>
 </section>
-<script src="/js/mark-text.js" defer></script>
+<script src="/js/mark-text.js?v=2" defer></script>
