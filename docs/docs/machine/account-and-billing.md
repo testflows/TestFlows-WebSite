@@ -36,7 +36,7 @@ more memory or disk than that is charged for as many vCPUs as would come with
 it.
 [`machine sessions classes`](commands.md#machine-sessions-classes) lists the
 current price of each class. A paid plan includes plan credits every month.
-The Free plan includes them for the first 2 months after you sign up, and
+The Free plan includes them for the first 60 days after you sign up, and
 after that your account stays on Free and its sessions use usage credits.
 You buy usage credits at €1 a credit. A credit has no cash value.
 [`machine account show`](commands.md#machine-account-show) shows when your
