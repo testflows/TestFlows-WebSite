@@ -28,13 +28,13 @@ The client needs the OpenSSH client, `ssh`, which macOS and most Linux systems h
 |---|---|
 | Linux, x86_64 | Supported |
 | Linux, ARM64 | Supported. See the note about disks below. |
-| Mac, Apple Silicon (ARM64) | Supported. The installer installs under `~/.local/share/machine/` and links it from `~/.local/bin`, with `machine-env` beside the link. It never asks for your password. macOS already has a `machine` command, so use `machine-env` below. Macs with an Intel processor are not supported. |
+| Mac, Apple Silicon (ARM64) | Supported. The installer installs the client under `~/.local/share/machine/`, with `machine` in `~/.local/share/machine/bin`, which is not on your PATH, and writes `machine-env` to `~/.local/bin`. It never asks for your password. macOS already has a `machine` command, so use `machine-env` below. Macs with an Intel processor are not supported. |
 | Windows | Use WSL, the Linux that comes with Windows. There is no native Windows build. |
 | Other | Not supported. Tell us which one: https://testflows.com/contact.html?topic=machine |
 
 ### machine-env
 
-The installer writes `machine-env` beside `machine` on every system. It starts a shell in which `machine` is this client, ahead of any other `machine` on your PATH. The prompt starts with `(machine)`, your usual shell setup is loaded, and `exit` leaves. It supports zsh and bash.
+The installer writes `machine-env` to `~/.local/bin` on every system. It puts `machine` beside it, unless another command named `machine` is on your PATH, as `/usr/bin/machine` is on every Mac. Then `machine` goes to `~/.local/share/machine/bin`, which is not on your PATH, so putting `~/.local/bin` on your PATH hides nothing. `machine-env` starts a shell in which `machine` is this client, ahead of any other `machine` on your PATH. The prompt starts with `(machine)`, your usual shell setup is loaded, and `exit` leaves. It supports zsh and bash.
 
 ```bash
 $ machine-env
@@ -52,9 +52,7 @@ machine-env -- machine --version
 
 That form runs one command in that environment and starts no shell, for scripts and CI.
 
-**On macOS, use it.** macOS ships `/usr/bin/machine`, which prints the processor type, such as `arm64`. Typing `machine` runs that one unless this client comes first on your PATH, and putting it first hides the system one for every other program. `machine-env` avoids both. To see which `machine` you get, run `which machine`: `~/.local/bin/machine` is this client and `/usr/bin/machine` is the system's. If `machine --version` prints a processor type instead of a version, you are running the system command. If your shell cannot find `machine-env` either, run `~/.local/bin/machine-env`.
-
-On Linux, if another command on your system is also named `machine`, use `machine-env`. `which machine` shows which one you get.
+**On macOS, use it.** macOS ships `/usr/bin/machine`, which prints the processor type, such as `arm64`, so typing `machine` outside `machine-env` runs that one. The same holds on Linux when another command on your system is named `machine`. To see which `machine` you get, run `which machine`: `~/.local/share/machine/bin/machine` is this client, and `/usr/bin/machine` is the system's. If `machine --version` prints a processor type instead of a version, you are running the system command. If your shell cannot find `machine-env`, run `~/.local/bin/machine-env`. An older install that put the client at `~/.local/bin/machine` is removed when you run the installer again.
 
 ### Tab completion
 
