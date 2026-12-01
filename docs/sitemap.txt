@@ -1,7 +1,7 @@
-https://testflows.com/machine/
-https://testflows.com/machine.md
 https://testflows.com/
 https://testflows.com/index.md
+https://testflows.com/machine/
+https://testflows.com/machine.md
 https://testflows.com/framework/
 https://testflows.com/framework.md
 https://testflows.com/legal/
@@ -90,10 +90,10 @@ https://testflows.com/machine/legal/terms-of-service/
 https://testflows.com/machine/legal/terms-of-service.md
 https://testflows.com/machine/legal/usage-credit/
 https://testflows.com/machine/legal/usage-credit.md
-https://testflows.com/legal/privacy-policy/
-https://testflows.com/legal/privacy-policy.md
 https://testflows.com/legal/terms-of-use/
 https://testflows.com/legal/terms-of-use.md
+https://testflows.com/legal/privacy-policy/
+https://testflows.com/legal/privacy-policy.md
 https://testflows.com/
 https://testflows.com/tags/deterministic-hypervisor/
 https://testflows.com/tags/deterministic-simulation/
