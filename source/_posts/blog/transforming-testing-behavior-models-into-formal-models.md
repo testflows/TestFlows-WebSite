@@ -14,13 +14,13 @@ icon: fas fa-glasses pt-5 pb-5
 
 Most software systems do not come with formal models. However, formal models are invaluable for constructing comprehensive test suites based on atomic propositions and for verifying the correctness of a system's behavior using tools like [TLA+](https://en.wikipedia.org/wiki/TLA%2B).
 
-In the previous article, [Testing Simple Train Control System Using Its Formal Description](/blog/testing-simple-train-control-system-using-formal-description/), we explored how a formal model can be used to create a behavior model, which, in turn, was leveraged to calculate expected results for tests. However, in real-world applications, the inverse process—deriving a formal model from a behavior model developed during testing—is even more powerful.
+In the previous article, [Testing Simple Train Control System Using Its Formal Description](/blog/testing-simple-train-control-system-using-formal-description/), we explored how a formal model can be used to create a behavior model, which, in turn, was used to calculate expected results for tests. However, in real-world applications, the inverse process—deriving a formal model from a behavior model developed during testing—is even more powerful.
 
-In this article, we'll explore exactly that process: how a testing behavior model can be transformed into a formal model. This approach opens up another dimension in understanding and testing software systems, offering a deeper level of rigor and insight.<!-- more -->
+In this article, we'll explore exactly that process: how a testing behavior model can be transformed into a formal model. This approach opens up another dimension in understanding and testing software systems.<!-- more -->
 
 ## What are behavior and formal models?
 
-Before diving into the process of transforming a behavior model into a formal model,
+Before getting into the process of transforming a behavior model into a formal model,
 it’s important to understand the distinction between the two. These two types of models serve
 different purposes but complement each other.
 
@@ -111,7 +111,7 @@ def R(s, s_prime):
     return any(map(lambda phi: phi(s, s_prime), phi_functions))
 ```
 
-The key point is that the state transitions defined in the behavior model align with the predicates (logical conditions) in the transition relation {% katex %}R{% endkatex %}. This alignment creates a seamless link between the practical behavior model and the formal Kripke structure.
+The key point is that the state transitions defined in the behavior model align with the predicates (logical conditions) in the transition relation {% katex %}R{% endkatex %}. This alignment creates a direct link between the practical behavior model and the formal Kripke structure.
 
 > For a deeper understanding of formal models, refer to [Decoding Formal Description of a Simple Train Control System](/blog/decoding-formal-description-simple-train-control-system/), which explores the process of decoding a simple formal model.
 
@@ -137,7 +137,7 @@ Now, let's return to our train control model. Here it is:
 
 ```python
 class Model:
-    """Ceiling Speed Monitoring Contoller (CSMC) behavior model."""
+    """Ceiling Speed Monitoring Controller (CSMC) behavior model."""
 
     def __init__(self, V_MRSP_threshold=110, g_ebi1_threshold=15, g_ebi2_threshold=7.5):
         self.V_MRSP_threshold = V_MRSP_threshold
@@ -185,7 +185,7 @@ class Model:
         """Expect emergency brake status."""
         current_state = behavior[-1]
         prev_state = behavior[-2]
-        if prev_state.State in "NS":
+        if prev_state.State == "NS":
             if self.g_ebi1(current_state) or self.g_ebi2(current_state):
                 return expect_emergency_brake_status
         elif prev_state.State == "WS":
@@ -287,7 +287,7 @@ The formal definition of this function can be obtained as follows. For convenien
                 return expect_normal_status
 ```
 
-Here, {% katex %}\ell{% endkatex %} represents the internal state variable, which can be {% katex %}\{NS, WS, EB\}{% endkatex %}, corresponding to `normal status` (NS), `warning status` (WS), or `emergency brake status` (EB) of the controller.
+Here, {% katex %}\ell{% endkatex %} represents the internal state variable, which can be {% katex %}\{NS, WS, IS\}{% endkatex %}, corresponding to `normal status` (NS), `warning status` (WS), or `intervention status` (IS) of the controller.
 
 It is important to note that what the behavior model considers to be the "current state" is actually the "next state" in the context of the formal model. Similarly, what the behavior model refers to as the "previous state" corresponds to the "current state" in the formal model.
 
@@ -382,7 +382,7 @@ By now, you likely have a sense of the process. The `expect_emergency_brake_stat
         """Expect emergency brake status."""
         current_state = behavior[-1]
         prev_state = behavior[-2]
-        if prev_state.State in "NS":
+        if prev_state.State == "NS":
             if self.g_ebi1(current_state) or self.g_ebi2(current_state):
                 return expect_emergency_brake_status
         elif prev_state.State == "WS":
@@ -400,7 +400,7 @@ By carefully analyzing the code, we can extract the formal definitions:
         """Expect emergency brake status."""
         current_state = behavior[-1]
         prev_state = behavior[-2]
-        if prev_state.State in "NS":
+        if prev_state.State == "NS":
             # φ₂ : (ℓ = NS ∧ (gₑᵦᵢ₁ ∨ gₑᵦᵢ₂) ∧ ℓ′ = IS ∧ W′ = 1 ∧ EB′ = 1)
             if self.g_ebi1(current_state) or self.g_ebi2(current_state):
                 return expect_emergency_brake_status

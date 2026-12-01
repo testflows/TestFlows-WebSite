@@ -10,11 +10,11 @@ icon: fas fa-bug pt-5 pb-5
 ---
 
 
-You're running your tests, and there it is again — a red light, a failing check, you've found another bug. You sigh, roll your eyes, and maybe if you are a tester you mutter something about "the devs" or if you are a dev, well there is nobody to blame but yourself. But what if I told you... the bug isn't the problem?
+You're running your tests, and there it is again — a red light, a failing check, you've found another bug. You sigh, roll your eyes, and maybe, if you are a tester, you mutter something about "the devs", or if you are a dev, well, there is nobody to blame but yourself. But what if I told you... the bug isn't the problem?
 
 In fact, that little bug might be your system's most honest state. And the truth is, it's not the bug's fault that you don't want it — it's yours!
 
-Inspired by the first [BugBash 2025](https://bugbash.antithesis.com/) software reliability conference organized by [Antithesis](https://bugbash.antithesis.com/), this post is a lighthearted, and (hopefully) helpful take on why bugs deserve a little more love — or at least, a little less blame.
+Inspired by the first [BugBash 2025](https://bugbash.antithesis.com/) software reliability conference organized by [Antithesis](https://bugbash.antithesis.com/), this post is a lighthearted and (hopefully) helpful take on why bugs deserve a little more love — or at least, a little less blame.
 
 <!-- more -->
 
@@ -79,7 +79,7 @@ In other words, bugs are just **states we didn't plan for** — and sometimes, n
 # Why bugs happen: the problem of state explosion
 
 As systems grow in complexity, the number of possible states grows **exponentially**. This is the well-known problem of **state explosion**.
-You may only think in terms of a few inputs or edge cases, but your system doesn't care — there always could be more values for inputs or more inputs than you expected.
+You may only think in terms of a few inputs or edge cases, but your system doesn't care — there could always be more values for inputs or more inputs than you expected.
 Since we can't test every possible state, undesirable ones sneak in — and surprise! They often get labeled as bugs.
 
 But the truth is, the system is just exploring the space you built for it.
@@ -88,7 +88,7 @@ You gave it the keys, and it took a wrong turn... because **you** forgot to buil
 
 # What can we do? — Design with state space in mind
 
-We can't eliminate bugs entirely, but we *can* improve how we deal with them — and even reduce how often they show up — by designing with possible **state space** in mind.
+We can't eliminate bugs entirely, but we *can* improve how we deal with them — and even reduce how often they show up — by designing with the possible **state space** in mind.
 
 ## ✅ Tip #1: Limit the state space
 
@@ -130,4 +130,4 @@ And remember — bugs don't happen **to** you. They happen **because** of you. A
 
 # Bonus: Explore behaviors with TestFlows
 
-If you're interested in testing using behavior models or exploring equivalence classes, check out [TestFlows](/docs/framework) and other articles on this [blog](../) such as [Combinatorial Testing: Writing Behavior Model](../combinatorial-testing-behavior-model/). [TestFlows](/docs/framework) is a Python testing library designed to help you write better tests, define, and explore complex systems in a structured way including behavior models (extension of property-based testing) — so you can prevent bugs by understanding your system better. With [TestFlows](/docs/framework), you'll write test programs instead of just tests and the sky will be the limit of what testing you can do to find the *undesirable states* — the **bugs**.
+If you're interested in testing using behavior models or exploring equivalence classes, check out [TestFlows](/docs/framework) and other articles on this [blog](../) such as [Combinatorial Testing: Writing Behavior Model](../combinatorial-testing-behavior-model/). [TestFlows](/docs/framework) is a Python testing library designed to help you write better tests and define and explore complex systems in a structured way, including behavior models (an extension of property-based testing) — so you can prevent bugs by understanding your system better. With [TestFlows](/docs/framework), you'll write test programs instead of just tests and the sky will be the limit of what testing you can do to find the *undesirable states* — the **bugs**.

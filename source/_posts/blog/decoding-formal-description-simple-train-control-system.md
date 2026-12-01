@@ -18,7 +18,7 @@ Terms like “Kripke structures,” “atomic propositions,” and “equivalenc
 
 <!-- more -->
 
-In this post, we’re going to break down an example presented in [*Exhaustive Model-Based Equivalence Class Testing* by W. Huang and J. Peleska, 2013](https://link.springer.com/chapter/10.1007/978-3-642-41707-8_4). This paper provides a formal description of a ceiling speed monitoring function for a train. We’ll walk through the process of interpreting this formal description, the [Kripke structure](https://en.wikipedia.org/wiki/Kripke_structure_(model_checking)), understand each element of it including states, initial states, the transition relation, the labeling function, and most importantly the atomic propositions from which equivalence classes can be built to provide, under certain conditions, an exhaustive test suite—the ultimate goal for any tester.
+In this post, we’re going to break down an example presented in [*Exhaustive Model-Based Equivalence Class Testing* by W. Huang and J. Peleska, 2013](https://link.springer.com/chapter/10.1007/978-3-642-41707-8_4). This paper provides a formal description of a ceiling speed monitoring function for a train. We’ll walk through the process of interpreting this formal description, the [Kripke structure](https://en.wikipedia.org/wiki/Kripke_structure_(model_checking)), and understand each element of it including states, initial states, the transition relation, the labeling function, and most importantly the atomic propositions from which equivalence classes can be built to provide, under certain conditions, an exhaustive test suite—the ultimate goal for any tester.
 
 # Ceiling speed monitoring controller
 
@@ -26,10 +26,42 @@ The simple train control system we’ll discuss here is a **Ceiling Speed Monito
 
 The controller interface consists of the following inputs and outputs:
 
-<div class="text-left">
-<img alt="Ceiling Speed Monitoring Controller block with inputs, outputs and an internal state" style="width: 75%" src="/images/ceiling-speed-monitoring-interface.png">
-<div class="text-secondary text-bold"><br>Diagram: Ceiling Speed Monitoring I/O Interface</div>
-</div><br>
+<figure class="post-figure">
+<svg viewBox="0 0 760 250" role="img" aria-labelledby="csi-title csi-desc" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;font-family:inherit">
+<title id="csi-title">Ceiling Speed Monitoring Controller block with inputs, outputs and an internal state</title>
+<desc id="csi-desc">The Ceiling Speed Monitoring Controller has two inputs, V_est and V_MRSP, and two outputs, W and EB. Inside the controller is its Internal State, ℓ.</desc>
+<defs><marker id="csi-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="csi-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<style>
+.csi-box{fill:var(--tf-card-bg);stroke:currentColor;stroke-opacity:.45;stroke-width:1.4}
+.csi-st{fill:color-mix(in srgb,var(--tf-cta) 12%,var(--tf-card-bg));stroke:var(--tf-cta);stroke-width:1.4}
+.csi-sttx{fill:var(--tf-cta);font-size:14px;font-weight:700;font-style:italic}
+.csi-name{fill:var(--tf-text-strong);font-size:20px;font-weight:700}
+.csi-port{fill:var(--tf-text-muted);font-size:13px}
+.csi-sig{fill:var(--tf-text);font-size:16px;font-weight:600}
+.csi-sub{font-size:11px}
+.csi-line{stroke:currentColor;stroke-opacity:.7;stroke-width:1.4;fill:none}
+.csi-head{fill:currentColor;fill-opacity:.7}
+</style>
+<rect class="csi-box" x="210" y="20" width="340" height="210" rx="10"/>
+<text class="csi-name" x="380" y="96" text-anchor="middle">Ceiling Speed Monitoring</text>
+<text class="csi-name" x="380" y="122" text-anchor="middle">Controller</text>
+<rect class="csi-st" x="305" y="164" width="150" height="44" rx="8"/>
+<text class="csi-sttx" x="380" y="191" text-anchor="middle">Internal State (ℓ)</text>
+<line class="csi-line" x1="20" y1="60" x2="209" y2="60" marker-end="url(#csi-arrow)"/>
+<line class="csi-line" x1="20" y1="190" x2="209" y2="190" marker-end="url(#csi-arrow)"/>
+<line class="csi-line" x1="551" y1="60" x2="740" y2="60" marker-end="url(#csi-arrow)"/>
+<line class="csi-line" x1="551" y1="190" x2="740" y2="190" marker-end="url(#csi-arrow)"/>
+<text class="csi-sig" x="40" y="50">V<tspan class="csi-sub" dy="4">est</tspan></text>
+<text class="csi-sig" x="40" y="180">V<tspan class="csi-sub" dy="4">MRSP</tspan></text>
+<text class="csi-sig" x="640" y="50">W</text>
+<text class="csi-sig" x="640" y="180">EB</text>
+<text class="csi-port" x="222" y="64">Input</text>
+<text class="csi-port" x="222" y="194">Input</text>
+<text class="csi-port" x="538" y="64" text-anchor="end">Output</text>
+<text class="csi-port" x="538" y="194" text-anchor="end">Output</text>
+</svg>
+<figcaption>Diagram: Ceiling Speed Monitoring I/O Interface</figcaption>
+</figure>
 
 {% html div class="styled-table compact" %}
 
@@ -42,12 +74,53 @@ The controller interface consists of the following inputs and outputs:
 
 {% endhtml %}
 
-The system operates in three internal states {%katex%}\ell {%endkatex%}, where ({%katex%}\ell = \{NS, WS, EB\} {%endkatex%}), as shown in the diagram below:
+The system operates in three internal states {%katex%}\ell {%endkatex%}, where ({%katex%}\ell = \{NS, WS, IS\} {%endkatex%}), as shown in the diagram below:
 
-<div class="text-left">
-<img alt="State diagram with three states: Normal Status, Warning Status and Intervention Status" style="width: 75%" src="/images/ceiling-speed-monitoring-chart.png">
-<div class="text-secondary text-bold"><br>Diagram: Ceiling Speed Monitoring State Diagram</div>
-</div><br>
+<figure class="post-figure">
+<svg viewBox="0 0 760 596" role="img" aria-labelledby="csc-title csc-desc" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;font-family:inherit">
+<title id="csc-title">State diagram with three states: Normal Status, Warning Status and Intervention Status</title>
+<desc id="csc-desc">Normal Status, ℓ = NS, stays on ϕ0: V_est ≤ V_MRSP, goes to Warning Status on ϕ1: V_est > V_MRSP, and to Intervention Status on ϕ2: g_ebi1 or g_ebi2. Warning Status, ℓ = WS, stays on ϕ3: V_est > V_MRSP AND NOT (g_ebi1 or g_ebi2), returns to Normal Status on ϕ4: V_est ≤ V_MRSP, and goes to Intervention Status on ϕ5: g_ebi1 or g_ebi2. Intervention Status, ℓ = IS, stays on ϕ6: V_est > 0 and returns to Normal Status on ϕ7: V_est = 0.</desc>
+<defs><marker id="csc-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="csc-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<style>
+.csc-ns{fill:color-mix(in srgb,var(--tf-cta) 18%,var(--tf-card-bg));stroke:var(--tf-cta);stroke-width:1.5}
+.csc-ws{fill:color-mix(in srgb,var(--tf-dia-amber) 20%,var(--tf-card-bg));stroke:var(--tf-dia-amber);stroke-width:1.5}
+.csc-is{fill:color-mix(in srgb,var(--tf-dia-red) 20%,var(--tf-card-bg));stroke:var(--tf-dia-red);stroke-width:1.5}
+.csc-name{fill:var(--tf-text-strong);font-size:15px;font-weight:700}
+.csc-ell{fill:var(--tf-text-muted);font-size:13px;font-weight:600}
+.csc-line{stroke:currentColor;stroke-opacity:.7;stroke-width:1.4;fill:none}
+.csc-head{fill:currentColor;fill-opacity:.7}
+.csc-cond{fill:var(--tf-text);font-size:16px}
+.csc-sub{font-size:11px}
+</style>
+<path class="csc-line" d="M404,86 C420,0 540,20 442,136" marker-end="url(#csc-arrow)"/>
+<line class="csc-line" x1="344" y1="188" x2="206" y2="372" marker-end="url(#csc-arrow)"/>
+<line class="csc-line" x1="416" y1="188" x2="554" y2="372" marker-end="url(#csc-arrow)"/>
+<path class="csc-line" d="M170,360 C170,220 230,150 318,140" marker-end="url(#csc-arrow)"/>
+<path class="csc-line" d="M590,360 C590,220 530,150 442,140" marker-end="url(#csc-arrow)"/>
+<line class="csc-line" x1="230" y1="420" x2="530" y2="420" marker-end="url(#csc-arrow)"/>
+<path class="csc-line" d="M152,478 C128,585 212,585 188,478" marker-end="url(#csc-arrow)"/>
+<path class="csc-line" d="M572,478 C548,585 632,585 608,478" marker-end="url(#csc-arrow)"/>
+<circle class="csc-ns" cx="380" cy="140" r="60"/>
+<text class="csc-name" x="380" y="138" text-anchor="middle">Normal Status</text>
+<text class="csc-ell" x="380" y="158" text-anchor="middle">ℓ = NS</text>
+<circle class="csc-ws" cx="170" cy="420" r="60"/>
+<text class="csc-name" x="170" y="418" text-anchor="middle">Warning Status</text>
+<text class="csc-ell" x="170" y="438" text-anchor="middle">ℓ = WS</text>
+<circle class="csc-is" cx="590" cy="420" r="60"/>
+<text class="csc-name" x="590" y="409" text-anchor="middle">Intervention</text>
+<text class="csc-name" x="590" y="427" text-anchor="middle">Status</text>
+<text class="csc-ell" x="590" y="446" text-anchor="middle">ℓ = IS</text>
+<text class="csc-cond" x="500" y="78">ϕ0: V<tspan class="csc-sub" dy="4">est</tspan><tspan dy="-4"> ≤ V</tspan><tspan class="csc-sub" dy="4">MRSP</tspan></text>
+<text class="csc-cond" x="238" y="372">ϕ1: V<tspan class="csc-sub" dy="4">est</tspan><tspan dy="-4"> &gt; V</tspan><tspan class="csc-sub" dy="4">MRSP</tspan></text>
+<text class="csc-cond" x="380" y="292" text-anchor="middle">ϕ2: g<tspan class="csc-sub" dy="4">ebi1</tspan><tspan dy="-4"> or g</tspan><tspan class="csc-sub" dy="4">ebi2</tspan></text>
+<text class="csc-cond" x="200" y="586" text-anchor="middle">ϕ3: V<tspan class="csc-sub" dy="4">est</tspan><tspan dy="-4"> &gt; V</tspan><tspan class="csc-sub" dy="4">MRSP</tspan><tspan dy="-4"> AND NOT (g</tspan><tspan class="csc-sub" dy="4">ebi1</tspan><tspan dy="-4"> or g</tspan><tspan class="csc-sub" dy="4">ebi2</tspan><tspan dy="-4">)</tspan></text>
+<text class="csc-cond" x="190" y="206" text-anchor="end">ϕ4: V<tspan class="csc-sub" dy="4">est</tspan><tspan dy="-4"> ≤ V</tspan><tspan class="csc-sub" dy="4">MRSP</tspan></text>
+<text class="csc-cond" x="380" y="446" text-anchor="middle">ϕ5: g<tspan class="csc-sub" dy="4">ebi1</tspan><tspan dy="-4"> or g</tspan><tspan class="csc-sub" dy="4">ebi2</tspan></text>
+<text class="csc-cond" x="590" y="586" text-anchor="middle">ϕ6: V<tspan class="csc-sub" dy="4">est</tspan><tspan dy="-4"> &gt; 0</tspan></text>
+<text class="csc-cond" x="570" y="206">ϕ7: V<tspan class="csc-sub" dy="4">est</tspan><tspan dy="-4"> = 0</tspan></text>
+</svg>
+<figcaption>Diagram: Ceiling Speed Monitoring State Diagram</figcaption>
+</figure>
 
 The guard conditions are defined as:
 
@@ -68,7 +141,7 @@ Here is the description of each state and threshold:
 3. **Intervention Status (IS)**: When {%katex%} V_{\text{est}} {%endkatex%} significantly exceeds {%katex%} V_{\text{MRSP}} {%endkatex%}, meeting conditions defined by specific guard thresholds, the system activates the **emergency brake** ({%katex%} EB {%endkatex%}) to bring the train to a stop. The thresholds are specified by two guard conditions:
    - **Emergency Brake Activation Threshold for High Speeds ({%katex%} g_{\text{ebi1}} {%endkatex%})**:
      - Activated if {%katex%} V_{\text{MRSP}} > 110 {%endkatex%} and {%katex%} V_{\text{est}} > V_{\text{MRSP}} + 15 {%endkatex%}.
-     - This threshold is a safeguard for higher speeds, where even a small speed overage can quickly become dangerous. So, if the train exceeds 125 km/h where 110 km/h is the safe max, the brake kicks in to slow it down immediately.
+     - This threshold is a safeguard for higher speeds, where even a small speed overage can quickly become dangerous. So, if the speed limit is 120 km/h and the train exceeds 135 km/h, the brake kicks in to slow it down immediately.
    - **Emergency Brake Activation Threshold for Lower Speeds ({%katex%} g_{\text{ebi2}} {%endkatex%})**:
      - Activated if {%katex%} V_{\text{MRSP}} \leq 110 {%endkatex%} and {%katex%} V_{\text{est}} > V_{\text{MRSP}} + 7.5 {%endkatex%}.
      - For lower maximum speed limits (110 km/h or below), the system is slightly more cautious. Here, if the train’s estimated speed exceeds the maximum by more than 7.5 km/h, the **emergency brake (EB)** is activated. This is because, at lower speeds, it’s easier to lose control if the limit is exceeded even by a small amount, so the threshold for triggering the brake is lower (7.5 km/h instead of 15 km/h). For instance, if the limit is 80 km/h, the brake will kick in if the train goes over 87.5 km/h.
@@ -152,7 +225,7 @@ The transition relation {%katex%} R {%endkatex%} is one of the most important pa
 
 When they say that "the transition relation {%katex%} R {%endkatex%} is specified by the predicate," it means that a logical condition (or predicate) governs each possible transition. This predicate is an expression that, when true, allows a transition from one state to another. Each transition corresponds to a particular set of conditions that must be met for the system to change states.
 
-## How does it look like?
+## What does it look like?
 
 For the [Ceiling Speed Monitoring Controller](#ceiling-speed-monitoring-controller), {%katex%} R {%endkatex%} is defined as:
 
@@ -270,7 +343,7 @@ As we can see from the above descriptions, the math describes the correct behavi
 
 # The labeling function
 
-With transition relations broken down into pieces, we now move on to the next element in the Kripke structure—the labeling function ({%katex%} L {%endkatex%}). We know that the labeling function ({%katex%} L {%endkatex%}) maps each state to a set of atomic propositions that are true in that state. So the key here is to know what the set of atomic propositions are, and then this function will tell us which of those propositions will be true at a given state.
+With transition relations broken down into pieces, we now move on to the next element in the Kripke structure—the labeling function ({%katex%} L {%endkatex%}). We know that the labeling function ({%katex%} L {%endkatex%}) maps each state to a set of atomic propositions that are true in that state. So the key here is to know what the atomic propositions are, and then this function will tell us which of those propositions will be true at a given state.
 
 Mathematically, the concept of the labeling function is defined as:
 
@@ -292,7 +365,7 @@ As expected, this formula describes the **labeling function** {%katex%}L{%endkat
   - **{%katex%}p \in AP{%endkatex%}**: {%katex%}p{%endkatex%} is an atomic proposition that belongs to the set of all atomic propositions {%katex%}AP{%endkatex%}.
   - **{%katex%}s(p){%endkatex%}**: This notation implies that {%katex%}p{%endkatex%} holds (is true) in the state {%katex%}s{%endkatex%}. So, {%katex%}s(p){%endkatex%} is true if the proposition {%katex%}p{%endkatex%} is valid in state {%katex%}s{%endkatex%}. Note that we implicitly assume that {%katex%} p(s) {%endkatex%} has the value True. In other words, we don’t explicitly write {%katex%} p(s) = \text{True} {%endkatex%} because it's understood that mentioning {%katex%} p(s) {%endkatex%} alone implies that {%katex%} p(s) {%endkatex%} is true in the given context. This simplification helps keep the math notation concise and avoids redundancy.
 
-After breaking down the formula, we see that it states for each state {%katex%}s{%endkatex%} in the system, the labeling function {%katex%}L(s){%endkatex%} returns the set of all atomic propositions {%katex%}p{%endkatex%} that are true in {%katex%}s{%endkatex%}. This allows us to understand which properties or conditions hold in each state of the Kripke structure describing the system.
+After breaking down the formula, we see that it states that for each state {%katex%}s{%endkatex%} in the system, the labeling function {%katex%}L(s){%endkatex%} returns the set of all atomic propositions {%katex%}p{%endkatex%} that are true in {%katex%}s{%endkatex%}. This allows us to understand which properties or conditions hold in each state of the Kripke structure describing the system.
 
 Because the labeling function depends on the atomic propositions, let's move on and try to define what the actual atomic propositions are for the [Ceiling Speed Monitoring Controller](#ceiling-speed-monitoring-controller).
 
@@ -308,7 +381,7 @@ The term **atomic proposition** is commonly used in formal logic and system mode
 2. **Proposition**:
    In logic, a proposition is a declarative statement that is either true or false. In the context of system modeling, a proposition represents a specific condition or property that can hold in a given state. For example, "emergency brake is active" could be a proposition that is true if the brake is on and false if it is off.
 
-Therefore, an **atomic proposition** is a simple, indivisible statement that cannot be broken down further and cannot contain other logical operators such as {%katex%}\land{%endkatex%} (AND) or {%katex%}\lor{%endkatex%} (OR), about a specific condition in the system that can be true or false.
+Therefore, an **atomic proposition** is a simple, indivisible statement about a specific condition in the system that can be true or false. It cannot be broken down further and cannot contain other logical operators such as {%katex%}\land{%endkatex%} (AND) or {%katex%}\lor{%endkatex%} (OR).
 
 Knowing the atomic propositions is critical for testing, and ideally, this would be the first question a tester asks before testing any system: What is the complete set of **atomic propositions** for the system? 
 
@@ -478,7 +551,7 @@ With the set of atomic propositions in hand, we can easily create equivalence cl
 
 # Conclusion
 
-We've successfully decoded the formal description of a simple train control system, the [Ceiling Speed Monitoring Controller](#ceiling-speed-monitoring-controller), as described in [*Exhaustive Model-Based Equivalence Class Testing* by W. Huang and J. Peleska, 2013](https://link.springer.com/chapter/10.1007/978-3-642-41707-8_4). In the paper, the system was formally described using a Kripke structure. We’ve explored what a Kripke structure is, examined each component used to define it, and saw how it applies to the controller. We closely analyzed how a transition relation can be specified as a predicate—a mathematical formula—and how, from it, we can extract a set of atomic propositions that allow for the construction of equivalence classes to implement test cases.
+We've successfully decoded the formal description of a simple train control system, the [Ceiling Speed Monitoring Controller](#ceiling-speed-monitoring-controller), as described in [*Exhaustive Model-Based Equivalence Class Testing* by W. Huang and J. Peleska, 2013](https://link.springer.com/chapter/10.1007/978-3-642-41707-8_4). In the paper, the system was formally described using a Kripke structure. We’ve explored what a Kripke structure is, examined each component used to define it, and seen how it applies to the controller. We closely analyzed how a transition relation can be specified as a predicate—a mathematical formula—and how, from it, we can extract a set of atomic propositions that allow for the construction of equivalence classes to implement test cases.
 
 When a complete list of atomic propositions is known for a given implementation, the set of test cases constructed from equivalence classes can result in an exhaustive test suite. This level of rigor is hard to achieve without a clear understanding and application of formal mathematics. While tackling formal definitions can be challenging at first, I hope this article, where I aimed to explain the math in as much detail as possible, will inspire more test engineers to embrace it. Formal concepts provide a strong foundation for thinking about systems we test in an abstract and structured way—a critical skill when testing real-world software systems.
 

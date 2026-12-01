@@ -11,11 +11,11 @@ icon: fas fa-glasses pt-5 pb-5
 ---
 
 Have you ever found yourself fighting your test framework? Wasting hours searching for the right plugin just to run a test conditionally or in a dynamic loop? If so, you're not alone. The problem might not be your tests, but the dominant "runner mentality" that governs them.
-For years, the software testing landscape has relied on this model. We diligently write tests as passive objects, only to hand them over to a separate runner that dictates their execution. This approach, popularized by frameworks like *Pytest*, and many others, certainly has its merits. Runners offer convention over configuration, and features like auto-discovery make it incredibly easy for beginners to get started. They provide a standardized way to execute tests, which is valuable. However, this convenience comes at a cost.<!-- more -->
+For years, the software testing landscape has relied on this model. We diligently write tests as passive objects, only to hand them over to a separate runner that dictates their execution. This approach, popularized by frameworks like *Pytest* and many others, certainly has its merits. Runners offer convention over configuration, and features like auto-discovery make it incredibly easy for beginners to get started. They provide a standardized way to execute tests, which is valuable. However, this convenience comes at a cost.<!-- more -->
 
 > The separation of what to run (the tests) from how it runs (the order) creates a fundamental disconnect, leading to awkward workarounds and limitations.
 
-This article explores a more powerful alternative: writing test programs instead of just tests. We'll show how unifying tests and their order empowers you with complete programmatic control, turning your testing from a constrained activity into a creative one.
+This article explores a more powerful alternative: writing test programs instead of just tests. We'll show how unifying tests and their order gives you complete programmatic control, turning your testing from a constrained activity into a creative one.
 
 # The pain of the runner-centric world
 
@@ -123,7 +123,7 @@ with Module("Top Test"):
 
 ```
 
-When executed, will form this tree structure.
+When executed, it will form this tree structure.
 
 <img alt="Test program tree: a top test, Suite A, Test A and Test B, and their steps, each labelled with its path" style="width: 75%" src="/images/writing-test-programs-not-just-tests-pic-1.png">
 
@@ -337,7 +337,7 @@ Like any architectural choice, writing test programs comes with trade-offs. The 
 
 * Learning curve and perception – New contributors must learn your test order, and some teams may see programmatic tests as unconventional.
 
-At the same time, for teams moving into advanced testing techniques—like autonomous testing with property-based or behavior models—test programs open the freedom to explore approaches that would be difficult or impossible under a runner’s constraints.
+At the same time, for teams moving into advanced testing techniques—like autonomous testing with property-based or behavior models—test programs give the freedom to explore approaches that would be difficult or impossible under a runner’s constraints.
 
 In short, you trade the convenience of implicit frameworks for the explicit power of code. For teams hitting the ceiling of what their runner can do,
 that trade can be liberating and sometimes unavoidable.

@@ -13,7 +13,7 @@ Writing combinatorial tests usually requires that the author of the test plans f
 This requires that all the combination variables and their values are identified and combined with the code
 that creates possible combinations and loops through each one of them. However, it would be nice to simplify the process and
 enable testers to write combinatorial tests in a manner that is as close as possible to a test that checks
-just one combination. This is where combinatorial [Sketch]'es come in. A combinatorial
+just one combination. This is where combinatorial [Sketch]es come in. A combinatorial
 sketch allows a tester to write combinatorial tests in an intuitive way without worrying about
 variable identification, calculation of combinations, and any explicit loops.
 
@@ -36,7 +36,7 @@ Due to the problem with the [combinatorial explosion](/blog/combinatorial-testin
 combinatorial testing requires narrowing down the number of combinations that each test can explore.
 Combinatorial testing is often even put aside altogether, as testers think that the number of combinations
 is either very large or close to infinite and therefore nothing can be done, and they
-only write test cases that only check one or a few of the combinations.
+write test cases that only check one or a few of the combinations.
 
 # The addition function
 
@@ -96,7 +96,7 @@ def test_add(self):
         (1, math.inf),
         (math.nan, math.nan),
         (1, -1),
-        (2**-200, (2**200),
+        (2**-200, 2**200),
         (1/3, 1),
     ]
     for example in examples:
@@ -286,7 +286,7 @@ and in more complicated test procedures, they are hard to match in terms of test
 and readability.
 
 If you want to learn more, I invite you to read the [Combinatorial Tests] section in the [Handbook]
-to get a glimpse of how TestFlows can make your testing flow. Be sure to take TestFlows
+to get a glimpse of what TestFlows can do for your testing. Be sure to take TestFlows
 combinatorial [Sketch]es for a spin. You will have fun!
 
 

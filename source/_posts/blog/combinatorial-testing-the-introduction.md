@@ -13,7 +13,7 @@ According to the US National Institute of Standards and Technology's (NIST) page
 and its applications in software engineering can be significant.
 This is not surprising, as combinatorial testing is the cornerstone of any type of software testing.
 In its simplest form, one can think of it as finding the correct combination for a padlock.
-But instead of looking for a combination that opens the lock, the quality assurance team looks for combinations that lead to a violation of one or more requirements—the bugs. The technique is simple and universal, and in theory, it provides the most sought-out feature in testing, which is complete test coverage. <!-- more -->
+But instead of looking for a combination that opens the lock, the quality assurance team looks for combinations that lead to a violation of one or more requirements—the bugs. The technique is simple and universal, and in theory, it provides the most sought-after feature in testing, which is complete test coverage. <!-- more -->
 
 {% blockquote US National Institute of Standards and Technology (NIST), https://csrc.nist.gov/projects/automated-combinatorial-testing-for-software Combinatorial Testing %}
 Combinatorial methods can reduce costs for software testing and have significant applications in software engineering.
@@ -21,7 +21,7 @@ Combinatorial methods can reduce costs for software testing and have significant
 
 # What is combinatorial testing?
 
-Combinatorial testing is a technique that checks all, the exhaustive case, or just some combinations of system inputs. The most common application of combinatorial testing is to check combinations of input parameters or configuration options. Checking combinations of the system’s input parameters is the simplest form of application. A system can either be complex or be as simple as a function.
+Combinatorial testing is a technique that checks all combinations of system inputs, the exhaustive case, or just some of them. The most common application of combinatorial testing is to check combinations of input parameters or configuration options. Checking combinations of the system’s input parameters is the simplest form of application. A system can either be complex or be as simple as a function.
 
 # Applying combinatorial testing
 
@@ -69,7 +69,7 @@ def check_pressure_switch(self):
                 pressure_switch(pressure=pressure, volume=volume)
 ```
 
-In general, the total number of combinations, {%katex%}N{%endkatex%}, is simply the product of number of values
+In general, the total number of combinations, {%katex%}N{%endkatex%}, is simply the product of the number of values
 for each parameter.
 
 {% blockquote %}
@@ -343,4 +343,4 @@ exhaustive testing of all possible combinations became infeasible. Nonetheless,
 the principles of combinatorial testing were applied successfully. Working around the combinatorial explosion problem is not trivial, but techniques such as using covering arrays can help us make combinatorial testing practical.
 
 If you want to know more, read our introductory article on covering arrays titled [Get Your Software Covered Using Covering Arrays](/blog/get-your-software-covered-using-covering-arrays/).
-For more in-depth overview of combinatorial testing, please read an excellent article provided by NIST titled [Practical Combinatorial Testing](https://csrc.nist.gov/pubs/sp/800/142/final). Also, read the [Combinatorial Tests](/docs/framework/#combinatorial-tests) section in the [Handbook](/docs/framework) to find out more about how TestFlows supports combinatorial tests.
+For a more in-depth overview of combinatorial testing, please read an excellent article provided by NIST titled [Practical Combinatorial Testing](https://csrc.nist.gov/pubs/sp/800/142/final). Also, read the [Combinatorial Tests](/docs/framework/#combinatorial-tests) section in the [Handbook](/docs/framework) to find out more about how TestFlows supports combinatorial tests.

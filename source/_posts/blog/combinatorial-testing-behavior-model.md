@@ -116,7 +116,7 @@ It is important to note that the library of user actions can be built incrementa
 
 # Writing a combinatorial test
 
-With the user action steps defined, we could write a number of simple tests to start verifying different functionalities. However, how many tests do we really need? Many testers don't even consider this question, and after writing ten, twenty, or perhaps hundred tests, they often assume that is sufficient.
+With the user action steps defined, we could write a number of simple tests to start verifying different functionalities. However, how many tests do we really need? Many testers don't even consider this question, and after writing ten, twenty, or perhaps a hundred tests, they often assume that is sufficient.
 
 To determine how many tests are truly needed, we first have to calculate the number of ways a user can call the `memory` function. Next, we need to consider the length of the sequence of calls that users can make and determine the minimum sequence length before we start seeing repeated behaviors in the system.
 
@@ -422,7 +422,7 @@ Thus, the minimum number of operations before the system abstract state repeats 
  n_{\text{min}} = |S| = 3
 {%endkatex%}
   
-This understanding is crucial for effective testing and allows us to ensure that all possible combinations of representative values are tested using the fewest necessary operations. By ensuring that the number of operations {%katex%} n \geq n_{\text{min}} {%endkatex%}, we guarantee comprehensive coverage of all system abstract states, facilitating thorough verification and validation of the `memory` function's behavior.
+This understanding is crucial for effective testing and allows us to ensure that all possible combinations of representative values are tested using the fewest necessary operations. By ensuring that the number of operations {%katex%} n \geq n_{\text{min}} {%endkatex%}, we guarantee comprehensive coverage of all system abstract states.
 
 The analysis shows that we need to set *number_of_calls* to `3`
 and the total number of combinations using our chosen values is:
@@ -466,7 +466,7 @@ For more complex systems, the `State` class could include all input and output v
 
 The `Model` class implements the behavior model of the memory function. Its primary responsibility is to determine the expected outcome of each memory operation based on the sequence of states, which defines the system's behavior. The class includes methods that analyze this behavior to predict the correct outcome in the current state, which is always the last state in the sequence.
 
-* **`expect_error` Method**: This is method checks if an error is expected based on the current state. For example, if the address is not hashable (e.g., a list), this method will predict that an error should be raised.
+* **`expect_error` Method**: This method checks if an error is expected based on the current state. For example, if the address is not hashable (e.g., a list), this method will predict that an error should be raised.
 
 * **`expect_default_value` Method**: This method returns the default value if no write operation has modified the value at the specified address. It helps determine the expected output when a read operation is performed on an uninitialized memory address.
 
@@ -532,7 +532,7 @@ class Model:
 
 ## The `expect` method
 
-The `expect_error` is the main method and the order of methods in the `or` expression defined within this method is important:
+The `expect` method is the main method and the order of methods in the `or` expression defined within this method is important:
 
 ```python
     def expect(self, behavior):
@@ -604,7 +604,7 @@ We know that an error should only be returned if we are trying to write or read,
 
 We then check if the `addr` value is hashable by attempting to get a hash using the `hash` function. If an exception is raised, we return a partial `expect_error` action with the `error` argument set to the raised exception.
 
-# The `expect_stored_value` method
+## The `expect_stored_value` method
 
 The most complex expectation method is `expect_stored_value`. This method computes the expected value stored at the given `addr`, accounting for operations such as uninitialized values, memory erasure, and overwrites. To achieve this, it iterates through all states except the current one in the behavior sequence.
 
@@ -985,4 +985,4 @@ Combinatorial testing is a powerful method for exhaustively verifying the behavi
 
 The behavior model, designed to compute the correct outcomes for a sequence of operations, was invaluable for testing a stateful system like the memory function. It allowed us to verify the correct behavior for {%katex%}175,616{%endkatex%} combinations of three consecutive memory function calls. Although demonstrated with a simple system, this approach is scalable and adaptable to far more complex, real-world scenarios.
 
-Ultimately, the combination of combinatorial testing and behavior models provides an efficient and systematic way to verify stateful systems, offering a level of test coverage and thoroughness that surpasses and can't be achieved using traditional methods.
+Ultimately, the combination of combinatorial testing and behavior models provides an efficient and systematic way to verify stateful systems, offering a level of test coverage and thoroughness that can't be achieved using traditional methods.

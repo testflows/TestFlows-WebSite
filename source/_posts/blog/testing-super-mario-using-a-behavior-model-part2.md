@@ -19,7 +19,7 @@ This is where behavior models shine. They decouple assertions about expected beh
 
 Because behavior models are composable, we can build them incrementally—start with basic properties, then add complexity as needed. The [test oracle problem](https://en.wikipedia.org/wiki/Test_oracle) puts a fundamental boundary on any model, but behavior models acknowledge this reality and let us choose the right abstraction level. Crucially, they provide a practical way to approach correctness testing at scale across such vast state spaces.
 
-So how do we actually build one? In this Part 2, we'll dive deep into the theory that makes behavior models so powerful, then build one step-by-step for our *Super Mario* implementation. Building on the testing framework we created in [Part 1](/blog/testing-super-mario-using-a-behavior-model-part1/), we'll show how to start constructing a game model using properties. While behavior models support defining both transition relations and properties, transition relations for complex systems like games would not be trivial to implement. Instead, we'll show how to implement causal properties (why Mario moved), safety properties (what should never happen), and liveness properties (what should eventually happen) for basic movement and jumping. This won't be a complete model of *Super Mario*—that would require covering power-ups, enemies, scoring, and much more—but it will demonstrate the incremental, composable approach to building behavior models. Because behavior models are executable specifications, or again behavior-as-code as we call it, you'll see how the same model can be used for automated and manual testing.
+So how do we actually build one? In this Part 2, we'll go through the theory that makes behavior models so powerful, then build one step-by-step for our *Super Mario* implementation. Building on the testing framework we created in [Part 1](/blog/testing-super-mario-using-a-behavior-model-part1/), we'll show how to start constructing a game model using properties. While behavior models support defining both transition relations and properties, transition relations for complex systems like games would not be trivial to implement. Instead, we'll show how to implement causal properties (why Mario moved), safety properties (what should never happen), and liveness properties (what should eventually happen) for basic movement and jumping. This won't be a complete model of *Super Mario*—that would require covering power-ups, enemies, scoring, and much more—but it will demonstrate the incremental, composable approach to building behavior models. Because behavior models are executable specifications, or again behavior-as-code as we call it, you'll see how the same model can be used for automated and manual testing.
 
 
 ## The theory behind behavior models
@@ -66,9 +66,9 @@ def is_grounded(state):
     return state.get("velocity_y") == 0
 ```
 
-This means a transition from a state {% katex %}s{% endkatex %} to the next state {% katex %}s'{% endkatex %} is valid if any of its defining predicate functions {% katex %}\varphi_i(s, s'){% endkatex %} returns true. Note this formalism allows to describe any system and the logical **OR** in this formal definition is what makes any description of the system's behavior composable. 
+This means a transition from a state {% katex %}s{% endkatex %} to the next state {% katex %}s'{% endkatex %} is valid if any of its defining predicate functions {% katex %}\varphi_i(s, s'){% endkatex %} returns true. Note this formalism allows us to describe any system and the logical **OR** in this formal definition is what makes any description of the system's behavior composable. 
 
- > Note that systems described as a predicate-based transition relation is the foundation of tools like [TLA+](https://lamport.azurewebsites.net/tla/tla.html).
+ > Note that describing systems as a predicate-based transition relation is the foundation of tools like [TLA+](https://lamport.azurewebsites.net/tla/tla.html).
 
 ### Properties
 
@@ -207,8 +207,6 @@ For many simple assertions, having access to just the *before* and *right_before
 This structure provides the foundation to implement both the **transition relation** {% katex %}R{% endkatex %} (defining valid states and state transitions) and **properties** that must hold across states. The [**expect**](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/models/game.py#L16) method will contain our behavioral assertions, and we can add new predicates and properties incrementally as our model grows in sophistication. Again, for the purpose of this article we will only focus on properties to keep things simple.
 
 ## Model code structure
-
-With the model's `expect` entry point in place, here's the minimal modular scaffold it plugs into.
 
 We'll use an object-oriented code structure that combines **inheritance** and **composition** to create a modular, scalable design. 
 
@@ -358,7 +356,7 @@ class CausalProperties(Propositions):
 
 The [**check right movement**](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/models/mario/movement.py#L223) causal property says: "if Mario moved right, there must be a cause—either he had rightward velocity (inertia) or the right key was pressed." We don't need to model when movement starts, how fast acceleration happens, or the exact inertia decay curve. We just verify the cause-effect relationship. Similarly, [**check left movement**](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/models/mario/movement.py#L236) verifies leftward movement has a valid cause.
 
-In addition to checking only right and left movement, we can also add a [**check stayed in place**](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/models/mario/movement.py#L249) property to check that Mario is just staying in place also has a valid cause:
+In addition to checking only right and left movement, we can also add a [**check stayed in place**](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/models/mario/movement.py#L249) property to check that Mario just staying in place also has a valid cause:
 
 ```python
 def check_stayed_in_place(self, behavior):
@@ -968,7 +966,7 @@ def scenario(self):
             actions.play(game, seconds=1, model=model)
 ```
 
-Let's run our new with model **move left** test first right after the **move right** test :
+Let's first run our new **move left** with model test right after the **move right** test:
 
 ```bash
 ./tests/run.py --save-video --only "/super mario/with model/move right/*" "/super mario/with model/move left/*"
@@ -1309,7 +1307,7 @@ This demonstrates how all three property types work together: causal properties 
 
 ### Running move left with model test by itself
 
-However, what happens when we just run the [`move left`](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/move_left_with_model.py) just by itself?
+However, what happens when we run the [`move left`](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/move_left_with_model.py) test just by itself?
 
 ```bash
 ./tests/run.py --save-video --only "/super mario/with model/move left/*"
@@ -1658,7 +1656,7 @@ def scenario(self):
                 actions.play(game, seconds=0.2, model=model)
 ```
 
-But jumping introduces vertical movement on top of horizontal movement, this requires us to add more causal properties.
+But jumping introduces vertical movement on top of horizontal movement, which requires us to add more causal properties.
 
 Let's add the [**check fall**](https://github.com/testflows/Examples/blob/v1.0/SuperMario/tests/models/mario/movement.py#L292) property to verify that falling has a valid cause:
 
@@ -2212,9 +2210,7 @@ Perfect! By extending the test to 1 second, we now see all three vertical causal
 
 ## Testing the model using manual play
 
-We've validated automated test actions; next, let's stress the model with unpredictable human play.
-
-Now that our model includes some interesting properties, we face a fundamental challenge: how do we push the model's limit? Automated tests are excellent for regression testing, but they follow predictable patterns. Real players are chaotic, unpredictable, and creative in ways that expose edge cases no automated test would ever discover.
+Now that our model includes some interesting properties, we face a fundamental challenge: how do we push the model's limits? Automated tests are excellent for regression testing, but they follow predictable patterns. Real players are chaotic, unpredictable, and creative in ways that expose edge cases no automated test would ever discover.
 
 Given that the behavior model can be plugged into any test driver, let's just combine manual play with our real-time model validation!
 
@@ -2284,13 +2280,13 @@ However, what makes manual testing so powerful is that humans naturally do thing
 
 The beauty is the immediate feedback loop. Play naturally, and when behavior violates the model's expectations, you get an instant assertion failure that you can start to debug. Fix the model to handle the edge case or report a bug in the game, then continue playing to find the next issue. This rapid cycle is far more efficient than trying to anticipate edge cases through reasoning alone.
 
-When you can play for extended periods without assertion failures, you have empirical proof that your model correctly predicts the game's behavior under all conditions a human player might create—combining human creativity with automated validation to ensure accurate, verifiable understanding.
+When you can play for extended periods without assertion failures, you have strong evidence that your model correctly predicts the game's behavior under the conditions a human player creates.
 
 ## The power of pluggable validation
 
 The true power of behavior modeling lies in its flexibility—the model can be plugged into any testing mechanism. Manual play, scripted tests, random action generators, reinforcement learning agents, genetic algorithms—the behavior model doesn't care who or what is controlling the game. It simply validates that observed behavior matches expected properties, regardless of the source of the actions.
 
-This pluggability is transformative. You write your causal, safety, and liveness properties once, and they immediately work across every testing context. The same model that validates your manual exploration validates your CI/CD automated tests, or your overnight AI fuzzing runs. No need to rewrite assertions for different test drivers or maintain separate validation logic for different testing approaches.
+You write your causal, safety, and liveness properties once, and they immediately work across every testing context. The same model that validates your manual exploration validates your CI/CD automated tests, or your overnight AI fuzzing runs. No need to rewrite assertions for different test drivers or maintain separate validation logic for different testing approaches.
 
 Consider AI-driven testing: plug in a reinforcement learning agent, and it can play for hours or days without fatigue, systematically exploring edge cases while your behavior model validates every frame. The agent actively tries to maximize rewards, which leads it to exploit game mechanics in unexpected ways. As it learns optimal strategies, it naturally discovers edge cases—and your model catches any violations in real-time. Random action generators, despite their simplicity, are equally effective at finding bizarre input combinations that no human would naturally create: pressing multiple directional keys simultaneously, switching directions every frame, or alternating between jump and movement in patterns that stress-test your properties.
 
@@ -2312,7 +2308,7 @@ The real insight is that behavior modeling isn't about achieving perfect coverag
 
 This approach, capturing expected behavior as executable code that validates actual behavior across all testing contexts, is what we call **behavior-as-code**, and it's quickly becoming for us the new gold standard for systematic, scalable software testing.
 
-> Given that the model presented here is intentionally incomplete and tailored for teaching purposes. We welcome your improvements and extensions, so feel free to open a PR in the repository at https://github.com/testflows/Examples (see https://github.com/testflows/Examples/tree/v1.0/SuperMario).
+> Given that the model presented here is intentionally incomplete and tailored for teaching purposes, we welcome your improvements and extensions, so feel free to open a PR in the repository at https://github.com/testflows/Examples (see https://github.com/testflows/Examples/tree/v1.0/SuperMario).
 
 Now that we have a behavior model, the next step is to learn how to implement autonomous testing. In the autonomous testing series, we'll explore how to build a mutation-based Genetic Algorithm that systematically explores *Super Mario*'s vast state space, and then integrate our behavior model to validate correctness at every step.
 
