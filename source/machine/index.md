@@ -19,6 +19,7 @@ keywords: deterministic hypervisor, deterministic simulation testing, DST, AI co
     <p class="landing-lead">Test and explore your programs in a deterministic machine.<br>Record, replay, branch and inject faults.</p>
     <div class="banner-actions">
         <a class="btn banner-cta" href="/machine/portal/signup/">Start for free</a>
+        <a class="btn banner-cta banner-cta-ghost" href="/machine/download/">Download</a>
         <a class="btn banner-cta banner-cta-ghost" href="/machine/pricing/">Pricing</a>
         <a class="btn banner-cta banner-cta-ghost" href="/docs/machine/">Read the docs</a>
     </div>
