@@ -311,7 +311,7 @@ python3 tests/run.py --autonomous --play-seconds 3000 --fps 300 --always-pick-be
   Your browser does not support the video tag.
 </video>
 
-Level 4 revealed an interesting bug (which could be caused by our high FPS hack)—colliding with a Fire Bar renders Mario invisible, allowing him to bypass all remaining obstacles and reach the level's end. Bug or not, the algorithm found its way to the end, demonstrating how autonomous state space exploration can uncover unexpected behaviors that would be hard to find using classical testing techniques.
+Level 4 revealed an interesting bug (which could be caused by our high FPS hack)—colliding with a firebar renders Mario invisible, allowing him to bypass all remaining obstacles and reach the level's end. Bug or not, the algorithm found its way to the end, demonstrating how autonomous state space exploration can uncover unexpected behaviors that would be hard to find using classical testing techniques.
 
 ## Conclusion
 

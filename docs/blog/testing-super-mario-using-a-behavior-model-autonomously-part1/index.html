@@ -63,7 +63,7 @@
 <meta property="article:author" content="Vitaliy Zakaznikov">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Testing Super Mario Using a Behavior Model Autonomously (Part 1)","description":"Implement Antithesis's approach to autonomous testing: explore Super Mario's state space with a mutation-based genetic algorithm until it finds paths that beat every level.","image":"https://testflows.com/images/testing-super-mario-using-a-behavior-model-autonomously-part1-card.jpg","datePublished":"2025-10-10T00:00:00-04:00","dateModified":"2026-12-01T14:54:44-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part1/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Testing Super Mario Using a Behavior Model Autonomously (Part 1)","description":"Implement Antithesis's approach to autonomous testing: explore Super Mario's state space with a mutation-based genetic algorithm until it finds paths that beat every level.","image":"https://testflows.com/images/testing-super-mario-using-a-behavior-model-autonomously-part1-card.jpg","datePublished":"2025-10-10T00:00:00-04:00","dateModified":"2026-12-01T16:13:20-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part1/"}</script>
 
   
   
@@ -85,40 +85,40 @@
   <link rel="stylesheet" href="/css/math/hexo-math.css?v=1" type="text/css">
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796158819203" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796159605082" media="screen" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796158819203" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796159605082" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796158819203" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796159605082" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796158819203" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796159605082" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796158819203" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796159605082" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796158819203" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796159605082" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796158819203" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796159605082" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796158819203" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796159605082" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796158819203" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796159605082" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796158819203" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796159605082" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796158819203" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796159605082" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796158819203" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796159605082" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796158819203" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796159605082" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796158819203" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796159605082" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796158819203" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796159605082" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796158819203" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796159605082" media="screen" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -556,7 +556,7 @@ Dead ends are evolutionary dead weight. By aggressively pruning any path that en
   Your browser does not support the video tag.
 </video>
 
-<p>Level 4 revealed an interesting bug (which could be caused by our high FPS hack)—colliding with a Fire Bar renders Mario invisible, allowing him to bypass all remaining obstacles and reach the level’s end. Bug or not, the algorithm found its way to the end, demonstrating how autonomous state space exploration can uncover unexpected behaviors that would be hard to find using classical testing techniques.</p>
+<p>Level 4 revealed an interesting bug (which could be caused by our high FPS hack)—colliding with a firebar renders Mario invisible, allowing him to bypass all remaining obstacles and reach the level’s end. Bug or not, the algorithm found its way to the end, demonstrating how autonomous state space exploration can uncover unexpected behaviors that would be hard to find using classical testing techniques.</p>
 <h2 id="conclusion"><a href="#conclusion" class="headerlink" title="Conclusion"></a>Conclusion</h2><p>We’ve successfully demonstrated the effectiveness of <a target="_blank" rel="noopener external nofollow noreferrer" href="https://antithesis.com/blog/sdtalk/">Antithesis</a>‘s autonomous exploration approach using our reference Python implementation of <em>Super Mario Bros.</em> After analyzing the approach, we connected it to Genetic Algorithms, revealing the evolutionary computation structure underlying the exploration. Our implementation completed all four levels without human guidance, discovering shortcuts, navigating complex enemy patterns, mastering precise jumping, and even uncovering a potential collision bug in Level 4.</p>
 <p>However, there’s a critical limitation: our fitness function only measures <strong>progress</strong> (x-position, level completion), not <strong>correctness</strong>. We don’t validate whether Mario’s velocity follows expected physics, whether jumps have valid causes, whether falling happens only without ground support, or whether movements are causally justified by game state. While Antithesis played the original NES game and we used a Python implementation, this distinction becomes crucial for correctness validation—checking proper behavior requires access to internal game variables (velocity, collision state, key presses) beyond just Mario’s x,y position.</p>
 <p>In the <a href="/blog/testing-super-mario-using-a-behavior-model-part1/">behavior model series</a> (<a href="/blog/testing-super-mario-using-a-behavior-model-part1/">Part 1</a> and <a href="/blog/testing-super-mario-using-a-behavior-model-part2/">Part 2</a>), we developed a comprehensive behavior model with <strong>causal</strong>, <strong>safety</strong>, and <strong>liveness</strong> properties that validate game correctness frame-by-frame. In <strong>Part 2</strong> of this autonomous testing series, we’ll integrate that model directly into the exploration loop, validating every frame in real-time. This combination is powerful: autonomous exploration discovers vast state spaces, while the behavior model ensures correctness throughout—finding not just winning paths, but correctness bugs hiding in edge cases.</p>
@@ -1143,9 +1143,9 @@ In many cases, writing a good te...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796158819204"></script>
-<script src="/js/download-platforms.js?v=1796158819204"></script>
-<script src="/js/anchor-case.js?v=1796158819204"></script>
+<script src="/js/machine-hero-type.js?v=1796159605082"></script>
+<script src="/js/download-platforms.js?v=1796159605082"></script>
+<script src="/js/anchor-case.js?v=1796159605082"></script>
 
 
 
