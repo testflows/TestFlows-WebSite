@@ -187,7 +187,7 @@
 /* Full-viewport hero only on desktop — mobile should hug content height */
 @media (min-width: 992px) {
     .banner {
-        min-height: calc(100dvh - var(--tf-nav-height));
+        min-height: calc(100svh - var(--tf-nav-height));
     }
 }
 
@@ -325,7 +325,9 @@
 .landing .banner-text {
     display: flex;
     flex-direction: column;
-    min-height: calc(100dvh - var(--tf-nav-height) - var(--tf-announce-height, 0rem) - 2rem);
+    /* svh, the screen with the browser's bars shown: it does not change as a phone scrolls and the
+       bars hide, so the page under the landing does not jump when the scroll is let go */
+    min-height: calc(100svh - var(--tf-nav-height) - var(--tf-announce-height, 0rem) - 2rem);
     padding: 1.5rem 0 2.5rem;
     text-align: left;
 }

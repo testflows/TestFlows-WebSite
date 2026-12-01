@@ -10,7 +10,7 @@ keywords: deterministic simulation testing, DST, deterministic testing, AI codin
 <div class="banner home-banner landing">
 <div class="container banner-inner">
 <div class="banner-text">
-<h1>Self-Service<br><em>Deterministic Hypervisor</em><br>and Simulation Environment.</h1>
+<h1>Self-Service<br><em>Deterministic Hypervisor<br>and Simulation Environment</em>.</h1>
 <p class="landing-lead">Gives developers and AI control over code execution to fuzz and explore software behavior.<br>From reproducing bugs to verifying fixes, every run replays exactly.</p>
 <div class="banner-actions">
 <a class="section-cta" href="/machine/portal/signup/">Start for free</a>

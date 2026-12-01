@@ -13,7 +13,7 @@
     /* 89px under the nav: the lead's size times the golden ratio cubed (CLAUDE.md, Layout) */
     padding: 5.6rem 0 5rem;
     min-height: calc(100vh - var(--tf-nav-height, 4rem));
-    min-height: calc(100dvh - var(--tf-nav-height, 4rem));
+    min-height: calc(100svh - var(--tf-nav-height, 4rem));
     box-sizing: border-box;
 }
 

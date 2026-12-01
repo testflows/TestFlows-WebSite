@@ -138,11 +138,11 @@
    less 1.5rem of margin. It is no larger than its widest line, 62 characters, fits the column:
    0.6rem in the 960px container, 0.75rem in the 1140px one. */
 @media (min-width: 992px) {
-    .home-demo .code-window { font-size: clamp(0.55rem, calc((100dvh - var(--tf-nav-height) - var(--tf-announce-height, 0rem) - 15rem) / 33.5), 0.6rem); }
+    .home-demo .code-window { font-size: clamp(0.55rem, calc((100svh - var(--tf-nav-height) - var(--tf-announce-height, 0rem) - 15rem) / 33.5), 0.6rem); }
 }
 
 @media (min-width: 1200px) {
-    .home-demo .code-window { font-size: clamp(0.55rem, calc((100dvh - var(--tf-nav-height) - var(--tf-announce-height, 0rem) - 15rem) / 33.5), 0.75rem); }
+    .home-demo .code-window { font-size: clamp(0.55rem, calc((100svh - var(--tf-nav-height) - var(--tf-announce-height, 0rem) - 15rem) / 33.5), 0.75rem); }
 }
 
 /* Machine demo: the real boot console over the hero painting, fixed height */

@@ -12,7 +12,7 @@
     /* 55px under the nav: a form takes a step less than other pages' 89 (CLAUDE.md, Layout) */
     padding: 3.4rem 0 5rem;
     min-height: calc(100vh - var(--tf-nav-height, 4rem));
-    min-height: calc(100dvh - var(--tf-nav-height, 4rem));
+    min-height: calc(100svh - var(--tf-nav-height, 4rem));
     box-sizing: border-box;
 }
 
@@ -1992,7 +1992,7 @@
         display: flex;
         flex-direction: column;
         min-height: calc(100vh - var(--tf-nav-height, 4rem));
-        min-height: calc(100dvh - var(--tf-nav-height, 4rem));
+        min-height: calc(100svh - var(--tf-nav-height, 4rem));
     }
 
     .portal-dash-sidebar {
