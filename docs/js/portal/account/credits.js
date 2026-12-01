@@ -1,4 +1,4 @@
-import { compactDatetime, credits } from "./format.js?v=716c28cf15ba";
+import { compactDatetime, credits, renews } from "./format.js?v=3f542f078ee7";
 
 /**
  * @param {HTMLElement} panel
@@ -34,9 +34,15 @@ export function renderCredits(panel, account) {
   va.textContent = included;
   const na = document.createElement("p");
   na.className = "portal-muted";
-  na.textContent = resetsAt
-    ? `Expires ${compactDatetime(resetsAt)}`
-    : "Period end unavailable";
+  const freeUntil =
+    account.tier === "free" && account.free_credits_until
+      ? String(account.free_credits_until)
+      : "";
+  na.textContent = !resetsAt
+    ? "Period end unavailable"
+    : renews(resetsAt, freeUntil)
+      ? `Expires ${compactDatetime(resetsAt)}`
+      : `Expires ${compactDatetime(resetsAt)}. Free includes no more plan credits after it.`;
   cardIncluded.append(h3a, va, na);
 
   const cardUsage = document.createElement("article");

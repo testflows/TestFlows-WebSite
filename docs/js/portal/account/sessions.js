@@ -1,7 +1,7 @@
-import { ApiError, getSessions } from "../api.js?v=716c28cf15ba";
-import { setStatus, showSpinner } from "../ui.js?v=716c28cf15ba";
-import { CREDITS, credits, elapsed, secondsBetween, titleCase } from "./format.js?v=716c28cf15ba";
-import { paintEmpty } from "./table.js?v=716c28cf15ba";
+import { ApiError, getSessions } from "../api.js?v=3f542f078ee7";
+import { setStatus, showSpinner } from "../ui.js?v=3f542f078ee7";
+import { CREDITS, credits, elapsed, secondsBetween, titleCase } from "./format.js?v=3f542f078ee7";
+import { paintEmpty } from "./table.js?v=3f542f078ee7";
 
 /** @type {Record<string, string>} */
 const STATE_TONE = {

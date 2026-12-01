@@ -1,5 +1,5 @@
-import { ApiError, getTransactions } from "../api.js?v=716c28cf15ba";
-import { setStatus, showSpinner } from "../ui.js?v=716c28cf15ba";
+import { ApiError, getTransactions } from "../api.js?v=3f542f078ee7";
+import { setStatus, showSpinner } from "../ui.js?v=3f542f078ee7";
 import {
   compactDatetime,
   duration,
@@ -7,10 +7,10 @@ import {
   creditsSigned,
   secondsBetween,
   titleCase,
-} from "./format.js?v=716c28cf15ba";
-import { enhanceSelects } from "./select.js?v=716c28cf15ba";
-import { makePager } from "./pager.js?v=716c28cf15ba";
-import { paintEmpty } from "./table.js?v=716c28cf15ba";
+} from "./format.js?v=3f542f078ee7";
+import { enhanceSelects } from "./select.js?v=3f542f078ee7";
+import { makePager } from "./pager.js?v=3f542f078ee7";
+import { paintEmpty } from "./table.js?v=3f542f078ee7";
 
 /** CLI-facing activity filter → API wire value (client/core/transactions.py). */
 const ACTIVITY_FILTER = {

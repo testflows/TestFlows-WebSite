@@ -7,10 +7,10 @@ import {
   getBillingOrder,
   getBillingProducts,
   newRequestId,
-} from "../api.js?v=716c28cf15ba";
-import { setStatus, showSpinner } from "../ui.js?v=716c28cf15ba";
-import { credits, eur, titleCase } from "./format.js?v=716c28cf15ba";
-import { RECOMMENDED_TIER, tierRank } from "./plans.js?v=716c28cf15ba";
+} from "../api.js?v=3f542f078ee7";
+import { setStatus, showSpinner } from "../ui.js?v=3f542f078ee7";
+import { credits, eur, titleCase } from "./format.js?v=3f542f078ee7";
+import { RECOMMENDED_TIER, tierRank } from "./plans.js?v=3f542f078ee7";
 
 /**
  * @param {string|undefined} url

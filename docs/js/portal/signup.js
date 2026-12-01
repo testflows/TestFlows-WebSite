@@ -1,7 +1,7 @@
-import { signupStart, termsCurrent, ApiError } from "./api.js?v=716c28cf15ba";
-import { looksLikeEmail } from "./errors.js?v=716c28cf15ba";
-import { isSignedIn } from "./session.js?v=716c28cf15ba";
-import { setStatus, showSpinner } from "./ui.js?v=716c28cf15ba";
+import { signupStart, termsCurrent, ApiError } from "./api.js?v=3f542f078ee7";
+import { looksLikeEmail } from "./errors.js?v=3f542f078ee7";
+import { isSignedIn } from "./session.js?v=3f542f078ee7";
+import { setStatus, showSpinner } from "./ui.js?v=3f542f078ee7";
 
 const ACCOUNT_HREF = "/machine/portal/account/";
 const LOGIN_HREF = "/machine/portal/login/";

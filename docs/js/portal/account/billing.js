@@ -1,8 +1,8 @@
-import { ApiError, billingPortal, getBillingProducts } from "../api.js?v=716c28cf15ba";
-import { setStatus, showSpinner } from "../ui.js?v=716c28cf15ba";
-import { renews, since, titleCase, until } from "./format.js?v=716c28cf15ba";
-import { runConfirm, runPlanPick } from "./modal.js?v=716c28cf15ba";
-import { TIER_RANK, tierRank } from "./plans.js?v=716c28cf15ba";
+import { ApiError, billingPortal, getBillingProducts } from "../api.js?v=3f542f078ee7";
+import { setStatus, showSpinner } from "../ui.js?v=3f542f078ee7";
+import { renews, since, titleCase, until } from "./format.js?v=3f542f078ee7";
+import { runConfirm, runPlanPick } from "./modal.js?v=3f542f078ee7";
+import { TIER_RANK, tierRank } from "./plans.js?v=3f542f078ee7";
 
 /**
  * @param {HTMLElement} host
@@ -80,6 +80,8 @@ export function renderBilling(panel, account, ctx) {
 
   /** @type {Record<string, unknown>[]|null} */
   let catalogSubs = null;
+  /** Free's days from signup that include plan credits, from the catalog. */
+  let freeCreditDays = 0;
 
   const loadCatalog = async () => {
     if (catalogSubs) return catalogSubs;
@@ -87,8 +89,16 @@ export function renderBilling(panel, account, ctx) {
     catalogSubs = Array.isArray(catalog.subscriptions)
       ? catalog.subscriptions
       : [];
+    const free = /** @type {Record<string, unknown>} */ (catalog.free || {});
+    freeCreditDays = Number(free.free_credit_days) || 0;
     return catalogSubs;
   };
+
+  /** What moving to Free means for credits, as a sentence, or "". */
+  const freeNote = () =>
+    freeCreditDays
+      ? ` The Free plan includes plan credits only in the first ${freeCreditDays} days after signup.`
+      : "";
 
   /**
    * @param {"upgrade"|"downgrade"} flow
@@ -278,7 +288,7 @@ export function renderBilling(panel, account, ctx) {
         // No paid tier below — Free is cancel, not a plan switch.
         const ok = await runConfirm({
           title: "Downgrade plan",
-          body: "There's no lower paid plan. Cancel your subscription at period end to return to Free. You can keep using the plan until then.",
+          body: `There's no lower paid plan. Cancel your subscription at period end to return to Free. You can keep using the plan until then.${freeNote()}`,
           confirmLabel: "Cancel subscription",
           danger: true,
         });
@@ -289,7 +299,7 @@ export function renderBilling(panel, account, ctx) {
       const nearest = options[options.length - 1].value;
       const plan = await runPlanPick({
         title: "Downgrade plan",
-        note: "To return to Free, cancel your subscription.",
+        note: `To return to Free, cancel your subscription.${freeNote()}`,
         options,
         selected: nearest,
       });
@@ -312,9 +322,10 @@ export function renderBilling(panel, account, ctx) {
     if (busy) return;
     setBusy(true);
     try {
+      await loadCatalog().catch(() => null);
       const ok = await runConfirm({
         title: "Cancel subscription",
-        body: "Cancel at period end? You can keep using the plan until then, then you move to Free.",
+        body: `Cancel at period end? You can keep using the plan until then, then you move to Free.${freeNote()}`,
         confirmLabel: "Cancel subscription",
         danger: true,
       });

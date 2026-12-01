@@ -7,25 +7,25 @@ import {
   getTerms,
   logout,
   refreshSession,
-} from "../api.js?v=716c28cf15ba";
-import { runConfirm, runPurchase } from "./modal.js?v=716c28cf15ba";
-import { confirmPurchase } from "./purchase.js?v=716c28cf15ba";
-import { clearSession, getEmail, isSignedIn, refreshDue } from "../session.js?v=716c28cf15ba";
-import { setRefreshBusy, setStatus, showSpinner } from "../ui.js?v=716c28cf15ba";
-import { renderOverview } from "./overview.js?v=716c28cf15ba";
-import { renderSessions } from "./sessions.js?v=716c28cf15ba";
-import { renderCredits } from "./credits.js?v=716c28cf15ba";
-import { renderActivity } from "./activity.js?v=716c28cf15ba";
-import { renderBuy } from "./buy.js?v=716c28cf15ba";
-import { renderBilling } from "./billing.js?v=716c28cf15ba";
-import { renderInvoices } from "./invoices.js?v=716c28cf15ba";
-import { renderOrders } from "./orders.js?v=716c28cf15ba";
-import { renderKeys } from "./keys.js?v=716c28cf15ba";
-import { renderDevices } from "./devices.js?v=716c28cf15ba";
-import { renderStorage } from "./storage.js?v=716c28cf15ba";
-import { renderSettings } from "./settings.js?v=716c28cf15ba";
-import { enhanceSelects } from "./select.js?v=716c28cf15ba";
-import { todayDate } from "./format.js?v=716c28cf15ba";
+} from "../api.js?v=3f542f078ee7";
+import { runConfirm, runPurchase } from "./modal.js?v=3f542f078ee7";
+import { confirmPurchase } from "./purchase.js?v=3f542f078ee7";
+import { clearSession, getEmail, isSignedIn, refreshDue } from "../session.js?v=3f542f078ee7";
+import { setRefreshBusy, setStatus, showSpinner } from "../ui.js?v=3f542f078ee7";
+import { renderOverview } from "./overview.js?v=3f542f078ee7";
+import { renderSessions } from "./sessions.js?v=3f542f078ee7";
+import { renderCredits } from "./credits.js?v=3f542f078ee7";
+import { renderActivity } from "./activity.js?v=3f542f078ee7";
+import { renderBuy } from "./buy.js?v=3f542f078ee7";
+import { renderBilling } from "./billing.js?v=3f542f078ee7";
+import { renderInvoices } from "./invoices.js?v=3f542f078ee7";
+import { renderOrders } from "./orders.js?v=3f542f078ee7";
+import { renderKeys } from "./keys.js?v=3f542f078ee7";
+import { renderDevices } from "./devices.js?v=3f542f078ee7";
+import { renderStorage } from "./storage.js?v=3f542f078ee7";
+import { renderSettings } from "./settings.js?v=3f542f078ee7";
+import { enhanceSelects } from "./select.js?v=3f542f078ee7";
+import { todayDate } from "./format.js?v=3f542f078ee7";
 
 const LOGIN_HREF = "/machine/portal/login/";
 
