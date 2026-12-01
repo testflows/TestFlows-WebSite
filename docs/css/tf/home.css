@@ -571,10 +571,11 @@
 .home-open-card .section-cta { margin-top: auto; }
 
 /* ==========================================================================
-   Closing: a title, its lead and the install command as a terminal line, one
-   for each product on the home page, centred in a screen of its own on the
-   page's ground with no card. Golden steps from the 1.3rem lead: the lead 21
-   under the title, the command 34 under that (CLAUDE.md, Layout).
+   Closing: the mark drawn in text (js/mark-text.js), a title, its lead and the
+   install command as a terminal line, one for each product on the home page,
+   centred in a screen of its own on the page's ground with no card. Golden
+   steps from the 1.3rem lead: the mark 55 above the title, the lead 21 under
+   it, the command 34 under that (CLAUDE.md, Layout).
    ========================================================================== */
 /* The closing fills the screen under the nav and the announcement, its content centred in
    it, so it has room to breathe; 89 of room at the least, above and below. */
@@ -588,8 +589,8 @@
     color: var(--tf-text);
 }
 
-/* The logo drawn in text by js/mark-text.js, in a <div class="close-logo"> above the title.
-   No page shows it now; it is kept for later. */
+/* The mark drawn in text by js/mark-text.js, in a <div class="close-logo"> above the title.
+   A .close-word beside it draws the wordmark as well; no page shows it now. */
 /* The mark and the wordmark side by side, as in the nav. Golden: the wordmark is the mark's
    height / phi^2, 9 rows of its 24, and they are a step of 34 apart. */
 .close-logo {

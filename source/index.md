@@ -368,6 +368,9 @@ curl -fsSL https://codeload.github.com/testflows/Machine/tar.gz/main \
 
 <section class="close-try">
     <div class="container">
+        <div class="close-logo" aria-hidden="true">
+            <pre class="close-mark" data-src="/img/logo-mark-bold-black.svg" data-cols="44" data-rows="24" data-frame></pre>
+        </div>
         <h2>Explore the <em>possibilities</em>.</h2>
         <p class="close-sub">Deterministic simulation testing and test programs for developers and AI agents.</p>
         <div class="close-cmds">

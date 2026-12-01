@@ -266,6 +266,9 @@ keywords: deterministic hypervisor, deterministic simulation testing, DST, AI co
 
 <section class="close-try">
     <div class="container">
+        <div class="close-logo" aria-hidden="true">
+            <pre class="close-mark" data-src="/img/logo-mark-bold-black.svg" data-cols="44" data-rows="24" data-frame></pre>
+        </div>
         <h2>Start using Machine <em>today</em>.</h2>
         <p class="close-sub">Deterministic simulation testing for developers and AI agents.</p>
         <div class="close-cmd">
