@@ -332,7 +332,7 @@ def enter_speed(self, v_est):
     read and return current system state."""
     self.context.app.child.send(str(v_est))
     self.context.app.child.expect(str(v_est))
-    self.context.app.child.expect("Enter the estimated speed \(V_est\)\:")
+    self.context.app.child.expect(r"Enter the estimated speed \(V_est\)\:")
     # State: NS, V_est: 60.0, V_MRSP: 100.0, W: 0, EB: 0
     pattern = re.compile(
         r"State: (?P<State>\w+), "
@@ -349,25 +349,25 @@ def enter_vmrsp_and_thresholds(self, v_mrsp, g_ebi1_threshold=15, g_ebi2_thresho
     """Enter V_MRSP and guard 1 and 2 thresholds."""
     app = self.context.app
 
-    app.child.expect("Enter the initial maximum restricted speed \(V_MRSP\)\:")
+    app.child.expect(r"Enter the initial maximum restricted speed \(V_MRSP\)\:")
     app.child.send(str(v_mrsp))
     app.child.expect("\n", escape=False)
 
     app.child.expect(
-        "Enter the emergency brake guard threshold for V_MRSP > 110 \(default is 15\)"
+        r"Enter the emergency brake guard threshold for V_MRSP > 110 \(default is 15\)"
     )
     app.child.send(str(g_ebi1_threshold))
     app.child.expect("\n", escape=False)
 
     app.child.expect(
-        "Enter the emergency brake guard threshold for V_MRSP <= 110 \(default is 7.5\)"
+        r"Enter the emergency brake guard threshold for V_MRSP <= 110 \(default is 7.5\)"
     )
     app.child.send(str(g_ebi2_threshold))
     app.child.expect("\n", escape=False)
 
     app.child.expect("Press CTRL-C to exit.")
     app.child.expect("\n", escape=False)
-    app.child.expect("Enter the estimated speed \(V_est\)\:")
+    app.child.expect(r"Enter the estimated speed \(V_est\)\:")
 
 
 @TestStep(Then)
@@ -543,8 +543,8 @@ The outline above will be used in the `check_all_combinations` test, which will 
 def check_all_combinations(self):
     """Test train control system."""
     v_mrsps = {
-        100: (0,50,123,132,140),
-        120: (0,50,105,113,120)
+        100: (0,50,105,113,120),
+        120: (0,50,123,132,140)
     }
     thresholds = [(15, 7.5)]
     i = 0
@@ -568,7 +568,7 @@ With all the pieces in place, we’re ready to assemble the full test program.
 
 # The full test program
 
-Here is the complete test program, which we can use to verify the accuracy of the reference implementation produced by ChatGPT.
+Here is the complete test program, which we can use to verify the accuracy of the reference implementation produced by ChatGPT. Both programs are in the [TrainControl](https://github.com/testflows/Examples/tree/main/TrainControl) example of the TestFlows Examples repository.
 
 `test_train_control_system.py`
 ```python
@@ -612,7 +612,7 @@ def enter_speed(self, v_est):
     read and return current system state."""
     self.context.app.child.send(str(v_est))
     self.context.app.child.expect(str(v_est))
-    self.context.app.child.expect("Enter the estimated speed \(V_est\)\:")
+    self.context.app.child.expect(r"Enter the estimated speed \(V_est\)\:")
     # State: NS, V_est: 60.0, V_MRSP: 100.0, W: 0, EB: 0
     pattern = re.compile(
         r"State: (?P<State>\w+), "
@@ -629,25 +629,25 @@ def enter_vmrsp_and_thresholds(self, v_mrsp, g_ebi1_threshold=15, g_ebi2_thresho
     """Enter V_MRSP and guard 1 and 2 thresholds."""
     app = self.context.app
 
-    app.child.expect("Enter the initial maximum restricted speed \(V_MRSP\)\:")
+    app.child.expect(r"Enter the initial maximum restricted speed \(V_MRSP\)\:")
     app.child.send(str(v_mrsp))
     app.child.expect("\n", escape=False)
 
     app.child.expect(
-        "Enter the emergency brake guard threshold for V_MRSP > 110 \(default is 15\)"
+        r"Enter the emergency brake guard threshold for V_MRSP > 110 \(default is 15\)"
     )
     app.child.send(str(g_ebi1_threshold))
     app.child.expect("\n", escape=False)
 
     app.child.expect(
-        "Enter the emergency brake guard threshold for V_MRSP <= 110 \(default is 7.5\)"
+        r"Enter the emergency brake guard threshold for V_MRSP <= 110 \(default is 7.5\)"
     )
     app.child.send(str(g_ebi2_threshold))
     app.child.expect("\n", escape=False)
 
     app.child.expect("Press CTRL-C to exit.")
     app.child.expect("\n", escape=False)
-    app.child.expect("Enter the estimated speed \(V_est\)\:")
+    app.child.expect(r"Enter the estimated speed \(V_est\)\:")
 
 
 @TestStep(Then)
@@ -781,8 +781,8 @@ def check_combination(self, v_mrsp, g_ebi1_threshold, g_ebi2_threshold, speed_se
 def check_all_combinations(self):
     """Test train control system."""
     v_mrsps = {
-        100: (0,50,123,132,140),
-        120: (0,50,105,113,120)
+        100: (0,50,105,113,120),
+        120: (0,50,123,132,140)
     }
     thresholds = [(15, 7.5)]
     i = 0
@@ -829,7 +829,8 @@ And, either unfortunately or fortunately for our test program, we catch the firs
   ➤ Feature check all combinations
     ✔ Combination #0﹕ V_MRSP=100,g_ebi1=15,g_ebi2=7․5,speeds=（0, 0, 0）
     ✔ Combination #1﹕ V_MRSP=100,g_ebi1=15,g_ebi2=7․5,speeds=（0, 0, 50）
-    ✘ Combination #2﹕ V_MRSP=100,g_ebi1=15,g_ebi2=7․5,speeds=（0, 0, 123）, AssertionError
+    ✔ Combination #2﹕ V_MRSP=100,g_ebi1=15,g_ebi2=7․5,speeds=（0, 0, 105）
+    ✘ Combination #3﹕ V_MRSP=100,g_ebi1=15,g_ebi2=7․5,speeds=（0, 0, 113）, AssertionError
   ✘ Feature check all combinations, AssertionError
 ✘ Module regression, AssertionError
   AssertionError: expected state IS but got WS
@@ -864,7 +865,8 @@ But we encounter another issue!
   ➤ Feature check all combinations
     ✔ Combination #0﹕ V_MRSP=100,g_ebi1=15,g_ebi2=7․5,speeds=（0, 0, 0）
     ✔ Combination #1﹕ V_MRSP=100,g_ebi1=15,g_ebi2=7․5,speeds=（0, 0, 50）
-    ✘ Combination #2﹕ V_MRSP=100,g_ebi1=15,g_ebi2=7․5,speeds=（0, 0, 123）, AssertionError
+    ✔ Combination #2﹕ V_MRSP=100,g_ebi1=15,g_ebi2=7․5,speeds=（0, 0, 105）
+    ✘ Combination #3﹕ V_MRSP=100,g_ebi1=15,g_ebi2=7․5,speeds=（0, 0, 113）, AssertionError
   ✘ Feature check all combinations, AssertionError
 ✘ Module regression, AssertionError
   AssertionError: expected W=1 but got 0
@@ -910,11 +912,11 @@ $ python3 test_train_control_system.py -o slick
   ➤ Feature check all combinations
     ✔ Combination #0﹕ V_MRSP=100,g_ebi1=15,g_ebi2=7․5,speeds=（0, 0, 0）
     ✔ Combination #1﹕ V_MRSP=100,g_ebi1=15,g_ebi2=7․5,speeds=（0, 0, 50）
-    ✔ Combination #2﹕ V_MRSP=100,g_ebi1=15,g_ebi2=7․5,speeds=（0, 0, 123）
+    ✔ Combination #2﹕ V_MRSP=100,g_ebi1=15,g_ebi2=7․5,speeds=（0, 0, 105）
     ...
-    ✔ Combination #247﹕ V_MRSP=120,g_ebi1=15,g_ebi2=7․5,speeds=（120, 120, 105）
-    ✔ Combination #248﹕ V_MRSP=120,g_ebi1=15,g_ebi2=7․5,speeds=（120, 120, 113）
-    ✔ Combination #249﹕ V_MRSP=120,g_ebi1=15,g_ebi2=7․5,speeds=（120, 120, 120）
+    ✔ Combination #247﹕ V_MRSP=120,g_ebi1=15,g_ebi2=7․5,speeds=（140, 140, 123）
+    ✔ Combination #248﹕ V_MRSP=120,g_ebi1=15,g_ebi2=7․5,speeds=（140, 140, 132）
+    ✔ Combination #249﹕ V_MRSP=120,g_ebi1=15,g_ebi2=7․5,speeds=（140, 140, 140）
   ✔ Feature check all combinations
 ✔ Module regression
 ...
