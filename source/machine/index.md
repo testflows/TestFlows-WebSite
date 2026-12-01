@@ -15,7 +15,7 @@ keywords: deterministic hypervisor, deterministic simulation testing, DST, AI co
 
 <div class="banner-text machine-banner-text">
     <p class="landing-eyebrow">Free to start. Ready in 5 minutes.</p>
-    <h1><em>Deterministic hypervisor and simulation testing</em> for developers and AI coding agents</h1>
+    <h1><em>Deterministic hypervisor</em> and <em>simulation testing</em> for developers and AI coding agents.</h1>
     <p class="landing-lead">Test and explore your programs in a deterministic machine.<br>Record, replay, branch and inject faults.</p>
     <div class="banner-actions">
         <a class="btn banner-cta" href="/machine/portal/signup/">Start for free</a>
@@ -264,3 +264,18 @@ keywords: deterministic hypervisor, deterministic simulation testing, DST, AI co
     </div>
 </section>
 
+<section class="close-try">
+    <div class="container">
+        <div class="close-logo" aria-hidden="true">
+            <pre class="close-mark" data-src="/img/logo-mark-bold-black.svg" data-cols="44" data-rows="24" data-frame></pre>
+            <pre class="close-mark close-word" data-src="/img/logo-simple-modern.png" data-crop="0,44,740,80" data-cols="154" data-rows="9"></pre>
+        </div>
+        <h2>Start using Machine <em>today</em>.</h2>
+        <p class="close-sub">Deterministic simulation testing for developers and AI agents.</p>
+        <div class="close-cmd">
+            <span class="close-cmd-prompt" aria-hidden="true">$</span><code>curl https://testflows.com/machine/install -fsS | bash</code>
+            <button class="close-cmd-copy" type="button" aria-label="Copy the install command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/><path class="close-cmd-check" d="m10.5 14 2 2 4-4"/></svg></button>
+        </div>
+    </div>
+</section>
+<script src="/js/mark-text.js" defer></script>

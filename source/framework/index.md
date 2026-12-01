@@ -13,7 +13,7 @@ permalink: framework/index.html
 
 <div class="banner-text">
 <p class="landing-eyebrow">Written for humans. Loved by the <a href="/framework.md" title="Guide for AI agents">AI agents</a>.</p>
-<h1>Not a <em>typical</em> framework</h1>
+<h1>Not a <em>typical</em> framework.</h1>
 <p class="landing-lead">A Python library for <strong>testing as code</strong>.<br>Write full test programs with dynamic control, structured steps and parallel execution.</p>
 <div class="banner-actions">
 <a class="btn banner-cta" href="https://pypi.org/project/testflows/">pip3 install testflows</a>
@@ -410,9 +410,18 @@ def my_scenario(self):
     </div>
 </section>
 
-<section class="index-close">
-    <div class="container section-close">
-        <h2>Ready to build better tests?</h2>
-        <a class="section-cta section-cta-ghost section-cta-lg" href="https://github.com/testflows">Join us on GitHub</a>
+<section class="close-try">
+    <div class="container">
+        <div class="close-logo" aria-hidden="true">
+            <pre class="close-mark" data-src="/img/logo-mark-bold-black.svg" data-cols="44" data-rows="24" data-frame></pre>
+            <pre class="close-mark close-word" data-src="/img/logo-simple-modern.png" data-crop="0,44,740,80" data-cols="154" data-rows="9"></pre>
+        </div>
+        <h2>Start testing <em>today</em>.</h2>
+        <p class="close-sub">Test programs in Python, not just tests. Open source under Apache 2.0.</p>
+        <div class="close-cmd">
+            <span class="close-cmd-prompt" aria-hidden="true">$</span><code>pip3 install testflows</code>
+            <button class="close-cmd-copy" type="button" aria-label="Copy the install command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/><path class="close-cmd-check" d="m10.5 14 2 2 4-4"/></svg></button>
+        </div>
     </div>
 </section>
+<script src="/js/mark-text.js" defer></script>

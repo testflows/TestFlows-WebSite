@@ -366,7 +366,8 @@
 
 /* The words a title is about, as the site's card sets them: on a landing and a page's title */
 .landing .banner-text h1 em,
-.blog-hero h1 em {
+.blog-hero h1 em,
+.close-try h2 em {
     color: var(--tf-cta);
     font-family: var(--tf-highlight-font);
     font-style: italic;

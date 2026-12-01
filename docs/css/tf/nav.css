@@ -95,10 +95,26 @@
     line-height: 0;
 }
 
+/* The bold mark before the wordmark, from tools/logo_mark.py, drawn in the text colour through its
+   SVG as a mask so it follows the theme. The wordmark is 80 of its image's 200px, at 44 from
+   the top: the mark is that height x phi, sits a step of the mark / phi^2 before it, and is
+   raised by 8% of the image so their centres meet. */
+#main-nav .navbar-brand { --tf-logo-h: 2.45rem; }
+#main-nav .navbar-mark {
+    flex: 0 0 auto;
+    width: calc(var(--tf-logo-h) * 0.4 * 1.618);
+    height: calc(var(--tf-logo-h) * 0.4 * 1.618);
+    margin-right: calc(var(--tf-logo-h) * 0.4 * 1.618 / 2.618);
+    transform: translateY(calc(var(--tf-logo-h) * -0.08));
+    background: var(--tf-text-strong);
+    -webkit-mask: url(../../img/logo-mark-bold-black.svg) center / contain no-repeat;
+    mask: url(../../img/logo-mark-bold-black.svg) center / contain no-repeat;
+}
+
 /* Logos share one canvas size — lock the box so TestFlows ↔ Machine never shifts */
 #main-nav .navbar-logo {
     display: block;
-    height: 2.45rem;
+    height: var(--tf-logo-h);
     width: 12.25rem; /* height × (canvasW / canvasH); update if assets change */
     max-height: calc(var(--tf-nav-height) - 0.6rem);
     object-fit: contain;
@@ -356,8 +372,10 @@
         margin: 0;
     }
 
+    #main-nav .navbar-brand { --tf-logo-h: 2rem; }
+
     #main-nav .navbar-logo {
-        height: 2rem;
+        height: var(--tf-logo-h);
         width: 10rem; /* height × (canvasW / canvasH); update if assets change */
         max-width: 100%;
         object-fit: contain;

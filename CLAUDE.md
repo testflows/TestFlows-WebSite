@@ -130,5 +130,11 @@ Write as an experienced engineer explaining the system to another engineer.
   rendered by the same script from `tools/site_card.html`. The sections, their
   headline and their top-right address are `source/_data/site_cards.yml`; the
   first rule whose path starts the page's path wins.
+- The mark, a golden-ratio swirl in a chamfered frame, is drawn by
+  `python3 tools/logo_mark.py`, which writes every file of it: the black and
+  white marks and their bold versions in `themes/testflows/source/img/`, the
+  green favicons, `source/favicon.ico` and `source/apple-touch-icon.png`. The
+  bold mark is for small sizes: the nav and the favicons. Change the mark there
+  and run it again, never the files.
 - No Claude attribution in commit messages: no `Co-Authored-By`, no session
   links.

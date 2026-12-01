@@ -10,7 +10,7 @@ keywords: deterministic simulation testing, DST, deterministic testing, AI codin
 <div class="banner home-banner landing">
 <div class="container banner-inner">
 <div class="banner-text">
-<h1>Self-Service<br><em>Deterministic Hypervisor<br>and Simulation Environment</em>.</h1>
+<h1>Self-Service<br><em>Deterministic Hypervisor</em><br>and <em>Simulation Environment</em>.</h1>
 <p class="landing-lead">Gives developers and AI control over code execution to fuzz and explore software behavior.<br>From reproducing bugs to verifying fixes, every run replays exactly.</p>
 <div class="banner-actions">
 <a class="section-cta" href="/machine/portal/signup/">Start for free</a>
@@ -366,11 +366,26 @@ curl -fsSL https://codeload.github.com/testflows/Machine/tar.gz/main \
     </div>
 </section>
 
-<section class="index-close home-close">
-    <div class="container section-close">
-        <h2>Talk to our team</h2>
-        <div class="section-close-actions">
-            <a class="section-cta section-cta-lg" href="/contact.html">Contact</a>
+<section class="close-try">
+    <div class="container">
+        <div class="close-logo" aria-hidden="true">
+            <pre class="close-mark" data-src="/img/logo-mark-bold-black.svg" data-cols="44" data-rows="24" data-frame></pre>
+            <pre class="close-mark close-word" data-src="/img/logo-simple-modern.png" data-crop="0,44,740,80" data-cols="154" data-rows="9"></pre>
+        </div>
+        <h2>Explore the <em>possibilities</em>.</h2>
+        <p class="close-sub">Deterministic simulation testing and test programs for developers and AI agents.</p>
+        <div class="close-cmds">
+            <div class="close-cmd">
+                <span class="close-cmd-label">Machine</span>
+                <span class="close-cmd-prompt" aria-hidden="true">$</span><code>curl https://testflows.com/machine/install -fsS | bash</code>
+                <button class="close-cmd-copy" type="button" aria-label="Copy the Machine install command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/><path class="close-cmd-check" d="m10.5 14 2 2 4-4"/></svg></button>
+            </div>
+            <div class="close-cmd">
+                <span class="close-cmd-label">Framework</span>
+                <span class="close-cmd-prompt" aria-hidden="true">$</span><code>pip3 install testflows</code>
+                <button class="close-cmd-copy" type="button" aria-label="Copy the Framework install command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/><path class="close-cmd-check" d="m10.5 14 2 2 4-4"/></svg></button>
+            </div>
         </div>
     </div>
 </section>
+<script src="/js/mark-text.js" defer></script>

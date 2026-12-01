@@ -569,3 +569,176 @@
 }
 .home-open-links a:hover { text-decoration: underline; }
 .home-open-card .section-cta { margin-top: auto; }
+
+/* ==========================================================================
+   Closing: the logo drawn in text (js/mark-text.js), a title, its lead and the
+   install command as a terminal line, one for each product on the home page.
+   On the page's ground with no card. Golden steps from the 1.3rem lead: the
+   logo 55 above the title, the lead 21 under it, the command 34 under that
+   (CLAUDE.md, Layout).
+   ========================================================================== */
+/* The closing fills the screen under the nav and the announcement, its content centred in
+   it, so it has room to breathe; 89 of room at the least, above and below. */
+.close-try {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - var(--tf-nav-height) - var(--tf-announce-height, 0rem));
+    padding: 89px 0;
+    text-align: center;
+    color: var(--tf-text);
+}
+
+/* The mark and the wordmark side by side, as in the nav. Golden: the wordmark is the mark's
+   height / phi^2, 9 rows of its 24, and they are a step of 34 apart. */
+.close-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 34px;
+    margin: 0 0 55px;
+}
+
+.close-mark {
+    display: inline-block;
+    margin: 0;
+    min-height: 168px;
+    font: 6.3px/7px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--tf-text-strong);
+    background: none;
+    border: 0;
+    padding: 0;
+    overflow: visible;
+    user-select: none;
+}
+
+.close-word { min-height: 63px; }
+
+/* Under the width of both, the wordmark goes under the mark, its cells smaller to fit */
+@media (max-width: 860px) {
+    .close-logo { flex-direction: column; gap: 21px; }
+    .close-word { font-size: min(6.3px, calc((100vw - 32px) / 154 / 0.6)); line-height: 1.1; min-height: 0; }
+}
+
+.close-mark .m1 { opacity: 0.21; }
+.close-mark .m2 { opacity: 0.47; }
+.close-mark .m3 { opacity: 0.77; }
+.close-mark .m4 { opacity: 1; }
+
+.close-try h2 {
+    margin: 0 0 21px;
+    color: var(--tf-text-strong);
+    font-family: var(--tf-display-font);
+    font-weight: 500;
+    /* The landing title's size, .landing .banner-text h1 in hero.css */
+    letter-spacing: -0.03em;
+    font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+    line-height: 1.06;
+    text-wrap: balance;
+}
+
+/* Two commands, one for each product: one column as wide as the longer, the labels in a
+   column of their own so the two commands start at one edge, 13px apart (21 / phi). */
+.close-cmds {
+    display: grid;
+    grid-template-columns: minmax(0, auto);
+    justify-content: center;
+    gap: 13px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.close-cmds .close-cmd { width: auto; margin: 0; }
+
+.close-cmd-label {
+    flex: 0 0 6.5rem;
+    color: var(--tf-text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    user-select: none;
+}
+
+/* On a phone the label goes over its command, which keeps the width for the command */
+@media (max-width: 575px) {
+    .close-cmds .close-cmd { flex-wrap: wrap; row-gap: 0.2rem; }
+    .close-cmd-label { flex-basis: 100%; }
+    .close-cmds .close-cmd code { flex: 1 1 0; }
+}
+
+/* The lead, at the landing lead's size */
+.close-sub {
+    margin: 0 0 34px;
+    color: var(--tf-text-muted);
+    font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+}
+
+.close-cmd {
+    /* As wide as its command, centred */
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0.85rem 0.85rem 0.85rem 1.3rem;
+    border-radius: 0.5rem;
+    background: var(--tf-card-bg);
+    border: 1px solid var(--tf-card-border);
+    text-align: left;
+}
+
+/* The prompt says "run this in a shell"; it is not selected with the command, so a copy by
+   hand pastes and runs as the button's does */
+.close-cmd-prompt {
+    flex: 0 0 auto;
+    user-select: none;
+    color: var(--tf-text-muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1.05rem;
+}
+
+.close-cmd code {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    color: var(--tf-text-strong);
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    font-size: 1.05rem;
+}
+
+/* A command wider than its box, on a phone, fades at the end under the button */
+.close-cmd code.overflows {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+}
+
+.close-cmd-copy {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 0.4rem;
+    border: 0;
+    background: none;
+    color: var(--tf-text-muted);
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.close-cmd-copy:hover,
+.close-cmd-copy:focus { color: var(--tf-text-strong); background: rgba(var(--tf-fg-rgb), 0.08); }
+.close-cmd-copy svg { width: 1.35rem; height: 1.35rem; }
+.close-cmd-copy .close-cmd-check { display: none; }
+.close-cmd-copy.copied { color: var(--tf-cta); }
+.close-cmd-copy.copied .close-cmd-check { display: inline; }
+
+

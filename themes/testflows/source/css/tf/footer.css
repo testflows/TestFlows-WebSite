@@ -122,3 +122,26 @@ footer .btn {
         justify-content: center;
     }
 }
+
+/* The mark, large and centred at the top of the footer, in the text colour through its SVG as
+   a mask so it follows the theme. On golden steps from the 1.3rem lead: 89px tall, 55 of room
+   above it, within the footer's own, and 55 below, to the columns (CLAUDE.md, Layout). */
+.footer-mark {
+    display: block;
+    width: 89px;
+    margin: 7px auto 55px;
+    opacity: 0.9;
+    transition: opacity 0.2s ease;
+}
+
+.footer-mark:hover,
+.footer-mark:focus { opacity: 1; }
+
+.footer-mark-glyph {
+    display: block;
+    width: 89px;
+    height: 89px;
+    background: var(--tf-text-strong);
+    -webkit-mask: url(../../img/logo-mark-black.svg) center / contain no-repeat;
+    mask: url(../../img/logo-mark-black.svg) center / contain no-repeat;
+}

@@ -96,9 +96,12 @@
    "publisher": {"@type": "Organization", "name": "TestFlows", "url": "https://testflows.com/"}}
   </script>
   <% } %>
-  <% if (theme.favicon){ %>
-  <link href="<%- full_url_for(theme.favicon) %>" rel="icon">
-  <% } %>
+  <%# The mark, from tools/logo_mark.py, in a green that reads on light and dark tab bars %>
+  <link rel="icon" href="<%- config.root %>img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="<%- config.root %>favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="<%- config.root %>img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="<%- config.root %>img/favicon-512.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="<%- config.root %>apple-touch-icon.png">
   <%# Every asset from this site: a file from another host sends it each visitor's address. %>
   <link rel="stylesheet" href="<%- config.root %>css/fonts.css?v=3" type="text/css">
   <%# The math styles only where a page renders math: hexo-math's injector, off in _config.yml, put them on every page. %>
