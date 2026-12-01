@@ -4,6 +4,15 @@
         <div class="handbook-layout row">
             <div id="Top-of-the-handbook"></div>
             <nav id="sidebar" class="col-lg-4 sidebar handbook-toc">
+                <div class="docs-search" role="search">
+                    <label class="docs-search-bar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>
+                        <input type="search" id="docs-search-input" placeholder="Search the docs" autocomplete="off" spellcheck="false" aria-label="Search the docs" aria-controls="docs-search-results" aria-describedby="docs-search-status">
+                        <kbd class="docs-search-key" aria-hidden="true">/</kbd>
+                    </label>
+                    <p id="docs-search-status" class="docs-search-status" aria-live="polite"></p>
+                    <ol id="docs-search-results" class="docs-search-results" hidden></ol>
+                </div>
                 <div id="contents" class="handbook-toc-header">
                     <h2>Contents</h2>
                 </div>
@@ -99,6 +108,7 @@
         </div>
     </div>
 </div>
+<script src="<%- config.root %>js/docs-search.js" defer></script>
 <script>
     window.addEventListener("load", function(){
         var sidebar = document.getElementById("sidebar");

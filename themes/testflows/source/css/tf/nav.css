@@ -738,7 +738,10 @@ a.header-anchor {
     white-space: nowrap;
 }
 
+/* Contact sales a plain link, Sign in outlined, and Download the one filled button, last, at
+   the bar's right edge. */
 #main-nav .navbar-signin-btn,
+#main-nav .navbar-sales-btn,
 #main-nav .navbar-signup-btn {
     display: inline-flex;
     align-items: center;
@@ -751,10 +754,9 @@ a.header-anchor {
     line-height: 1.2;
     white-space: nowrap;
     text-decoration: none !important;
-    transition: opacity 0.15s ease, background 0.15s ease;
+    transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
 
-/* Sign in is outlined, so the green Create free account is the one action. */
 #main-nav .navbar-signin-btn {
     background: transparent;
     border: 1px solid var(--tf-ghost-border);
@@ -766,6 +768,17 @@ a.header-anchor {
     background: var(--tf-ghost-hover-bg);
     color: var(--tf-text-strong) !important;
 }
+
+#main-nav .navbar-sales-btn {
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--tf-text-strong) !important;
+}
+
+#main-nav .navbar-sales-btn:hover,
+#main-nav .navbar-sales-btn:focus { color: var(--tf-accent) !important; }
 
 /* The primary button's colours, as the landing's "Start for free" */
 #main-nav .navbar-signup-btn {
@@ -780,13 +793,13 @@ a.header-anchor {
     color: var(--tf-ink-on-primary) !important;
 }
 
-/* A phone has room for the short label alone, on the logo's row. */
-#main-nav .navbar-signup-short { display: none; }
+/* Below a desktop, Contact sales leaves the bar for the menu's Contact; a phone keeps
+   Sign in and Download. */
+@media (max-width: 1199.98px) {
+    #main-nav .navbar-sales-btn { display: none; }
+}
 
 @media (max-width: 479.98px) {
-    #main-nav .navbar-signup-long { display: none; }
-    #main-nav .navbar-signup-short { display: inline; }
-
     #main-nav .navbar-signin-btn,
     #main-nav .navbar-signup-btn {
         margin-left: 0.35rem;
@@ -999,3 +1012,101 @@ body.has-announcement .legal-rail {
 }
 
 #main-nav .site-submenu-out { color: var(--tf-text-muted); font-size: 0.85em; }
+
+/* "Ask your AI" (js/ask-ai.js): a button beside the theme toggle, styled as it is, with its
+   label on wide screens, and under it a panel with a prompt to copy for a coding agent. */
+#main-nav .navbar-ask { position: relative; }
+
+#main-nav .navbar-ask-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    height: 2.35rem;
+    min-width: 2.35rem;
+    padding: 0 0.7rem;
+    margin: 0;
+    border: 1px solid transparent;
+    border-radius: var(--tf-radius-pill);
+    background: transparent;
+    color: var(--tf-text-strong);
+    font-family: var(--tf-font);
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+#main-nav .navbar-ask-btn svg { width: 1.3rem; height: 1.3rem; flex: 0 0 auto; }
+
+#main-nav .navbar-ask-btn:hover,
+#main-nav .navbar-ask-btn:focus-visible,
+#main-nav .navbar-ask-btn[aria-expanded="true"] {
+    background: rgba(var(--tf-fg-rgb), 0.08);
+    border-color: rgba(var(--tf-fg-rgb), 0.22);
+}
+
+@media (max-width: 1199.98px) {
+    #main-nav .navbar-ask-label { display: none; }
+    #main-nav .navbar-ask-btn { padding: 0; width: 2.35rem; }
+}
+
+#main-nav .ask-ai-panel {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    z-index: 1100;
+    width: min(23rem, calc(100vw - 2rem));
+    padding: 1rem 1rem 0.9rem;
+    border: 1px solid var(--tf-card-border);
+    border-radius: var(--tf-radius);
+    background: var(--tf-card-bg);
+    color: var(--tf-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: left;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+#main-nav .ask-ai-panel p { margin: 0 0 0.6rem; }
+#main-nav .ask-ai-title { color: var(--tf-text-strong); font-weight: 700; font-size: 0.95rem; }
+
+#main-nav .ask-ai-prompt {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0.6rem 0.4rem 0.6rem 0.7rem;
+    border: 1px solid var(--tf-card-border);
+    border-radius: var(--tf-radius);
+    background: var(--tf-bg);
+}
+
+#main-nav .ask-ai-panel .ask-ai-text {
+    flex: 1 1 auto;
+    margin: 0;
+    color: var(--tf-text);
+    overflow-wrap: anywhere;
+}
+
+#main-nav .ask-ai-copy {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border: 0;
+    border-radius: 0.3rem;
+    background: none;
+    color: var(--tf-text-muted);
+    cursor: pointer;
+}
+
+#main-nav .ask-ai-copy:hover,
+#main-nav .ask-ai-copy:focus-visible { color: var(--tf-text-strong); background: var(--tf-ghost-hover-bg); }
+#main-nav .ask-ai-copy svg { width: 1.1rem; height: 1.1rem; }
+#main-nav .ask-ai-copy .ask-ai-check { display: none; }
+#main-nav .ask-ai-copy.copied { color: var(--tf-cta); }
+#main-nav .ask-ai-copy.copied .ask-ai-check { display: inline; }

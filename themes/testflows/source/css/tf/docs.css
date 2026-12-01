@@ -231,3 +231,112 @@
 .test-tree .tt-order-head { fill: var(--tf-cta); }
 .test-tree .tt-badge { fill: var(--tf-cta); }
 .test-tree .tt-badge-text { fill: var(--tf-card-bg); font-size: 11px; font-weight: 700; }
+
+/* Search in a docs page (js/docs-search.js): a box at the top of the sidebar that stays in
+   view as the Contents scroll. While it holds a query its results take the Contents' place. */
+.docs-search {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 1.3rem 0 0.4rem;
+    background: var(--tf-bg);
+}
+
+.docs-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0 0.6rem;
+    border: 1px solid var(--tf-field-border);
+    border-radius: var(--tf-radius);
+    background: var(--tf-field-bg);
+    color: var(--tf-text-muted);
+    cursor: text;
+}
+
+.docs-search-bar:focus-within { border-color: var(--tf-accent); }
+.docs-search-bar svg { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; }
+
+.docs-search-bar input {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0.55rem 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--tf-text-strong);
+    font: inherit;
+}
+
+.docs-search-key {
+    padding: 0.05rem 0.4rem;
+    border: 1px solid var(--tf-card-border);
+    border-radius: 0.25rem;
+    background: none;
+    color: var(--tf-text-muted);
+    font-size: 0.75rem;
+    box-shadow: none;
+}
+
+.docs-search-bar:focus-within .docs-search-key { display: none; }
+
+.docs-search-status {
+    margin: 0.4rem 0 0;
+    color: var(--tf-text-muted);
+    font-size: 0.8rem;
+}
+
+.docs-search-status:empty { display: none; }
+
+.docs-search-results {
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.docs-search-result {
+    display: block;
+    padding: 0.5rem 0.6rem;
+    border-radius: var(--tf-radius);
+    color: var(--tf-text);
+    text-decoration: none;
+}
+
+.docs-search-result:hover,
+.docs-search-result:focus,
+.docs-search-result.is-active {
+    background: var(--tf-ghost-hover-bg);
+    color: var(--tf-text);
+    text-decoration: none;
+}
+
+.docs-search-section {
+    display: block;
+    color: var(--tf-accent);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.docs-search-snippet {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--tf-text-muted);
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+.docs-search-results mark,
+.docs-search-hit {
+    padding: 0;
+    background: color-mix(in srgb, var(--tf-cta) 28%, transparent);
+    color: inherit;
+    border-radius: 0.15rem;
+}
+
+.docs-search-hit { transition: background 0.4s ease; }
+
+/* On a small screen the box sits above the folded Contents, always in reach */
+@media (max-width: 991.98px) {
+    .docs-search { position: static; padding-top: 0.75rem; }
+}

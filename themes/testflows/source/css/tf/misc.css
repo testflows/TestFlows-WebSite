@@ -205,6 +205,38 @@
     background-color: var(--tf-ghost-hover-bg);
 }
 
+/* A table written in Markdown in a post, with no wrapper of its own, looks as a styled table
+   does. Code blocks are tables too, inside their figure, and keep their own look. */
+.post-body table:not([class]):not(figure table):not(.styled-table table) {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    font-size: 0.9em;
+    font-family: var(--tf-font);
+    box-shadow: 0 1px 0 var(--tf-card-border);
+}
+
+.post-body table:not([class]):not(figure table):not(.styled-table table) thead tr {
+    background-color: var(--tf-bg-mid);
+    color: var(--tf-text-strong);
+    text-align: left;
+}
+
+.post-body table:not([class]):not(figure table):not(.styled-table table) th,
+.post-body table:not([class]):not(figure table):not(.styled-table table) td {
+    padding: 12px 15px;
+}
+
+.post-body table:not([class]):not(figure table):not(.styled-table table) tbody tr {
+    border-bottom: 1px solid var(--tf-card-border);
+}
+
+.post-body table:not([class]):not(figure table):not(.styled-table table) tbody tr:nth-of-type(even) {
+    background-color: var(--tf-ghost-hover-bg);
+}
+
 .styled-table tbody tr.active-row {
     font-weight: bold;
     color: var(--tf-accent);
@@ -640,4 +672,30 @@ hr {
 @media (max-width: 575px) {
     .cookie-notice { flex-direction: column; align-items: stretch; text-align: center; padding-top: 1.5rem; }
     .cookie-notice-close { position: absolute; top: 0.25rem; right: 0.25rem; }
+}
+
+/* Links in the pricing page's text, its features, tables, questions and terms, in the site's
+   link colour, not the browser's blue; its buttons keep their own. */
+.pricing-page a:not(.btn):not(.section-cta) { color: var(--tf-accent); }
+.pricing-page a:not(.btn):not(.section-cta):hover { text-decoration: underline; }
+
+/* Pricing on a phone. A class's name, such as standard-ip, never breaks across lines. A table
+   wider than the screen scrolls sideways: its first column stays, and a shadow at the right
+   edge, which the scroll covers at the end, says there is more. */
+.pricing-table code { white-space: nowrap; }
+
+@media (max-width: 767.98px) {
+    .pricing-table-wrap {
+        background:
+            linear-gradient(to left, var(--tf-bg) 30%, transparent) right / 2.5rem 100% no-repeat local,
+            radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--tf-text-strong) 30%, transparent), transparent) right / 0.9rem 100% no-repeat scroll;
+    }
+
+    .pricing-compare th[scope="row"],
+    .pricing-compare thead th:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        background: var(--tf-bg);
+    }
 }
