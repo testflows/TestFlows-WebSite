@@ -1,4 +1,4 @@
-import { isSignedIn } from "./session.js?v=436e17727397";
+import { isSignedIn } from "./session.js?v=dea44fb87756";
 
 window.location.replace(
   isSignedIn() ? "/machine/portal/account/" : "/machine/portal/login/"

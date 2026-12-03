@@ -1,6 +1,6 @@
-import { ApiError, getAccount, provisionStorage } from "../api.js?v=436e17727397";
-import { setStatus, showSpinner } from "../ui.js?v=436e17727397";
-import { fillPct, humanSize, renderFillBar } from "./format.js?v=436e17727397";
+import { ApiError, getAccount, provisionStorage } from "../api.js?v=dea44fb87756";
+import { setStatus, showSpinner } from "../ui.js?v=dea44fb87756";
+import { fillPct, humanSize, renderFillBar } from "./format.js?v=dea44fb87756";
 
 const POLL_MS = 2500;
 const MAX_POLLS = 40;

@@ -23,7 +23,7 @@ Let your AI coding agent test your code and its bug fixes, or do it yourself. Ev
 
 ## Rules for agents
 
-- You sign the client in with your person's help: they read a code from an email or a page and tell it to you. They accept the Terms of Service themselves, on the page the sign-up email opens. Never accept them for your person.
+- You sign the client in with your person's help: they read a code from an email and tell it to you. They sign up themselves, on the signup page in a browser, and accept the Terms of Service there. Never accept them for your person.
 - Ask before you use credits, pay, or change the account: creating sessions uses credits, and buying credits is a payment. The API key the steps below save is part of signing in; ask before creating or deleting any other key.
 - Never print an API key or commit one. The client saves its key and never shows it.
 
@@ -31,13 +31,11 @@ Let your AI coding agent test your code and its bug fixes, or do it yourself. Ev
 
 No command waits for your person: each one that sends an email returns at once, and the next one takes the code. A code works once, for 10 minutes, from this computer's network. When one is refused, send a new one.
 
-1. **The client.** Run `machine --version`. If it prints a version, go to step 2. If `machine` is missing, ask your person: "Do you have a TestFlows Machine account? What is your email address?" Then install with the installer, which takes the same steps as `machine login`:
+1. **The client.** Run `machine --version`. If it prints a version, go to step 2. If `machine` is missing, ask your person: "Do you have a TestFlows Machine account? What is your email address?" If they have none, give them the signup page, https://testflows.com/machine/portal/signup/, and wait until they have signed up and confirmed the emailed link. An account is made only there, by a person in a browser. Then install with the installer, which takes the same steps as `machine login`:
 
    ```bash
-   # Has an account: emails a sign-in code
+   # Emails a sign-in code
    curl https://testflows.com/machine/install -fsS | bash -s -- --email <address>
-   # Needs one: emails a sign-up link; its page shows the Terms to accept, then a code
-   curl https://testflows.com/machine/install -fsS | bash -s -- --email <address> --signup
    # With the code: installs the client and saves an API key for it
    curl https://testflows.com/machine/install -fsS | bash -s -- --email <address> --code <code>
    ```
@@ -46,14 +44,12 @@ No command waits for your person: each one that sends an email returns at once, 
 
 2. **The key.** Run `machine -o json account whoami`. If it answers, run `machine upgrade` to install a newer client when there is one, and start working. If it fails with exit code `2`, go to step 3.
 
-3. **Sign in.** Ask your person whether they have an account and its email address.
+3. **Sign in.** Ask your person whether they have an account and its email address. If they have none, give them the signup page, https://testflows.com/machine/portal/signup/, and wait until they have signed up and confirmed the emailed link.
 
    ```bash
-   # Has an account: emails a sign-in code
+   # Emails a sign-in code
    machine login --email <address>
-   # Needs one: emails a sign-up link; its page shows the Terms to accept, then a code
-   machine account signup --email <address>
-   # With the code from the email or the page
+   # With the code from the email
    machine login --email <address> --code <code>
    # Save an API key, so the client stays signed in after the login ends
    machine account api-keys create <name> --save

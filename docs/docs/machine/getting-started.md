@@ -170,8 +170,9 @@ completes in that shell until it exits, and no other shell changes.
 
 ## Signing up
 
-The installer creates your account if you have none. You can also create it on
-the [sign-up page](/machine/portal/signup/), or from the terminal with [`machine account signup`](commands.md#machine-account-signup). Then sign in from the terminal.
+You create your account on the [signup page](/machine/portal/signup/), in a
+browser. We email you a link, and its page creates the account. Then sign in
+from the terminal.
 
 ```bash
 machine login
@@ -189,13 +190,11 @@ machine account api-keys create ci --expiry 90
 ```
 
 A coding agent signs the client in with your help, because its shell has no
-terminal to type a code at. It asks for your email address and runs
-`machine login --email you@example.com`, or
-`machine account signup --email you@example.com` if you have no account yet.
-You tell it the code from the email, or from the page the sign-up link opens,
-where you also accept the Terms of Service. The agent then signs in with the
-code and saves an API key for the client, so the client stays signed in after
-the login ends:
+terminal to type a code at. If you have no account yet, it gives you the
+signup page, and you sign up there yourself. It then asks for your email
+address and runs `machine login --email you@example.com`. You tell it the code
+from the email. The agent signs in with the code and saves an API key for the
+client, so the client stays signed in after the login ends:
 
 ```bash
 machine login --email you@example.com --code 482913

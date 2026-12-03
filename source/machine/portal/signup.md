@@ -36,6 +36,7 @@ permalink: machine/portal/signup/index.html
             </form>
             <div id="portal-signup-done" hidden>
                 <p class="portal-hint">No email? You may already have an account.</p>
+                <p class="portal-hint">If you once asked us for no signup emails, open the link in that email to allow them again, or write to <a href="mailto:support@testflows.com">support@testflows.com</a>.</p>
                 <div class="portal-actions">
                     <a class="btn btn-primary" href="/machine/portal/login/">Sign in</a>
                 </div>

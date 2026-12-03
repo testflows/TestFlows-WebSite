@@ -1,8 +1,8 @@
-import { ApiError, downloadBillingInvoice, getBillingInvoices } from "../api.js?v=436e17727397";
-import { setStatus, showSpinner } from "../ui.js?v=436e17727397";
-import { compactDatetime, eur, titleCase } from "./format.js?v=436e17727397";
-import { makePager } from "./pager.js?v=436e17727397";
-import { paintEmpty } from "./table.js?v=436e17727397";
+import { ApiError, downloadBillingInvoice, getBillingInvoices } from "../api.js?v=dea44fb87756";
+import { setStatus, showSpinner } from "../ui.js?v=dea44fb87756";
+import { compactDatetime, eur, titleCase } from "./format.js?v=dea44fb87756";
+import { makePager } from "./pager.js?v=dea44fb87756";
+import { paintEmpty } from "./table.js?v=dea44fb87756";
 
 /**
  * @param {HTMLElement} panel

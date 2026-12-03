@@ -1,7 +1,7 @@
 /** Shared emailed-code step-up modal (PoW + code) for keys / email / close. */
 
-import { ApiError } from "../api.js?v=436e17727397";
-import { setStatus, showSpinner } from "../ui.js?v=436e17727397";
+import { ApiError } from "../api.js?v=dea44fb87756";
+import { setStatus, showSpinner } from "../ui.js?v=dea44fb87756";
 
 /**
  * @typedef {{

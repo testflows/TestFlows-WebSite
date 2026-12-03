@@ -6,7 +6,7 @@ Install TestFlows Framework, the TestFlows Machine client, or both, on this comp
 
 ## OBJECTIVE
 
-Install what your person asks for: the open-source Framework, which is a Python library, the Machine client, which is a command called `machine`, or both. The Machine client also needs an account. You sign it in with your person's help: they read a code from an email or a page and tell it to you.
+Install what your person asks for: the open-source Framework, which is a Python library, the Machine client, which is a command called `machine`, or both. The Machine client also needs an account. You sign it in with your person's help: they read a code from an email and tell it to you.
 
 ## DONE WHEN
 
@@ -72,22 +72,20 @@ The client runs on `Linux x86_64`, `Linux aarch64` and `Darwin arm64`, which is 
 
 It needs the OpenSSH client, `ssh`, which macOS and most Linux systems have. If `ssh` is missing, install it first, for example `sudo apt install openssh-client` on Debian and Ubuntu.
 
-The installer signs in before it downloads: the client is given to an account. Ask your person: "Do you have a TestFlows Machine account? What is your email address?" Signing up is free. No command waits for your person: each one that sends an email returns at once, and the next one takes the code.
+The installer signs in before it downloads: the client is given to an account. Ask your person: "Do you have a TestFlows Machine account? What is your email address?" Signing up is free. If they have none, give them the signup page, https://testflows.com/machine/portal/signup/, and wait until they have signed up and confirmed the emailed link. An account is made only there, by a person in a browser. No command waits for your person: each one that sends an email returns at once, and the next one takes the code.
 
 ```bash
-# Has an account: emails a sign-in code
+# Emails a sign-in code
 curl https://testflows.com/machine/install -fsS | bash -s -- --email <address>
-# Needs one: emails a sign-up link; its page shows the Terms to accept, then a code
-curl https://testflows.com/machine/install -fsS | bash -s -- --email <address> --signup
 ```
 
-Ask your person for the code from the email or the page. Then install. The installer never asks for root, installs the client, and saves an API key for it, so the client stays signed in:
+Ask your person for the code from the email. Then install. The installer never asks for root, installs the client, and saves an API key for it, so the client stays signed in:
 
 ```bash
 curl https://testflows.com/machine/install -fsS | bash -s -- --email <address> --code <code>
 ```
 
-A code works once, for 10 minutes, from this computer's network. If the installer refuses it, send a new one. Your person accepts the Terms of Service on the sign-up page; never accept them for your person. If the installer says the Agreement changed, your person accepts it at https://testflows.com/machine/portal/account/ and you install with a new code.
+A code works once, for 10 minutes, from this computer's network. If the installer refuses it, send a new one. Your person accepts the Terms of Service on the signup page; never accept them for your person. If the installer says the Agreement changed, your person accepts it at https://testflows.com/machine/portal/account/ and you install with a new code.
 
 If it says that `~/.local/bin` is not on your `PATH`, add it for this session, and give your person the line the installer printed for their shell profile:
 

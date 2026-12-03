@@ -1,6 +1,6 @@
+https://testflows.com/machine/portal/signup/
 https://testflows.com/machine/legal/privacy-policy/
 https://testflows.com/machine/legal/privacy-policy.md
-https://testflows.com/machine/portal/signup/
 https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part1/
 https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part1.md
 https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part2/

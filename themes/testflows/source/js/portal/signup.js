@@ -64,6 +64,10 @@ function init() {
   }
   const form = $("portal-signup-form");
   if (form) form.addEventListener("submit", onSubmit);
+  // machine account signup --email opens this page with the address given.
+  const given = new URLSearchParams(window.location.search).get("email");
+  const emailInput = $("portal-signup-email");
+  if (given && emailInput && !emailInput.value) emailInput.value = given;
   const loginLink = $("portal-signup-login-link");
   if (loginLink) loginLink.href = LOGIN_HREF;
 }

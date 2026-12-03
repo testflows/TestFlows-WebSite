@@ -99,10 +99,10 @@ API_STATUS=""
 SIGNED_IN=""
 RELEASE_URL=""
 ACCOUNT=""
-# --email, --code and --signup: sign up or sign in without a terminal, as a coding
-# agent or a script runs the installer. The person reads the code from the email,
-# or from the sign-up page, and gives it to whatever runs the installer. No run
-# waits for the person: each returns once its email is sent.
+# --email, --code and --signup: sign in without a terminal, as a coding agent or a
+# script runs the installer. --signup names the signup page, where the person makes
+# the account in a browser. The person reads the code from the email and gives it
+# to whatever runs the installer. No run waits for the person.
 EMAIL_OPT=""
 CODE_OPT=""
 SIGNUP=false
@@ -304,8 +304,8 @@ Options:
   --no-checksum   install without checking the checksum, or the signature
   --email ADDR    without a terminal, as a coding agent runs it: email a sign-in
                   code to ADDR and return
-  --signup        with --email: email a sign-up link instead and return; its page
-                  shows the Terms to accept, then a sign-in code
+  --signup        with --email: name the signup page, with ADDR filled in, and
+                  stop; an account is made there, in a browser
   --code CODE     with --email: sign in with the emailed code, install, and save an
                   API key for the client
   -h, --help      show this help
@@ -550,18 +550,61 @@ email_code() {
     [ "$API_STATUS" = "204" ] || die "No code was sent. $(api_refusal)"
     ok "Emailed a sign-in code to $EMAIL_OPT"
     say "  Install with it  ${BOLD}curl https://testflows.com/machine/install -fsS | bash -s -- --email $EMAIL_OPT --code <code>${RESET}"
-    say "  No email? There may be no account yet. Sign up  ${BOLD}curl https://testflows.com/machine/install -fsS | bash -s -- --email $EMAIL_OPT --signup${RESET}"
+    say "  No email? There may be no account yet. Sign up in a browser at ${BOLD}$(signup_page "$EMAIL_OPT")${RESET}"
 }
 
-# email_signup_link: --signup sends a sign-up link and returns. Its page shows the
-# Terms for the person to accept, then a sign-in code for --code.
-email_signup_link() {
-    api_open
-    api_pow POST /signup/start "$(json_object email "$EMAIL_OPT")"
-    [ "$API_STATUS" = "204" ] || die "No link was sent. $(api_refusal)"
-    ok "Emailed a sign-up link to $EMAIL_OPT"
-    say "  Its page shows the Terms of Service to accept, then a sign-in code."
-    say "  Install with it  ${BOLD}curl https://testflows.com/machine/install -fsS | bash -s -- --email $EMAIL_OPT --code <code>${RESET}"
+# An account is made on the signup page in a browser. The service sends a signup
+# email only with the Cloudflare Turnstile token the page gets there, so this
+# script never asks for one.
+SIGNUP_PAGE="https://testflows.com/machine/portal/signup/"
+
+# url_encode TEXT: TEXT for a URL's query, byte by byte.
+url_encode() {
+    local LC_ALL=C s="$1" out="" c i
+    for ((i = 0; i < ${#s}; i++)); do
+        c="${s:i:1}"
+        case "$c" in
+            [a-zA-Z0-9.~_-]) out+="$c" ;;
+            *) out+="$(printf '%%%02X' "'$c")" ;;
+        esac
+    done
+    printf '%s' "$out"
+}
+
+# signup_page EMAIL: the signup page with EMAIL filled in.
+signup_page() {
+    printf '%s?email=%s' "$SIGNUP_PAGE" "$(url_encode "$1")"
+}
+
+# open_page URL: open URL in the browser on this computer's screen. With no screen,
+# Linux without a display or a Mac reached over SSH, nothing opens: a text browser
+# would take over the terminal. The URL is always printed as well, so nothing here
+# fails the installer, and the opener runs in the background, never waited for.
+open_page() {
+    local opener=""
+    case "$(uname -s)" in
+        Darwin) [ -n "${SSH_CONNECTION:-}" ] || opener="open" ;;
+        *)
+            if [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] && command -v xdg-open >/dev/null 2>&1; then
+                opener="xdg-open"
+            fi
+            ;;
+    esac
+    if [ -n "$opener" ]; then
+        "$opener" "$1" </dev/null >/dev/null 2>&1 &
+    fi
+    return 0
+}
+
+# signup_stop: --signup names the signup page and stops: a person signs up there, in
+# a browser. --email, when given, is filled in on the page.
+signup_stop() {
+    if [ -n "$EMAIL_OPT" ]; then
+        die "Sign up in a browser at $(signup_page "$EMAIL_OPT")" \
+            "Then install  curl https://testflows.com/machine/install -fsS | bash -s -- --email $EMAIL_OPT"
+    fi
+    die "Sign up in a browser at $SIGNUP_PAGE" \
+        "Then install  curl https://testflows.com/machine/install -fsS | bash"
 }
 
 # sign_in_given_code: the code given with --code signs in, with no terminal to ask at.
@@ -620,15 +663,11 @@ sign_in() {
         warn "That is not an email address."
     done
     if $new; then
-        local version
-        api_call GET /terms/current
-        [ "$API_STATUS" = "200" ] || die "Could not read the Agreement's version. $(api_refusal)"
-        version="$(json_get "$API_BODY" version)"
-        read_agreement "$version"
-        say "Creating an account for $email"
-        api_pow POST /signup/start "$(json_object email "$email" terms_version "$version")"
-        [ "$API_STATUS" = "204" ] || die "The account was not created. $(api_refusal)"
-        ask "Open the link we sent to $email to confirm it, then press Enter. "
+        local page
+        page="$(signup_page "$email")"
+        say "Sign up in a browser at $page"
+        open_page "$page"
+        ask "Open the link we email to $email, create your account on its page, then press Enter. "
     fi
     sign_in_code "$email"
     ok "Signed in as $email"
@@ -1688,23 +1727,28 @@ main() {
             *) die "Unknown option: $arg" "Run it with --help to see what it accepts." ;;
         esac
     done
-    if [ -z "$EMAIL_OPT" ] && { [ -n "$CODE_OPT" ] || $SIGNUP; }; then
+    if [ -z "$EMAIL_OPT" ] && [ -n "$CODE_OPT" ]; then
         die "Email address required." "Give it with --email <address>"
     fi
     if $SIGNUP && [ -n "$CODE_OPT" ]; then
-        die "--signup sends a link, and --code signs in with what its page shows." \
-            "Run them one after the other"
+        die "--signup and --code are separate steps." \
+            "Sign up in a browser at $SIGNUP_PAGE" \
+            "Then install with the code  curl https://testflows.com/machine/install -fsS | bash -s -- --email <address> --code <code>"
+    fi
+    # Before any downloader or helper check: naming the page needs neither.
+    if $SIGNUP; then
+        signup_stop
     fi
 
     trap on_exit EXIT
 
-    # Sending a code or a sign-up link is all such a run does: the next run gives the
-    # code with --code. Nothing here waits for the person.
-    if $SIGNUP || { [ -n "$EMAIL_OPT" ] && [ -z "$CODE_OPT" ]; }; then
+    # Sending a code is all such a run does: the next run gives it with --code.
+    # Nothing here waits for the person.
+    if [ -n "$EMAIL_OPT" ] && [ -z "$CODE_OPT" ]; then
         choose_downloader
         [ "$DOWNLOADER" = "curl" ] || die "Signing in needs curl." "Install curl and run this again."
         choose_helper
-        if $SIGNUP; then email_signup_link; else email_code; fi
+        email_code
         return 0
     fi
 

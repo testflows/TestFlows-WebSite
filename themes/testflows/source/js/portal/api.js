@@ -261,24 +261,37 @@ export async function signupStart(email, termsVersion, turnstileToken, onPow) {
 }
 
 /**
- * Accept the Agreement of `termsVersion` for a sign-up link a client without a
- * terminal asked for: the account is created, and the answer carries the
- * sign-in code the person gives that client, or null when none was issued.
- * @param {string} magic @param {string} termsVersion
- * @returns {Promise<{email: string, code: string|null}>}
+ * Create the account of a signup link: what the link did, as the sign-in page
+ * names it in its `signup` parameter, and the account's address when known.
+ * @param {string} magic
+ * @returns {Promise<{outcome: string, email: string}>}
  */
-export async function signupAccept(magic, termsVersion) {
-  const resp = await request("POST", "/signup/accept", {
-    magic,
-    terms_version: termsVersion,
-  });
+export async function signupAccept(magic) {
+  const resp = await request("POST", "/signup/accept", { magic });
   if (resp.status === 200 && resp.data) {
     return {
-      email: String(resp.data.email),
-      code: resp.data.code == null ? null : String(resp.data.code),
+      outcome: String(resp.data.outcome),
+      email: resp.data.email == null ? "" : String(resp.data.email),
     };
   }
   fail(resp, "Could not create the account.");
+}
+
+/**
+ * Stop signup emails to the address of a signup email's "This wasn't me"
+ * link, or with `allow`, allow them again.
+ * @param {string} magic @param {boolean} allow
+ * @returns {Promise<{email: string, suppressed: boolean}>}
+ */
+export async function signupNotMe(magic, allow) {
+  const resp = await request("POST", "/signup/not-me", { magic, allow });
+  if (resp.status === 200 && resp.data) {
+    return {
+      email: String(resp.data.email),
+      suppressed: Boolean(resp.data.suppressed),
+    };
+  }
+  fail(resp, "Could not change signup emails.");
 }
 
 /**

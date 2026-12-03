@@ -1,8 +1,8 @@
-import { signupStart, termsCurrent, ApiError } from "./api.js?v=436e17727397";
-import { looksLikeEmail } from "./errors.js?v=436e17727397";
-import { isSignedIn } from "./session.js?v=436e17727397";
-import { token as turnstileToken } from "./turnstile.js?v=436e17727397";
-import { setStatus, showSpinner } from "./ui.js?v=436e17727397";
+import { signupStart, termsCurrent, ApiError } from "./api.js?v=dea44fb87756";
+import { looksLikeEmail } from "./errors.js?v=dea44fb87756";
+import { isSignedIn } from "./session.js?v=dea44fb87756";
+import { token as turnstileToken } from "./turnstile.js?v=dea44fb87756";
+import { setStatus, showSpinner } from "./ui.js?v=dea44fb87756";
 
 const ACCOUNT_HREF = "/machine/portal/account/";
 const LOGIN_HREF = "/machine/portal/login/";
@@ -64,6 +64,10 @@ function init() {
   }
   const form = $("portal-signup-form");
   if (form) form.addEventListener("submit", onSubmit);
+  // machine account signup --email opens this page with the address given.
+  const given = new URLSearchParams(window.location.search).get("email");
+  const emailInput = $("portal-signup-email");
+  if (given && emailInput && !emailInput.value) emailInput.value = given;
   const loginLink = $("portal-signup-login-link");
   if (loginLink) loginLink.href = LOGIN_HREF;
 }

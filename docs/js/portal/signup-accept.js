@@ -1,21 +1,15 @@
 /**
- * The page a sign-up link opens when a client without a terminal, such as a
- * coding agent, asked for it: the person accepts the Agreement here, the
- * account is created, and the page shows the sign-in code the person gives
- * that client.
+ * The page a signup email's link opens. Its button creates the account: mail
+ * scanners open every link in an email, so the link itself creates nothing.
+ * The service answers what the link did, and the sign-in page shows it.
  *
  * The link's magic rides the URL fragment, `#m=...`, which no server is sent.
  */
 
-import { signupAccept, termsCurrent, ApiError } from "./api.js?v=436e17727397";
-import { setStatus, showSpinner } from "./ui.js?v=436e17727397";
+import { signupAccept, ApiError } from "./api.js?v=dea44fb87756";
+import { setStatus, showSpinner } from "./ui.js?v=dea44fb87756";
 
-const LINK_INVALID = "signup_link_invalid";
-const ACCOUNT_EXISTS = "account_exists";
-/** What an account that exists already is told: the agent signs in with it. */
-const SIGN_IN_INSTEAD =
-  "An account already has this address. Ask the agent to sign in with" +
-  " machine login --email and your address.";
+const LOGIN_HREF = "/machine/portal/login/";
 
 function $(id) {
   return document.getElementById(id);
@@ -27,48 +21,43 @@ function magicOf() {
   return params.get("m") || "";
 }
 
-function showCode(email, code) {
-  const form = $("portal-accept-form");
-  if (form) form.hidden = true;
-  if (code) {
-    $("portal-accept-code-value").textContent = code;
-    $("portal-accept-code").hidden = false;
-    setStatus($("portal-accept-status"), `Account created for ${email}.`, "ok");
-  } else {
-    $("portal-accept-no-code").hidden = false;
-    setStatus($("portal-accept-status"), `Account created for ${email}.`, "ok");
+/**
+ * The address the magic names, to show on the page. The magic's first part
+ * is its payload, base64url JSON, signed and not secret; "" when it cannot be
+ * read, and the page then shows no address.
+ */
+function emailOf(magic) {
+  try {
+    const part = magic.split(".")[0].replace(/-/g, "+").replace(/_/g, "/");
+    const payload = JSON.parse(atob(part));
+    return typeof payload.email === "string" ? payload.email : "";
+  } catch (err) {
+    return "";
   }
-  // The code is on the page now: a reload or a back must not ask the
-  // service again with a link it has spent.
-  history.replaceState(null, "", window.location.pathname);
 }
 
-async function onSubmit(event, magic) {
-  event.preventDefault();
+/** The sign-in page, with what the link did and the account's address. */
+function signInHref(outcome, email) {
+  const params = new URLSearchParams({ signup: outcome });
+  if (email) params.set("addr", email);
+  return `${LOGIN_HREF}?${params.toString()}`;
+}
+
+async function onClick(magic) {
   const status = $("portal-accept-status");
   const button = $("portal-accept-submit");
-  const terms = $("portal-accept-terms");
-  if (!terms || !terms.checked) {
-    setStatus(status, "Accept the Terms of Service to create an account.", "err");
-    return;
-  }
   if (button) button.disabled = true;
   showSpinner(status, "Creating your account");
   try {
-    // The version the page was read under is the one accepted: a newer one is
-    // refused by the service, and the page says so.
-    const version = await termsCurrent();
-    const accepted = await signupAccept(magic, version);
-    showCode(accepted.email, accepted.code);
+    const done = await signupAccept(magic);
+    // The link is spent: a reload or a back must not post it again.
+    history.replaceState(null, "", window.location.pathname);
+    window.location.assign(signInHref(done.outcome, done.email));
   } catch (err) {
-    let msg = "Could not reach the service. Try again shortly.";
-    if (err instanceof ApiError) {
-      const code = err.data && err.data.code;
-      msg = code === ACCOUNT_EXISTS ? SIGN_IN_INSTEAD : err.message;
-      if (code === LINK_INVALID || code === ACCOUNT_EXISTS) {
-        $("portal-accept-form").hidden = true;
-      }
-    }
+    const msg =
+      err instanceof ApiError
+        ? err.message
+        : "Could not reach the service. Try again shortly.";
     setStatus(status, msg, "err");
     if (button) button.disabled = false;
   }
@@ -76,17 +65,22 @@ async function onSubmit(event, magic) {
 
 function init() {
   const magic = magicOf();
-  const form = $("portal-accept-form");
   if (!magic) {
-    if (form) form.hidden = true;
+    $("portal-accept-form").hidden = true;
     setStatus(
       $("portal-accept-status"),
-      "This page needs the link from your sign-up email. Open the link again.",
+      "This page needs the link from your signup email. Open the link again.",
       "err",
     );
     return;
   }
-  if (form) form.addEventListener("submit", (event) => onSubmit(event, magic));
+  const email = emailOf(magic);
+  if (email) {
+    const line = $("portal-accept-email");
+    line.textContent = `Create the account for ${email}.`;
+    line.hidden = false;
+  }
+  $("portal-accept-submit").addEventListener("click", () => onClick(magic));
 }
 
 init();

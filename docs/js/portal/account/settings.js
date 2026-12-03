@@ -8,11 +8,11 @@ import {
   emailChallenge,
   emailStart,
   getAccount,
-} from "../api.js?v=436e17727397";
-import { clearSession } from "../session.js?v=436e17727397";
-import { setStatus, showSpinner } from "../ui.js?v=436e17727397";
-import { runConfirm } from "./modal.js?v=436e17727397";
-import { runStepUp } from "./stepup.js?v=436e17727397";
+} from "../api.js?v=dea44fb87756";
+import { clearSession } from "../session.js?v=dea44fb87756";
+import { setStatus, showSpinner } from "../ui.js?v=dea44fb87756";
+import { runConfirm } from "./modal.js?v=dea44fb87756";
+import { runStepUp } from "./stepup.js?v=dea44fb87756";
 
 /** How often the closing panel resumes teardown while waiting for `ready`. */
 const CLOSE_POLL_MS = 5000;
