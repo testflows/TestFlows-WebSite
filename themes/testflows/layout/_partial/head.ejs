@@ -44,8 +44,9 @@
   <meta name="description" content="<%= tDesc %>">
   <% var tKeywords = page.keywords || config.keywords; %>
   <% if (tKeywords) { %><meta name="keywords" content="<%= tKeywords %>"><% } %>
-  <%# The address a page answers to, for search engines. Not for the 404 page or pages that are nothing until you sign in. %>
-  <% var tCanon = full_url_for(tPath.replace(/index\.html$/, '')); %>
+  <%# The address a page answers to, for search engines. Not for the 404 page or pages that are nothing until you sign in.
+      canonical: in a page's front matter names another address, for a page that has moved and forwards to it. %>
+  <% var tCanon = full_url_for(page.canonical || tPath.replace(/index\.html$/, '')); %>
   <% if (tPath !== '404.html' && !page.noindex) { %><link rel="canonical" href="<%- tCanon %>"><% } %>
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <%# noindex: true in a page's front matter, for pages that are nothing until you sign in. %>

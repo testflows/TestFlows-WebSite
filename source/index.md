@@ -308,10 +308,9 @@ curl -fsSL https://codeload.github.com/testflows/Machine/tar.gz/main \
 <span class="home-open-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>
 <p class="home-product-eyebrow">Open source</p>
 <h3>TestFlows Framework</h3>
-<p>The Python framework for writing test programs, with its examples, the handbook and the docs.</p>
+<p>The Python framework for writing test programs, with its examples and the docs.</p>
 <ul class="home-open-links">
 <li><a href="https://github.com/testflows/Examples">Examples</a></li>
-<li><a href="/handbook/">Handbook</a></li>
 <li><a href="/docs/framework/">Docs</a></li>
 <li><a href="https://github.com/testflows/TestFlows-Core/issues">Issues</a></li>
 </ul>

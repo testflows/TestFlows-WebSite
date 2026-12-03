@@ -1,3 +1,5 @@
+https://testflows.com/
+https://testflows.com/index.md
 https://testflows.com/machine/portal/signup/
 https://testflows.com/machine/legal/privacy-policy/
 https://testflows.com/machine/legal/privacy-policy.md
@@ -47,8 +49,6 @@ https://testflows.com/framework/
 https://testflows.com/framework.md
 https://testflows.com/machine/
 https://testflows.com/machine.md
-https://testflows.com/
-https://testflows.com/index.md
 https://testflows.com/docs/machine/
 https://testflows.com/docs/machine.md
 https://testflows.com/machine/legal/terms-of-service/
