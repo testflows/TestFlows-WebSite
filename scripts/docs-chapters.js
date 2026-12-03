@@ -5,6 +5,8 @@
  *
  *   /docs/<product>/                the landing page: what the docs are, the chapters, other formats
  *   /docs/<product>/<part>/         a page for each part, with the part's Markdown at <part>.md
+ *   /docs/<product>/<part>/<group>/ for a part too long for one page (SPLIT), a page for each of
+ *                                   its groups, as Commands has one for each group of machine --help
  *   /docs/<product>/manual/         the whole manual on one page, for reading through and for the PDF
  *   /docs/<product>/manual.md       the whole manual in one Markdown file
  *   /docs/<product>/search.json     the search index: every chapter, section and passage
@@ -38,6 +40,10 @@ const GROUP_NAMES = { 'The rest of the docs, in page order': 'Guides', Optional:
 // The PDF manuals are files of a GitHub release, replaced when they are printed again
 // (tools/docs_pdf.py --publish), so the site's repository does not keep each one.
 const PDF_URL = 'https://github.com/testflows/TestFlows-WebSite/releases/download/docs/';
+// Chapters too long for one page, by part: each of their ## sections that has sections of its own
+// is a page of its own, and the chapter's page keeps the rest. Commands holds every command's help,
+// 24,000 elements on one page, so each group of commands machine --help lists is a page.
+const SPLIT = new Set(['machine/commands']);
 
 const escapeHtml = (text) => String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -102,21 +108,21 @@ function oneTitle(html, name, title) {
 
 const decodeFragment = (fragment) => { try { return decodeURIComponent(fragment); } catch (err) { return fragment; } };
 
-// Every id on the chapter pages, and the chapter it is on.
-function anchorsOf(chapters) {
+// Every id on the pages, and the page it is on.
+function anchorsOf(pages) {
   const anchors = new Map();
-  for (const chapter of chapters) {
-    for (const m of chapter.html.matchAll(/\sid="([^"]+)"/g)) {
-      if (!anchors.has(m[1])) anchors.set(m[1], chapter.name);
+  for (const page of pages) {
+    for (const m of page.html.matchAll(/\sid="([^"]+)"/g)) {
+      if (!anchors.has(m[1])) anchors.set(m[1], page.name);
     }
   }
   return anchors;
 }
 
-// A link to a heading in another chapter goes to that chapter's page.
-function linkChapters(chapter, anchors, base) {
-  const own = new Set([...chapter.html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
-  return chapter.html.replace(/href="#([^"]+)"/g, (match, fragment) => {
+// A link to a heading that is not in `html` goes to the page that has it.
+function linkPages(html, anchors, base) {
+  const own = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  return html.replace(/href="#([^"]+)"/g, (match, fragment) => {
     const id = decodeFragment(fragment);
     if (own.has(id) || own.has(fragment)) return match;
     const at = anchors.get(id) || anchors.get(fragment);
@@ -124,32 +130,91 @@ function linkChapters(chapter, anchors, base) {
   });
 }
 
+// --- A chapter's pages ----------------------------------------------------------------------------
+
+function pageOf(chapter, fields) {
+  const headings = headingsOf(fields.html);
+  return Object.assign({
+    chapter: chapter.name,
+    titleId: headings[0] ? headings[0].id : '',
+    sections: headings.filter((h) => h.level === 2).map(({ id, text }) => ({ id, text })),
+  }, fields);
+}
+
+// A chapter's pages: the chapter, or for a chapter in SPLIT, its page with what is not in a group,
+// then a page for each group, its ## heading the page's title. A part's ## sections are parts of
+// the page of their own (include-markdown.js), so a group starts where one does.
+function pagesOf(chapter, product) {
+  const whole = { name: chapter.name, title: chapter.title, fullTitle: chapter.title, description: chapter.description, html: chapter.html };
+  if (!SPLIT.has(`${product}/${chapter.name}`)) return [pageOf(chapter, whole)];
+  const starts = [...chapter.html.matchAll(/<section class="handbook-part">\s*<h2\b[^>]*\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)];
+  let main = chapter.html.slice(0, starts.length ? starts[0].index : chapter.html.length);
+  const groups = [];
+  starts.forEach((m, i) => {
+    const part = chapter.html.slice(m.index, i + 1 < starts.length ? starts[i + 1].index : chapter.html.length);
+    // The page's address is the group's name: its heading's id can carry a number, as sessions-1 for
+    // a manual that has a Sessions chapter too.
+    const title = textOf(m[2]);
+    const slug = title.toLowerCase().replace(/[^\w]+/g, '-').replace(/^-|-$/g, '');
+    if (/<h3\b/.test(part)) groups.push({ id: slug, title, html: shiftHeadings(part, -1) });
+    else if (groups.length) groups[groups.length - 1].html += shiftHeadings(part, -1);
+    else main += part;
+  });
+  const lower = chapter.title.toLowerCase();
+  const pages = groups.map((group) => {
+    const names = headingsOf(group.html).filter((h) => h.level === 2).map((h) => h.text);
+    return pageOf(chapter, {
+      name: `${chapter.name}/${group.id}`,
+      title: group.title,
+      fullTitle: `${group.title} ${lower}`,
+      description: shortDescription(`${group.title} ${lower}: ${names.join(', ')}.`),
+      html: group.html,
+      names,
+    });
+  });
+  const list = `<h2 id="${chapter.name}-by-group">${escapeHtml(chapter.title)} by group</h2>\n<ol class="docs-landing-list">`
+    + pages.map((page) => `<li><a href="/docs/${product}/${page.name}/">${escapeHtml(page.title)}</a><p>${escapeHtml(page.names.join(', '))}</p></li>`).join('')
+    + '</ol>';
+  return [pageOf(chapter, Object.assign(whole, { html: main + '\n' + list })), ...pages];
+}
+
 // --- The pages' parts ---------------------------------------------------------------------------
 
 const chapterUrl = (product, name) => `/docs/${product}/${name}/`;
 
-// The Contents: every chapter, and the sections of the one being read under it. The chapter being
-// read links to its title, so the Contents can mark it as the reader scrolls (js/docs-onpage.js).
+// The Contents: every chapter, and under the one being read its sections, or its pages when it has
+// more than one. What is on the page being read links to its heading, so the Contents can mark it as
+// the reader scrolls (js/docs-onpage.js).
 function contents(docs, current) {
-  const items = docs.chapters.map((chapter, index) => {
-    const here = index === current;
-    const href = here ? `#${chapter.titleId}` : chapterUrl(docs.product, chapter.name);
-    const sections = here && chapter.sections.length
-      ? `<ol class="toc-child">${chapter.sections.map((s) =>
-        `<li class="toc-item toc-level-2"><a class="toc-link" href="#${encodeURI(s.id)}"><span class="toc-text">${escapeHtml(s.text)}</span></a></li>`).join('')}</ol>`
-      : '';
-    return `<li class="toc-item toc-level-1${here ? ' is-chapter' : ''}"><a class="toc-link" href="${href}"${here ? ' aria-current="page"' : ''}>`
-      + `<span class="toc-text">${escapeHtml(chapter.title)}</span></a>${sections}</li>`;
+  const at = current >= 0 ? docs.pages[current] : null;
+  const child = (href, text, here) => `<li class="toc-item toc-level-2"><a class="toc-link" href="${href}"${here ? ' aria-current="page"' : ''}>`
+    + `<span class="toc-text">${escapeHtml(text)}</span></a></li>`;
+  const items = docs.chapters.map((chapter) => {
+    const pages = docs.pages.filter((page) => page.chapter === chapter.name);
+    const here = at && at.chapter === chapter.name;
+    const onMain = here && at === pages[0];
+    const href = onMain ? `#${pages[0].titleId}` : chapterUrl(docs.product, chapter.name);
+    let children = [];
+    if (here && pages.length > 1) {
+      children = pages.slice(1).map((page) => page === at
+        ? child(`#${page.titleId}`, page.title, true)
+        : child(chapterUrl(docs.product, page.name), page.title, false));
+    } else if (here) {
+      children = at.sections.map((s) => child(`#${encodeURI(s.id)}`, s.text, false));
+    }
+    return `<li class="toc-item toc-level-1${here ? ' is-chapter' : ''}"><a class="toc-link" href="${href}"${onMain ? ' aria-current="page"' : ''}>`
+      + `<span class="toc-text">${escapeHtml(chapter.title)}</span></a>`
+      + (children.length ? `<ol class="toc-child">${children.join('')}</ol>` : '') + '</li>';
   });
   return `<ol class="toc">${items.join('')}</ol>`;
 }
 
 function chapterNav(docs, index) {
-  const link = (chapter, label, side) => chapter
-    ? `<a class="docs-chapter-link docs-chapter-${side}" href="${chapterUrl(docs.product, chapter.name)}">`
-      + `<span class="docs-chapter-label">${label}</span><span class="docs-chapter-title">${escapeHtml(chapter.title)}</span></a>`
+  const link = (page, label, side) => page
+    ? `<a class="docs-chapter-link docs-chapter-${side}" href="${chapterUrl(docs.product, page.name)}">`
+      + `<span class="docs-chapter-label">${label}</span><span class="docs-chapter-title">${escapeHtml(page.fullTitle)}</span></a>`
     : '';
-  const links = link(docs.chapters[index - 1], 'Previous', 'prev') + link(docs.chapters[index + 1], 'Next', 'next');
+  const links = link(docs.pages[index - 1], 'Previous', 'prev') + link(docs.pages[index + 1], 'Next', 'next');
   return links ? `\n<nav class="docs-chapter-nav" aria-label="Chapters">${links}</nav>` : '';
 }
 
@@ -223,10 +288,10 @@ const cssString = (text) => '"' + String(text).replace(/["\\]/g, '\\$&').replace
 // to the site is its full address: the PDF is printed from a local copy of the site, and a path
 // such as /machine/download/ became a link to that copy.
 function inManual(html, docs) {
-  const titles = new Map(docs.chapters.map((chapter) => [chapter.name, chapter.titleId]));
+  const titles = new Map(docs.pages.map((page) => [page.name, page.titleId]));
   const site = hexo.config.url.replace(/\/$/, '');
   return html
-    .replace(new RegExp(`href="/docs/${docs.product}/([\\w-]+)/(#[^"]*)?"`, 'g'), (match, name, fragment) => {
+    .replace(new RegExp(`href="/docs/${docs.product}/([\\w/-]+?)/(#[^"]*)?"`, 'g'), (match, name, fragment) => {
       if (fragment) return `href="${fragment}"`;
       return titles.has(name) ? `href="#${titles.get(name)}"` : match;
     })
@@ -395,12 +460,13 @@ function searchItems(html) {
   return items;
 }
 
-// { chapters: [[name, title]], sections: [[chapter, id, title]], passages: [[section, text]] }
+// { chapters: [[page, title]], sections: [[page, id, title]], passages: [[section, text]] }: a page
+// is a chapter, or a page of one in SPLIT
 function searchIndex(docs) {
   const index = { chapters: [], sections: [], passages: [] };
-  docs.chapters.forEach((chapter, c) => {
-    index.chapters.push([chapter.name, chapter.title]);
-    for (const item of searchItems(chapter.html)) {
+  docs.pages.forEach((page, c) => {
+    index.chapters.push([page.name, page.fullTitle]);
+    for (const item of searchItems(page.html)) {
       if (item.id) index.sections.push([c, item.id, item.text]);
       else if (index.sections.length) index.passages.push([index.sections.length - 1, item.text]);
     }
@@ -449,12 +515,14 @@ hexo.extend.filter.register('after_post_render', function (data) {
     });
   }
   if (!chapters.length) return data;
-  const anchors = anchorsOf(chapters);
+  const pages = chapters.flatMap((chapter) => pagesOf(chapter, product));
+  const anchors = anchorsOf(pages);
   const base = `/docs/${product}/`;
-  for (const chapter of chapters) chapter.html = linkChapters(chapter, anchors, base);
+  for (const page of pages) page.html = linkPages(page.html, anchors, base);
+  for (const chapter of chapters) chapter.html = linkPages(chapter.html, anchors, base);
   const outside = data.content.replace(CHAPTER, '').trim();
   const notes = outside ? [{ html: outside, marks: [...textOf(outside).matchAll(/(\S+) is a registered trademark/g)].map((m) => m[1]) }] : [];
-  const docs = { product, name: PRODUCTS[product], chapters, notes, pdf: `testflows-${product}-manual.pdf`, version: docsVersion(product) };
+  const docs = { product, name: PRODUCTS[product], chapters, pages, notes, pdf: `testflows-${product}-manual.pdf`, version: docsVersion(product) };
   data.docs = docs;
   data.content = landing(docs, data);
   return data;
@@ -468,21 +536,21 @@ hexo.extend.generator.register('docs_chapters', function (locals) {
   anchorsByProduct = {};
   locals.pages.forEach((page) => {
     const docs = page.docs;
-    if (!docs || !docs.chapters) return;
+    if (!docs || !docs.pages) return;
     const { product } = docs;
-    anchorsByProduct[product] = anchorsOf(docs.chapters);
+    anchorsByProduct[product] = anchorsOf(docs.pages);
     const shared = { layout: 'handbook', keywords: page.keywords, date: page.date, updated: page.updated, comments: false };
-    docs.chapters.forEach((chapter, index) => {
-      const at = `docs/${product}/${chapter.name}/index.html`;
+    docs.pages.forEach((page, index) => {
+      const at = `docs/${product}/${page.name}/index.html`;
       routes.push({
         path: at,
         layout: ['handbook'],
         data: Object.assign({}, shared, {
           path: at,
-          title: chapter.title,
-          seo_title: `${chapter.title} · ${docs.name} Docs`,
-          description: chapter.description,
-          content: chapter.html + chapterNav(docs, index) + notesFor(docs, chapter.html),
+          title: page.fullTitle,
+          seo_title: `${page.fullTitle} · ${docs.name} Docs`,
+          description: page.description,
+          content: page.html + chapterNav(docs, index) + notesFor(docs, page.html),
           docs_toc: contents(docs, index),
         }),
       });
@@ -510,7 +578,7 @@ hexo.extend.generator.register('docs_chapters', function (locals) {
 // The Contents of a docs page: a chapter's, made with it, or the landing page's, every chapter.
 hexo.extend.helper.register('docs_contents', function (page) {
   if (page.docs_toc) return page.docs_toc;
-  return page.docs && page.docs.chapters ? contents(page.docs, -1) : '';
+  return page.docs && page.docs.pages ? contents(page.docs, -1) : '';
 });
 
 // A link anywhere on the site to /docs/<product>/#id goes to the chapter that has the heading.
@@ -522,7 +590,7 @@ hexo.extend.filter.register('after_render:html', function (html) {
   });
 });
 
-// The chapter pages in the sitemaps, after their landing page. Runs before
+// The chapters' pages in the sitemaps, after their landing page. Runs before
 // scripts/sitemap-markdown-twins.js, which lists each page's Markdown beside it.
 function readRoute(route) {
   return new Promise((resolve, reject) => {
@@ -540,11 +608,11 @@ hexo.extend.filter.register('after_generate', async function () {
   const urls = [];
   this.locals.get('pages').forEach((page) => {
     const docs = page.docs;
-    if (!docs || !docs.chapters) return;
-    for (const chapter of docs.chapters) {
-      const file = path.join(this.source_dir, 'docs', docs.product, `${chapter.name}.md`);
+    if (!docs || !docs.pages) return;
+    for (const page of docs.pages) {
+      const file = path.join(this.source_dir, 'docs', docs.product, `${page.chapter}.md`);
       const lastmod = fs.existsSync(file) ? fs.statSync(file).mtime.toISOString().slice(0, 10) : '';
-      urls.push({ url: root + chapterUrl(docs.product, chapter.name), lastmod });
+      urls.push({ url: root + chapterUrl(docs.product, page.name), lastmod });
     }
   });
   if (!urls.length) return;

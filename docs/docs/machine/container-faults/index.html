@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796324793250" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796327111926" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793250" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796327111926" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793250" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796327111926" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793250" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796327111926" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793250" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796327111926" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793250" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796327111926" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793250" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796327111926" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793250" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796327111926" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793250" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796327111926" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793250" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796327111926" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793250" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796327111926" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793250" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796327111926" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793250" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796327111926" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793250" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796327111926" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793250" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796327111926" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793250" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796327111926" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -428,7 +428,7 @@
                 <section class="handbook-part">
 
 <h1 id="container-faults"><a href="#container-faults" class="headerlink" title="Container faults"></a>Container faults</h1><p>A project run as containers is a small cluster, and each service is a node.
-<a href="/docs/machine/commands/#machine-containers"><code>machine containers</code></a> puts a fault on one
+<a href="/docs/machine/commands/inside-the-machine/#machine-containers"><code>machine containers</code></a> puts a fault on one
 container while the others keep running:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">machine containers app stop db                   <span class="comment"># SIGTERM, then SIGKILL after 10s</span></span><br><span class="line">machine containers app stop db --grace 2s        <span class="comment"># SIGKILL after 2s of machine time</span></span><br><span class="line">machine containers app <span class="built_in">kill</span> db                   <span class="comment"># SIGKILL, no cleanup</span></span><br><span class="line">machine containers app crash db                  <span class="comment"># a power cut: its volumes lose what was not synced</span></span><br><span class="line">machine containers app pause db --<span class="keyword">for</span> 5s         <span class="comment"># frozen for 5s, then thawed</span></span><br><span class="line">machine containers app throttle db --cpus 0.1 --<span class="keyword">for</span> 30s</span><br><span class="line">machine containers app throttle db --cpus 0      <span class="comment"># the container&#x27;s own limit again</span></span><br><span class="line">machine containers app memory db 64m --<span class="keyword">for</span> 30s   <span class="comment"># past 64MB, its out-of-memory killer</span></span><br><span class="line">machine containers app memory db 0               <span class="comment"># the container&#x27;s own limit again</span></span><br><span class="line">machine containers app memory db 48m --soft      <span class="comment"># past 48MB, reclaimed and slowed, not killed</span></span><br><span class="line">machine containers app pids db 20                <span class="comment"># past 20 processes, fork fails with EAGAIN</span></span><br><span class="line">machine containers app files api 64              <span class="comment"># a process past 64 open files: open fails with EMFILE</span></span><br><span class="line">machine containers app ports api 40000-40009     <span class="comment"># 10 local ports: connect fails with EADDRNOTAVAIL</span></span><br><span class="line">machine containers app start db</span><br></pre></td></tr></table></figure>
 
@@ -675,9 +675,9 @@ has an example.</p>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796324793250"></script>
-<script src="/js/download-platforms.js?v=1796324793250"></script>
-<script src="/js/anchor-case.js?v=1796324793250"></script>
+<script src="/js/machine-hero-type.js?v=1796327111927"></script>
+<script src="/js/download-platforms.js?v=1796327111927"></script>
+<script src="/js/anchor-case.js?v=1796327111927"></script>
 
 
 

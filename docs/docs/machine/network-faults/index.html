@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796324793252" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796327111929" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793252" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796327111929" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793252" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796327111929" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793252" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796327111929" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793252" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796327111929" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793252" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796327111929" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793252" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796327111929" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793252" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796327111929" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793252" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796327111929" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793252" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796327111929" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793252" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796327111929" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793252" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796327111929" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793252" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796327111929" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793252" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796327111929" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793252" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796327111929" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793252" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796327111929" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -430,7 +430,7 @@
 <h1 id="network-faults"><a href="#network-faults" class="headerlink" title="Network faults"></a>Network faults</h1><p>A distributed system fails at its links: one that is slow, one that loses
 packets, one that stalls and then delivers everything at once, a node cut
 off from one peer while it still reaches the others, a connection reset in
-the middle of a transaction. <a href="/docs/machine/commands/#machine-net"><code>machine net</code></a> puts
+the middle of a transaction. <a href="/docs/machine/commands/inside-the-machine/#machine-net"><code>machine net</code></a> puts
 those faults on the links between the containers of a run.</p>
 <p>Each container has one link, which carries everything the container sends. A
 fault on the whole link acts on every packet the container sends. A match
@@ -849,7 +849,7 @@ not both. A container’s own root discipline, such as
 <code>tc qdisc add dev eth0 root netem delay 10ms</code>, replaces the one <code>machine net</code>
 put there, and the container’s <code>machine net</code> faults stop acting. The listing
 then warns that they are not in effect, and
-<a href="/docs/machine/commands/#machine-net-apply"><code>machine net app apply db</code></a> applies them
+<a href="/docs/machine/commands/inside-the-machine/#machine-net-apply"><code>machine net app apply db</code></a> applies them
 again, which also removes the container’s own discipline:</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">db       compose-db-1   -   -      delay 100ms  -     0     0        0</span><br><span class="line">⚠ Not in effect on compose-db-1: its link lacks these faults</span><br><span class="line">  Apply them again machine net app apply compose-db-1</span><br></pre></td></tr></table></figure>
 
@@ -1034,9 +1034,9 @@ log’s <code>len</code> shows each unit’s size.</p>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796324793253"></script>
-<script src="/js/download-platforms.js?v=1796324793253"></script>
-<script src="/js/anchor-case.js?v=1796324793253"></script>
+<script src="/js/machine-hero-type.js?v=1796327111930"></script>
+<script src="/js/download-platforms.js?v=1796327111930"></script>
+<script src="/js/anchor-case.js?v=1796327111930"></script>
 
 
 

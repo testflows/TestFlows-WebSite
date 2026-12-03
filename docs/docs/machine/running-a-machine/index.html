@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796324793242" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796327111918" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793242" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796327111918" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793242" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796327111918" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793242" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796327111918" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793242" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796327111918" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793242" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796327111918" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793242" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796327111918" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793242" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796327111918" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793242" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796327111918" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793242" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796327111918" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793242" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796327111918" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793242" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796327111918" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793242" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796327111918" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793242" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796327111918" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793242" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796327111918" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793242" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796327111918" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -431,7 +431,7 @@
 
 <section class="handbook-part">
 
-<h2 id="creating-a-run"><a href="#creating-a-run" class="headerlink" title="Creating a run"></a>Creating a run</h2><p><a href="/docs/machine/commands/#machine-create"><code>machine create</code></a> creates a run from a disk and starts it. The run’s name goes
+<h2 id="creating-a-run"><a href="#creating-a-run" class="headerlink" title="Creating a run"></a>Creating a run</h2><p><a href="/docs/machine/commands/lifecycle/#machine-create"><code>machine create</code></a> creates a run from a disk and starts it. The run’s name goes
 first and is optional. Without one, Machine generates a name.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine create app --disk app --cpus 2 --mem 512</span><br></pre></td></tr></table></figure>
 
@@ -485,7 +485,7 @@ first and is optional. Without one, Machine generates a name.</p>
 </tr>
 <tr>
 <td><code>--repeatable</code></td>
-<td>record so that recording the run again gives the same entries; the default is the session’s, which <a href="/docs/machine/commands/#machine-describe"><code>machine describe</code></a> shows, and recording is slower</td>
+<td>record so that recording the run again gives the same entries; the default is the session’s, which <a href="/docs/machine/commands/inspect/#machine-describe"><code>machine describe</code></a> shows, and recording is slower</td>
 </tr>
 <tr>
 <td><code>--vtime-base n</code></td>
@@ -506,7 +506,7 @@ The device gives the machine its random bytes from a seed. The default seed is
 another, from 0 to 2^64-1.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine create app --disk app --rng-seed 42</span><br><span class="line">machine rng app</span><br></pre></td></tr></table></figure>
 
-<p><a href="/docs/machine/commands/#machine-rng"><code>machine rng</code></a> prints the seed, and whether the
+<p><a href="/docs/machine/commands/inside-the-machine/#machine-rng"><code>machine rng</code></a> prints the seed, and whether the
 machine’s kernel reseeds its own generator at once.</p>
 <p>To seed the device again, where the run is now:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine rng app seed 7</span><br></pre></td></tr></table></figure>
@@ -515,15 +515,15 @@ machine’s kernel reseeds its own generator at once.</p>
 the machine’s kernel reads the seed, it reseeds at once. A kernel that does
 not read the seed picks it up the next time it reseeds. A run created with <code>--no-rng</code> has no
 device, and the command refuses it.</p>
-<p>A branch can draw other random numbers than its parent. <a href="/docs/machine/commands/#machine-fork"><code>machine fork</code></a>,
-<a href="/docs/machine/commands/#machine-detach"><code>machine detach</code></a> and <a href="/docs/machine/commands/#machine-go"><code>machine go</code></a>
+<p>A branch can draw other random numbers than its parent. <a href="/docs/machine/commands/branches/#machine-fork"><code>machine fork</code></a>,
+<a href="/docs/machine/commands/branches/#machine-detach"><code>machine detach</code></a> and <a href="/docs/machine/commands/branches/#machine-go"><code>machine go</code></a>
 take <code>--rng-seed</code>, and the new run’s device is seeded from it once the run is
 up:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine fork app --at ^booted --name other --rng-seed 7</span><br></pre></td></tr></table></figure>
 
 <p>At the <a href="#interactive-mode">control prompt</a> the same commands are <code>/rng</code> and
 <code>/rng seed 7</code>, and a branch takes <code>rng-seed 7</code>.</p>
-<p>The seed on <a href="/docs/machine/commands/#machine-run"><code>machine run</code></a> <code>--seed</code> is a different
+<p>The seed on <a href="/docs/machine/commands/running/#machine-run"><code>machine run</code></a> <code>--seed</code> is a different
 one. It draws how long each stretch of execution lasts.
 <a href="#schedules">Schedules</a> covers it.</p>
 <p>From Python, <code>client.create(&quot;app&quot;, disk=&quot;app&quot;, rng_seed=42)</code> seeds a new run,
@@ -553,16 +553,16 @@ interleave, see <a href="#schedules">Schedules</a>.</p>
 
 <section class="handbook-part">
 
-<h2 id="driving-it"><a href="#driving-it" class="headerlink" title="Driving it"></a>Driving it</h2><p>A run executes only while you drive it. <a href="/docs/machine/commands/#machine-run"><code>machine run</code></a> is the way, and <code>--until</code>
+<h2 id="driving-it"><a href="#driving-it" class="headerlink" title="Driving it"></a>Driving it</h2><p>A run executes only while you drive it. <a href="/docs/machine/commands/running/#machine-run"><code>machine run</code></a> is the way, and <code>--until</code>
 says when to stop. (A run created with <code>--no-daemon</code> answers
 <code>✗ Machine not in control mode</code>, because the machine isn’t waiting for you.)</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine run app --<span class="keyword">until</span> tasks</span><br></pre></td></tr></table></figure>
 
-<p>A plain <a href="/docs/machine/commands/#machine-run"><code>machine run</code></a> can stop before the point you are waiting
+<p>A plain <a href="/docs/machine/commands/running/#machine-run"><code>machine run</code></a> can stop before the point you are waiting
 for. With <code>--until</code>, Machine keeps going until what you asked for is true. If it never gets
 there, the command exits with status 3.</p>
-<p>These are the conditions you can wait for. <a href="/docs/machine/commands/#machine-run"><code>machine run</code></a> <code>--until</code> and
-<a href="/docs/machine/commands/#machine-wait"><code>machine wait</code></a> <code>--for</code> take the same ones.</p>
+<p>These are the conditions you can wait for. <a href="/docs/machine/commands/running/#machine-run"><code>machine run</code></a> <code>--until</code> and
+<a href="/docs/machine/commands/running/#machine-wait"><code>machine wait</code></a> <code>--for</code> take the same ones.</p>
 <table>
 <thead>
 <tr>
@@ -641,7 +641,7 @@ condition as a limit. Every run ends by saying how far it went:</p>
 <p><code>vtime</code> is how far the machine’s clock moved. A <code>vtime</code> condition is checked
 between iterations, so the run stops at the end of the iteration that reaches
 the time, slightly after it. A run that went too far is not lost:
-<a href="/docs/machine/commands/#machine-rewind"><code>machine rewind</code></a> and <a href="/docs/machine/commands/#machine-go"><code>machine go</code></a> take it back to an earlier
+<a href="/docs/machine/commands/branches/#machine-rewind"><code>machine rewind</code></a> and <a href="/docs/machine/commands/branches/#machine-go"><code>machine go</code></a> take it back to an earlier
 point.</p>
 <h3 id="a-time-bound"><a href="#a-time-bound" class="headerlink" title="A time bound"></a>A time bound</h3><p><code>--within</code> ends a run when the machine’s clock has moved that far:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine run app --within 10s                           <span class="comment"># run for 10 s of machine time</span></span><br><span class="line">machine run app --<span class="keyword">until</span> <span class="string">&#x27;console~done&#x27;</span> --within 30s    <span class="comment"># the first of the two</span></span><br></pre></td></tr></table></figure>
@@ -655,7 +655,7 @@ which counts seconds on the host, would.</p>
 <p>Now and then the host interrupts an entry while it is being recorded. Machine
 records that entry again, and you see nothing except a short pause. <code>--retry</code>
 sets how many more times one entry is tried, 2 by default. If they are all
-interrupted the run stops with <code>Host interrupted the run at entry N. It is not recorded.</code> and the <a href="/docs/machine/commands/#machine-rewind"><code>machine rewind</code></a> command that puts the run back at the
+interrupted the run stops with <code>Host interrupted the run at entry N. It is not recorded.</code> and the <a href="/docs/machine/commands/branches/#machine-rewind"><code>machine rewind</code></a> command that puts the run back at the
 entry before.</p>
 </section>
 
@@ -693,7 +693,7 @@ comma list to draw from, and <code>--seed</code> makes the draws repeatable.</p>
 <p><code>--when</code> applies the draws only while a predicate holds, such as
 <code>/usr/bin/app:on</code> for the program running its own code. A predicate on a
 program needs the program focused first, as the second example does with
-<a href="/docs/machine/commands/#machine-focus"><code>machine focus</code></a>, and the run refuses it otherwise. To draw different
+<a href="/docs/machine/commands/inside-the-machine/#machine-focus"><code>machine focus</code></a>, and the run refuses it otherwise. To draw different
 things at different moments, write a <a href="/docs/machine/steering-programs/#plans">plan</a>, where
 each clause has its own <code>when</code>.</p>
 <p>These draws combine with branches: fork several branches from one checkpoint,
@@ -703,7 +703,7 @@ give each its own seed, and keep the ones that crash. The <code>explore_seeds.py
 <a href="/docs/machine/steering-programs/#holding-interrupts">Holding interrupts</a>.</p>
 <p>A run can also take checkpoints automatically while it is driven.
 <code>--auto-checkpoints N</code> takes one every N entries, and 0 turns them off.</p>
-<h3 id="cancelling-a-drive"><a href="#cancelling-a-drive" class="headerlink" title="Cancelling a drive"></a>Cancelling a drive</h3><p>If a drive or a checkpoint is taking too long, <a href="/docs/machine/commands/#machine-cancel"><code>machine cancel app</code></a> cancels
+<h3 id="cancelling-a-drive"><a href="#cancelling-a-drive" class="headerlink" title="Cancelling a drive"></a>Cancelling a drive</h3><p>If a drive or a checkpoint is taking too long, <a href="/docs/machine/commands/running/#machine-cancel"><code>machine cancel app</code></a> cancels
 whichever one is in progress. A run stops at once, where the host’s clock put
 the stop, so a repeatable run no longer repeats from that entry. A replay stops
 before its next entry.</p>
@@ -733,7 +733,7 @@ its checkpoints records exactly what its parent recorded after that
 checkpoint. On the <code>standard-ip</code> and <code>dedicated-ip</code> classes a run is
 repeatable by default. On other classes, create it with <code>--repeatable</code>.
 <code>--no-repeatable</code> turns it off, and
-<a href="/docs/machine/commands/#machine-describe"><code>machine describe</code></a> shows <code>Repeatable: true</code>
+<a href="/docs/machine/commands/inspect/#machine-describe"><code>machine describe</code></a> shows <code>Repeatable: true</code>
 for a repeatable run.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">machine create app --disk app --repeatable --cpus 2</span><br><span class="line">machine run app --<span class="keyword">until</span> tasks</span><br><span class="line">machine checkpoint app booted</span><br><span class="line">machine run app --<span class="keyword">until</span> <span class="string">&#x27;console~done&#x27;</span></span><br><span class="line">machine fork app --at ^booted --name again       <span class="comment"># records the same entries again</span></span><br><span class="line">machine fork app --at ^booted --no-repeatable    <span class="comment"># a branch that records as usual</span></span><br></pre></td></tr></table></figure>
 
@@ -756,13 +756,13 @@ slack from a range, for that drive only:</p>
 
 <p><code>--limit-margin</code> is how many conditional branches short of an exact stop the
 CPU’s counter interrupts. The default is the host’s, and
-<a href="/docs/machine/commands/#machine-describe"><code>machine describe</code></a> shows that default as
+<a href="/docs/machine/commands/inspect/#machine-describe"><code>machine describe</code></a> shows that default as
 <code>host&#39;s</code>. A smaller margin records faster, but a margin that is too small
 misses stops, and a later recording may not repeat.
-<a href="/docs/machine/commands/#machine-replay"><code>machine replay --limit-margin</code></a> sets it for that
+<a href="/docs/machine/commands/running/#machine-replay"><code>machine replay --limit-margin</code></a> sets it for that
 replay.</p>
 <p>Four more options decide where a recording stops. Each takes <code>0</code> for its
-default, and <a href="/docs/machine/commands/#machine-describe"><code>machine describe</code></a> shows them as
+default, and <a href="/docs/machine/commands/inspect/#machine-describe"><code>machine describe</code></a> shows them as
 <code>Instr Margin</code>, <code>Dispatch Bound</code>, <code>Fast Backstop</code> and <code>IRQ Wait</code>:</p>
 <table>
 <thead>
@@ -795,20 +795,20 @@ be smaller than its backstop, and the run is refused otherwise.</p>
 
 <p>A branch keeps its parent’s <code>--repeatable</code>, <code>--timer-slack</code>, <code>--limit-margin</code>,
 <code>--instr-margin</code>, <code>--dispatch-bound</code>, <code>--fast-backstop</code> and <code>--irq-wait</code>
-unless you give it others. <a href="/docs/machine/commands/#machine-fork"><code>machine fork</code></a>,
-<a href="/docs/machine/commands/#machine-detach"><code>machine detach</code></a> and <a href="/docs/machine/commands/#machine-go"><code>machine go</code></a>
-take all seven. <a href="/docs/machine/commands/#machine-start"><code>machine start</code></a> keeps what the run
+unless you give it others. <a href="/docs/machine/commands/branches/#machine-fork"><code>machine fork</code></a>,
+<a href="/docs/machine/commands/branches/#machine-detach"><code>machine detach</code></a> and <a href="/docs/machine/commands/branches/#machine-go"><code>machine go</code></a>
+take all seven. <a href="/docs/machine/commands/lifecycle/#machine-start"><code>machine start</code></a> keeps what the run
 was created with.</p>
 <h3 id="where-a-run-stops-repeating"><a href="#where-a-run-stops-repeating" class="headerlink" title="Where a run stops repeating"></a>Where a run stops repeating</h3><p>Some stops are placed by host time, and no other recording of the same state
 stops at the same instruction: a stop at the dispatch bound, an immediate
-<a href="/docs/machine/commands/#machine-cancel"><code>machine cancel</code></a> and a signal the host sends the
+<a href="/docs/machine/commands/running/#machine-cancel"><code>machine cancel</code></a> and a signal the host sends the
 machine. A
 repeatable run repeats up to the first such entry. For a repeatable run,
-<a href="/docs/machine/commands/#machine-describe"><code>machine describe</code></a> shows that entry as
+<a href="/docs/machine/commands/inspect/#machine-describe"><code>machine describe</code></a> shows that entry as
 <code>Repeats To</code>, and <code>tip</code> when the whole run repeats:</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Repeatable:             true</span><br><span class="line">Repeats To:             entry 804, a host-time stop</span><br></pre></td></tr></table></figure>
 
-<p><a href="/docs/machine/commands/#machine-checkpoints"><code>machine checkpoints</code></a> has a <code>REPEATS TO</code>
+<p><a href="/docs/machine/commands/history/#machine-checkpoints"><code>machine checkpoints</code></a> has a <code>REPEATS TO</code>
 column for a repeatable run: for each of its own checkpoints, the first entry
 after it where recording again from that checkpoint stops repeating:</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">NAME  ID     VTIME              DURABLE  REPEATS TO</span><br><span class="line">1     1      0.000013850s       no       entry 804, a host-time stop</span><br><span class="line">pre   19502  1.380127790s       no       entry 19580, a host-time stop</span><br></pre></td></tr></table></figure>
@@ -818,7 +818,7 @@ after it where recording again from that checkpoint stops repeating:</p>
 progress, so they keep the run repeatable. See
 <a href="#cancelling-a-drive">Cancelling a drive</a>.</p>
 <p>What you send a run is part of what a recording repeats. Commands given with
-<a href="/docs/machine/commands/#machine-exec"><code>machine exec</code></a>, <code>put</code> and <code>get</code> in the same order
+<a href="/docs/machine/commands/inside-the-machine/#machine-exec"><code>machine exec</code></a>, <code>put</code> and <code>get</code> in the same order
 at the same points give their processes the same ids in every recording. An
 id such as <code>40787p1</code> is the entry the run was at when the command was sent,
 followed by the command’s place among the commands sent at that entry.</p>
@@ -850,7 +850,7 @@ moves at the same points and ends up in the same state. Fork a branch from the
 start of the run and replay it, ten minutes of sleep included:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine stop app4</span><br><span class="line">machine fork app4 --at ^1 --name check</span><br><span class="line">machine replay app4/check</span><br></pre></td></tr></table></figure>
 
-<p>Then <a href="/docs/machine/commands/#machine-diff"><code>machine diff</code></a> compares the branch with the
+<p>Then <a href="/docs/machine/commands/running/#machine-diff"><code>machine diff</code></a> compares the branch with the
 original:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine diff app4/check</span><br></pre></td></tr></table></figure>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">✔ No differences</span><br></pre></td></tr></table></figure>
@@ -869,7 +869,7 @@ while it waits in real time, at the cost of speed:</p>
 
 <section class="handbook-part">
 
-<h2 id="waiting"><a href="#waiting" class="headerlink" title="Waiting"></a>Waiting</h2><p><a href="/docs/machine/commands/#machine-wait"><code>machine wait</code></a> doesn’t drive anything. It watches a run, or several, and
+<h2 id="waiting"><a href="#waiting" class="headerlink" title="Waiting"></a>Waiting</h2><p><a href="/docs/machine/commands/running/#machine-wait"><code>machine wait</code></a> doesn’t drive anything. It watches a run, or several, and
 returns when a condition holds.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">wait</span> --<span class="keyword">for</span> stopped app</span><br><span class="line">machine <span class="built_in">wait</span> --<span class="keyword">for</span> <span class="string">&#x27;console~app \| ready&#x27;</span> app</span><br></pre></td></tr></table></figure>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">✔ Reached stopped: app (whUxfLYSFJMDHzKaiBOvH)  2.1s</span><br></pre></td></tr></table></figure>
@@ -900,58 +900,58 @@ driving. <a href="/docs/machine/python-sdk/#bounding-a-drive">Bounding a drive</
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="/docs/machine/commands/#machine-runs"><code>machine runs</code></a></td>
+<td><a href="/docs/machine/commands/inspect/#machine-runs"><code>machine runs</code></a></td>
 <td>your runs, newest first (<code>-w</code> keeps the list live)</td>
 </tr>
 <tr>
-<td><a href="/docs/machine/commands/#machine-describe"><code>machine describe app</code></a></td>
+<td><a href="/docs/machine/commands/inspect/#machine-describe"><code>machine describe app</code></a></td>
 <td>the full configuration of a run</td>
 </tr>
 <tr>
-<td><a href="/docs/machine/commands/#machine-state"><code>machine state app</code></a></td>
+<td><a href="/docs/machine/commands/inspect/#machine-state"><code>machine state app</code></a></td>
 <td>its state and where it stands; a run with no machine reads <code>stopped</code></td>
 </tr>
 <tr>
-<td><a href="/docs/machine/commands/#machine-now"><code>machine now app</code></a></td>
+<td><a href="/docs/machine/commands/inspect/#machine-now"><code>machine now app</code></a></td>
 <td>the last entry it recorded, and the time on the machine’s clock</td>
 </tr>
 <tr>
-<td><a href="/docs/machine/commands/#machine-output"><code>machine output app</code></a></td>
+<td><a href="/docs/machine/commands/inspect/#machine-output"><code>machine output app</code></a></td>
 <td>what the machine printed (<code>-f</code> follows, <code>-n -20</code> shows the last 20 lines, <code>--source</code> reads another source than the console)</td>
 </tr>
 <tr>
-<td><a href="/docs/machine/commands/#machine-entries"><code>machine entries app</code></a></td>
+<td><a href="/docs/machine/commands/history/#machine-entries"><code>machine entries app</code></a></td>
 <td>the entries in its log</td>
 </tr>
 <tr>
-<td><a href="/docs/machine/commands/#machine-ops"><code>machine ops</code></a></td>
+<td><a href="/docs/machine/commands/inspect/#machine-ops"><code>machine ops</code></a></td>
 <td>operations on runs and how each ended, newest first: checkpoint, branch, fork, switch, rewind, start, replay, delete and each <code>run --until</code>; one you interrupted with Ctrl-C is still listed</td>
 </tr>
 <tr>
-<td><a href="/docs/machine/commands/#machine-debug-log"><code>machine debug log app</code></a></td>
-<td>the debug output of a run (<a href="/docs/machine/commands/#machine-debug-err"><code>machine debug err</code></a> shows its error and crash log)</td>
+<td><a href="/docs/machine/commands/inspect/#machine-debug-log"><code>machine debug log app</code></a></td>
+<td>the debug output of a run (<a href="/docs/machine/commands/inspect/#machine-debug-err"><code>machine debug err</code></a> shows its error and crash log)</td>
 </tr>
 <tr>
-<td><a href="/docs/machine/commands/#machine-dump"><code>machine dump app</code></a></td>
+<td><a href="/docs/machine/commands/inspect/#machine-dump"><code>machine dump app</code></a></td>
 <td>the machine’s registers, code and other state (<code>--show</code> picks the sections, <code>--entry</code> reads an earlier one); its hash section is what the newest entry recorded</td>
 </tr>
 <tr>
-<td><a href="/docs/machine/commands/#machine-hash"><code>machine hash app</code></a></td>
+<td><a href="/docs/machine/commands/inspect/#machine-hash"><code>machine hash app</code></a></td>
 <td>the hashes of the machine as it stands, to compare with another stopped at the same point; see <a href="/docs/machine/replay/#comparing-two-machines">Comparing two machines</a></td>
 </tr>
 <tr>
-<td><a href="/docs/machine/commands/#machine-vcpu"><code>machine vcpu app</code></a></td>
+<td><a href="/docs/machine/commands/inspect/#machine-vcpu"><code>machine vcpu app</code></a></td>
 <td>where one vCPU stopped, and how its last dispatch ended (<code>--vcpu</code> picks another)</td>
 </tr>
 <tr>
-<td><a href="/docs/machine/commands/#machine-irqs"><code>machine irqs app</code></a></td>
+<td><a href="/docs/machine/commands/inside-the-machine/#machine-irqs"><code>machine irqs app</code></a></td>
 <td>the interrupts the machine owes or holds; see <a href="/docs/machine/steering-programs/#holding-interrupts">Holding interrupts</a></td>
 </tr>
 </tbody></table>
-<p><a href="/docs/machine/commands/#machine-output"><code>machine output</code></a> also takes <code>--entries</code>, if you only want what a few
+<p><a href="/docs/machine/commands/inspect/#machine-output"><code>machine output</code></a> also takes <code>--entries</code>, if you only want what a few
 entries printed.</p>
 <p>The run’s log is a list of entries, one for each time the machine stopped,
-with why it stopped and where. <a href="/docs/machine/commands/#machine-entries"><code>machine entries</code></a>
+with why it stopped and where. <a href="/docs/machine/commands/history/#machine-entries"><code>machine entries</code></a>
 reads it, and <code>-f</code> follows new entries as the run records them:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine entries app -n -20      <span class="comment"># the last 20 entries</span></span><br><span class="line">machine entries app -n 100:120  <span class="comment"># entries 100 to 120</span></span><br><span class="line">machine entries app -f</span><br></pre></td></tr></table></figure>
 
@@ -961,7 +961,7 @@ been published from yet.</p>
 <h3 id="finding-a-line"><a href="#finding-a-line" class="headerlink" title="Finding a line"></a>Finding a line</h3><p>Often you want the opposite: you know what the machine printed, and you want the
 entry that printed it, so you can go there. A line is printed over a range of
 entries, but a byte is printed by exactly one, and Machine can tell you which.</p>
-<p><a href="/docs/machine/commands/#machine-output-search"><code>machine output app search</code></a> finds a pattern and gives the entry of
+<p><a href="/docs/machine/commands/inspect/#machine-output-search"><code>machine output app search</code></a> finds a pattern and gives the entry of
 each match:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine output app search <span class="string">&#x27;Linux version&#x27;</span></span><br></pre></td></tr></table></figure>
 
@@ -979,8 +979,8 @@ first match. The entry is a point, so you can go straight to it:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine go app <span class="string">&#x27;#1276&#x27;</span></span><br></pre></td></tr></table></figure>
 
 <p><code>console~REGEX</code> is the same thing written as a point, where the console first
-printed a match. <a href="/docs/machine/commands/#machine-go"><code>machine go</code></a>, <a href="/docs/machine/commands/#machine-fork"><code>machine fork</code></a> <code>--at</code> and
-<a href="/docs/machine/commands/#machine-rewind"><code>machine rewind</code></a> all take it:</p>
+printed a match. <a href="/docs/machine/commands/branches/#machine-go"><code>machine go</code></a>, <a href="/docs/machine/commands/branches/#machine-fork"><code>machine fork</code></a> <code>--at</code> and
+<a href="/docs/machine/commands/branches/#machine-rewind"><code>machine rewind</code></a> all take it:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine go app <span class="string">&#x27;console~Linux version&#x27;</span></span><br></pre></td></tr></table></figure>
 
 <p><code>console:N</code> is a line by its number, as <code>machine output -n</code> numbers it: the
@@ -991,7 +991,7 @@ time it is read:</p>
 
 <p>If you would rather search with your own tools, pipe the console to them.
 <code>grep -b</code> prints the byte offset of a match, and
-<a href="/docs/machine/commands/#machine-output-entry"><code>machine output app entry</code></a> turns an offset into its entry:</p>
+<a href="/docs/machine/commands/inspect/#machine-output-entry"><code>machine output app entry</code></a> turns an offset into its entry:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine output app -n : | grep -bo <span class="string">&#x27;Linux version&#x27;</span>    <span class="comment"># 438:Linux version</span></span><br><span class="line">machine output app entry 438                          <span class="comment"># 1276</span></span><br></pre></td></tr></table></figure>
 
 <p>On a terminal, every line shows the range of entries that printed it, the
@@ -1014,7 +1014,7 @@ everything else on the console:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># inside the machine</span></span><br><span class="line">my-app &gt; /dev/ttyS1 2&gt; /dev/ttyS2</span><br></pre></td></tr></table></figure>
 
 <p>Everything a run prints is kept in one log, in the order it was printed, and
-each part of it has a source. <a href="/docs/machine/commands/#machine-output-sources"><code>machine output app sources</code></a>
+each part of it has a source. <a href="/docs/machine/commands/inspect/#machine-output-sources"><code>machine output app sources</code></a>
 lists the sources that printed:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine output app sources</span><br></pre></td></tr></table></figure>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">SOURCE      BYTES      LINES  ENTRIES</span><br><span class="line">ttyS0       10767        198  29:21127</span><br><span class="line">ttyS1         116         10  16916:16949</span><br><span class="line">ttyS2          99         10  16917:16948</span><br></pre></td></tr></table></figure>
@@ -1083,7 +1083,7 @@ has one service, named <code>app</code>, so its files are under <code>/output/ke
 every file under it:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine output app --<span class="built_in">source</span> /output/keep/app/events.jsonl</span><br><span class="line">machine output app search <span class="string">&#x27;&quot;setup_complete&quot;&#x27;</span> --<span class="built_in">source</span> /output/keep/app</span><br><span class="line">machine run app --<span class="keyword">until</span> <span class="string">&#x27;/output/keep/app/events.jsonl~setup_complete&#x27;</span></span><br></pre></td></tr></table></figure>
 
-<p>A file does not have to be text. <a href="/docs/machine/commands/#machine-output-bytes"><code>machine output app bytes</code></a>
+<p>A file does not have to be text. <a href="/docs/machine/commands/inspect/#machine-output-bytes"><code>machine output app bytes</code></a>
 writes what a source printed exactly as it was written:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine output app bytes --<span class="built_in">source</span> /output/keep/app/core.bin &gt; core.bin</span><br></pre></td></tr></table></figure>
 
@@ -1136,7 +1136,7 @@ keeps more still reproduces the recording.</p>
 <section class="handbook-part">
 
 <h2 id="sending-input"><a href="#sending-input" class="headerlink" title="Sending input"></a>Sending input</h2><p>A program that reads what a person types can be given that input from outside
-the machine. <a href="/docs/machine/commands/#machine-send"><code>machine send</code></a> writes input to a device of the run:</p>
+the machine. <a href="/docs/machine/commands/inside-the-machine/#machine-send"><code>machine send</code></a> writes input to a device of the run:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">machine send app <span class="built_in">ls</span>                      <span class="comment"># type ls and Enter on the console</span></span><br><span class="line">machine send app <span class="built_in">ls</span> --device ttyS1       <span class="comment"># the same on another serial port</span></span><br><span class="line">machine send -n app y                    <span class="comment"># no Enter after it</span></span><br><span class="line">machine send -n -e app <span class="string">&#x27;\x03&#x27;</span>            <span class="comment"># Ctrl-C</span></span><br><span class="line">machine send app - &lt; script.sh           <span class="comment"># a file, exactly as it is</span></span><br></pre></td></tr></table></figure>
 
 <p>It works like <code>echo</code>: the text is sent as written and a newline follows, which
@@ -1190,7 +1190,7 @@ reads the screen’s terminal and not a serial line.</p>
 
 <section class="handbook-part">
 
-<h2 id="commands-in-the-machine"><a href="#commands-in-the-machine" class="headerlink" title="Commands in the machine"></a>Commands in the machine</h2><p><a href="/docs/machine/commands/#machine-exec"><code>machine exec</code></a> executes a command in the machine,
+<h2 id="commands-in-the-machine"><a href="#commands-in-the-machine" class="headerlink" title="Commands in the machine"></a>Commands in the machine</h2><p><a href="/docs/machine/commands/inside-the-machine/#machine-exec"><code>machine exec</code></a> executes a command in the machine,
 beside the programs already running there:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">exec</span> app run -- <span class="built_in">ls</span> -la /             <span class="comment"># execute it and print its output</span></span><br><span class="line">machine <span class="built_in">exec</span> app run -- sh -c <span class="string">&#x27;ls | wc -l&#x27;</span>   <span class="comment"># a shell line, on a disk with sh</span></span><br><span class="line">machine <span class="built_in">exec</span> app start -- /app/load --rows 9 <span class="comment"># send it and return its id</span></span><br></pre></td></tr></table></figure>
 
@@ -1198,7 +1198,7 @@ beside the programs already running there:</p>
 exits with its status. A command gets 30 minutes of machine time to end, and
 <code>--within</code> gives it another: <code>machine exec app run --within 10s -- make check</code>.
 <code>start</code> sends the command and returns an id. The process starts the next time
-the run executes, so follow it with <a href="/docs/machine/commands/#machine-run"><code>machine run</code></a>.</p>
+the run executes, so follow it with <a href="/docs/machine/commands/running/#machine-run"><code>machine run</code></a>.</p>
 <p>A command is a program and its arguments, written after <code>--</code>. No shell reads
 it. Use <code>-c</code> to give a line to the shell of the disk instead, with its pipes
 and redirections: <code>machine exec app run -c &#39;ls / | wc -l&#39;</code>.</p>
@@ -1216,7 +1216,7 @@ process:</p>
 <p>An event’s entry is a point. <code>machine go app &#39;#23224&#39;</code> forks a branch at the
 entry that printed a line.</p>
 <p>The output of a process is a source like any other, under <code>/output/exec/&lt;id&gt;</code>.
-<a href="/docs/machine/commands/#machine-output"><code>machine output</code></a> reads it, and
+<a href="/docs/machine/commands/inspect/#machine-output"><code>machine output</code></a> reads it, and
 <code>machine run app --until &#39;/output/exec/23090p1/stdout~done&#39;</code> stops the run at a
 line the process prints. In the machine, its standard output and standard error
 are the files <code>/.machine/output/exec/23090p1/stdout</code> and
@@ -1233,7 +1233,7 @@ image, and it sees the container’s interfaces and addresses. This example from
 machine’s tcpdump:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">exec</span> app start --net db -- tcpdump --immediate-mode -U -i eth0 -w /.machine/output/keep/db.pcap</span><br></pre></td></tr></table></figure>
 
-<p><a href="/docs/machine/commands/#machine-containers"><code>machine containers</code></a> lists the containers
+<p><a href="/docs/machine/commands/inside-the-machine/#machine-containers"><code>machine containers</code></a> lists the containers
 with the columns <code>SERVICE</code>, <code>CONTAINER</code>, <code>ID</code>, <code>STATE</code>, <code>IMAGE</code>, <code>ADDRESS</code>,
 <code>LINK</code> and <code>LIMITS</code>. <code>ADDRESS</code> is the container’s address on each of its
 networks. <code>LINK</code> is the machine’s interface at the other end of the
@@ -1251,8 +1251,8 @@ each line after its service’s name:</p>
 <p>The command has the container’s environment and working directory. <code>--user</code>
 picks the user it runs as, by name or as <code>uid:gid</code>; without it the command runs
 as the container’s own user. A service that runs several containers is refused,
-and the message names them, so you pick one. <a href="/docs/machine/commands/#machine-put"><code>machine put</code></a>
-and <a href="/docs/machine/commands/#machine-get"><code>machine get</code></a> take the same <code>--container</code>.</p>
+and the message names them, so you pick one. <a href="/docs/machine/commands/inside-the-machine/#machine-put"><code>machine put</code></a>
+and <a href="/docs/machine/commands/inside-the-machine/#machine-get"><code>machine get</code></a> take the same <code>--container</code>.</p>
 <p>A command without <code>--container</code> runs in the machine, beside Docker, and can
 call Docker itself. The project is named <code>compose</code>:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">exec</span> app run -- docker ps --format <span class="string">&#x27;&#123;&#123;.Names&#125;&#125;&#x27;</span>                 <span class="comment"># the containers</span></span><br><span class="line">machine <span class="built_in">exec</span> app run -- docker compose -p compose <span class="built_in">exec</span> -T db hostname   <span class="comment"># by service</span></span><br><span class="line">machine <span class="built_in">exec</span> app run -- docker <span class="built_in">exec</span> compose-db-1 hostname               <span class="comment"># by container</span></span><br><span class="line">machine <span class="built_in">exec</span> app run -- docker compose -p compose <span class="built_in">exec</span> -T db sh -c <span class="string">&#x27;ls / | wc -l&#x27;</span></span><br></pre></td></tr></table></figure>
@@ -1307,7 +1307,7 @@ with its input on the pipe, and send to the pipe:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">exec</span> app run   -c <span class="string">&#x27;mkfifo /dev/gdb_pipe&#x27;</span></span><br><span class="line">machine <span class="built_in">exec</span> app start -c <span class="string">&#x27;sleep 1000000 &gt; /dev/gdb_pipe&#x27;</span>   <span class="comment"># keeps the pipe open</span></span><br><span class="line">machine <span class="built_in">exec</span> app start -c <span class="string">&#x27;gdb -p 36 &lt; /dev/gdb_pipe&#x27;</span></span><br><span class="line">machine send app <span class="string">&#x27;b main&#x27;</span> --device /dev/gdb_pipe</span><br><span class="line">machine send app c --device /dev/gdb_pipe</span><br><span class="line">machine run app --<span class="keyword">until</span> vtime=+3s</span><br><span class="line">machine <span class="built_in">exec</span> app proc 40787p1 stdout                       <span class="comment"># what gdb printed</span></span><br></pre></td></tr></table></figure>
 
 <p>A <code>--device</code> that begins with <code>/</code> is the path of a file in the machine, and
-<a href="/docs/machine/commands/#machine-send"><code>machine send</code></a> puts the bytes at its end. A process
+<a href="/docs/machine/commands/inside-the-machine/#machine-send"><code>machine send</code></a> puts the bytes at its end. A process
 in the machine writes them, and <code>send</code> prints its id: <code>machine exec app proc</code>
 with that id says whether they were written. One send to a path carries at
 most 2,042 bytes minus the length of the path, and a little less when the
@@ -1335,7 +1335,7 @@ returns at once with the process’s id:</p>
 
 <section class="handbook-part">
 
-<h2 id="copying-files"><a href="#copying-files" class="headerlink" title="Copying files"></a>Copying files</h2><p><a href="/docs/machine/commands/#machine-put"><code>machine put</code></a> copies a file of your machine into the
+<h2 id="copying-files"><a href="#copying-files" class="headerlink" title="Copying files"></a>Copying files</h2><p><a href="/docs/machine/commands/inside-the-machine/#machine-put"><code>machine put</code></a> copies a file of your machine into the
 running machine, or into one of its containers:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">machine put app ./app.conf /etc/app.conf                    <span class="comment"># into the machine</span></span><br><span class="line">machine put app ./tool.sh /usr/local/bin/tool --mode 755    <span class="comment"># with a mode</span></span><br><span class="line">machine put app ./seed.sql /srv/seed.sql --container compose-db-1</span><br><span class="line">machine put app ./d.bin /data/d.bin --owner 1000:1000       <span class="comment"># with an owner</span></span><br><span class="line">machine put app - /tmp/in &lt; data.bin                        <span class="comment"># standard input</span></span><br></pre></td></tr></table></figure>
 
@@ -1353,14 +1353,14 @@ has it.</li>
 the file, and <a href="/docs/machine/reading-the-disk/#reading-the-disk"><code>machine fs</code></a> reads it there.</li>
 </ul>
 <p><code>--container</code> takes a container’s id or name, as
-<a href="/docs/machine/commands/#machine-containers"><code>machine containers app</code></a> lists them, or the
+<a href="/docs/machine/commands/inside-the-machine/#machine-containers"><code>machine containers app</code></a> lists them, or the
 name of its Compose service: <code>--container db</code> is the container of the service
 <code>db</code>. A service that runs several containers is refused, and the message names
 them, so you pick one. The container must be running. A path is resolved inside
 the container, as a program there would resolve it.</p>
-<p><a href="/docs/machine/commands/#machine-send"><code>machine send --device &lt;path&gt;</code></a> is for a line into a
+<p><a href="/docs/machine/commands/inside-the-machine/#machine-send"><code>machine send --device &lt;path&gt;</code></a> is for a line into a
 pipe, up to 2,042 bytes minus the length of the path. <code>put</code> is for a file.</p>
-<p><a href="/docs/machine/commands/#machine-get"><code>machine get</code></a> copies a file the other way, from the
+<p><a href="/docs/machine/commands/inside-the-machine/#machine-get"><code>machine get</code></a> copies a file the other way, from the
 machine or from a container to your machine:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine get app /var/log/app.log ./app.log</span><br><span class="line">machine get app /srv/dump.sql ./dump.sql --container compose-db-1</span><br><span class="line">machine get app /etc/hostname -                             <span class="comment"># standard output</span></span><br></pre></td></tr></table></figure>
 
@@ -1380,7 +1380,7 @@ Both take <code>container=</code>.</p>
 
 <section class="handbook-part">
 
-<h2 id="core-dumps"><a href="#core-dumps" class="headerlink" title="Core dumps"></a>Core dumps</h2><p><a href="/docs/machine/commands/#machine-core"><code>machine core</code></a> tells a process to generate a core
+<h2 id="core-dumps"><a href="#core-dumps" class="headerlink" title="Core dumps"></a>Core dumps</h2><p><a href="/docs/machine/commands/inside-the-machine/#machine-core"><code>machine core</code></a> tells a process to generate a core
 dump and copies it to your computer, where a debugger reads it with the program:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine core app 412 ./app.core                    <span class="comment"># pid 412 of the machine</span></span><br><span class="line">machine core app 7 ./db.core --container db        <span class="comment"># pid 7 of a container</span></span><br><span class="line">gdb ./app ./app.core</span><br></pre></td></tr></table></figure>
 
@@ -1402,7 +1402,7 @@ init, <code>init: true</code> in the Compose file, so it is not the first.</li>
 
 <section class="handbook-part">
 
-<h2 id="profiling"><a href="#profiling" class="headerlink" title="Profiling"></a>Profiling</h2><p><a href="/docs/machine/commands/#machine-profile"><code>machine profile</code></a> shows where a run spent its
+<h2 id="profiling"><a href="#profiling" class="headerlink" title="Profiling"></a>Profiling</h2><p><a href="/docs/machine/commands/inside-the-machine/#machine-profile"><code>machine profile</code></a> shows where a run spent its
 time, by function and by call stack:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine profile app                            <span class="comment"># a second of everything</span></span><br><span class="line">machine profile app --<span class="keyword">for</span> 5s --container db    <span class="comment"># one container</span></span><br><span class="line">machine profile app --pid 412                  <span class="comment"># one process</span></span><br></pre></td></tr></table></figure>
 
@@ -1509,7 +1509,7 @@ machine back. The prompt also remembers the branches you have visited:
 walk the visits in order, and <code>/history</code> lists them. <code>/mark good</code> gives the
 branch you are on a name, and <code>/switch %good</code> returns to it.</p>
 <p>A branch made at the prompt takes the same options as one made with
-<a href="/docs/machine/commands/#machine-fork"><code>machine fork</code></a>, written as words. This one records
+<a href="/docs/machine/commands/branches/#machine-fork"><code>machine fork</code></a>, written as words. This one records
 a branch that repeats, with a smaller timer slack than the default, as
 <a href="#recording-that-repeats">Recording that repeats</a> describes:</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">/fork at ^booted name exact repeatable timer-slack 5ms</span><br><span class="line">✔ Forked app/exact (whyvhjPaLbY3hsz3KyytQ)</span><br><span class="line">  From checkpoint 27777 of app, nothing replayed</span><br></pre></td></tr></table></figure>
@@ -1518,7 +1518,7 @@ a branch that repeats, with a smaller timer slack than the default, as
 are. <code>/switch app/exact</code> moves onto it, and <code>/describe:app/exact</code> shows
 <code>Repeatable: true</code> and <code>Timer Slack: 5ms</code>.</p>
 <p><code>-c</code> runs a single slash command and exits, as in
-<a href="/docs/machine/commands/#machine-control"><code>machine control app -c &#39;/state&#39;</code></a>, and <a href="/docs/machine/commands/#machine-control"><code>machine control log app</code></a> lists the
+<a href="/docs/machine/commands/running/#machine-control"><code>machine control app -c &#39;/state&#39;</code></a>, and <a href="/docs/machine/commands/running/#machine-control"><code>machine control log app</code></a> lists the
 commands that changed the run.</p>
 <h3 id="keys"><a href="#keys" class="headerlink" title="Keys"></a>Keys</h3><p>The prompt edits a line the way your shell does.</p>
 <table>
@@ -1556,7 +1556,7 @@ commands that changed the run.</p>
 <p>Quotes work as in a shell, so a <code>;</code> inside quotes is part of the word:
 <code>/send &quot;a;b&quot;</code> types <code>a;b</code>. A line with a quote left open continues on the next
 one, at a <code>&gt;</code> prompt.</p>
-<h3 id="running-at-the-prompt"><a href="#running-at-the-prompt" class="headerlink" title="Running at the prompt"></a>Running at the prompt</h3><p><code>/run</code> drives the machine as <a href="/docs/machine/commands/#machine-run"><code>machine run</code></a> does, and
+<h3 id="running-at-the-prompt"><a href="#running-at-the-prompt" class="headerlink" title="Running at the prompt"></a>Running at the prompt</h3><p><code>/run</code> drives the machine as <a href="/docs/machine/commands/running/#machine-run"><code>machine run</code></a> does, and
 every option of <code>machine run</code> is a word: <code>--until</code> is <code>until</code>, <code>--within</code> is
 <code>within</code>, <code>--irq-delay</code> is <code>irq-delay</code>. Two shorter forms pick the mode: <code>/f</code>
 runs fast and <code>/s</code> steps. A suffix picks the vCPU and the number of dispatches:
@@ -1623,7 +1623,7 @@ options of commands that act written as words. These differ:</p>
 can chain commands:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine control app -c <span class="string">&#x27;/checkpoint name before&#x27;</span></span><br><span class="line">machine control app -c <span class="string">&#x27;/f until console~done within 60s;/d regs&#x27;</span></span><br><span class="line">machine control <span class="built_in">log</span> app</span><br><span class="line">machine control <span class="built_in">log</span> app --wide</span><br></pre></td></tr></table></figure>
 
-<p><a href="/docs/machine/commands/#machine-control"><code>machine control log</code></a> lists every command that
+<p><a href="/docs/machine/commands/running/#machine-control"><code>machine control log</code></a> lists every command that
 changed the run, from the prompt or the command line, with the entry where it
 was issued. Commands that only read are not listed. <code>--wide</code> adds columns.</p>
 </section>
@@ -1655,14 +1655,14 @@ and the version the session reads.</p>
 <p><code>--at</code> brings the run up at the checkpoint and replays every entry after it,
 so the run ends at its tip as it would have without the option, and you see
 that the recording still replays. A read-only run accepts commands that read,
-such as <a href="/docs/machine/commands/#machine-dump"><code>machine dump</code></a>, <a href="/docs/machine/commands/#machine-hash"><code>machine hash</code></a>
-and <a href="/docs/machine/commands/#machine-output"><code>machine output</code></a>, and refuses <code>run</code> and
+such as <a href="/docs/machine/commands/inspect/#machine-dump"><code>machine dump</code></a>, <a href="/docs/machine/commands/inspect/#machine-hash"><code>machine hash</code></a>
+and <a href="/docs/machine/commands/inspect/#machine-output"><code>machine output</code></a>, and refuses <code>run</code> and
 anything that would record. Stop it, and start it again without <code>--read-only</code>
 to go on.</p>
 <p>A run remembers the options you created it with: <code>--no-daemon</code>,
 <code>--single-step</code>, <code>--limit</code> and <code>--backstop-limit</code>. Every <code>start</code> and <code>fork</code>
 repeats them, so you type them once. <code>start</code> takes the same flags to change
-them for that start only, so <a href="/docs/machine/commands/#machine-start"><code>machine start app --daemon</code></a> gives you a machine
+them for that start only, so <a href="/docs/machine/commands/lifecycle/#machine-start"><code>machine start app --daemon</code></a> gives you a machine
 to drive on a run created with <code>--no-daemon</code>. <code>fork</code> and <code>detach</code> take them
 too, and the new run keeps what you gave. <code>--pin-cpu</code> is the exception: no run
 remembers a CPU, so each <code>start</code> and <code>fork</code> picks the least-loaded one unless
@@ -1674,13 +1674,13 @@ and only a new branch can change them: <code>fork</code>, <code>detach</code> an
 branch given none records what its parent records. <a href="/docs/machine/replay/#replay">Replay</a> says what the two hashes add.</p>
 <p><code>delete</code> only removes stopped runs, unless you add <code>--stop</code>. It also refuses to
 remove a run that has branches, unless you add <code>--recursive</code>. And since
-<a href="/docs/machine/commands/#machine-delete"><code>machine delete --all</code></a> removes every run, it asks you first.</p>
+<a href="/docs/machine/commands/lifecycle/#machine-delete"><code>machine delete --all</code></a> removes every run, it asks you first.</p>
 <p><code>delete</code> waits until the run is gone, which takes a while for a run with many
 checkpoints. Add <code>--no-wait</code> and it returns as soon as the delete is accepted,
 after stopping the machine if you asked it to. <code>--no-wait</code> works only when you
 delete a single run, so a delete with both <code>--recursive</code> and <code>--no-wait</code> is
 refused. The delete carries on either
-way, and <a href="/docs/machine/commands/#machine-ops"><code>machine ops</code></a> shows how it went.</p>
+way, and <a href="/docs/machine/commands/inspect/#machine-ops"><code>machine ops</code></a> shows how it went.</p>
 <p>A delete that was interrupted, by a lost connection or a stopped service,
 finishes when you run the same <code>delete</code> again. <code>--cleanup -a</code> finishes every
 interrupted delete at once, and <code>--dry-run</code> lists them first:</p>
@@ -1690,12 +1690,12 @@ interrupted delete at once, and <code>--dry-run</code> lists them first:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">sync</span> app</span><br></pre></td></tr></table></figure>
 
 <p>To have a run or a disk waiting in a session before you need it, preload it.
-Going the other way, <a href="/docs/machine/commands/#machine-offload"><code>machine offload</code></a> lists the copies in this session that
+Going the other way, <a href="/docs/machine/commands/disks/#machine-offload"><code>machine offload</code></a> lists the copies in this session that
 can be dropped to free space, and <code>-a</code> drops every one that isn’t in use. The
 durable copy stays, and starting the run brings it back.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine preload run app</span><br><span class="line">machine preload disk app</span><br><span class="line">machine offload</span><br></pre></td></tr></table></figure>
 
-<p><a href="/docs/machine/commands/#machine-cleanup"><code>machine cleanup</code></a> removes stale runs and other leftovers, and <code>--force</code> also
+<p><a href="/docs/machine/commands/lifecycle/#machine-cleanup"><code>machine cleanup</code></a> removes stale runs and other leftovers, and <code>--force</code> also
 kills machines that have been orphaned.</p>
 </section>
 <nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="/docs/machine/sessions/"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Sessions</span></a><a class="docs-chapter-link docs-chapter-next" href="/docs/machine/checkpoints-and-branches/"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Checkpoints and branches</span></a></nav><p>ClickHouse is a registered trademark of ClickHouse, Inc. See <a target="_blank" rel="noopener external nofollow noreferrer" href="https://clickhouse.com/">clickhouse.com</a>.</p>
@@ -1825,9 +1825,9 @@ kills machines that have been orphaned.</p>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796324793243"></script>
-<script src="/js/download-platforms.js?v=1796324793243"></script>
-<script src="/js/anchor-case.js?v=1796324793243"></script>
+<script src="/js/machine-hero-type.js?v=1796327111919"></script>
+<script src="/js/download-platforms.js?v=1796327111919"></script>
+<script src="/js/anchor-case.js?v=1796327111919"></script>
 
 
 

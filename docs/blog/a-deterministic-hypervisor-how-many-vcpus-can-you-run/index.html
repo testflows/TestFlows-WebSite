@@ -93,40 +93,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796324793119" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796327111796" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793119" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796327111796" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793119" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796327111797" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793119" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796327111797" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793119" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796327111797" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793119" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796327111797" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793119" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796327111797" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793119" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796327111797" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793119" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796327111797" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793119" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796327111797" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793119" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796327111797" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793119" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796327111797" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793119" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796327111797" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793119" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796327111797" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793119" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796327111797" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793119" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796327111797" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -365,7 +365,7 @@
         
         <div class="post-content col-lg-9">
             <p>Production software rarely runs on a single CPU. A database sizes its thread pools by the number of CPUs it finds, the Linux kernel keeps per-CPU queues and caches, and locks behave differently when two CPUs contend for them. Software tested on one CPU is tested on a configuration it will probably never run on. That is why we made <a href="/machine/">TestFlows Machine</a> able to have many vCPUs, so that Linux and the software under test see a multi-CPU server just like the one they run on in production, while keeping every run deterministic. So how many vCPUs can you run? Spoiler: up to 64 in one machine. In this post we show what that looks like and what it costs.<span id="more"></span></p>
-<h2 id="session-cpus-vs-machine-vcpus"><a href="#session-cpus-vs-machine-vcpus" class="headerlink" title="Session CPUs vs machine vCPUs"></a>Session CPUs vs machine vCPUs</h2><p>We’ll start by clarifying one point of possible confusion. What is a session CPU vs a machine CPU? This will be one of the first questions you will ask. This is because before you can run anything you need a session (an allocated compute resource) and a run. To create each, the corresponding commands <a href="/docs/machine/commands/#machine-sessions-create">machine sessions create</a> and <a href="/docs/machine/commands/#machine-create">machine create</a> both take an option called <code>--cpus</code>, but they mean different things.</p>
+<h2 id="session-cpus-vs-machine-vcpus"><a href="#session-cpus-vs-machine-vcpus" class="headerlink" title="Session CPUs vs machine vCPUs"></a>Session CPUs vs machine vCPUs</h2><p>We’ll start by clarifying one point of possible confusion. What is a session CPU vs a machine CPU? This will be one of the first questions you will ask. This is because before you can run anything you need a session (an allocated compute resource) and a run. To create each, the corresponding commands <a href="/docs/machine/commands/sessions/#machine-sessions-create">machine sessions create</a> and <a href="/docs/machine/commands/lifecycle/#machine-create">machine create</a> both take an option called <code>--cpus</code>, but they mean different things.</p>
 <p><code>machine sessions create --cpus N</code> sets how many host CPUs the session reserves. They are shared by every run in the session, and each running machine is placed on one of them. A session’s CPUs therefore decide how many machines can run at the same time and determine the billing price per hour of the session.</p>
 <p><code>machine create --cpus N</code> sets how many vCPUs one machine has, which is to say how many CPUs its Linux sees, and it does not depend on the session’s size. So a session with one CPU can run a machine with anywhere from 1 to 64 vCPUs with the max limit being 64 per machine.</p>
 <table>
@@ -1095,9 +1095,9 @@ In many cases, writing a good te...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796324793120"></script>
-<script src="/js/download-platforms.js?v=1796324793120"></script>
-<script src="/js/anchor-case.js?v=1796324793120"></script>
+<script src="/js/machine-hero-type.js?v=1796327111798"></script>
+<script src="/js/download-platforms.js?v=1796327111798"></script>
+<script src="/js/anchor-case.js?v=1796327111798"></script>
 
 
 

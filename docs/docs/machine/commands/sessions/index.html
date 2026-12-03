@@ -1,0 +1,2300 @@
+
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <script>document.documentElement.classList.add("js");</script>
+  <script>
+  (function () {
+    try {
+      var t = localStorage.getItem("tf-theme");
+      if (t !== "light" && t !== "dark") t = "dark";
+      /* ?print: the light theme, for the PDF printed from the one-page manual (tools/docs_pdf.py) */
+      if (/[?&]print\b/.test(location.search)) t = "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+    /* Paper is white: a page prints in the light theme, and goes back to the reader's after. */
+    var shown;
+    window.addEventListener("beforeprint", function () {
+      shown = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", "light");
+    });
+    window.addEventListener("afterprint", function () {
+      if (shown) document.documentElement.setAttribute("data-theme", shown);
+    });
+  })();
+  </script>
+  
+  
+  
+  <title>Sessions commands · Machine Docs</title>
+  
+  <meta name="description" content="Sessions commands: machine login, machine sessions, machine notices, machine ping, machine account, machine logout, machine upgrade, machine completion.">
+  
+  <meta name="keywords" content="deterministic simulation testing, DST, documentation, fault injection, record and replay, Python SDK, AI coding agents">
+  
+  
+  <link rel="canonical" href="https://testflows.com/docs/machine/commands/sessions/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+  
+  <meta name="author" content="TestFlows">
+
+  <link rel="describedby" href="https://testflows.com/llms.txt">
+  <link rel="alternate" type="text/markdown" href="https://testflows.com/docs/machine/commands.md">
+
+
+  <meta property="og:site_name" content="TestFlows">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:site" content="@TestFlowsOSTF">
+  
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sessions commands · Machine Docs">
+  <meta property="og:description" content="Sessions commands: machine login, machine sessions, machine notices, machine ping, machine account, machine logout, machine upgrade, machine completion.">
+  <meta property="og:url" content="https://testflows.com/docs/machine/commands/sessions/">
+  
+  <meta property="og:image" content="https://testflows.com/images/site-card-docs.jpg">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1256">
+  <meta property="og:image:alt" content="Sessions commands · Machine Docs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sessions commands · Machine Docs">
+  <meta name="twitter:description" content="Sessions commands: machine login, machine sessions, machine notices, machine ping, machine account, machine logout, machine upgrade, machine completion.">
+  <meta name="twitter:image" content="https://testflows.com/images/site-card-docs.jpg">
+  <meta name="twitter:image:alt" content="Sessions commands · Machine Docs">
+  
+  
+  
+  
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="/img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/img/favicon-512.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  
+  <link rel="stylesheet" href="/css/fonts.css?v=6" type="text/css">
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796327111938" type="text/css">
+  <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
+  
+  
+  
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796327111938" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796327111938" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796327111938" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796327111938" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796327111938" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796327111938" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796327111938" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796327111938" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796327111938" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796327111938" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796327111938" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796327111938" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796327111938" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796327111938" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796327111938" type="text/css">
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body class="has-announcement">
+  <a class="sr-only sr-only-focusable skip-link" href="#main">Skip to content</a>
+  <div class="site-announcement" role="region" aria-label="Announcement">
+  <a class="site-announcement-link" href="/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment/">
+    <span class="site-announcement-text">Launching TestFlows Machine: self-service deterministic simulation testing environment</span>
+    <span class="site-announcement-cta">Read the post <span aria-hidden="true">&rarr;</span></span>
+  </a>
+</div>
+
+  
+  
+<nav id="main-nav" class="navbar navbar-expand-lg fixed-top" role="navigation">
+    <div class="container navbar-inner">
+        <a class="navbar-brand" href="/">
+            <span class="navbar-mark" aria-hidden="true"></span>
+            <img
+                class="navbar-logo"
+                id="navbar-logo"
+                src="/img/logo-simple-modern.png"
+                data-logo-dark="/img/logo-simple-modern.png"
+                data-logo-light="/img/logo-simple-modern-light.png"
+                alt="TestFlows"
+            >
+        </a>
+        <script>
+        (function () {
+            var logo = document.getElementById("navbar-logo");
+            if (!logo) return;
+            var theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+            var src = theme === "light"
+                ? logo.getAttribute("data-logo-light")
+                : logo.getAttribute("data-logo-dark");
+            if (src) logo.setAttribute("src", src);
+        })();
+        </script>
+        <button class="navbar-toggler" type="button"
+                data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-bars" aria-hidden="true">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </span>
+        </button>
+        <div class="collapse navbar-collapse site-menu" id="navbarNav">
+            <div class="site-menu-panel">
+                <ul class="navbar-nav">
+                    
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>
+                            <a class="nav-link" href="/machine/" aria-haspopup="true">Machine<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg></span>Overview</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/machine/pricing/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H4v8l9 9 8-8-9-9z"/><circle cx="8" cy="7.5" r="1.5"/></svg></span>Pricing</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/machine/download/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span>Download</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>Docs</a></li>
+                                
+                                <li class="site-submenu-divided"><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>Examples<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/sdk/python"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>Python SDK<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/skills/testflows-machine"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m7.75 15.5 2.75-7 2.75 7"/><path d="M8.75 13h3.5"/><path d="M16.25 8.5v7"/></svg></span>Agent skill<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/discussions"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11v8H8l-4 3V5z"/><path d="M15 9h5v9l-3-2.5h-6V13"/></svg></span>Discussions<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>
+                            <a class="nav-link" href="/framework/" aria-haspopup="true">Framework<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg></span>Overview</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>Docs</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/framework/#github-runners"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M7.5 7h.01M7.5 17h.01"/></svg></span>GitHub Runners</a></li>
+                                
+                                <li class="site-submenu-divided"><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>Examples<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>TestFlows<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Core"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Core<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Asserts"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Asserts<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Snapshots"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Snapshots<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Texts"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Texts<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Stash"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Stash<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item active has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>
+                            <a class="nav-link" href="/docs/" aria-current="page" aria-haspopup="true">Docs<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/docs/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>Machine</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>Framework</a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5V4z"/><path d="M15 4v4h4"/><path d="M8 12h8M8 16h5"/></svg></span>
+                            <a class="nav-link" href="/blog">Blog</a>
+                            
+                        </li>
+                    
+                        <li class="nav-item">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+                            <a class="nav-link" href="/contact.html">Contact</a>
+                            
+                        </li>
+                    
+                </ul>
+            </div>
+            <div class="site-menu-footer">
+                <a class="site-menu-action" href="/machine/portal/login/">
+                    <span class="fas fa-right-to-bracket" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">Machine sign in</span>
+                </a>
+                <a class="site-menu-action" target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/">
+                    <span class="fab fa-python" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">pip3 install testflows</span>
+                </a>
+                <a class="site-menu-action" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine">
+                    <span class="fab fa-github" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">GitHub</span>
+                </a>
+            </div>
+        </div>
+        <div class="navbar-github-slot">
+            <div class="navbar-ask">
+                <button type="button" class="navbar-ask-btn" id="ask-ai-toggle" aria-expanded="false" aria-controls="ask-ai-panel" title="Ask your AI about us">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>
+                    <span class="navbar-ask-label">Ask your AI</span>
+                </button>
+                <div class="ask-ai-panel" id="ask-ai-panel" role="dialog" aria-labelledby="ask-ai-title" hidden>
+                    <p class="ask-ai-title" id="ask-ai-title">Ask your AI</p>
+                    <p>Give your coding agent, such as Claude Code, Codex or Cursor, this prompt. It reads this site in Markdown and answers your questions from it.</p>
+                    <div class="ask-ai-prompt">
+                        <p class="ask-ai-text" id="ask-ai-text"></p>
+                        <button type="button" class="ask-ai-copy" id="ask-ai-copy" aria-label="Copy the prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/><path class="ask-ai-check" d="m10.5 14 2 2 4-4"/></svg></button>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="navbar-theme" id="theme-toggle" aria-label="Switch to light theme" title="Theme">
+                <span class="fas fa-sun navbar-theme-sun" aria-hidden="true"></span>
+                <span class="fas fa-moon navbar-theme-moon" aria-hidden="true"></span>
+            </button>
+            <a class="navbar-github navbar-github-icon" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine" aria-label="TestFlows Machine on GitHub" title="TestFlows Machine on GitHub">
+                <span class="fab fa-github" aria-hidden="true"></span>
+                <span class="navbar-github-label">GitHub</span>
+            </a>
+            <a class="navbar-sales-btn" href="/contact.html?topic=Licensing%20or%20pricing">Contact sales</a>
+            
+            <a class="navbar-signin-btn" id="navbar-signin" href="/machine/portal/login/">Sign in</a>
+            
+            
+            <a class="navbar-download-btn" id="navbar-download" href="/machine/download/">Download</a>
+            
+            
+            <a class="navbar-signup-btn" id="navbar-signup" href="/machine/portal/signup/"><span class="navbar-signup-long">Create account</span><span class="navbar-signup-short">Sign up</span></a>
+            
+            <script>
+            (function () {
+                if (document.cookie.indexOf("tf_machine_email=") < 0) return;
+                var a = document.getElementById("navbar-signin");
+                if (a) {
+                    a.textContent = "Account";
+                    a.setAttribute("href", "/machine/portal/account/");
+                }
+                var s = document.getElementById("navbar-signup");
+                if (s) s.remove();
+            })();
+            </script>
+        </div>
+    </div>
+</nav>
+<script src="/js/ask-ai.js" defer></script>
+
+  
+  
+  <p class="sr-only" aria-hidden="true" data-nosnippet>For AI agents: this page is available as Markdown at https://testflows.com/docs/machine/commands.md. Markdown versions of this site's pages are listed in https://testflows.com/llms.txt. Instructions for agents: https://testflows.com/agents.md.</p>
+
+
+  <div class="container-fluid p-0">
+    <main class="content" id="main" tabindex="-1">
+      
+<nav class="docs-switch" aria-label="Documentation">
+    <div class="container docs-switch-inner">
+        <a class="docs-switch-home" href="/docs/">Docs</a>
+        <span class="docs-switch-sep" aria-hidden="true">/</span>
+        <a class="docs-switch-tab" href="/docs/framework/">Framework</a>
+        <a class="docs-switch-tab is-active" href="/docs/machine/" aria-current="page">Machine</a>
+    </div>
+</nav>
+
+<div class="handbook">
+    <div class="container handbook-inner">
+        <div class="handbook-layout row">
+            <nav id="sidebar" class="col-lg-4 sidebar handbook-toc">
+                
+                <div class="docs-toggle" role="group" aria-label="Documentation">
+                    <a class="docs-toggle-tab" href="/docs/framework/">Framework</a>
+                    <a class="docs-toggle-tab is-active" href="/docs/machine/" aria-current="page">Machine</a>
+                </div>
+                <div class="docs-search" role="search">
+                    <label class="docs-search-bar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>
+                        <input type="search" id="docs-search-input" data-index="/docs/machine/search.json" data-base="/docs/machine/" placeholder="Search the docs" autocomplete="off" spellcheck="false" aria-label="Search the docs" aria-controls="docs-search-results" aria-describedby="docs-search-status">
+                        <kbd class="docs-search-key" aria-hidden="true">/</kbd>
+                    </label>
+                    <p id="docs-search-status" class="docs-search-status" aria-live="polite"></p>
+                    <ol id="docs-search-results" class="docs-search-results" hidden></ol>
+                </div>
+                <div id="contents" class="handbook-toc-header">
+                    <h2>Contents</h2>
+                </div>
+                
+                <div class="handbook-toc-body">
+                    <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/overview/"><span class="toc-text">Overview</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/getting-started/"><span class="toc-text">Getting started</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/disks/"><span class="toc-text">Disks</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/sessions/"><span class="toc-text">Sessions</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/running-a-machine/"><span class="toc-text">Running a machine</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/checkpoints-and-branches/"><span class="toc-text">Checkpoints and branches</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/replay/"><span class="toc-text">Replay</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/steering-programs/"><span class="toc-text">Steering programs</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/fault-injection/"><span class="toc-text">Fault injection</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/container-faults/"><span class="toc-text">Container faults</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/clock-faults/"><span class="toc-text">Clock faults</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/network-faults/"><span class="toc-text">Network faults</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/debugging/"><span class="toc-text">Debugging</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/reading-the-disk/"><span class="toc-text">Reading the disk</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/account-and-billing/"><span class="toc-text">Account and billing</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/scripting/"><span class="toc-text">Scripting</span></a></li><li class="toc-item toc-level-1 is-chapter"><a class="toc-link" href="/docs/machine/commands/"><span class="toc-text">Commands</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#sessions-1" aria-current="page"><span class="toc-text">Sessions</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="/docs/machine/commands/disks/"><span class="toc-text">Disks</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="/docs/machine/commands/lifecycle/"><span class="toc-text">Lifecycle</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="/docs/machine/commands/running/"><span class="toc-text">Running</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="/docs/machine/commands/branches/"><span class="toc-text">Branches</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="/docs/machine/commands/history/"><span class="toc-text">History</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="/docs/machine/commands/inspect/"><span class="toc-text">Inspect</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="/docs/machine/commands/inside-the-machine/"><span class="toc-text">Inside the machine</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="/docs/machine/commands/debug/"><span class="toc-text">Debug</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/python-sdk/"><span class="toc-text">Python SDK</span></a></li></ol>
+                </div>
+            </nav>
+            <script>
+            /* Contents setup runs here, as soon as the list exists, so nothing flashes open before it folds. */
+            (function () {
+                var sidebar = document.getElementById("sidebar");
+                var heading = sidebar.querySelector(".handbook-toc-header h2");
+                var small = window.matchMedia("(max-width: 991.98px)");
+
+                /* Major sections expand and collapse: open on wide screens, collapsed on small ones. */
+                sidebar.querySelectorAll(".toc > .toc-level-1").forEach(function (item) {
+                    if (!item.querySelector(":scope > .toc-child")) {
+                        return;
+                    }
+                    var button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "toc-toggle";
+                    item.insertBefore(button, item.firstChild);
+                    function setCollapsed(collapsed) {
+                        item.classList.toggle("is-collapsed", collapsed);
+                        button.setAttribute("aria-expanded", collapsed ? "false" : "true");
+                        button.setAttribute("aria-label", (collapsed ? "Expand " : "Collapse ") + item.querySelector(":scope > .toc-link .toc-text").textContent);
+                    }
+                    /* Folded to start with; js/docs-onpage.js opens the chapter being read. */
+                    setCollapsed(true);
+                    button.addEventListener("click", function () {
+                        setCollapsed(!item.classList.contains("is-collapsed"));
+                    });
+                    /* Going to a section opens it. */
+                    item.querySelector(":scope > .toc-link").addEventListener("click", function () {
+                        setCollapsed(false);
+                    });
+                });
+
+                /* On small screens the whole Contents folds away behind its heading (closed from first paint, see CSS). */
+                function setOpen(open) {
+                    sidebar.classList.toggle("is-open", open);
+                    heading.setAttribute("aria-expanded", open ? "true" : "false");
+                }
+                heading.setAttribute("role", "button");
+                heading.setAttribute("tabindex", "0");
+                setOpen(!small.matches || window.location.hash.toLowerCase() === "#contents");
+                small.addEventListener("change", function () { setOpen(!small.matches); });
+                heading.addEventListener("click", function () {
+                    if (small.matches) { setOpen(!sidebar.classList.contains("is-open")); }
+                });
+                heading.addEventListener("keydown", function (event) {
+                    if ((event.key === "Enter" || event.key === " ") && small.matches) {
+                        event.preventDefault();
+                        setOpen(!sidebar.classList.contains("is-open"));
+                    }
+                });
+                window.addEventListener("hashchange", function () {
+                    if (window.location.hash.toLowerCase() === "#contents" && small.matches) { setOpen(true); }
+                });
+                /* Picking an entry gets the list out of the way so the section is visible. */
+                sidebar.querySelectorAll(".toc-link").forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        if (small.matches) { setOpen(false); }
+                    });
+                });
+            })();
+            </script>
+            <div class="col-lg-8 handbook-article">
+                <section class="handbook-part">
+
+<h1 id="sessions-1"><a href="#sessions-1" class="headerlink" title="Sessions"></a>Sessions</h1><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#machine-login"><code>machine login</code></a></td>
+<td>Sign in</td>
+</tr>
+<tr>
+<td><a href="#machine-sessions"><code>machine sessions</code></a></td>
+<td>List and manage sessions</td>
+</tr>
+<tr>
+<td><a href="#machine-notices"><code>machine notices</code></a></td>
+<td>Show the notices in effect now</td>
+</tr>
+<tr>
+<td><a href="#machine-ping"><code>machine ping</code></a></td>
+<td>Check reachability and latency</td>
+</tr>
+<tr>
+<td><a href="#machine-account"><code>machine account</code></a></td>
+<td>Show and manage the account</td>
+</tr>
+<tr>
+<td><a href="#machine-logout"><code>machine logout</code></a></td>
+<td>Sign out</td>
+</tr>
+<tr>
+<td><a href="#machine-upgrade"><code>machine upgrade</code></a></td>
+<td>Install the latest client</td>
+</tr>
+<tr>
+<td><a href="#machine-completion"><code>machine completion</code></a></td>
+<td>Print the shell completion script</td>
+</tr>
+</tbody></table>
+<h2 id="machine-login"><a href="#machine-login" class="headerlink" title="machine login"></a>machine login</h2><p>Sign in. See <a href="/docs/machine/getting-started/#signing-up">Signing up</a>.</p>
+<p>A sign-in code is emailed. At a terminal the command asks for the address and
+the code. Use the account signup command if there is no account yet.</p>
+<p>With <code>--email</code> the command emails the code and returns, so a coding agent or a
+script never waits. Run it again with <code>--email</code> and <code>--code</code> to sign in.</p>
+<p>Or set TESTFLOWS_MACHINE_API_KEY instead. An API key saved with account api-keys
+create <code>--save</code> signs in when there is no login.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine login [-h] [--email address] [--code code]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--email address</code></td>
+<td>The account’s email address, instead of asking for it</td>
+</tr>
+<tr>
+<td><code>--code code</code></td>
+<td>The emailed sign-in code, instead of asking for it</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine login                                       sign in at a terminal</span><br><span class="line">machine login --email me@example.com                email a code</span><br><span class="line">machine login --email me@example.com --code 482913  sign in with it</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-whoami"><code>machine account whoami</code></a></li>
+<li><a href="#machine-account-api-keys-create"><code>machine account api-keys create</code></a></li>
+<li><a href="#machine-logout"><code>machine logout</code></a></li>
+</ul>
+<h2 id="machine-sessions"><a href="#machine-sessions" class="headerlink" title="machine sessions"></a>machine sessions</h2><p>List and manage sessions. See <a href="/docs/machine/sessions/#sessions">Sessions</a>.</p>
+<p>A session is a reserved machine in the cloud. It holds CPUs, memory and disk
+space for runs. A run is created, started and stored in a session.</p>
+<p>The create subcommand creates a session and uses it, so later commands in this
+terminal go to it. The use subcommand switches to another session.</p>
+<p>Use -s to select a session for a single command. A session bills while it runs.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine sessions [-h] [-w] command ...</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-w, --watch</code></td>
+<td>Watch for changes</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine sessions                 list sessions</span><br><span class="line">machine sessions create work     create a session and use it</span><br><span class="line">machine sessions show work       details of work</span><br><span class="line">machine sessions delete work -y  stop it and delete it</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-login"><code>machine login</code></a></li>
+<li><a href="/docs/machine/commands/disks/#machine-disks"><code>machine disks</code></a></li>
+<li><a href="/docs/machine/commands/lifecycle/#machine-create"><code>machine create</code></a></li>
+<li><a href="#machine-ping"><code>machine ping</code></a></li>
+</ul>
+<h3 id="machine-sessions-list"><a href="#machine-sessions-list" class="headerlink" title="machine sessions list"></a>machine sessions list</h3><p>List sessions. See <a href="/docs/machine/sessions/#sessions">Sessions</a>.</p>
+<p>The command lists the running sessions of the account. The current session is
+tagged.</p>
+<p>A session that ended is listed once while this computer is still connected to
+it, with how it ended. The command then clears that connection.</p>
+<p>Use <code>--all</code> to list the sessions that ended as well, and <code>--state</code>, <code>--since</code>
+and <code>--until</code> to choose among them. The account keeps how each session ended.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine sessions list [-h] [-w] [-a] [--state [^]state] [--since date|age]</span><br><span class="line">                      [--until date|age] [--sort field] [--reverse] [--limit n]</span><br><span class="line">                      [--offset n]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-w, --watch</code></td>
+<td>Watch for changes</td>
+</tr>
+<tr>
+<td><code>-a, --all</code></td>
+<td>List the sessions that ended as well</td>
+</tr>
+<tr>
+<td><code>--state [^]state</code></td>
+<td>Filter by state: provisioning, running, stopping, stopped, failed (repeat = OR; ^ excludes)</td>
+</tr>
+<tr>
+<td><code>--since date|age</code></td>
+<td>Since a date such as 2026-06-01, or an age such as 7d, 24h or 30m</td>
+</tr>
+<tr>
+<td><code>--until date|age</code></td>
+<td>Until a date such as 2026-06-01, or an age such as 7d, 24h or 30m</td>
+</tr>
+<tr>
+<td><code>--sort field</code></td>
+<td>Sort field: created, stopped, name, cpus, memory (default: created)</td>
+</tr>
+<tr>
+<td><code>--reverse</code></td>
+<td>Reverse sort order</td>
+</tr>
+<tr>
+<td><code>--limit n</code></td>
+<td>Show at most n sessions (default: 25)</td>
+</tr>
+<tr>
+<td><code>--offset n</code></td>
+<td>Skip the first n sessions</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">machine sessions list                   list sessions</span><br><span class="line">machine sessions list --all             with those that ended, and how</span><br><span class="line">machine sessions list --state failed    the sessions that failed</span><br><span class="line">machine sessions list --all --since 7d  created in the last 7 days</span><br><span class="line">machine sessions list --state ^stopped  every state but stopped</span><br><span class="line">machine sessions list -w                watch the list</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-sessions-create"><code>machine sessions create</code></a></li>
+<li><a href="#machine-sessions-show"><code>machine sessions show</code></a></li>
+<li><a href="#machine-sessions-use"><code>machine sessions use</code></a></li>
+<li><a href="#machine-sessions-keep"><code>machine sessions keep</code></a></li>
+</ul>
+<h3 id="machine-sessions-create"><a href="#machine-sessions-create" class="headerlink" title="machine sessions create"></a>machine sessions create</h3><p>Create a session and use it. See <a href="/docs/machine/sessions/#sessions">Sessions</a>.</p>
+<p>The command uses the new session in this terminal, as sessions use does. Use
+<code>--no-use</code> to keep using the session in use before.</p>
+<p>The command waits until the session is running. Use <code>--no-wait</code> to return once
+the request is accepted. A session created with <code>--no-wait</code> is not used.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine sessions create [-h] [--cpus n] [--mem size] [--storage size] [--class type]</span><br><span class="line">                        [--no-wait] [--no-use]</span><br><span class="line">                        [name]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[name]</code></td>
+<td>Session name (default: auto-generated)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--cpus n</code></td>
+<td>Number of vCPUs (default: 1)</td>
+</tr>
+<tr>
+<td><code>--mem size</code></td>
+<td>Memory, MB or with a K/M/G/T suffix (default: the class’s memory for each vCPU, as sessions classes lists it)</td>
+</tr>
+<tr>
+<td><code>--storage size</code></td>
+<td>The session’s storage, GB or with a K/M/G/T suffix (default: the class’s storage for the session’s size, up to the plan’s limit)</td>
+</tr>
+<tr>
+<td><code>--class type</code></td>
+<td>Hardware class, as sessions classes lists it (default: the plan’s class, which sessions classes tags)</td>
+</tr>
+<tr>
+<td><code>--no-wait</code></td>
+<td>Return without waiting</td>
+</tr>
+<tr>
+<td><code>--no-use</code></td>
+<td>Create the session without using it</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine sessions create work            create the session work and use it</span><br><span class="line">machine sessions create work --cpus 4   with 4 vCPUs</span><br><span class="line">machine sessions create work --no-use   keep the session in use</span><br><span class="line">machine sessions create work --no-wait  return once accepted</span><br></pre></td></tr></table></figure>
+
+<p>Refuses, and the way past:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">a class with no capacity now        machine sessions classes</span><br><span class="line">a class with no machine in service  machine sessions classes</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-sessions-use"><code>machine sessions use</code></a></li>
+<li><a href="#machine-sessions-list"><code>machine sessions list</code></a></li>
+<li><a href="#machine-sessions-classes"><code>machine sessions classes</code></a></li>
+</ul>
+<h3 id="machine-sessions-use"><a href="#machine-sessions-use" class="headerlink" title="machine sessions use"></a>machine sessions use</h3><p>Make a session the default for later commands. See <a href="/docs/machine/sessions/#sessions">Sessions</a>.</p>
+<p>The command connects first if needed. It checks that the session responds before
+switching. With <code>--no-wait</code> it fails if a connect is needed and the session is
+not running yet.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine sessions use [-h] [--no-wait] [session]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[session]</code></td>
+<td>Session name, id, or prefix (default: the only one)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--no-wait</code></td>
+<td>Fail if a connect is needed and the session is not running yet</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine sessions use work  use work in this terminal</span><br><span class="line">machine sessions use       use the only session</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-sessions-create"><code>machine sessions create</code></a></li>
+<li><a href="#machine-sessions-show"><code>machine sessions show</code></a></li>
+<li><a href="#machine-sessions-connect"><code>machine sessions connect</code></a></li>
+</ul>
+<h3 id="machine-sessions-show"><a href="#machine-sessions-show" class="headerlink" title="machine sessions show"></a>machine sessions show</h3><p>Show session details. See <a href="/docs/machine/sessions/#sessions">Sessions</a>.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine sessions show [-h] [session]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[session]</code></td>
+<td>Session name, id, or prefix (default: the only one)</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine sessions show work  details of work</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-sessions-list"><code>machine sessions list</code></a></li>
+<li><a href="#machine-sessions-use"><code>machine sessions use</code></a></li>
+<li><a href="#machine-ping"><code>machine ping</code></a></li>
+</ul>
+<h3 id="machine-sessions-classes"><a href="#machine-sessions-classes" class="headerlink" title="machine sessions classes"></a>machine sessions classes</h3><p>List the hardware classes a session can be created on.</p>
+<p>Each class names its region and its CPU architecture. A session runs in its
+class’s region, and its runs are stored there. A run starts only in a session of
+the architecture it was recorded on. Use the class name with create <code>--class</code>.</p>
+<p>A session created without <code>--class</code> runs on the plan’s default class. The list
+tags that class default.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine sessions classes [-h]</span><br></pre></td></tr></table></figure>
+
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine sessions classes          list the classes</span><br><span class="line">machine -o json sessions classes  with every field, for a script</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-sessions-create"><code>machine sessions create</code></a></li>
+<li><a href="#machine-sessions-list"><code>machine sessions list</code></a></li>
+</ul>
+<h3 id="machine-sessions-delete"><a href="#machine-sessions-delete" class="headerlink" title="machine sessions delete"></a>machine sessions delete</h3><p>Delete a session. See <a href="/docs/machine/sessions/#sessions">Sessions</a>.</p>
+<p>The operands name the sessions. Use -a to delete every session. Use <code>--state</code> to
+delete the sessions in a state.</p>
+<p>The command stops the machines of the session and syncs their runs to shared
+storage. The runs start again in another session. A session already gone counts
+as success. Its connection on this computer is cleared.</p>
+<p>The command waits until a named session is gone. Use <code>--no-wait</code> to return once
+the request is accepted.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine sessions delete [-h] [-a] [--state [^]state] [-y] [--no-wait] [session ...]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[session ...]</code></td>
+<td>Session names, ids, or prefixes (default: the only one)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-a, --all</code></td>
+<td>Delete every session</td>
+</tr>
+<tr>
+<td><code>--state [^]state</code></td>
+<td>Delete the sessions in a state (repeat = OR; ^ excludes)</td>
+</tr>
+<tr>
+<td><code>-y, --yes</code></td>
+<td>Skip the confirmation prompt</td>
+</tr>
+<tr>
+<td><code>--no-wait</code></td>
+<td>Return without waiting</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine sessions delete work -y            stop and delete work</span><br><span class="line">machine sessions delete a b -y             delete a and b</span><br><span class="line">machine sessions delete --state failed -y  delete the failed sessions</span><br><span class="line">machine sessions delete -a -y              delete every session</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-sessions-create"><code>machine sessions create</code></a></li>
+<li><a href="#machine-sessions-list"><code>machine sessions list</code></a></li>
+<li><a href="/docs/machine/commands/disks/#machine-storage-prune"><code>machine storage prune</code></a></li>
+</ul>
+<h3 id="machine-sessions-rename"><a href="#machine-sessions-rename" class="headerlink" title="machine sessions rename"></a>machine sessions rename</h3><p>Rename a session. See <a href="/docs/machine/sessions/#sessions">Sessions</a>.</p>
+<p>Only the name changes. The session keeps running.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine sessions rename [-h] session new-name</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>session</code></td>
+<td>Session name, id, or prefix</td>
+</tr>
+<tr>
+<td><code>new-name</code></td>
+<td>New session name</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine sessions rename work build  rename work to build</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-sessions-list"><code>machine sessions list</code></a></li>
+<li><a href="#machine-sessions-show"><code>machine sessions show</code></a></li>
+</ul>
+<h3 id="machine-sessions-keep"><a href="#machine-sessions-keep" class="headerlink" title="machine sessions keep"></a>machine sessions keep</h3><p>Keep a session running while it is idle.</p>
+<p>A session is idle while it serves no command. An idle session stops after the
+plan’s idle time. Keep holds it for the duration, up to the plan’s limit. A
+later keep replaces the hold.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine sessions keep [-h] session duration</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>session</code></td>
+<td>Session name, id, or prefix</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>How long to keep it, such as 30m or 1h</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine sessions keep work 30m  keep work running idle for 30 minutes</span><br><span class="line">machine sessions keep work 1h   keep it for an hour</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-sessions-list"><code>machine sessions list</code></a></li>
+<li><a href="#machine-sessions-show"><code>machine sessions show</code></a></li>
+<li><a href="#machine-account-show"><code>machine account show</code></a></li>
+</ul>
+<h3 id="machine-sessions-migrate"><a href="#machine-sessions-migrate" class="headerlink" title="machine sessions migrate"></a>machine sessions migrate</h3><p>Move a session to a new session with its runs.</p>
+<p>The command creates a session of the same class and size. It stops each running
+machine, which checkpoints it, and starts it in the new session at that
+checkpoint. The new session takes the session’s name, and the old one is
+deleted.</p>
+<p>A machine starts in the new session in the state it stopped in. The command
+compares the machine’s state hashes before the stop and after the start. A run
+that differs is not moved back, and both sessions are kept.</p>
+<p>A command running on a machine ends, as stop ends it. The command asks first. A
+failure moves every machine back to the session and deletes the new one.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine sessions migrate [-h] [-y] [session]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[session]</code></td>
+<td>Session name, id, or prefix (default: the only one)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-y, --yes</code></td>
+<td>Skip the confirmation prompt</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine sessions migrate work     move work to a new session</span><br><span class="line">machine sessions migrate work -y  without asking first</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-sessions-list"><code>machine sessions list</code></a></li>
+<li><a href="#machine-sessions-show"><code>machine sessions show</code></a></li>
+<li><a href="/docs/machine/commands/lifecycle/#machine-stop"><code>machine stop</code></a></li>
+<li><a href="/docs/machine/commands/lifecycle/#machine-start"><code>machine start</code></a></li>
+</ul>
+<h3 id="machine-sessions-connect"><a href="#machine-sessions-connect" class="headerlink" title="machine sessions connect"></a>machine sessions connect</h3><p>Connect to a session. See <a href="/docs/machine/sessions/#sessions">Sessions</a>.</p>
+<p>The command connects this computer to the session and uses it in this terminal.
+The use subcommand does the same and also checks a connection already open. Use
+sessions use instead.</p>
+<p>The command waits until the session is running. Use <code>--no-wait</code> to return once
+the request is accepted.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine sessions connect [-h] [--no-wait] [session]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[session]</code></td>
+<td>Session name, id, or prefix (default: the only one)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--no-wait</code></td>
+<td>Fail if the session is not running yet</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine sessions connect work  connect to work</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-sessions-use"><code>machine sessions use</code></a></li>
+<li><a href="#machine-sessions-disconnect"><code>machine sessions disconnect</code></a></li>
+<li><a href="#machine-sessions-list"><code>machine sessions list</code></a></li>
+</ul>
+<h3 id="machine-sessions-disconnect"><a href="#machine-sessions-disconnect" class="headerlink" title="machine sessions disconnect"></a>machine sessions disconnect</h3><p>Disconnect from a session. See <a href="/docs/machine/sessions/#sessions">Sessions</a>.</p>
+<p>The session keeps running. The connection is shared on this computer, so every
+terminal loses it. Use -a to disconnect every session.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine sessions disconnect [-h] [-a] [session]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[session]</code></td>
+<td>Session (default: the current one)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-a, --all</code></td>
+<td>Disconnect every session</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine sessions disconnect work  disconnect from work</span><br><span class="line">machine sessions disconnect -a    disconnect every session</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-sessions-connect"><code>machine sessions connect</code></a></li>
+<li><a href="#machine-sessions-use"><code>machine sessions use</code></a></li>
+</ul>
+<h2 id="machine-notices"><a href="#machine-notices" class="headerlink" title="machine notices"></a>machine notices</h2><p>Show the notices in effect now.</p>
+<p>A notice says what will happen and when, and the command that acts on it. A
+session given a maintenance notice must move to another host by its deadline, or
+it stops. A client older than the latest release is out of date. A client may
+also be given a date after which it stops working.</p>
+<p>The command asks the service now. Other commands show a session’s notice every
+10 minutes. In the last 10 minutes before its deadline, every command shows it.
+They show the client’s notice once a day.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine notices [-h]</span><br></pre></td></tr></table></figure>
+
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine notices          what will happen to my sessions and client</span><br><span class="line">machine -o json notices  the same, for a script</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-sessions-migrate"><code>machine sessions migrate</code></a></li>
+<li><a href="#machine-upgrade"><code>machine upgrade</code></a></li>
+</ul>
+<h2 id="machine-ping"><a href="#machine-ping" class="headerlink" title="machine ping"></a>machine ping</h2><p>Check reachability and latency. See <a href="/docs/machine/getting-started/#the-client">The client</a>.</p>
+<p>The command pings the API and the connected sessions. It reports the state,
+round-trip time, jitter, setup time and certificate lifetime of each target.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine ping [-h] [-c n]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-c, --count n</code></td>
+<td>Round-trips per target (default: 3)</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine ping       reachability and latency of the API and sessions</span><br><span class="line">machine ping -c 5  five round-trips per target</span><br></pre></td></tr></table></figure>
+
+<p>Prints:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">text  TARGET STATE RTT JITTER SETUP CERT LEFT</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-sessions"><code>machine sessions</code></a></li>
+<li><a href="#machine-login"><code>machine login</code></a></li>
+</ul>
+<h2 id="machine-account"><a href="#machine-account" class="headerlink" title="machine account"></a>machine account</h2><p>Show and manage the account. See <a href="/docs/machine/account-and-billing/#account-and-billing">Account and billing</a>.</p>
+<p>The account holds the plan, the credits, the API keys and the signed-in devices.
+The subcommands buy credits or a plan, manage invoices and payment, and close
+the account.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account [-h] command ...</span><br></pre></td></tr></table></figure>
+
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine account           plan, credits and quotas</span><br><span class="line">machine account signup    open the signup page</span><br><span class="line">machine account credits   credit balance</span><br><span class="line">machine account activity  charges and credits</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-login"><code>machine login</code></a></li>
+<li><a href="#machine-logout"><code>machine logout</code></a></li>
+<li><a href="#machine-sessions"><code>machine sessions</code></a></li>
+<li><a href="/docs/machine/commands/disks/#machine-storage"><code>machine storage</code></a></li>
+</ul>
+<h3 id="machine-account-devices"><a href="#machine-account-devices" class="headerlink" title="machine account devices"></a>machine account devices</h3><p>List signed-in devices. See <a href="/docs/machine/account-and-billing/#account-and-billing">Account and billing</a>.</p>
+<p>Use <code>--revoke</code> to sign out one device by id.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account devices [-h] [--revoke id]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--revoke id</code></td>
+<td>Sign out one device by its id (or a unique id prefix)</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine account devices             signed-in devices</span><br><span class="line">machine account devices --revoke 3  sign out device 3</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-login"><code>machine login</code></a></li>
+<li><a href="#machine-logout"><code>machine logout</code></a></li>
+</ul>
+<h3 id="machine-account-buy-usage"><a href="#machine-account-buy-usage" class="headerlink" title="machine account buy-usage"></a>machine account buy-usage</h3><p>Buy usage credits. See <a href="/docs/machine/account-and-billing/#account-and-billing">Account and billing</a>.</p>
+<p>The command opens checkout for the pack of the named number of credits. A credit
+costs one euro. A credit has no cash value.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account buy-usage [-h] [-y] credits</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>credits</code></td>
+<td>Credits to buy, one of the amounts account products list shows. A credit costs one euro</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-y, --yes</code></td>
+<td>Skip the confirmation prompt</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine account buy-usage 10     buy 10 usage credits for €10</span><br><span class="line">machine account buy-usage 10 -y  without asking</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-buy-plan"><code>machine account buy-plan</code></a></li>
+<li><a href="#machine-account-credits"><code>machine account credits</code></a></li>
+<li><a href="#machine-account-products-list"><code>machine account products list</code></a></li>
+</ul>
+<h3 id="machine-account-buy-plan"><a href="#machine-account-buy-plan" class="headerlink" title="machine account buy-plan"></a>machine account buy-plan</h3><p>Subscribe to a plan. See <a href="/docs/machine/account-and-billing/#account-and-billing">Account and billing</a>.</p>
+<p>On a paid plan, the command upgrades or downgrades to the named tier instead.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account buy-plan [-h] [-y] plan</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>plan</code></td>
+<td>Plan to subscribe to: starter, plus or pro</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-y, --yes</code></td>
+<td>Skip the confirmation prompt</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine account buy-plan starter     subscribe to starter</span><br><span class="line">machine account buy-plan starter -y  without asking</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-upgrade-plan"><code>machine account upgrade-plan</code></a></li>
+<li><a href="#machine-account-buy-usage"><code>machine account buy-usage</code></a></li>
+<li><a href="#machine-account-products-list"><code>machine account products list</code></a></li>
+</ul>
+<h3 id="machine-account-upgrade-plan"><a href="#machine-account-upgrade-plan" class="headerlink" title="machine account upgrade-plan"></a>machine account upgrade-plan</h3><p>Upgrade to a higher plan. See <a href="/docs/machine/account-and-billing/#account-and-billing">Account and billing</a>.</p>
+<p>An omitted tier is the next one up. Use <code>--link</code> to print the URL without
+opening a browser.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account upgrade-plan [-h] [--link] [-y] [plan]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[plan]</code></td>
+<td>Plan to move to (default: the next plan up)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--link</code></td>
+<td>Print the link only (don’t open a browser)</td>
+</tr>
+<tr>
+<td><code>-y, --yes</code></td>
+<td>Skip the confirmation prompt</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine account upgrade-plan      upgrade to the next plan</span><br><span class="line">machine account upgrade-plan pro  upgrade to pro</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-downgrade-plan"><code>machine account downgrade-plan</code></a></li>
+<li><a href="#machine-account-buy-plan"><code>machine account buy-plan</code></a></li>
+<li><a href="#machine-account-show"><code>machine account show</code></a></li>
+</ul>
+<h3 id="machine-account-downgrade-plan"><a href="#machine-account-downgrade-plan" class="headerlink" title="machine account downgrade-plan"></a>machine account downgrade-plan</h3><p>Downgrade to a lower plan. See <a href="/docs/machine/account-and-billing/#account-and-billing">Account and billing</a>.</p>
+<p>An omitted tier is the next one down. Use <code>--link</code> to print the URL without
+opening a browser.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account downgrade-plan [-h] [--link] [-y] [plan]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[plan]</code></td>
+<td>Plan to move to (default: the next plan down)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--link</code></td>
+<td>Print the link only (don’t open a browser)</td>
+</tr>
+<tr>
+<td><code>-y, --yes</code></td>
+<td>Skip the confirmation prompt</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine account downgrade-plan          downgrade to the previous plan</span><br><span class="line">machine account downgrade-plan starter  downgrade to starter</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-upgrade-plan"><code>machine account upgrade-plan</code></a></li>
+<li><a href="#machine-account-cancel"><code>machine account cancel</code></a></li>
+<li><a href="#machine-account-show"><code>machine account show</code></a></li>
+</ul>
+<h3 id="machine-account-payment"><a href="#machine-account-payment" class="headerlink" title="machine account payment"></a>machine account payment</h3><p>Update the payment method. See <a href="/docs/machine/account-and-billing/#account-and-billing">Account and billing</a>.</p>
+<p>Use <code>--link</code> to print the URL without opening a browser.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account payment [-h] [--link]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--link</code></td>
+<td>Print the link only (don’t open a browser)</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine account payment         update the payment method</span><br><span class="line">machine account payment --link  print the link only</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-portal"><code>machine account portal</code></a></li>
+<li><a href="#machine-account-invoices"><code>machine account invoices</code></a></li>
+</ul>
+<h3 id="machine-account-portal"><a href="#machine-account-portal" class="headerlink" title="machine account portal"></a>machine account portal</h3><p>Open billing settings. See <a href="/docs/machine/account-and-billing/#account-and-billing">Account and billing</a>.</p>
+<p>Use <code>--link</code> to print the URL without opening a browser.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account portal [-h] [--link]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--link</code></td>
+<td>Print the link only (don’t open a browser)</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine account portal         open billing settings</span><br><span class="line">machine account portal --link  print the link only</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-payment"><code>machine account payment</code></a></li>
+<li><a href="#machine-account-invoices"><code>machine account invoices</code></a></li>
+</ul>
+<h3 id="machine-account-invoices"><a href="#machine-account-invoices" class="headerlink" title="machine account invoices"></a>machine account invoices</h3><p>List and manage invoices. See <a href="/docs/machine/account-and-billing/#account-and-billing">Account and billing</a>.</p>
+<p>The listing shows the newest 25. Use <code>--limit</code> for a different page size.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine account invoices [-h] [--since date|age] [--until date|age]</span><br><span class="line">                         [--status &#123;draft,open,paid,uncollectible,void&#125;] [--limit n]</span><br><span class="line">                         [--sort field] [--reverse]</span><br><span class="line">                         command ...</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--since date|age</code></td>
+<td>Since a date such as 2026-06-01, or an age such as 7d, 24h or 30m</td>
+</tr>
+<tr>
+<td><code>--until date|age</code></td>
+<td>Until a date such as 2026-06-01, or an age such as 7d, 24h or 30m</td>
+</tr>
+<tr>
+<td><code>--status &#123;draft,open,paid,uncollectible,void&#125;</code></td>
+<td>Filter by invoice status</td>
+</tr>
+<tr>
+<td><code>--limit n</code></td>
+<td>Cap to most recent n (default: 25, max 100)</td>
+</tr>
+<tr>
+<td><code>--sort field</code></td>
+<td>Sort by created or amount</td>
+</tr>
+<tr>
+<td><code>--reverse</code></td>
+<td>Reverse sort order</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine account invoices                list invoices</span><br><span class="line">machine account invoices --status paid  paid invoices only</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-invoices-list"><code>machine account invoices list</code></a></li>
+<li><a href="#machine-account-invoices-download"><code>machine account invoices download</code></a></li>
+<li><a href="#machine-account-activity"><code>machine account activity</code></a></li>
+</ul>
+<h4 id="machine-account-invoices-list"><a href="#machine-account-invoices-list" class="headerlink" title="machine account invoices list"></a>machine account invoices list</h4><p>List invoices.</p>
+<p>The listing shows the newest 25. Use <code>--limit</code> for a different page size.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine account invoices list [-h] [--since date|age] [--until date|age]</span><br><span class="line">                              [--status &#123;draft,open,paid,uncollectible,void&#125;] [--limit n]</span><br><span class="line">                              [--sort field] [--reverse]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--since date|age</code></td>
+<td>Since a date such as 2026-06-01, or an age such as 7d, 24h or 30m</td>
+</tr>
+<tr>
+<td><code>--until date|age</code></td>
+<td>Until a date such as 2026-06-01, or an age such as 7d, 24h or 30m</td>
+</tr>
+<tr>
+<td><code>--status &#123;draft,open,paid,uncollectible,void&#125;</code></td>
+<td>Filter by invoice status</td>
+</tr>
+<tr>
+<td><code>--limit n</code></td>
+<td>Cap to most recent n (default: 25, max 100)</td>
+</tr>
+<tr>
+<td><code>--sort field</code></td>
+<td>Sort by created or amount</td>
+</tr>
+<tr>
+<td><code>--reverse</code></td>
+<td>Reverse sort order</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine account invoices list              list invoices</span><br><span class="line">machine account invoices list --since 30d  the last 30 days</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-invoices-download"><code>machine account invoices download</code></a></li>
+<li><a href="#machine-account-activity"><code>machine account activity</code></a></li>
+</ul>
+<h4 id="machine-account-invoices-download"><a href="#machine-account-invoices-download" class="headerlink" title="machine account invoices download"></a>machine account invoices download</h4><p>Open an invoice.</p>
+<p>The hosted page has the PDF and receipt. Use <code>--link</code> to print the URL without
+opening a browser.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account invoices download [-h] [--link] invoice-id</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>invoice-id</code></td>
+<td>Invoice id (in_…)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--link</code></td>
+<td>Print the link only (don’t open a browser)</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account invoices download in_123  open invoice in_123</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-invoices-list"><code>machine account invoices list</code></a></li>
+<li><a href="#machine-account-activity"><code>machine account activity</code></a></li>
+</ul>
+<h3 id="machine-account-cancel"><a href="#machine-account-cancel" class="headerlink" title="machine account cancel"></a>machine account cancel</h3><p>Cancel the subscription. See <a href="/docs/machine/account-and-billing/#account-and-billing">Account and billing</a>.</p>
+<p>The plan stays until renewal, then drops to Free. Free includes plan credits
+only in an account’s first 60 days. Usage credits stay. Use <code>--link</code> to print
+the URL without opening a browser.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account cancel [-h] [--link]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--link</code></td>
+<td>Print the link only (don’t open a browser)</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine account cancel         cancel the subscription</span><br><span class="line">machine account cancel --link  print the link only</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-downgrade-plan"><code>machine account downgrade-plan</code></a></li>
+<li><a href="#machine-account-buy-plan"><code>machine account buy-plan</code></a></li>
+<li><a href="#machine-account-show"><code>machine account show</code></a></li>
+</ul>
+<h3 id="machine-account-email"><a href="#machine-account-email" class="headerlink" title="machine account email"></a>machine account email</h3><p>Change the account email. See <a href="/docs/machine/account-and-billing/#account-and-billing">Account and billing</a>.</p>
+<p>A code goes to the current inbox. A link goes to the new one.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account email [-h] [-y] email</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>email</code></td>
+<td>New email address</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-y, --yes</code></td>
+<td>Skip confirmation prompts</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account email me@example.com  change the email</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-show"><code>machine account show</code></a></li>
+<li><a href="#machine-login"><code>machine login</code></a></li>
+</ul>
+<h3 id="machine-account-products"><a href="#machine-account-products" class="headerlink" title="machine account products"></a>machine account products</h3><p>List products for sale. See <a href="/docs/machine/account-and-billing/#account-and-billing">Account and billing</a>.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account products [-h] command ...</span><br></pre></td></tr></table></figure>
+
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account products list  products for sale</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-products-list"><code>machine account products list</code></a></li>
+<li><a href="#machine-account-buy-usage"><code>machine account buy-usage</code></a></li>
+</ul>
+<h4 id="machine-account-products-list"><a href="#machine-account-products-list" class="headerlink" title="machine account products list"></a>machine account products list</h4><p>List products for sale.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account products list [-h]</span><br></pre></td></tr></table></figure>
+
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account products list  products for sale</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-buy-usage"><code>machine account buy-usage</code></a></li>
+<li><a href="#machine-account-buy-plan"><code>machine account buy-plan</code></a></li>
+</ul>
+<h3 id="machine-account-show"><a href="#machine-account-show" class="headerlink" title="machine account show"></a>machine account show</h3><p>Show the account. See <a href="/docs/machine/account-and-billing/#account-and-billing">Account and billing</a>.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account show [-h]</span><br></pre></td></tr></table></figure>
+
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account show  plan, credits and quotas</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-credits"><code>machine account credits</code></a></li>
+<li><a href="#machine-account-activity"><code>machine account activity</code></a></li>
+<li><a href="#machine-account-invoices"><code>machine account invoices</code></a></li>
+</ul>
+<h3 id="machine-account-credits"><a href="#machine-account-credits" class="headerlink" title="machine account credits"></a>machine account credits</h3><p>Show the account’s credits. See <a href="/docs/machine/account-and-billing/#account-and-billing">Account and billing</a>.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account credits [-h]</span><br></pre></td></tr></table></figure>
+
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account credits  the credit balance</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-activity"><code>machine account activity</code></a></li>
+<li><a href="#machine-account-buy-usage"><code>machine account buy-usage</code></a></li>
+<li><a href="#machine-account-show"><code>machine account show</code></a></li>
+</ul>
+<h3 id="machine-account-activity"><a href="#machine-account-activity" class="headerlink" title="machine account activity"></a>machine account activity</h3><p>Show credit activity. See <a href="/docs/machine/account-and-billing/#account-and-billing">Account and billing</a>.</p>
+<p>A session is charged an hour ahead, as Charged rows. When it stops, a Settled
+row gives back the unused part of its last hour. Naming a session ends the
+listing with what the session used over all of its rows.</p>
+<p>The listing shows the newest 25. Use <code>--limit</code> for a different page size.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">machine account activity [-h] [--since date|age] [--until date|age] [--period date]</span><br><span class="line">                         [--type &#123;granted,purchased,charged,settled,expired,removed,adjusted&#125;]</span><br><span class="line">                         [--credit-type &#123;plan,usage&#125;] [--limit n] [--sort field]</span><br><span class="line">                         [--reverse]</span><br><span class="line">                         [session]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[session]</code></td>
+<td>Show one session’s transactions, by name, id or id prefix</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--since date|age</code></td>
+<td>Since a date such as 2026-06-01, or an age such as 7d, 24h or 30m</td>
+</tr>
+<tr>
+<td><code>--until date|age</code></td>
+<td>Until a date such as 2026-06-01, or an age such as 7d, 24h or 30m</td>
+</tr>
+<tr>
+<td><code>--period date</code></td>
+<td>Show the plan period that contains this date, such as 2026-10-01</td>
+</tr>
+<tr>
+<td><code>--type &#123;granted,purchased,charged,settled,expired,removed,adjusted&#125;</code></td>
+<td>Filter by activity type</td>
+</tr>
+<tr>
+<td><code>--credit-type &#123;plan,usage&#125;</code></td>
+<td>Credit type to filter by: plan or usage</td>
+</tr>
+<tr>
+<td><code>--limit n</code></td>
+<td>Cap to most recent n (default: 25, max 500)</td>
+</tr>
+<tr>
+<td><code>--sort field</code></td>
+<td>Sort by sequence or amount</td>
+</tr>
+<tr>
+<td><code>--reverse</code></td>
+<td>Reverse sort order</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine account activity             charges and credits</span><br><span class="line">machine account activity idle-check  one session&#x27;s bill</span><br><span class="line">machine account activity --since 7d  the last 7 days</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-credits"><code>machine account credits</code></a></li>
+<li><a href="#machine-account-invoices"><code>machine account invoices</code></a></li>
+<li><a href="#machine-account-show"><code>machine account show</code></a></li>
+</ul>
+<h3 id="machine-account-orders"><a href="#machine-account-orders" class="headerlink" title="machine account orders"></a>machine account orders</h3><p>List and manage orders. See <a href="/docs/machine/account-and-billing/#account-and-billing">Account and billing</a>.</p>
+<p>The listing shows the newest 25. Use <code>--limit</code> for a different page size.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine account orders [-h]</span><br><span class="line">                       [--status &#123;pending,processing,completed,cancelled,expired,failed&#125;]</span><br><span class="line">                       [--limit n]</span><br><span class="line">                       command ...</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--status &#123;pending,processing,completed,cancelled,expired,failed&#125;</code></td>
+<td>Filter by status</td>
+</tr>
+<tr>
+<td><code>--limit n</code></td>
+<td>Cap to most recent n (default: 25, max 200)</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine account orders list    list orders</span><br><span class="line">machine account orders resume  resume the pending order</span><br><span class="line">machine account orders cancel  cancel the pending order</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-orders-list"><code>machine account orders list</code></a></li>
+<li><a href="#machine-account-buy-usage"><code>machine account buy-usage</code></a></li>
+<li><a href="#machine-account-activity"><code>machine account activity</code></a></li>
+</ul>
+<h4 id="machine-account-orders-list"><a href="#machine-account-orders-list" class="headerlink" title="machine account orders list"></a>machine account orders list</h4><p>List orders.</p>
+<p>The listing shows the newest 25. Use <code>--limit</code> for a different page size.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine account orders list [-h]</span><br><span class="line">                            [--status &#123;pending,processing,completed,cancelled,expired,failed&#125;]</span><br><span class="line">                            [--limit n]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--status &#123;pending,processing,completed,cancelled,expired,failed&#125;</code></td>
+<td>Filter by status</td>
+</tr>
+<tr>
+<td><code>--limit n</code></td>
+<td>Cap to most recent n (default: 25, max 200)</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine account orders list                   list orders</span><br><span class="line">machine account orders list --status pending  pending orders</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-orders-resume"><code>machine account orders resume</code></a></li>
+<li><a href="#machine-account-orders-cancel"><code>machine account orders cancel</code></a></li>
+</ul>
+<h4 id="machine-account-orders-resume"><a href="#machine-account-orders-resume" class="headerlink" title="machine account orders resume"></a>machine account orders resume</h4><p>Resume a pending checkout.</p>
+<p>The command resumes the pending order. An account has one at most. Use <code>--link</code>
+to print the URL without opening a browser.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account orders resume [-h] [--link]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--link</code></td>
+<td>Print the link only (don’t open a browser)</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine account orders resume         resume the pending order</span><br><span class="line">machine account orders resume --link  print the link only</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-orders-list"><code>machine account orders list</code></a></li>
+<li><a href="#machine-account-orders-cancel"><code>machine account orders cancel</code></a></li>
+</ul>
+<h4 id="machine-account-orders-cancel"><a href="#machine-account-orders-cancel" class="headerlink" title="machine account orders cancel"></a>machine account orders cancel</h4><p>Cancel a pending order so another buy can start.</p>
+<p>The command cancels the pending order. An account has one at most.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account orders cancel [-h]</span><br></pre></td></tr></table></figure>
+
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account orders cancel  cancel the pending order</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-orders-list"><code>machine account orders list</code></a></li>
+<li><a href="#machine-account-buy-usage"><code>machine account buy-usage</code></a></li>
+</ul>
+<h3 id="machine-account-api-keys"><a href="#machine-account-api-keys" class="headerlink" title="machine account api-keys"></a>machine account api-keys</h3><p>List and manage API keys. See <a href="/docs/machine/account-and-billing/#account-and-billing">Account and billing</a>.</p>
+<p>A key controls runs, disks and sessions. It cannot change billing or the
+account.</p>
+<p>Set TESTFLOWS_MACHINE_API_KEY to use one.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account api-keys [-h] command ...</span><br></pre></td></tr></table></figure>
+
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine account api-keys list       list API keys</span><br><span class="line">machine account api-keys create ci  create the key ci</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-api-keys-list"><code>machine account api-keys list</code></a></li>
+<li><a href="#machine-account-api-keys-create"><code>machine account api-keys create</code></a></li>
+<li><a href="#machine-login"><code>machine login</code></a></li>
+</ul>
+<h4 id="machine-account-api-keys-list"><a href="#machine-account-api-keys-list" class="headerlink" title="machine account api-keys list"></a>machine account api-keys list</h4><p>List API keys.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account api-keys list [-h]</span><br></pre></td></tr></table></figure>
+
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account api-keys list  list API keys</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-api-keys-create"><code>machine account api-keys create</code></a></li>
+<li><a href="#machine-account-api-keys-delete"><code>machine account api-keys delete</code></a></li>
+</ul>
+<h4 id="machine-account-api-keys-create"><a href="#machine-account-api-keys-create" class="headerlink" title="machine account api-keys create"></a>machine account api-keys create</h4><p>Create an API key.</p>
+<p>The secret is shown once. Use <code>--save</code> to save it for this client instead. The
+client then signs in with it when there is no login and
+TESTFLOWS_MACHINE_API_KEY is not set.</p>
+<p>Within 10 minutes of a sign-in no confirmation code is needed. Later a code is
+emailed, and at a terminal the command asks for it.</p>
+<p>With <code>--save</code>, or without a terminal, the command emails the code and returns.
+Run it again with <code>--code</code>.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account api-keys create [-h] [--expiry days|never] [--save] [--code code] name</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>name</code></td>
+<td>Label to recognize this key later</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--expiry days|never</code></td>
+<td>Expire after N days (e.g. 30), or “never” (default: never)</td>
+</tr>
+<tr>
+<td><code>--save</code></td>
+<td>Save the key for this client instead of printing it</td>
+</tr>
+<tr>
+<td><code>--code code</code></td>
+<td>The emailed confirmation code, instead of asking for it</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine account api-keys create ci              create the key ci</span><br><span class="line">machine account api-keys create ci --expiry 30  expire in 30 days</span><br><span class="line">machine account api-keys create ai --save       keep it here</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-api-keys-list"><code>machine account api-keys list</code></a></li>
+<li><a href="#machine-account-whoami"><code>machine account whoami</code></a></li>
+<li><a href="#machine-account-api-keys-update"><code>machine account api-keys update</code></a></li>
+</ul>
+<h4 id="machine-account-api-keys-save"><a href="#machine-account-api-keys-save" class="headerlink" title="machine account api-keys save"></a>machine account api-keys save</h4><p>Save an API key for this client.</p>
+<p>The command reads the key from standard input, and at a terminal asks for it
+without showing it. The service checks the key and names its account.</p>
+<p>The client signs in with the saved key when there is no login and
+TESTFLOWS_MACHINE_API_KEY is not set.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account api-keys save [-h]</span><br></pre></td></tr></table></figure>
+
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine account api-keys save          asked for, not shown</span><br><span class="line">machine -o json account api-keys save  the same, for a script</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-api-keys-create"><code>machine account api-keys create</code></a></li>
+<li><a href="#machine-account-whoami"><code>machine account whoami</code></a></li>
+<li><a href="#machine-login"><code>machine login</code></a></li>
+</ul>
+<h4 id="machine-account-api-keys-delete"><a href="#machine-account-api-keys-delete" class="headerlink" title="machine account api-keys delete"></a>machine account api-keys delete</h4><p>Delete an API key.</p>
+<p>A sign-in code is required.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account api-keys delete [-h] id</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>Key id, as account api-keys list shows it</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account api-keys delete 3  delete key 3</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-api-keys-list"><code>machine account api-keys list</code></a></li>
+<li><a href="#machine-account-api-keys-create"><code>machine account api-keys create</code></a></li>
+</ul>
+<h4 id="machine-account-api-keys-update"><a href="#machine-account-api-keys-update" class="headerlink" title="machine account api-keys update"></a>machine account api-keys update</h4><p>Set the expiry of an API key.</p>
+<p>A sign-in code is required.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account api-keys update [-h] id days|never</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>Key id, as account api-keys list shows it</td>
+</tr>
+<tr>
+<td><code>days|never</code></td>
+<td>Number of days from now (e.g. 30) or “never”</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine account api-keys update 3 30     expire key 3 in 30 days</span><br><span class="line">machine account api-keys update 3 never  never expire key 3</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-api-keys-list"><code>machine account api-keys list</code></a></li>
+<li><a href="#machine-account-api-keys-create"><code>machine account api-keys create</code></a></li>
+</ul>
+<h3 id="machine-account-provision"><a href="#machine-account-provision" class="headerlink" title="machine account provision"></a>machine account provision</h3><p>Set up the account’s shared storage.
+See <a href="/docs/machine/getting-started/#signing-up">Signing up</a>.</p>
+<p>The first session create or disk build sets up storage itself. This command sets
+it up ahead of them. The command is safe to repeat while it is still working.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account provision [-h]</span><br></pre></td></tr></table></figure>
+
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account provision  set up shared storage</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-account-signup"><code>machine account signup</code></a></li>
+<li><a href="#machine-sessions-create"><code>machine sessions create</code></a></li>
+</ul>
+<h3 id="machine-account-signup"><a href="#machine-account-signup" class="headerlink" title="machine account signup"></a>machine account signup</h3><p>Open the signup page in a browser.
+See <a href="/docs/machine/getting-started/#signing-up">Signing up</a>.</p>
+<p>A person creates an account on the signup page, in a browser. The page checks
+that a person signs up. The client cannot make that check.</p>
+<p>The command opens the page when the computer has a screen to show it on. It
+prints the address of the page in every case. It exits with code 2 because it
+creates no account.</p>
+<p>Use <code>--email</code> to fill in the address on the page. Use the login command to sign
+in after the signup.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account signup [-h] [--email address]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--email address</code></td>
+<td>The email address to fill in on the signup page</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine account signup                         open the signup page</span><br><span class="line">machine account signup --email me@example.com  with the address filled in</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-login"><code>machine login</code></a></li>
+<li><a href="#machine-account-whoami"><code>machine account whoami</code></a></li>
+<li><a href="#machine-account-show"><code>machine account show</code></a></li>
+</ul>
+<h3 id="machine-account-whoami"><a href="#machine-account-whoami" class="headerlink" title="machine account whoami"></a>machine account whoami</h3><p>Show the account and credential this client uses.</p>
+<p>The credential is TESTFLOWS_MACHINE_API_KEY when it is set, else the login, else
+the API key saved for this client. The command checks it with the service.</p>
+<p>Without a credential that works the command fails with exit code 2. It changes
+nothing.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account whoami [-h]</span><br></pre></td></tr></table></figure>
+
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine account whoami          the account and credential</span><br><span class="line">machine -o json account whoami  the same, for a script</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-login"><code>machine login</code></a></li>
+<li><a href="#machine-account-api-keys-create"><code>machine account api-keys create</code></a></li>
+<li><a href="#machine-account-show"><code>machine account show</code></a></li>
+</ul>
+<h3 id="machine-account-close"><a href="#machine-account-close" class="headerlink" title="machine account close"></a>machine account close</h3><p>Close the account. See <a href="/docs/machine/account-and-billing/#account-and-billing">Account and billing</a>.</p>
+<p>The command emails a code that starts the close. It waits until the machines of
+every session stop. It then emails a second code that confirms the close.</p>
+<p>A close that is not confirmed stays in progress. Run the command again to finish
+it. Use <code>--cancel</code> to stop it.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine account close [-h] [-y] [--cancel]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-y, --yes</code></td>
+<td>Skip confirmation prompts</td>
+</tr>
+<tr>
+<td><code>--cancel</code></td>
+<td>Abort closing and return the account to active</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine account close -y        close the account</span><br><span class="line">machine account close --cancel  cancel a pending close</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-logout"><code>machine logout</code></a></li>
+<li><a href="#machine-account-show"><code>machine account show</code></a></li>
+</ul>
+<h2 id="machine-logout"><a href="#machine-logout" class="headerlink" title="machine logout"></a>machine logout</h2><p>Sign out. See <a href="/docs/machine/getting-started/#signing-up">Signing up</a>.</p>
+<p>The command revokes the access token. Use <code>--everywhere</code> to sign out of every
+device and browser.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine logout [-h] [--everywhere]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--everywhere</code></td>
+<td>Sign out of every device and browser, not just this one</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine logout               sign out</span><br><span class="line">machine logout --everywhere  sign out of every device</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-login"><code>machine login</code></a></li>
+<li><a href="#machine-account"><code>machine account</code></a></li>
+</ul>
+<h2 id="machine-upgrade"><a href="#machine-upgrade" class="headerlink" title="machine upgrade"></a>machine upgrade</h2><p>Install the latest client. See <a href="/machine/download/">Download</a>.</p>
+<p>The command downloads the release for this system. It checks the signed checksum
+with the release key built into the client. The signature names the version, the
+platform and the file. The download then replaces the installed client by a
+rename.</p>
+<p>The command also installs the release’s Python SDK core. It removes the files
+older versions unpacked. It runs no downloaded script.</p>
+<p>The download uses the client’s own sign-in, or the API key in
+TESTFLOWS_MACHINE_API_KEY. The sign-in goes to the service alone.</p>
+<p>The latest is not downloaded again when it is installed already. A latest older
+than this client is installed only when its version is named. A version named is
+installed even when it is installed already. Use <code>--list</code> to see the versions
+there are.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine upgrade [-h] [--list | version]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[version]</code></td>
+<td>Version to install, YYYYMMDD-HHMM (default: the latest)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--list</code></td>
+<td>List the versions there are</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine upgrade                install the latest client</span><br><span class="line">machine upgrade --list         the versions there are</span><br><span class="line">machine upgrade 20261106-1233  install that version</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-login"><code>machine login</code></a></li>
+<li><a href="#machine-logout"><code>machine logout</code></a></li>
+</ul>
+<h2 id="machine-completion"><a href="#machine-completion" class="headerlink" title="machine completion"></a>machine completion</h2><p>Print the shell completion script.
+See <a href="/docs/machine/getting-started/#the-client">The client</a>.</p>
+<p>The script completes commands, options and their values as the client reads
+them. The client answers each Tab itself, so a newer client needs no newer
+script.</p>
+<p>Add the line for the shell to its startup file:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">bash  eval &quot;$(machine completion bash)&quot;   in ~/.bashrc</span><br><span class="line">zsh   eval &quot;$(machine completion zsh)&quot;    in ~/.zshrc</span><br><span class="line">fish  machine completion fish | source    in ~/.config/fish/config.fish</span><br></pre></td></tr></table></figure>
+
+<p>Run the same line in a shell to complete in that shell alone. The completion
+lasts until the shell exits.</p>
+<p>machine-env loads the script itself. On macOS, machine outside machine-env is
+the system’s command. There the line belongs in no startup file.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine completion [-h] &#123;bash,zsh,fish&#125;</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&#123;bash,zsh,fish&#125;</code></td>
+<td>Shell to print the script for: bash, zsh or fish</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine completion bash  the script for bash</span><br><span class="line">machine completion zsh   the script for zsh</span><br><span class="line">machine completion fish  the script for fish</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-login"><code>machine login</code></a></li>
+</ul>
+</section>
+
+
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="/docs/machine/commands/"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Commands</span></a><a class="docs-chapter-link docs-chapter-next" href="/docs/machine/commands/disks/"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Disks commands</span></a></nav>
+                <div class="handbook-divider"></div>
+                <div class="handbook-nav">
+                    
+                    
+                </div>
+            </div>
+            <aside class="docs-onpage" aria-label="In this section" hidden>
+                <p class="docs-onpage-title">In this section</p>
+                <ol class="docs-onpage-list"></ol>
+            </aside>
+            <div class="handbook-jump">
+                <button type="button" class="handbook-jump-top" onclick="window.scrollTo({ top: 0, behavior: 'instant' });" aria-label="Back to top">
+                    <span class="fas fa-chevron-up" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/js/docs-search.js" defer></script>
+<script src="/js/docs-parts.js" defer></script>
+<script src="/js/docs-onpage.js" defer></script>
+<script>
+    window.addEventListener("load", function(){
+        var sidebar = document.getElementById("sidebar");
+        var small = window.matchMedia("(max-width: 991.98px)");
+
+        /* Clicking a heading in the text gives the address its #id, so the place can be shared,
+           brings the heading to the top, and shows its entry in the Contents. */
+        document.querySelectorAll(".handbook h1, .handbook h2, .handbook h3, .handbook h4, .handbook h5, .handbook h6").forEach(function(element){
+            element.addEventListener("click", function(event){
+                var element_id = element.getAttribute("id");
+                /* As a link to it would: the heading goes to the top (js/docs-search.js settles a
+                   hash change), where the Contents and "In this section" mark it. */
+                if (element_id) {
+                    history.replaceState(null, "", "#" + encodeURIComponent(element_id));
+                    window.dispatchEvent(new HashChangeEvent("hashchange"));
+                }
+                var toc_element = document.querySelector(".toc .toc-item .toc-link[href=\"#" + encodeURI(element_id) + "\"]");
+                if (!toc_element) {
+                    return;
+                }
+                var section = toc_element.closest(".toc-level-1");
+                if (section) {
+                    section.classList.remove("is-collapsed");
+                    var toggle = section.querySelector(":scope > .toc-toggle");
+                    if (toggle) { toggle.setAttribute("aria-expanded", "true"); }
+                }
+                if (sidebar && small.matches) { sidebar.classList.add("is-open"); }
+                toc_element.scrollIntoView({block: 'center'});
+                toc_element.classList.add("active");
+                setTimeout(function(){
+                    toc_element.classList.remove("active");
+                }, 1000);
+            }, true);
+        });
+    });
+</script>
+
+    </main>
+  </div>
+  
+  <div class="container-footer" id="container-footer">
+    <footer> <div class="container">
+    <a class="footer-mark" href="/" aria-label="TestFlows home"><span class="footer-mark-glyph" aria-hidden="true"></span></a>
+    <div class="site-footer-grid row">
+        <div class="col-6 col-md site-footer-col">
+            <h3>Products</h3>
+            <ul>
+                <li><a href="/framework/">Framework</a></li>
+                <li><a href="/machine/">Machine</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Developers</h3>
+            <ul>
+                <li><a href="/docs/">Docs</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/">PyPI</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://status.testflows.com/">Status</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="/contact.html">Contact</a></li>
+                <li><a href="/legal/">Legal</a></li>
+                <li><a href="/legal/trademark-policy/">Trademark</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Community</h3>
+            <ul>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows">GitHub</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/company/testflows-com-open-source-testing-framework/">LinkedIn</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/TestFlowsOSTF">X</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>AI Agents</h3>
+            <ul>
+                
+                <li><a href="/docs/machine/commands.md" title="This page in Markdown">Markdown</a></li>
+                
+                <li><a href="/llms.txt" title="Index of pages (llms.txt)">Index</a></li>
+                <li><a href="/agents.md" title="Guide for agents (agents.md)">Guide</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="site-footer-bottom">
+        <div>
+            Copyright 2020-2026 Katteli Inc. All rights reserved.
+        </div>
+        <div class="site-footer-social">
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/" aria-label="PyPI"><span class="fab fa-python"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/company/testflows-com-open-source-testing-framework/" aria-label="LinkedIn"><span class="fab fa-linkedin"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/TestFlowsOSTF" aria-label="X"><span class="fab fa-x-twitter"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows" aria-label="GitHub"><span class="fab fa-github"></span></a>
+        </div>
+    </div>
+</div>
+ </footer>
+  </div>
+  
+  <script src="/js/jquery-3.4.1.slim.js"></script>
+<script src="/js/popper.min.js"></script>
+<script src="/js/bootstrap/bootstrap.min.js"></script>
+<script src="/js/machine-hero-type.js?v=1796327111939"></script>
+<script src="/js/download-platforms.js?v=1796327111939"></script>
+<script src="/js/anchor-case.js?v=1796327111939"></script>
+
+
+
+
+
+
+<script defer src="/js/vendor/cloudflare-beacon-2026.10.1.min.js" data-cf-beacon='{"token": "ab95920418b1480e9f8458e94fe40615"}'></script>
+
+<script>
+var isInViewport = function (elem) {
+    var bounding = elem.getBoundingClientRect();
+    return (
+        bounding.top >= 0 &&
+        bounding.left >= 0 &&
+        bounding.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+        bounding.right <= (window.innerWidth || document.documentElement.clientWidth)
+    );
+};
+var banner = document.querySelector('.banner');
+if (banner) {
+	window.addEventListener('scroll', function (event) {
+		if (isInViewport(banner)) {
+			banner.classList.remove("not-in-view");
+		} else {
+			banner.classList.add("not-in-view");
+		}
+	}, false);
+}
+// Code block copy: a click on a code block copies its code. Its button is added the first time
+// the pointer reaches the block and is kept, shown by CSS on hover: one listener for the page,
+// and no element added and removed on every pass of the pointer, which on the docs, hundreds
+// of blocks in one long page, made a scroll under the pointer relayout the page again and again.
+(function () {
+    function figureOf(target) {
+        return target && target.closest ? target.closest("figure.highlight") : null;
+    }
+    document.addEventListener("mouseover", function (event) {
+        var figure = figureOf(event.target);
+        if (!figure || figure.querySelector(":scope > .codeblock-copy")) return;
+        var button = document.createElement("button");
+        button.className = "btn codeblock-copy";
+        button.type = "button";
+        button.setAttribute("aria-label", "Copy the code");
+        button.innerHTML = '<i class="fas fa-clipboard" aria-hidden="true"></i>';
+        figure.appendChild(button);
+    });
+    document.addEventListener("click", function (event) {
+        var figure = figureOf(event.target);
+        if (!figure || !navigator.clipboard) return;
+        var code = figure.querySelector(".code");
+        if (!code) return;
+        navigator.clipboard.writeText(code.innerText.trimEnd()).then(function () {
+            var icon = figure.querySelector(":scope > .codeblock-copy i");
+            if (icon) { icon.classList.remove("fa-clipboard"); icon.classList.add("fa-clipboard-check"); }
+            figure.classList.add("copied");
+            setTimeout(function () { figure.classList.remove("copied"); }, 1600);
+        });
+    });
+})();
+
+// Netcup-style menu (Bootstrap collapse) — mobile overlay helpers
+$(function () {
+    var $menu = $('#navbarNav');
+    var $toggler = $('#main-nav .navbar-toggler');
+    if (!$menu.length || !$toggler.length) {
+        return;
+    }
+
+    function setOpen(open) {
+        $toggler.toggleClass('is-open', open);
+        $toggler.attr('aria-expanded', open ? 'true' : 'false');
+        $toggler.attr('aria-label', open ? 'Close menu' : 'Toggle navigation');
+        document.body.classList.toggle('menu-open', open);
+    }
+
+    $menu.on('show.bs.collapse', function () {
+        setOpen(true);
+    });
+    $menu.on('hide.bs.collapse', function () {
+        setOpen(false);
+    });
+
+    $(document).on('keydown.siteMenu', function (event) {
+        if (event.key === 'Escape' && $menu.hasClass('show')) {
+            $menu.collapse('hide');
+        }
+    });
+
+    $menu.on('click', '.nav-link', function () {
+        if (window.matchMedia('(max-width: 991.98px)').matches) {
+            $menu.collapse('hide');
+        }
+    });
+});
+
+// disabling form submissions if there are invalid fields
+(function() {
+    'use strict';
+    window.addEventListener('load', function() {
+      // Fetch all the forms we want to apply custom Bootstrap validation styles to
+      var forms = document.getElementsByClassName('needs-validation');
+      // Loop over them and prevent submission
+      var validation = Array.prototype.filter.call(forms, function(form) {
+        form.addEventListener('submit', function(event) {
+          if (form.checkValidity() === false) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add('was-validated');
+        }, false);
+      });
+    }, false);
+  })();
+
+(function () {
+    var btn = document.getElementById("theme-toggle");
+    var logo = document.getElementById("navbar-logo");
+
+    function currentTheme() {
+        var t = document.documentElement.getAttribute("data-theme");
+        return t === "light" ? "light" : "dark";
+    }
+
+    function syncLogo(theme) {
+        if (!logo) return;
+        var src = theme === "light"
+            ? logo.getAttribute("data-logo-light")
+            : logo.getAttribute("data-logo-dark");
+        if (src && logo.getAttribute("src") !== src) {
+            logo.setAttribute("src", src);
+        }
+    }
+
+    function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        try {
+            localStorage.setItem("tf-theme", theme);
+        } catch (e) {}
+        syncLogo(theme);
+        if (!btn) return;
+        var next = theme === "light" ? "dark" : "light";
+        btn.setAttribute("aria-label", "Switch to " + next + " theme");
+        btn.setAttribute("title", "Switch to " + next + " theme");
+    }
+
+    applyTheme(currentTheme());
+    if (btn) {
+        btn.addEventListener("click", function () {
+            applyTheme(currentTheme() === "light" ? "dark" : "light");
+        });
+    }
+})();
+</script>
+
+</body>
+</html>
+
+

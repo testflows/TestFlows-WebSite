@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796324793240" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796327111916" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793240" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796327111916" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793240" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796327111916" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793240" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796327111916" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793240" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796327111916" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793240" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796327111916" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793240" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796327111916" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793240" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796327111916" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793240" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796327111916" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793240" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796327111916" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793240" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796327111916" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793240" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796327111916" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793240" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796327111916" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793240" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796327111916" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793240" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796327111916" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793240" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796327111916" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -427,7 +427,7 @@
             <div class="col-lg-8 handbook-article">
                 <section class="handbook-part">
 
-<h1 id="sessions"><a href="#sessions" class="headerlink" title="Sessions"></a>Sessions</h1><p>Runs execute in a session, and you create one with <a href="/docs/machine/commands/#machine-sessions-create"><code>machine sessions create</code></a>.
+<h1 id="sessions"><a href="#sessions" class="headerlink" title="Sessions"></a>Sessions</h1><p>Runs execute in a session, and you create one with <a href="/docs/machine/commands/sessions/#machine-sessions-create"><code>machine sessions create</code></a>.
 Pick its size when you create it.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine sessions create ci-1 --cpus 2 --mem 4G</span><br></pre></td></tr></table></figure>
 
@@ -441,7 +441,7 @@ Free with usage credits, 12 on Plus and 24 on Pro. A session counts the vCPUs it
 is charged for: 2 vCPUs with 8G of memory count 4. <code>machine account show</code> shows
 how many are in use.</p>
 <p><code>--class</code> picks the hardware class, and the default comes from your
-plan. <a href="/docs/machine/commands/#machine-sessions-classes"><code>machine sessions classes</code></a> lists
+plan. <a href="/docs/machine/commands/sessions/#machine-sessions-classes"><code>machine sessions classes</code></a> lists
 the classes, with the region and the CPU architecture of each. A session runs
 in its class’s region, and its runs are stored there. Prefer <code>standard-ip</code>;
 <code>standard-ie</code> costs less. A run starts only in a session with the same CPU
@@ -460,31 +460,31 @@ to it. Add <code>--no-use</code> to keep using the session you are on. A session
 with <code>--no-wait</code> is not running yet, so it is not used.</p>
 <p>Your first session also sets up your account’s storage, so it takes longer to
 create, and Machine shows this as a step of its own. To set the storage up
-before that, run <a href="/docs/machine/commands/#machine-account-provision"><code>machine account provision</code></a>.</p>
+before that, run <a href="/docs/machine/commands/sessions/#machine-account-provision"><code>machine account provision</code></a>.</p>
 <p>Each machine takes its own memory plus 128MB from the session’s memory, and
 256MB of every session is not available to machines. A machine with the default 256MB needs
 384MB, and one created
 with <code>--mem 2048</code> needs 2176MB, so a 4G session holds one and an 8G session
 holds three. A machine holds its memory until you stop it, whether or not its
 program has finished.</p>
-<p>A branch you switch onto with <a href="/docs/machine/commands/#machine-go"><code>machine go</code></a> uses the machine that is
+<p>A branch you switch onto with <a href="/docs/machine/commands/branches/#machine-go"><code>machine go</code></a> uses the machine that is
 already running, so it needs no more memory. A branch you start with
-<a href="/docs/machine/commands/#machine-fork"><code>machine fork</code></a> is another machine and needs its own.</p>
-<p><a href="/docs/machine/commands/#machine-runs"><code>machine runs --size</code></a> adds three columns for what a run takes of the
+<a href="/docs/machine/commands/branches/#machine-fork"><code>machine fork</code></a> is another machine and needs its own.</p>
+<p><a href="/docs/machine/commands/inspect/#machine-runs"><code>machine runs --size</code></a> adds three columns for what a run takes of the
 session’s resources. RAM is the session memory its machine holds right now. It
 can be above the machine’s own MEMORY. DATA is what the run holds on the
 session’s disk. STORAGE is the state of that data, such as <code>in use</code> or
 <code>not synced</code>. A run
 with no machine shows <code>—</code> for RAM. A run in another session shows <code>—</code> for
 RAM and DATA.</p>
-<p>The MEM column of <a href="/docs/machine/commands/#machine-sessions-list"><code>machine sessions list</code></a> shows the memory in use out of the
+<p>The MEM column of <a href="/docs/machine/commands/sessions/#machine-sessions-list"><code>machine sessions list</code></a> shows the memory in use out of the
 session’s memory, for example <code>4.5G/8G</code> with two machines of 2048MB. A new
 machine starts when what it needs fits in the rest, and is refused when it
 does not.</p>
 <p>To switch to another session, tell Machine which one to use.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine sessions use ci-1</span><br></pre></td></tr></table></figure>
 
-<p><a href="/docs/machine/commands/#machine-sessions-use"><code>machine sessions use</code></a> applies to the terminal you ran it in.
+<p><a href="/docs/machine/commands/sessions/#machine-sessions-use"><code>machine sessions use</code></a> applies to the terminal you ran it in.
 After that, every command in that terminal that needs a machine goes to
 <code>ci-1</code>. If you have only one session, you can leave out its name. You can
 send one command somewhere else with <code>-s</code>, for example
@@ -493,7 +493,7 @@ send one command somewhere else with <code>-s</code>, for example
 every command after it goes to that session.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">export</span> TESTFLOWS_MACHINE_SESSION=ci-1</span><br><span class="line">machine sessions use ci-1</span><br><span class="line">machine create --disk hello</span><br></pre></td></tr></table></figure>
 
-<p>The variable names the session. <a href="/docs/machine/commands/#machine-sessions-use"><code>machine sessions use</code></a> connects this
+<p>The variable names the session. <a href="/docs/machine/commands/sessions/#machine-sessions-use"><code>machine sessions use</code></a> connects this
 computer to it, and is needed once. A tool that starts a new shell for each
 command, as an AI agent does, loses the <code>export</code> between commands. In that case, put
 <code>-s ci-1</code> on each command. Commands that need no session, such as
@@ -670,9 +670,9 @@ network. If your network works, <a href="https://testflows.com/contact.html">con
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796324793241"></script>
-<script src="/js/download-platforms.js?v=1796324793241"></script>
-<script src="/js/anchor-case.js?v=1796324793241"></script>
+<script src="/js/machine-hero-type.js?v=1796327111917"></script>
+<script src="/js/download-platforms.js?v=1796327111917"></script>
+<script src="/js/anchor-case.js?v=1796327111917"></script>
 
 
 

@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796324793235" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796327111912" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793235" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796327111912" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793235" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796327111912" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793235" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796327111912" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793235" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796327111912" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793235" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796327111912" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793235" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796327111912" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793235" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796327111912" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793236" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796327111912" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793236" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796327111912" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793236" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796327111912" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793236" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796327111912" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793236" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796327111912" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793236" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796327111912" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793236" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796327111912" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793236" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796327111912" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -458,7 +458,7 @@ the Free plan needs no payment details.</p>
 
 <h2 id="concepts"><a href="#concepts" class="headerlink" title="Concepts"></a>Concepts</h2><p>There are seven of them, and the rest builds on them.</p>
 <p><strong>Disk.</strong> What a machine boots. It is your program (or a whole application)
-packaged with a small Linux system. You build one with <a href="/docs/machine/commands/#machine-disks-build"><code>machine disks build</code></a>.</p>
+packaged with a small Linux system. You build one with <a href="/docs/machine/commands/disks/#machine-disks-build"><code>machine disks build</code></a>.</p>
 <p><strong>Session.</strong> The vCPUs and RAM you allocate, which one or more runs execute in.
 It is what you are billed for, from the moment you create it until you delete
 it, so delete it when you are done.</p>
@@ -471,7 +471,7 @@ run has checkpoint 1, taken at its first entry, and you can add your own and
 name them.</p>
 <p><strong>Branch.</strong> A run that starts from another run at some point, its fork point.
 It shares history with its parent up to the fork point and has its own after
-it. You create one with <a href="/docs/machine/commands/#machine-fork"><code>machine fork</code></a> or <a href="/docs/machine/commands/#machine-go"><code>machine go</code></a>. A run and its
+it. You create one with <a href="/docs/machine/commands/branches/#machine-fork"><code>machine fork</code></a> or <a href="/docs/machine/commands/branches/#machine-go"><code>machine go</code></a>. A run and its
 branches form a tree. The ancestors of a branch, from the root of its tree
 down, are its lineage.</p>
 <p><strong>Mark.</strong> A second name for a branch, given after the fact. The generated name
@@ -545,7 +545,7 @@ and <code>go</code>, <code>rewind ... to</code>, and <code>replay --to</code>. <
 read as a checkpoint’s name first, then as a time, then as an entry, so write
 <code>^name</code> or <code>#42</code> when you mean one of them for sure.</p>
 <p>A branch can only start from a checkpoint.
-<a href="/docs/machine/commands/#machine-go"><code>machine go</code></a> and <a href="/docs/machine/commands/#machine-fork"><code>machine fork</code></a>
+<a href="/docs/machine/commands/branches/#machine-go"><code>machine go</code></a> and <a href="/docs/machine/commands/branches/#machine-fork"><code>machine fork</code></a>
 take any of these points. If the one you name isn’t a checkpoint, they start
 the branch at the nearest checkpoint before it and replay the rest of the way
 for you. <code>fork --no-start</code> refuses such a point, because it leaves no machine
@@ -678,9 +678,9 @@ to replay on, and so does <code>detach</code>.</p>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796324793236"></script>
-<script src="/js/download-platforms.js?v=1796324793236"></script>
-<script src="/js/anchor-case.js?v=1796324793236"></script>
+<script src="/js/machine-hero-type.js?v=1796327111913"></script>
+<script src="/js/download-platforms.js?v=1796327111913"></script>
+<script src="/js/anchor-case.js?v=1796327111913"></script>
 
 
 

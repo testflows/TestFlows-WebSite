@@ -1429,6 +1429,60 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://testflows.com/docs/machine/commands/sessions/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/docs/machine/commands/disks/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/docs/machine/commands/lifecycle/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/docs/machine/commands/running/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/docs/machine/commands/branches/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/docs/machine/commands/history/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/docs/machine/commands/inspect/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/docs/machine/commands/inside-the-machine/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/docs/machine/commands/debug/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://testflows.com/docs/machine/python-sdk/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
@@ -1442,37 +1496,37 @@
   </url>
   <url>
     <loc>https://testflows.com/agents.md</loc>
-    <lastmod>2026-12-03T19:06:32.186Z</lastmod>
+    <lastmod>2026-12-03T19:45:10.842Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/manual.md</loc>
-    <lastmod>2026-12-03T19:06:32.186Z</lastmod>
+    <lastmod>2026-12-03T19:45:10.842Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/references.md</loc>
-    <lastmod>2026-12-03T19:06:32.186Z</lastmod>
+    <lastmod>2026-12-03T19:45:10.842Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/machine/manual.md</loc>
-    <lastmod>2026-12-03T19:06:32.186Z</lastmod>
+    <lastmod>2026-12-03T19:45:10.842Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/install.md</loc>
-    <lastmod>2026-12-03T19:06:32.186Z</lastmod>
+    <lastmod>2026-12-03T19:45:10.842Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/machine/skill.md</loc>
-    <lastmod>2026-12-03T19:06:32.186Z</lastmod>
+    <lastmod>2026-12-03T19:45:10.842Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

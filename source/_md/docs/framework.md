@@ -13,36 +13,36 @@ The whole manual is also one Markdown file, https://testflows.com/docs/framework
 ## Start here
 
 - [Introduction](https://testflows.com/docs/framework/introduction.md): What Framework is and what sets it apart, how to use the docs, the supported environment, installation and a Hello World test.
-- [Defining tests](https://testflows.com/docs/framework/defining-tests.md): Define a test inline or with a decorator, and run a test program.
-- [Writing tests](https://testflows.com/docs/framework/writing-tests.md): Write tests with the flexibility Framework gives you, and use test steps.
+- [Defining tests](https://testflows.com/docs/framework/defining-tests.md): Define a test inline or as a decorated function, call decorated tests from other tests, and run a test program.
+- [Writing tests](https://testflows.com/docs/framework/writing-tests.md): Write tests as plain Python, and break them into test steps that structure the code, document the test, show where it failed and generate test specifications.
 
 ## The rest of the docs, in page order
 
-- [Test order control](https://testflows.com/docs/framework/test-order-control.md): Control the order in which tests run, and set a test's result explicitly.
+- [Test order control](https://testflows.com/docs/framework/test-order-control.md): Run tests conditionally or in the order the program decides, order tests automatically, set a test's result explicitly, and fail with a specific type.
 - [Requirements](https://testflows.com/docs/framework/requirements.md): Requirement documents, generating requirement objects, and linking requirements and specifications.
-- [Test structure](https://testflows.com/docs/framework/test-structure.md): The attributes of decorated tests, the top level test and the test program tree.
+- [Test structure](https://testflows.com/docs/framework/test-structure.md): The attributes of decorated tests and how to override or modify them, the top level test's name, tags, attributes and id, and the test program tree.
 - [Logs and reports](https://testflows.com/docs/framework/logs-and-reports.md): The log file and how to transform it, the results, coverage, metrics, comparison and specification reports, and the test results.
-- [Test parameters and naming](https://testflows.com/docs/framework/test-parameters-and-naming.md): Test parameters and arguments, and how tests are named.
-- [Test properties](https://testflows.com/docs/framework/test-properties.md): Set a test's flags, tags, attributes, requirements, specifications and examples.
-- [Expected failures](https://testflows.com/docs/framework/expected-failures.md): Mark results that are expected to fail with xfails, xflags, xargs and ffails.
-- [Timeouts and conditions](https://testflows.com/docs/framework/timeouts-and-conditions.md): Test timeouts, the `when` condition and the specialized keywords.
-- [Manual tests](https://testflows.com/docs/framework/manual-tests.md): Semi-automated and manual tests.
+- [Test parameters and naming](https://testflows.com/docs/framework/test-parameters-and-naming.md): Pass parameters and arguments to tests with `args` and `Args`, name tests with `name` and `Name`, and handle restricted characters with `clean()` or strict mode.
+- [Test properties](https://testflows.com/docs/framework/test-properties.md): Give a test flags, tags, attributes, requirements, specifications and examples, as arguments of an inline test or with the decorator of each.
+- [Expected failures](https://testflows.com/docs/framework/expected-failures.md): Cross out results a test is expected to give with xfails, xflags and xargs, and force any result, a Fail included, with ffails.
+- [Timeouts and conditions](https://testflows.com/docs/framework/timeouts-and-conditions.md): Set a test's timeouts, run a test only when a condition holds with `when`, and use specialized keywords such as Given, When and Then.
+- [Manual tests](https://testflows.com/docs/framework/manual-tests.md): Write semi-automated tests with manual steps, fully manual tests, and manual tests with automated steps, reading what the tester saw with `input()`.
 - [Test definition classes](https://testflows.com/docs/framework/test-definition-classes.md): Module, Suite, Feature, Test, Scenario, Check, Example, Outline, Combination, Sketch and Iteration, and the step classes Step, Given, Background, When, And, By, Then, But and Finally.
-- [Concepts and types](https://testflows.com/docs/framework/concepts-and-types.md): The concepts and definitions Framework is built on, and the test types and sub-types.
-- [Command line and filtering](https://testflows.com/docs/framework/command-line-and-filtering.md): Command line arguments, filtering tests by name and by tags, and pausing tests.
-- [Contexts, setups and teardowns](https://testflows.com/docs/framework/contexts-and-setups.md): Pass state between tests with contexts, write setups and teardowns, and return values.
-- [Loading tests](https://testflows.com/docs/framework/loading-tests.md): Load tests and modules from other files.
+- [Concepts and types](https://testflows.com/docs/framework/concepts-and-types.md): The concepts Framework is built on, everything is a test, the definitions of test, test order, tree, step, case, suite and module, and the test types.
+- [Command line and filtering](https://testflows.com/docs/framework/command-line-and-filtering.md): Read command line arguments, filter tests by name with --only and --skip or in code, filter them by tags, and pause a test before or after it runs.
+- [Contexts, setups and teardowns](https://testflows.com/docs/framework/contexts-and-setups.md): Share state between tests through the context, write setups and teardowns that handle resources with `yield` and cleanup functions, and return values from tests.
+- [Loading tests](https://testflows.com/docs/framework/loading-tests.md): Load tests from other files with `load()`, `loads()` and `ordered()`, and load whole modules with `current_module()` and `load_module()`.
 - [Combinatorial tests](https://testflows.com/docs/framework/combinatorial-tests.md): Generate combinations with nested loops, Cartesian products, sketches, combination outlines and covering arrays for pairwise and n-wise testing.
-- [Async and parallel tests](https://testflows.com/docs/framework/async-and-parallel-tests.md): Async tests, parallel tests and parallel executors.
-- [Crossing out and forcing results](https://testflows.com/docs/framework/crossing-out-and-forcing-results.md): Cross out results, set or clear flags, and force results.
-- [Repeating and retrying](https://testflows.com/docs/framework/repeating-and-retrying.md): Repeat or retry tests, and repeat or retry code and function calls.
-- [Timing out](https://testflows.com/docs/framework/timing-out.md): Time out tests, and time or time out code.
-- [YML config files](https://testflows.com/docs/framework/yml-config-files.md): Pass options to a test program with YML configuration files.
-- [Messages, metrics and input](https://testflows.com/docs/framework/messages-metrics-and-input.md): Add messages and metrics to a test, and read input.
-- [Test program options](https://testflows.com/docs/framework/test-program-options.md): The options every test program accepts, and the test flags.
+- [Async and parallel tests](https://testflows.com/docs/framework/async-and-parallel-tests.md): Write async tests inline or decorated, run tests in parallel and wait for them with `join()`, and run them on thread pool or async pool executors.
+- [Crossing out and forcing results](https://testflows.com/docs/framework/crossing-out-and-forcing-results.md): Cross out any result but Skip so a known failure stops showing, set or clear test flags, and force a result with decorators such as Skipped and Failed.
+- [Repeating and retrying](https://testflows.com/docs/framework/repeating-and-retrying.md): Repeat a test until it passes, fails or completes, retry a test that fails, and repeat or retry any code or function call.
+- [Timing out](https://testflows.com/docs/framework/timing-out.md): Time out a test that runs too long, and time a block of code or time it out with `timer()` and `Timer()`.
+- [YML config files](https://testflows.com/docs/framework/yml-config-files.md): Pass a test program its arguments, and custom arguments of its own, in YML configuration files, and apply several files at once.
+- [Messages, metrics and input](https://testflows.com/docs/framework/messages-metrics-and-input.md): Add messages to a test's log with `note()`, `debug()`, `trace()`, `message()` and `exception()`, record metrics, and read input while tests run.
+- [Test program options](https://testflows.com/docs/framework/test-program-options.md): Every option a test program accepts, such as --log, --output, --first-fail and the filters, and the test flags, such as TE, SKIP, XFAIL and PAUSE_BEFORE.
 - [Controlling output](https://testflows.com/docs/framework/controlling-output.md): Output formats such as nice, brisk, short, classic and quiet, colors, aborting or continuing on fail, debug mode and test time.
-- [Using secrets](https://testflows.com/docs/framework/using-secrets.md): Hide values such as passwords and keys in test logs.
-- [Testing documentation](https://testflows.com/docs/framework/testing-documentation.md): Write auto-verified docs with `testflows.texts` and run them with `tfs document run`.
+- [Using secrets](https://testflows.com/docs/framework/using-secrets.md): Hide passwords, keys and other secret values in test logs with the `Secret` class, including secrets passed as command line arguments.
+- [Testing documentation](https://testflows.com/docs/framework/testing-documentation.md): Write documentation whose examples run and are checked, with `testflows.texts`, and run it with `tfs document run`: arguments, output format and common errors.
 
 ## Optional
 

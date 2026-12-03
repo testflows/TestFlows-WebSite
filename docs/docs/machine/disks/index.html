@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796324793239" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796327111915" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793239" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796327111915" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793239" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796327111915" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793239" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796327111915" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793239" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796327111915" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793239" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796327111915" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793239" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796327111915" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793239" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796327111915" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793239" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796327111915" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793239" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796327111915" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793239" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796327111915" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793239" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796327111915" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793239" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796327111915" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793239" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796327111915" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793239" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796327111915" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793239" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796327111915" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -427,7 +427,7 @@
             <div class="col-lg-8 handbook-article">
                 <section class="handbook-part">
 
-<h1 id="disks"><a href="#disks" class="headerlink" title="Disks"></a>Disks</h1><p>A disk is what a machine boots, and <a href="/docs/machine/commands/#machine-disks-build"><code>machine disks build</code></a> makes one. You give
+<h1 id="disks"><a href="#disks" class="headerlink" title="Disks"></a>Disks</h1><p>A disk is what a machine boots, and <a href="/docs/machine/commands/disks/#machine-disks-build"><code>machine disks build</code></a> makes one. You give
 it exactly one source.</p>
 <table>
 <thead>
@@ -467,7 +467,7 @@ runs that image as its one service. <code>machine</code> writes this image itsel
 
 <h2 id="docker-and-compose"><a href="#docker-and-compose" class="headerlink" title="Docker and Compose"></a>Docker and Compose</h2><p>An image of your own needs <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.docker.com/">Docker</a>. A Compose project
 also needs <a target="_blank" rel="noopener external nofollow noreferrer" href="https://docs.docker.com/compose/">Docker Compose</a>. Two sources need
-neither. <a href="/docs/machine/commands/#machine-disks-build"><code>machine disks build</code></a> <code>--binary</code>
+neither. <a href="/docs/machine/commands/disks/#machine-disks-build"><code>machine disks build</code></a> <code>--binary</code>
 wraps a static executable and nothing else, so a program you compile needs no
 Docker. The executable has to be self-contained. The image has no loader and no
 libraries, so a dynamically linked program cannot run. <code>--from</code> names a public
@@ -612,11 +612,11 @@ client, is a <a href="#compose-projects">Compose project</a>.</p>
 <h2 id="compose-projects"><a href="#compose-projects" class="headerlink" title="Compose projects"></a>Compose projects</h2><p>The <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples">examples</a> have Compose
 environments under <code>compose/</code>. Clone them, pull each image for <code>linux/amd64</code>
 into the local Docker, then build the disk from the project directory.
-<a href="/docs/machine/commands/#machine-disks-build"><code>machine disks build</code></a> <code>--compose</code> packs
+<a href="/docs/machine/commands/disks/#machine-disks-build"><code>machine disks build</code></a> <code>--compose</code> packs
 those images and the project. The machine runs the project and ends it when a
 service exits on its own, stopping the others, or when the project is taken
 down with <code>docker compose down</code>. A service that Machine stops, kills or crashes
-with <a href="/docs/machine/commands/#machine-containers"><code>machine containers</code></a> does not end the
+with <a href="/docs/machine/commands/inside-the-machine/#machine-containers"><code>machine containers</code></a> does not end the
 project.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">git <span class="built_in">clone</span> https://github.com/testflows/Machine.git</span><br><span class="line"><span class="built_in">cd</span> Machine/examples</span><br></pre></td></tr></table></figure>
 
@@ -684,7 +684,7 @@ is a different image tomorrow, and a service that only has <code>build</code> ha
 to pack. Build the image, then set <code>image</code>.</p>
 <p>The images have to be <code>linux/amd64</code> and already in the local Docker. A
 logging driver, if the project sets one, is <code>json-file</code>, <code>local</code>, or <code>none</code>.</p>
-<h3 id="volumes-a-crash-cuts"><a href="#volumes-a-crash-cuts" class="headerlink" title="Volumes a crash cuts"></a>Volumes a crash cuts</h3><p><a href="/docs/machine/commands/#machine-containers"><code>machine containers crash</code></a> cuts a service’s
+<h3 id="volumes-a-crash-cuts"><a href="#volumes-a-crash-cuts" class="headerlink" title="Volumes a crash cuts"></a>Volumes a crash cuts</h3><p><a href="/docs/machine/commands/inside-the-machine/#machine-containers"><code>machine containers crash</code></a> cuts a service’s
 data the way a power cut would. It cuts the volumes the project names in an
 <code>x-machine</code> block, each with the most it may hold:</p>
 <figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">services:</span></span><br><span class="line">  <span class="attr">db:</span></span><br><span class="line">    <span class="attr">image:</span> <span class="string">postgres:16</span></span><br><span class="line">    <span class="attr">environment:</span></span><br><span class="line">      <span class="attr">PGDATA:</span> <span class="string">/var/lib/postgresql/data/pgdata</span></span><br><span class="line">    <span class="attr">volumes:</span> [<span class="string">db-data:/var/lib/postgresql/data</span>]</span><br><span class="line"><span class="attr">volumes:</span></span><br><span class="line">  <span class="attr">db-data:</span> &#123;&#125;</span><br><span class="line"><span class="attr">x-machine:</span></span><br><span class="line">  <span class="attr">volumes:</span></span><br><span class="line">    <span class="attr">db-data:</span> <span class="string">4G</span></span><br></pre></td></tr></table></figure>
@@ -711,7 +711,7 @@ want to test.</p>
 <h2 id="building-disks-on-an-arm-machine"><a href="#building-disks-on-an-arm-machine" class="headerlink" title="Building disks on an ARM machine"></a>Building disks on an ARM machine</h2><p>A machine is an x86_64 computer, so a disk holds <code>linux/amd64</code> programs, whatever
 machine you build it on. On a Mac with Apple Silicon or on arm64 Linux, Docker
 builds and pulls <code>arm64</code> images by default, and those cannot run in a machine.
-<a href="/docs/machine/commands/#machine-disks-build"><code>machine disks build</code></a> checks every image and refuses one that is not
+<a href="/docs/machine/commands/disks/#machine-disks-build"><code>machine disks build</code></a> checks every image and refuses one that is not
 <code>linux/amd64</code> before uploading anything. Ask Docker for <code>linux/amd64</code>:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">docker pull --platform linux/amd64 myapp:latest</span><br><span class="line">docker build --platform linux/amd64 -t myapp:latest .</span><br><span class="line">DOCKER_DEFAULT_PLATFORM=linux/amd64 docker compose -f ./deploy/compose.yaml build</span><br></pre></td></tr></table></figure>
 
@@ -752,7 +752,7 @@ With <code>--load-at-boot</code> there is one more row, <code>images (tar)</code
 <p>To manage your disks:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine disks list</span><br><span class="line">machine disks show app</span><br><span class="line">machine disks rename app app-v2</span><br><span class="line">machine disks delete app-v2</span><br></pre></td></tr></table></figure>
 
-<p><a href="/docs/machine/commands/#machine-disks-list"><code>machine disks list</code></a> and <a href="/docs/machine/commands/#machine-disks-show"><code>machine disks show</code></a> give two sizes. SIZE is the disk
+<p><a href="/docs/machine/commands/disks/#machine-disks-list"><code>machine disks list</code></a> and <a href="/docs/machine/commands/disks/#machine-disks-show"><code>machine disks show</code></a> give two sizes. SIZE is the disk
 as the machine sees it. DATA is what the disk takes in your account’s storage,
 after deduplication and compression.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">NAME   ID            SIZE   DATA   STATE  CREATED  LABELS</span><br><span class="line">hello  4d13d6d911ee  2.1GB  148MB  ready  1h ago</span><br></pre></td></tr></table></figure>
@@ -760,21 +760,21 @@ after deduplication and compression.</p>
 <p>Disks share what they have in common: every disk carries the same platform,
 and two disks built from one image share its layers. Storage keeps one copy,
 and each disk’s DATA counts it, so the column adds up to more than your disks
-take together. <a href="/docs/machine/commands/#machine-storage-show"><code>machine storage</code></a> has that figure, and it is the one your quota
+take together. <a href="/docs/machine/commands/disks/#machine-storage-show"><code>machine storage</code></a> has that figure, and it is the one your quota
 counts. A disk that shows <code>—</code> for DATA gets a figure from
-<a href="/docs/machine/commands/#machine-disks-verify"><code>machine disks verify</code></a>.</p>
+<a href="/docs/machine/commands/disks/#machine-disks-verify"><code>machine disks verify</code></a>.</p>
 <p>To check the copy of a disk in your account’s storage:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine disks verify app</span><br></pre></td></tr></table></figure>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">✔ Verified app (4d13d6d911ee)</span><br></pre></td></tr></table></figure>
 
-<p><a href="/docs/machine/commands/#machine-disks-verify"><code>machine disks verify</code></a> reads the disk back and computes its ID again. It
+<p><a href="/docs/machine/commands/disks/#machine-disks-verify"><code>machine disks verify</code></a> reads the disk back and computes its ID again. It
 takes about as long as reading the disk, and a disk that does not read as it
 was stored is reported as damaged, in which case build it again.</p>
 <p>Deleting a disk is permanent. Machine refuses to delete one that a run still
 boots. <code>--force</code> deletes it anyway; the runs that boot it remain, but they can
 no longer start.</p>
-<p><a href="/docs/machine/commands/#machine-disks-transfers"><code>machine disks transfers</code></a> shows the transfers in progress, and
-<a href="/docs/machine/commands/#machine-disks-cancel"><code>machine disks cancel</code></a> stops one. An
+<p><a href="/docs/machine/commands/disks/#machine-disks-transfers"><code>machine disks transfers</code></a> shows the transfers in progress, and
+<a href="/docs/machine/commands/disks/#machine-disks-cancel"><code>machine disks cancel</code></a> stops one. An
 account can have at most 2 transfers in progress at a time, counting the
 uploads and downloads of every disk. A build you start while 2 are running is
 refused with <code>Too many transfers in progress (max 2)</code>, so start it again once
@@ -907,9 +907,9 @@ one of them ends.</p>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796324793239"></script>
-<script src="/js/download-platforms.js?v=1796324793239"></script>
-<script src="/js/anchor-case.js?v=1796324793239"></script>
+<script src="/js/machine-hero-type.js?v=1796327111916"></script>
+<script src="/js/download-platforms.js?v=1796327111916"></script>
+<script src="/js/anchor-case.js?v=1796327111916"></script>
 
 
 

@@ -193,6 +193,15 @@ https://testflows.com/docs/machine/scripting/
 https://testflows.com/docs/machine/scripting.md
 https://testflows.com/docs/machine/commands/
 https://testflows.com/docs/machine/commands.md
+https://testflows.com/docs/machine/commands/sessions/
+https://testflows.com/docs/machine/commands/disks/
+https://testflows.com/docs/machine/commands/lifecycle/
+https://testflows.com/docs/machine/commands/running/
+https://testflows.com/docs/machine/commands/branches/
+https://testflows.com/docs/machine/commands/history/
+https://testflows.com/docs/machine/commands/inspect/
+https://testflows.com/docs/machine/commands/inside-the-machine/
+https://testflows.com/docs/machine/commands/debug/
 https://testflows.com/docs/machine/python-sdk/
 https://testflows.com/docs/machine/python-sdk.md
 https://testflows.com/agents.md

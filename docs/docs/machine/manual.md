@@ -6587,9 +6587,10 @@ machine -q --timeout 300 run app --until tasks || echo "boot did not finish"
 
 # Commands
 
-`machine --help` lists these commands, in this order. Add `--help` after a
-command to list its own options. Where a command takes further commands, those
-follow it, so each one has a heading.
+`machine --help` lists these commands in groups, in this order, and so do these
+docs: each group has a page. Add `--help` after a command to list its own
+options. Where a command takes further commands, those follow it, so each one
+has a heading.
 
 ## Options
 
@@ -6608,7 +6609,20 @@ Each goes before the command. `--version` and `--manual` take no command.
 | `--timeout s` | Seconds a command that waits gives up after, 0 to check once (default: no limit) |
 | `-q, --quiet` | Quiet: no progress or spinners |
 
-## machine login
+## Sessions
+
+| Command | Does |
+|---|---|
+| [`machine login`](#machine-login) | Sign in |
+| [`machine sessions`](#machine-sessions) | List and manage sessions |
+| [`machine notices`](#machine-notices) | Show the notices in effect now |
+| [`machine ping`](#machine-ping) | Check reachability and latency |
+| [`machine account`](#machine-account) | Show and manage the account |
+| [`machine logout`](#machine-logout) | Sign out |
+| [`machine upgrade`](#machine-upgrade) | Install the latest client |
+| [`machine completion`](#machine-completion) | Print the shell completion script |
+
+### machine login
 
 Sign in. See [Signing up](getting-started.md#signing-up).
 
@@ -6644,7 +6658,7 @@ See also:
 - [`machine account api-keys create`](#machine-account-api-keys-create)
 - [`machine logout`](#machine-logout)
 
-## machine sessions
+### machine sessions
 
 List and manage sessions. See [Sessions](sessions.md).
 
@@ -6680,7 +6694,7 @@ See also:
 - [`machine create`](#machine-create)
 - [`machine ping`](#machine-ping)
 
-### machine sessions list
+#### machine sessions list
 
 List sessions. See [Sessions](sessions.md).
 
@@ -6729,7 +6743,7 @@ See also:
 - [`machine sessions use`](#machine-sessions-use)
 - [`machine sessions keep`](#machine-sessions-keep)
 
-### machine sessions create
+#### machine sessions create
 
 Create a session and use it. See [Sessions](sessions.md).
 
@@ -6780,7 +6794,7 @@ See also:
 - [`machine sessions list`](#machine-sessions-list)
 - [`machine sessions classes`](#machine-sessions-classes)
 
-### machine sessions use
+#### machine sessions use
 
 Make a session the default for later commands. See [Sessions](sessions.md).
 
@@ -6813,7 +6827,7 @@ See also:
 - [`machine sessions show`](#machine-sessions-show)
 - [`machine sessions connect`](#machine-sessions-connect)
 
-### machine sessions show
+#### machine sessions show
 
 Show session details. See [Sessions](sessions.md).
 
@@ -6837,7 +6851,7 @@ See also:
 - [`machine sessions use`](#machine-sessions-use)
 - [`machine ping`](#machine-ping)
 
-### machine sessions classes
+#### machine sessions classes
 
 List the hardware classes a session can be created on.
 
@@ -6864,7 +6878,7 @@ See also:
 - [`machine sessions create`](#machine-sessions-create)
 - [`machine sessions list`](#machine-sessions-list)
 
-### machine sessions delete
+#### machine sessions delete
 
 Delete a session. See [Sessions](sessions.md).
 
@@ -6908,7 +6922,7 @@ See also:
 - [`machine sessions list`](#machine-sessions-list)
 - [`machine storage prune`](#machine-storage-prune)
 
-### machine sessions rename
+#### machine sessions rename
 
 Rename a session. See [Sessions](sessions.md).
 
@@ -6934,7 +6948,7 @@ See also:
 - [`machine sessions list`](#machine-sessions-list)
 - [`machine sessions show`](#machine-sessions-show)
 
-### machine sessions keep
+#### machine sessions keep
 
 Keep a session running while it is idle.
 
@@ -6964,7 +6978,7 @@ See also:
 - [`machine sessions show`](#machine-sessions-show)
 - [`machine account show`](#machine-account-show)
 
-### machine sessions migrate
+#### machine sessions migrate
 
 Move a session to a new session with its runs.
 
@@ -7006,7 +7020,7 @@ See also:
 - [`machine stop`](#machine-stop)
 - [`machine start`](#machine-start)
 
-### machine sessions connect
+#### machine sessions connect
 
 Connect to a session. See [Sessions](sessions.md).
 
@@ -7041,7 +7055,7 @@ See also:
 - [`machine sessions disconnect`](#machine-sessions-disconnect)
 - [`machine sessions list`](#machine-sessions-list)
 
-### machine sessions disconnect
+#### machine sessions disconnect
 
 Disconnect from a session. See [Sessions](sessions.md).
 
@@ -7072,7 +7086,7 @@ See also:
 - [`machine sessions connect`](#machine-sessions-connect)
 - [`machine sessions use`](#machine-sessions-use)
 
-## machine notices
+### machine notices
 
 Show the notices in effect now.
 
@@ -7101,7 +7115,7 @@ See also:
 - [`machine sessions migrate`](#machine-sessions-migrate)
 - [`machine upgrade`](#machine-upgrade)
 
-## machine ping
+### machine ping
 
 Check reachability and latency. See [The client](getting-started.md#the-client).
 
@@ -7134,7 +7148,7 @@ See also:
 - [`machine sessions`](#machine-sessions)
 - [`machine login`](#machine-login)
 
-## machine account
+### machine account
 
 Show and manage the account. See [Account and billing](account-and-billing.md).
 
@@ -7162,7 +7176,7 @@ See also:
 - [`machine sessions`](#machine-sessions)
 - [`machine storage`](#machine-storage)
 
-### machine account devices
+#### machine account devices
 
 List signed-in devices. See [Account and billing](account-and-billing.md).
 
@@ -7188,7 +7202,7 @@ See also:
 - [`machine login`](#machine-login)
 - [`machine logout`](#machine-logout)
 
-### machine account buy-usage
+#### machine account buy-usage
 
 Buy usage credits. See [Account and billing](account-and-billing.md).
 
@@ -7220,7 +7234,7 @@ See also:
 - [`machine account credits`](#machine-account-credits)
 - [`machine account products list`](#machine-account-products-list)
 
-### machine account buy-plan
+#### machine account buy-plan
 
 Subscribe to a plan. See [Account and billing](account-and-billing.md).
 
@@ -7251,7 +7265,7 @@ See also:
 - [`machine account buy-usage`](#machine-account-buy-usage)
 - [`machine account products list`](#machine-account-products-list)
 
-### machine account upgrade-plan
+#### machine account upgrade-plan
 
 Upgrade to a higher plan. See [Account and billing](account-and-billing.md).
 
@@ -7284,7 +7298,7 @@ See also:
 - [`machine account buy-plan`](#machine-account-buy-plan)
 - [`machine account show`](#machine-account-show)
 
-### machine account downgrade-plan
+#### machine account downgrade-plan
 
 Downgrade to a lower plan. See [Account and billing](account-and-billing.md).
 
@@ -7317,7 +7331,7 @@ See also:
 - [`machine account cancel`](#machine-account-cancel)
 - [`machine account show`](#machine-account-show)
 
-### machine account payment
+#### machine account payment
 
 Update the payment method. See [Account and billing](account-and-billing.md).
 
@@ -7343,7 +7357,7 @@ See also:
 - [`machine account portal`](#machine-account-portal)
 - [`machine account invoices`](#machine-account-invoices)
 
-### machine account portal
+#### machine account portal
 
 Open billing settings. See [Account and billing](account-and-billing.md).
 
@@ -7369,7 +7383,7 @@ See also:
 - [`machine account payment`](#machine-account-payment)
 - [`machine account invoices`](#machine-account-invoices)
 
-### machine account invoices
+#### machine account invoices
 
 List and manage invoices. See [Account and billing](account-and-billing.md).
 
@@ -7404,7 +7418,7 @@ See also:
 - [`machine account invoices download`](#machine-account-invoices-download)
 - [`machine account activity`](#machine-account-activity)
 
-#### machine account invoices list
+##### machine account invoices list
 
 List invoices.
 
@@ -7437,7 +7451,7 @@ See also:
 - [`machine account invoices download`](#machine-account-invoices-download)
 - [`machine account activity`](#machine-account-activity)
 
-#### machine account invoices download
+##### machine account invoices download
 
 Open an invoice.
 
@@ -7467,7 +7481,7 @@ See also:
 - [`machine account invoices list`](#machine-account-invoices-list)
 - [`machine account activity`](#machine-account-activity)
 
-### machine account cancel
+#### machine account cancel
 
 Cancel the subscription. See [Account and billing](account-and-billing.md).
 
@@ -7496,7 +7510,7 @@ See also:
 - [`machine account buy-plan`](#machine-account-buy-plan)
 - [`machine account show`](#machine-account-show)
 
-### machine account email
+#### machine account email
 
 Change the account email. See [Account and billing](account-and-billing.md).
 
@@ -7525,7 +7539,7 @@ See also:
 - [`machine account show`](#machine-account-show)
 - [`machine login`](#machine-login)
 
-### machine account products
+#### machine account products
 
 List products for sale. See [Account and billing](account-and-billing.md).
 
@@ -7544,7 +7558,7 @@ See also:
 - [`machine account products list`](#machine-account-products-list)
 - [`machine account buy-usage`](#machine-account-buy-usage)
 
-#### machine account products list
+##### machine account products list
 
 List products for sale.
 
@@ -7563,7 +7577,7 @@ See also:
 - [`machine account buy-usage`](#machine-account-buy-usage)
 - [`machine account buy-plan`](#machine-account-buy-plan)
 
-### machine account show
+#### machine account show
 
 Show the account. See [Account and billing](account-and-billing.md).
 
@@ -7583,7 +7597,7 @@ See also:
 - [`machine account activity`](#machine-account-activity)
 - [`machine account invoices`](#machine-account-invoices)
 
-### machine account credits
+#### machine account credits
 
 Show the account's credits. See [Account and billing](account-and-billing.md).
 
@@ -7603,7 +7617,7 @@ See also:
 - [`machine account buy-usage`](#machine-account-buy-usage)
 - [`machine account show`](#machine-account-show)
 
-### machine account activity
+#### machine account activity
 
 Show credit activity. See [Account and billing](account-and-billing.md).
 
@@ -7650,7 +7664,7 @@ See also:
 - [`machine account invoices`](#machine-account-invoices)
 - [`machine account show`](#machine-account-show)
 
-### machine account orders
+#### machine account orders
 
 List and manage orders. See [Account and billing](account-and-billing.md).
 
@@ -7682,7 +7696,7 @@ See also:
 - [`machine account buy-usage`](#machine-account-buy-usage)
 - [`machine account activity`](#machine-account-activity)
 
-#### machine account orders list
+##### machine account orders list
 
 List orders.
 
@@ -7711,7 +7725,7 @@ See also:
 - [`machine account orders resume`](#machine-account-orders-resume)
 - [`machine account orders cancel`](#machine-account-orders-cancel)
 
-#### machine account orders resume
+##### machine account orders resume
 
 Resume a pending checkout.
 
@@ -7738,7 +7752,7 @@ See also:
 - [`machine account orders list`](#machine-account-orders-list)
 - [`machine account orders cancel`](#machine-account-orders-cancel)
 
-#### machine account orders cancel
+##### machine account orders cancel
 
 Cancel a pending order so another buy can start.
 
@@ -7759,7 +7773,7 @@ See also:
 - [`machine account orders list`](#machine-account-orders-list)
 - [`machine account buy-usage`](#machine-account-buy-usage)
 
-### machine account api-keys
+#### machine account api-keys
 
 List and manage API keys. See [Account and billing](account-and-billing.md).
 
@@ -7785,7 +7799,7 @@ See also:
 - [`machine account api-keys create`](#machine-account-api-keys-create)
 - [`machine login`](#machine-login)
 
-#### machine account api-keys list
+##### machine account api-keys list
 
 List API keys.
 
@@ -7804,7 +7818,7 @@ See also:
 - [`machine account api-keys create`](#machine-account-api-keys-create)
 - [`machine account api-keys delete`](#machine-account-api-keys-delete)
 
-#### machine account api-keys create
+##### machine account api-keys create
 
 Create an API key.
 
@@ -7846,7 +7860,7 @@ See also:
 - [`machine account whoami`](#machine-account-whoami)
 - [`machine account api-keys update`](#machine-account-api-keys-update)
 
-#### machine account api-keys save
+##### machine account api-keys save
 
 Save an API key for this client.
 
@@ -7873,7 +7887,7 @@ See also:
 - [`machine account whoami`](#machine-account-whoami)
 - [`machine login`](#machine-login)
 
-#### machine account api-keys delete
+##### machine account api-keys delete
 
 Delete an API key.
 
@@ -7898,7 +7912,7 @@ See also:
 - [`machine account api-keys list`](#machine-account-api-keys-list)
 - [`machine account api-keys create`](#machine-account-api-keys-create)
 
-#### machine account api-keys update
+##### machine account api-keys update
 
 Set the expiry of an API key.
 
@@ -7925,7 +7939,7 @@ See also:
 - [`machine account api-keys list`](#machine-account-api-keys-list)
 - [`machine account api-keys create`](#machine-account-api-keys-create)
 
-### machine account provision
+#### machine account provision
 
 Set up the account's shared storage.
 See [Signing up](getting-started.md#signing-up).
@@ -7948,7 +7962,7 @@ See also:
 - [`machine account signup`](#machine-account-signup)
 - [`machine sessions create`](#machine-sessions-create)
 
-### machine account signup
+#### machine account signup
 
 Open the signup page in a browser.
 See [Signing up](getting-started.md#signing-up).
@@ -7984,7 +7998,7 @@ See also:
 - [`machine account whoami`](#machine-account-whoami)
 - [`machine account show`](#machine-account-show)
 
-### machine account whoami
+#### machine account whoami
 
 Show the account and credential this client uses.
 
@@ -8011,7 +8025,7 @@ See also:
 - [`machine account api-keys create`](#machine-account-api-keys-create)
 - [`machine account show`](#machine-account-show)
 
-### machine account close
+#### machine account close
 
 Close the account. See [Account and billing](account-and-billing.md).
 
@@ -8042,7 +8056,7 @@ See also:
 - [`machine logout`](#machine-logout)
 - [`machine account show`](#machine-account-show)
 
-## machine logout
+### machine logout
 
 Sign out. See [Signing up](getting-started.md#signing-up).
 
@@ -8069,7 +8083,7 @@ See also:
 - [`machine login`](#machine-login)
 - [`machine account`](#machine-account)
 
-## machine upgrade
+### machine upgrade
 
 Install the latest client. See [Download](/machine/download/).
 
@@ -8114,7 +8128,7 @@ See also:
 - [`machine login`](#machine-login)
 - [`machine logout`](#machine-logout)
 
-## machine completion
+### machine completion
 
 Print the shell completion script.
 See [The client](getting-started.md#the-client).
@@ -8157,7 +8171,18 @@ See also:
 
 - [`machine login`](#machine-login)
 
-## machine disks
+## Disks
+
+| Command | Does |
+|---|---|
+| [`machine disks`](#machine-disks) | List and manage disks |
+| [`machine preload`](#machine-preload) | Fetch a run or a disk onto this session |
+| [`machine fs`](#machine-fs) | List, copy or print files of a run's disk |
+| [`machine sync`](#machine-sync) | Publish a run to shared storage |
+| [`machine offload`](#machine-offload) | List or drop this session's local copies |
+| [`machine storage`](#machine-storage) | Show and manage storage |
+
+### machine disks
 
 List and manage disks. See [Disks](disks.md).
 
@@ -8205,7 +8230,7 @@ See also:
 - [`machine fs`](#machine-fs)
 - [`machine storage`](#machine-storage)
 
-### machine disks list
+#### machine disks list
 
 List disks. See [Disks](disks.md).
 
@@ -8241,7 +8266,7 @@ See also:
 - [`machine disks build`](#machine-disks-build)
 - [`machine disks transfers`](#machine-disks-transfers)
 
-### machine disks build
+#### machine disks build
 
 Build a disk from a binary, image or Compose project. See [Disks](disks.md).
 
@@ -8319,7 +8344,7 @@ See also:
 - [`machine disks transfers`](#machine-disks-transfers)
 - [`machine create`](#machine-create)
 
-### machine disks show
+#### machine disks show
 
 Show disk details. See [Disks](disks.md).
 
@@ -8343,7 +8368,7 @@ See also:
 - [`machine disks verify`](#machine-disks-verify)
 - [`machine disks delete`](#machine-disks-delete)
 
-### machine disks transfers
+#### machine disks transfers
 
 Show disk transfers. See [Disks](disks.md).
 
@@ -8374,7 +8399,7 @@ See also:
 - [`machine disks build`](#machine-disks-build)
 - [`machine storage ops`](#machine-storage-ops)
 
-### machine disks delete
+#### machine disks delete
 
 Delete disks. See [Disks](disks.md).
 
@@ -8410,7 +8435,7 @@ See also:
 - [`machine delete`](#machine-delete)
 - [`machine storage prune`](#machine-storage-prune)
 
-### machine disks rename
+#### machine disks rename
 
 Rename a disk. See [Disks](disks.md).
 
@@ -8434,7 +8459,7 @@ See also:
 - [`machine disks show`](#machine-disks-show)
 - [`machine disks list`](#machine-disks-list)
 
-### machine disks verify
+#### machine disks verify
 
 Check a stored disk against its id. See [Disks](disks.md).
 
@@ -8472,7 +8497,7 @@ See also:
 - [`machine disks show`](#machine-disks-show)
 - [`machine storage check`](#machine-storage-check)
 
-### machine disks cancel
+#### machine disks cancel
 
 Cancel a transfer in progress. See [Disks](disks.md).
 
@@ -8495,7 +8520,7 @@ See also:
 - [`machine disks transfers`](#machine-disks-transfers)
 - [`machine disks build`](#machine-disks-build)
 
-## machine preload
+### machine preload
 
 Fetch a run or a disk onto this session.
 See [Stopping and starting](running-a-machine.md#stopping-and-starting).
@@ -8528,7 +8553,7 @@ See also:
 - [`machine start`](#machine-start)
 - [`machine disks`](#machine-disks)
 
-### machine preload run
+#### machine preload run
 
 Preload a run into a session.
 See [Stopping and starting](running-a-machine.md#stopping-and-starting).
@@ -8562,7 +8587,7 @@ See also:
 - [`machine offload run`](#machine-offload-run)
 - [`machine start`](#machine-start)
 
-### machine preload disk
+#### machine preload disk
 
 Preload a disk into a session.
 See [Stopping and starting](running-a-machine.md#stopping-and-starting).
@@ -8595,7 +8620,7 @@ See also:
 - [`machine offload disk`](#machine-offload-disk)
 - [`machine disks list`](#machine-disks-list)
 
-## machine fs
+### machine fs
 
 List, copy or print files of a run's disk.
 
@@ -8646,7 +8671,7 @@ See also:
 - [`machine exec`](#machine-exec)
 - [`machine disks`](#machine-disks)
 
-### machine fs ls
+#### machine fs ls
 
 List files on a run's disk at a checkpoint.
 
@@ -8689,7 +8714,7 @@ See also:
 - [`machine fs cp`](#machine-fs-cp)
 - [`machine checkpoints`](#machine-checkpoints)
 
-### machine fs cp
+#### machine fs cp
 
 Copy a file or directory from a run's disk at a checkpoint.
 
@@ -8725,7 +8750,7 @@ See also:
 - [`machine fs cat`](#machine-fs-cat)
 - [`machine checkpoints`](#machine-checkpoints)
 
-### machine fs cat
+#### machine fs cat
 
 Print a file from a run's disk at a checkpoint.
 
@@ -8759,7 +8784,7 @@ See also:
 - [`machine fs cp`](#machine-fs-cp)
 - [`machine checkpoints`](#machine-checkpoints)
 
-## machine sync
+### machine sync
 
 Publish a run to shared storage.
 See [Stopping and starting](running-a-machine.md#stopping-and-starting).
@@ -8787,7 +8812,7 @@ See also:
 - [`machine offload`](#machine-offload)
 - [`machine start`](#machine-start)
 
-## machine offload
+### machine offload
 
 List or drop this session's local copies.
 See [Stopping and starting](running-a-machine.md#stopping-and-starting).
@@ -8825,7 +8850,7 @@ See also:
 - [`machine sync`](#machine-sync)
 - [`machine storage`](#machine-storage)
 
-### machine offload list
+#### machine offload list
 
 List the copies that can be dropped.
 See [Stopping and starting](running-a-machine.md#stopping-and-starting).
@@ -8856,7 +8881,7 @@ See also:
 - [`machine offload disk`](#machine-offload-disk)
 - [`machine storage show`](#machine-storage-show)
 
-### machine offload run
+#### machine offload run
 
 Offload a run from a session.
 See [Stopping and starting](running-a-machine.md#stopping-and-starting).
@@ -8892,7 +8917,7 @@ See also:
 - [`machine preload run`](#machine-preload-run)
 - [`machine start`](#machine-start)
 
-### machine offload disk
+#### machine offload disk
 
 Offload a disk from a session.
 See [Stopping and starting](running-a-machine.md#stopping-and-starting).
@@ -8925,7 +8950,7 @@ See also:
 - [`machine preload disk`](#machine-preload-disk)
 - [`machine disks list`](#machine-disks-list)
 
-## machine storage
+### machine storage
 
 Show and manage storage. See [Account and billing](account-and-billing.md).
 
@@ -8956,7 +8981,7 @@ See also:
 - [`machine offload`](#machine-offload)
 - [`machine account`](#machine-account)
 
-### machine storage show
+#### machine storage show
 
 Show the storage the account uses.
 See [Account and billing](account-and-billing.md).
@@ -8982,7 +9007,7 @@ See also:
 - [`machine storage prune`](#machine-storage-prune)
 - [`machine disks list`](#machine-disks-list)
 
-### machine storage ops
+#### machine storage ops
 
 List operations on the account's storage.
 
@@ -9024,7 +9049,7 @@ See also:
 - [`machine storage prune`](#machine-storage-prune)
 - [`machine ops`](#machine-ops)
 
-### machine storage prune
+#### machine storage prune
 
 Reclaim space held by deleted runs and disks.
 See [Account and billing](account-and-billing.md).
@@ -9053,7 +9078,7 @@ See also:
 - [`machine storage show`](#machine-storage-show)
 - [`machine delete`](#machine-delete)
 
-### machine storage check
+#### machine storage check
 
 Check that every stored object can be read.
 See [Account and billing](account-and-billing.md).
@@ -9094,7 +9119,20 @@ See also:
 - [`machine storage ops`](#machine-storage-ops)
 - [`machine disks verify`](#machine-disks-verify)
 
-## machine create
+## Lifecycle
+
+| Command | Does |
+|---|---|
+| [`machine create`](#machine-create) | Create a run and start it |
+| [`machine start`](#machine-start) | Start an existing run |
+| [`machine pause`](#machine-pause) | Pause a running machine |
+| [`machine resume`](#machine-resume) | Resume a paused machine |
+| [`machine stop`](#machine-stop) | Stop a running machine gracefully |
+| [`machine kill`](#machine-kill) | Stop a machine, and end it if it does not stop |
+| [`machine delete`](#machine-delete) | Delete a run that is not running, with its log and checkpoints |
+| [`machine cleanup`](#machine-cleanup) | Remove stale runs and their leftovers |
+
+### machine create
 
 Create a run and start it.
 See [Creating a run](running-a-machine.md#creating-a-run).
@@ -9224,7 +9262,7 @@ See also:
 - [`machine run`](#machine-run)
 - [`machine fork`](#machine-fork)
 
-## machine start
+### machine start
 
 Start an existing run.
 See [Stopping and starting](running-a-machine.md#stopping-and-starting).
@@ -9292,7 +9330,7 @@ See also:
 - [`machine pause`](#machine-pause)
 - [`machine sessions`](#machine-sessions)
 
-## machine pause
+### machine pause
 
 Pause a running machine.
 See [Stopping and starting](running-a-machine.md#stopping-and-starting).
@@ -9324,7 +9362,7 @@ See also:
 - [`machine stop`](#machine-stop)
 - [`machine kill`](#machine-kill)
 
-## machine resume
+### machine resume
 
 Resume a paused machine.
 See [Stopping and starting](running-a-machine.md#stopping-and-starting).
@@ -9356,7 +9394,7 @@ See also:
 - [`machine stop`](#machine-stop)
 - [`machine run`](#machine-run)
 
-## machine stop
+### machine stop
 
 Stop a running machine gracefully.
 See [Stopping and starting](running-a-machine.md#stopping-and-starting).
@@ -9409,7 +9447,7 @@ See also:
 - [`machine pause`](#machine-pause)
 - [`machine delete`](#machine-delete)
 
-## machine kill
+### machine kill
 
 Stop a machine, and end it if it does not stop.
 See [Stopping and starting](running-a-machine.md#stopping-and-starting).
@@ -9448,7 +9486,7 @@ See also:
 - [`machine delete`](#machine-delete)
 - [`machine cleanup`](#machine-cleanup)
 
-## machine delete
+### machine delete
 
 Delete a run that is not running, with its log and checkpoints.
 See [Stopping and starting](running-a-machine.md#stopping-and-starting).
@@ -9513,7 +9551,7 @@ See also:
 - [`machine ops`](#machine-ops)
 - [`machine runs`](#machine-runs)
 
-## machine cleanup
+### machine cleanup
 
 Remove stale runs and their leftovers.
 See [Stopping and starting](running-a-machine.md#stopping-and-starting).
@@ -9542,7 +9580,20 @@ See also:
 - [`machine ops`](#machine-ops)
 - [`machine runs`](#machine-runs)
 
-## machine run
+## Running
+
+| Command | Does |
+|---|---|
+| [`machine run`](#machine-run) | Run one or more vCPU iterations |
+| [`machine plan`](#machine-plan) | Run a multi-clause plan from a file |
+| [`machine control`](#machine-control) | Control a run interactively |
+| [`machine wait`](#machine-wait) | Wait until a run satisfies a predicate |
+| [`machine cancel`](#machine-cancel) | Cancel the run or replay in progress |
+| [`machine replay`](#machine-replay) | Replay recorded entries from the parent lineage |
+| [`machine play`](#machine-play) | Play recorded entries without checking divergence |
+| [`machine diff`](#machine-diff) | Compare a run log entry against another |
+
+### machine run
 
 Run one or more vCPU iterations.
 See [Driving it](running-a-machine.md#driving-it).
@@ -9803,7 +9854,7 @@ See also:
 - [`machine points`](#machine-points)
 - [`machine break`](#machine-break)
 
-## machine plan
+### machine plan
 
 Run a multi-clause plan from a file. See [Plans](steering-programs.md#plans).
 
@@ -9975,7 +10026,7 @@ See also:
 - [`machine wait`](#machine-wait)
 - [`machine control`](#machine-control)
 
-## machine control
+### machine control
 
 Control a run interactively.
 See [Interactive mode](running-a-machine.md#interactive-mode).
@@ -10042,7 +10093,7 @@ See also:
 - [`machine exec`](#machine-exec)
 - [`machine fs`](#machine-fs)
 
-## machine wait
+### machine wait
 
 Wait until a run satisfies a predicate.
 See [Waiting](running-a-machine.md#waiting).
@@ -10115,7 +10166,7 @@ See also:
 - [`machine stop`](#machine-stop)
 - [`machine state`](#machine-state)
 
-## machine cancel
+### machine cancel
 
 Cancel the run or replay in progress.
 See [Cancelling a drive](running-a-machine.md#cancelling-a-drive).
@@ -10160,7 +10211,7 @@ See also:
 - [`machine replay`](#machine-replay)
 - [`machine wait`](#machine-wait)
 
-## machine replay
+### machine replay
 
 Replay recorded entries from the parent lineage. See [Replay](replay.md).
 
@@ -10246,7 +10297,7 @@ See also:
 - [`machine play`](#machine-play)
 - [`machine go`](#machine-go)
 
-## machine play
+### machine play
 
 Play recorded entries without checking divergence. See [Replay](replay.md).
 
@@ -10290,7 +10341,7 @@ See also:
 - [`machine diff`](#machine-diff)
 - [`machine entries`](#machine-entries)
 
-## machine diff
+### machine diff
 
 Compare a run log entry against another. See [Replay](replay.md).
 
@@ -10334,7 +10385,18 @@ See also:
 - [`machine entries`](#machine-entries)
 - [`machine dump`](#machine-dump)
 
-## machine checkpoint
+## Branches
+
+| Command | Does |
+|---|---|
+| [`machine checkpoint`](#machine-checkpoint) | Create a checkpoint of the machine's state |
+| [`machine fork`](#machine-fork) | Fork a branch and start it alongside the parent |
+| [`machine go`](#machine-go) | Branch at a point and switch onto it |
+| [`machine switch`](#machine-switch) | Switch a running machine onto a branch that exists |
+| [`machine rewind`](#machine-rewind) | Put a run back at a point and discard what follows |
+| [`machine detach`](#machine-detach) | Detach a new root from a run and start it |
+
+### machine checkpoint
 
 Create a checkpoint of the machine's state.
 See [Checkpoints](checkpoints-and-branches.md#checkpoints).
@@ -10367,7 +10429,7 @@ See also:
 - [`machine fork`](#machine-fork)
 - [`machine rewind`](#machine-rewind)
 
-## machine fork
+### machine fork
 
 Fork a branch and start it alongside the parent.
 See [Starting a branch](checkpoints-and-branches.md#starting-a-branch).
@@ -10487,7 +10549,7 @@ See also:
 - [`machine detach`](#machine-detach)
 - [`machine checkpoint`](#machine-checkpoint)
 
-## machine go
+### machine go
 
 Branch at a point and switch onto it.
 See [Switching the machine](checkpoints-and-branches.md#switching-the-machine).
@@ -10608,7 +10670,7 @@ See also:
 - [`machine rewind`](#machine-rewind)
 - [`machine checkpoint`](#machine-checkpoint)
 
-## machine switch
+### machine switch
 
 Switch a running machine onto a branch that exists.
 See [Switching the machine](checkpoints-and-branches.md#switching-the-machine).
@@ -10650,7 +10712,7 @@ See also:
 - [`machine rewind`](#machine-rewind)
 - [`machine branches`](#machine-branches)
 
-## machine rewind
+### machine rewind
 
 Put a run back at a point and discard what follows.
 See [Switching the machine](checkpoints-and-branches.md#switching-the-machine).
@@ -10696,7 +10758,7 @@ See also:
 - [`machine replay`](#machine-replay)
 - [`machine branches`](#machine-branches)
 
-## machine detach
+### machine detach
 
 Detach a new root from a run and start it.
 See [Switching the machine](checkpoints-and-branches.md#switching-the-machine).
@@ -10799,7 +10861,17 @@ See also:
 - [`machine go`](#machine-go)
 - [`machine delete`](#machine-delete)
 
-## machine checkpoints
+## History
+
+| Command | Does |
+|---|---|
+| [`machine checkpoints`](#machine-checkpoints) | List the checkpoints of a branch |
+| [`machine marks`](#machine-marks) | List and manage marks |
+| [`machine branches`](#machine-branches) | Show the branch tree |
+| [`machine lineage`](#machine-lineage) | Show the ancestors of a branch, from the root down |
+| [`machine entries`](#machine-entries) | Show run log entries |
+
+### machine checkpoints
 
 List the checkpoints of a branch.
 See [Checkpoints](checkpoints-and-branches.md#checkpoints).
@@ -10857,7 +10929,7 @@ See also:
 - [`machine rewind`](#machine-rewind)
 - [`machine marks`](#machine-marks)
 
-## machine marks
+### machine marks
 
 List and manage marks. See [Marks](checkpoints-and-branches.md#marks).
 
@@ -10885,7 +10957,7 @@ See also:
 - [`machine switch`](#machine-switch)
 - [`machine branches`](#machine-branches)
 
-### machine marks list
+#### machine marks list
 
 List marks. See [Marks](checkpoints-and-branches.md#marks).
 
@@ -10912,7 +10984,7 @@ See also:
 - [`machine marks remove`](#machine-marks-remove)
 - [`machine branches`](#machine-branches)
 
-### machine marks add
+#### machine marks add
 
 Put a mark on a branch. See [Marks](checkpoints-and-branches.md#marks).
 
@@ -10940,7 +11012,7 @@ See also:
 - [`machine marks remove`](#machine-marks-remove)
 - [`machine switch`](#machine-switch)
 
-### machine marks remove
+#### machine marks remove
 
 Take a mark off a branch. See [Marks](checkpoints-and-branches.md#marks).
 
@@ -10966,7 +11038,7 @@ See also:
 - [`machine marks add`](#machine-marks-add)
 - [`machine marks list`](#machine-marks-list)
 
-## machine branches
+### machine branches
 
 Show the branch tree. See [The tree](checkpoints-and-branches.md#the-tree).
 
@@ -11023,7 +11095,7 @@ See also:
 - [`machine fork`](#machine-fork)
 - [`machine go`](#machine-go)
 
-## machine lineage
+### machine lineage
 
 Show the ancestors of a branch, from the root down.
 See [The tree](checkpoints-and-branches.md#the-tree).
@@ -11053,7 +11125,7 @@ See also:
 - [`machine branches`](#machine-branches)
 - [`machine describe`](#machine-describe)
 
-## machine entries
+### machine entries
 
 Show run log entries.
 See [Inspecting a run](running-a-machine.md#inspecting-a-run).
@@ -11105,7 +11177,23 @@ See also:
 - [`machine diff`](#machine-diff)
 - [`machine dump`](#machine-dump)
 
-## machine runs
+## Inspect
+
+| Command | Does |
+|---|---|
+| [`machine runs`](#machine-runs) | List runs, newest first |
+| [`machine describe`](#machine-describe) | Show the full configuration of a run |
+| [`machine state`](#machine-state) | Show the state of a run and of its machine |
+| [`machine now`](#machine-now) | Show where a run is |
+| [`machine output`](#machine-output) | Show the output of a run |
+| [`machine events`](#machine-events) | Show the events a program reported |
+| [`machine dump`](#machine-dump) | Dump the state of a machine |
+| [`machine hash`](#machine-hash) | Show the state hashes of the machine |
+| [`machine vcpu`](#machine-vcpu) | Show what a vCPU is doing and how its last dispatch ended |
+| [`machine ops`](#machine-ops) | List operations on runs and how they finished |
+| [`machine debug`](#machine-debug) | Show debug or error output from a run |
+
+### machine runs
 
 List runs, newest first.
 See [Inspecting a run](running-a-machine.md#inspecting-a-run).
@@ -11179,7 +11267,7 @@ See also:
 - [`machine branches`](#machine-branches)
 - [`machine sessions`](#machine-sessions)
 
-## machine describe
+### machine describe
 
 Show the full configuration of a run.
 See [Inspecting a run](running-a-machine.md#inspecting-a-run).
@@ -11214,7 +11302,7 @@ See also:
 - [`machine lineage`](#machine-lineage)
 - [`machine branches`](#machine-branches)
 
-## machine state
+### machine state
 
 Show the state of a run and of its machine.
 See [Inspecting a run](running-a-machine.md#inspecting-a-run).
@@ -11255,7 +11343,7 @@ See also:
 - [`machine runs`](#machine-runs)
 - [`machine wait`](#machine-wait)
 
-## machine now
+### machine now
 
 Show where a run is.
 See [Inspecting a run](running-a-machine.md#inspecting-a-run).
@@ -11300,7 +11388,7 @@ See also:
 - [`machine checkpoints`](#machine-checkpoints)
 - [`machine go`](#machine-go)
 
-## machine output
+### machine output
 
 Show the output of a run.
 See [Inspecting a run](running-a-machine.md#inspecting-a-run).
@@ -11400,7 +11488,7 @@ See also:
 - [`machine go`](#machine-go)
 - [`machine debug`](#machine-debug)
 
-### machine output entry
+#### machine output entry
 
 Show the entry that printed a byte of the output.
 See [Finding a line](running-a-machine.md#finding-a-line).
@@ -11457,7 +11545,7 @@ See also:
 - [`machine go`](#machine-go)
 - [`machine rewind`](#machine-rewind)
 
-### machine output sources
+#### machine output sources
 
 List the sources that printed and how much each printed.
 
@@ -11503,7 +11591,7 @@ See also:
 - [`machine output search`](#machine-output-search)
 - [`machine output entry`](#machine-output-entry)
 
-### machine output bytes
+#### machine output bytes
 
 Write the bytes a source printed, exactly as printed.
 
@@ -11547,7 +11635,7 @@ See also:
 - [`machine output sources`](#machine-output-sources)
 - [`machine output entry`](#machine-output-entry)
 
-### machine output search
+#### machine output search
 
 Find a pattern in the output and the entry of each match.
 See [Finding a line](running-a-machine.md#finding-a-line).
@@ -11631,7 +11719,7 @@ See also:
 - [`machine go`](#machine-go)
 - [`machine wait`](#machine-wait)
 
-## machine events
+### machine events
 
 Show the events a program reported.
 
@@ -11710,7 +11798,7 @@ See also:
 - [`machine output`](#machine-output)
 - [`machine decisions`](#machine-decisions)
 
-### machine events sources
+#### machine events sources
 
 List the files that hold the events and how many each holds.
 
@@ -11735,7 +11823,7 @@ See also:
 - [`machine events`](#machine-events)
 - [`machine output sources`](#machine-output-sources)
 
-### machine events search
+#### machine events search
 
 Find a pattern in the events and the entry of each match.
 
@@ -11785,7 +11873,7 @@ See also:
 - [`machine events`](#machine-events)
 - [`machine output search`](#machine-output-search)
 
-## machine dump
+### machine dump
 
 Dump the state of a machine.
 See [Inspecting a run](running-a-machine.md#inspecting-a-run).
@@ -11833,7 +11921,7 @@ See also:
 - [`machine entries`](#machine-entries)
 - [`machine hash`](#machine-hash)
 
-## machine hash
+### machine hash
 
 Show the state hashes of the machine. Each is computed as it stands.
 See [Comparing two machines](replay.md#comparing-two-machines).
@@ -11892,7 +11980,7 @@ See also:
 - [`machine diff`](#machine-diff)
 - [`machine replay`](#machine-replay)
 
-## machine vcpu
+### machine vcpu
 
 Show what a vCPU is doing and how its last dispatch ended.
 
@@ -11936,7 +12024,7 @@ See also:
 - [`machine state`](#machine-state)
 - [`machine now`](#machine-now)
 
-## machine ops
+### machine ops
 
 List operations on runs and how they finished.
 See [Inspecting a run](running-a-machine.md#inspecting-a-run).
@@ -11985,7 +12073,7 @@ See also:
 - [`machine runs`](#machine-runs)
 - [`machine storage`](#machine-storage)
 
-## machine debug
+### machine debug
 
 Show debug or error output from a run.
 See [Inspecting a run](running-a-machine.md#inspecting-a-run).
@@ -12012,7 +12100,7 @@ See also:
 - [`machine entries`](#machine-entries)
 - [`machine ops`](#machine-ops)
 
-### machine debug log
+#### machine debug log
 
 Show the debug log of a run.
 See [Inspecting a run](running-a-machine.md#inspecting-a-run).
@@ -12046,7 +12134,7 @@ See also:
 - [`machine output`](#machine-output)
 - [`machine entries`](#machine-entries)
 
-### machine debug err
+#### machine debug err
 
 Show the error and crash log of a run.
 See [Inspecting a run](running-a-machine.md#inspecting-a-run).
@@ -12080,7 +12168,35 @@ See also:
 - [`machine output`](#machine-output)
 - [`machine state`](#machine-state)
 
-## machine tasks
+## Inside the machine
+
+| Command | Does |
+|---|---|
+| [`machine tasks`](#machine-tasks) | List the tasks the machine runs |
+| [`machine meminfo`](#machine-meminfo) | Show the machine's memory |
+| [`machine diskinfo`](#machine-diskinfo) | Show the machine's root filesystem |
+| [`machine syscalls`](#machine-syscalls) | List the system calls, by number |
+| [`machine ints`](#machine-ints) | List the interrupt vectors |
+| [`machine focus`](#machine-focus) | Show and change which tasks a machine steers |
+| [`machine send`](#machine-send) | Send input to a device of a run |
+| [`machine exec`](#machine-exec) | Execute a command in the machine |
+| [`machine put`](#machine-put) | Put a file into the machine or a container |
+| [`machine get`](#machine-get) | Get a file from the machine or a container |
+| [`machine containers`](#machine-containers) | List the containers, or stop, kill, crash, pause or limit one |
+| [`machine net`](#machine-net) | Show the faults of each container's link, or put faults on one |
+| [`machine core`](#machine-core) | Get a core dump of a process |
+| [`machine profile`](#machine-profile) | Profile what the machine runs |
+| [`machine irq`](#machine-irq) | Inject an interrupt into the vCPUs |
+| [`machine irqs`](#machine-irqs) | List the interrupts of a machine |
+| [`machine inject`](#machine-inject) | Inject faults into the machine's system calls and kernel |
+| [`machine axis`](#machine-axis) | Set the defaults of the draw axes a run uses |
+| [`machine vtime`](#machine-vtime) | Show and change machine time |
+| [`machine clock`](#machine-clock) | Show and change the machine's date and each container's |
+| [`machine rng`](#machine-rng) | Show and seed the RNG device of a machine |
+| [`machine decisions`](#machine-decisions) | Show and change how a program's decisions are answered |
+| [`machine coverage`](#machine-coverage) | List the coverage modules of a run and the edges hit |
+
+### machine tasks
 
 List the tasks the guest runs.
 See [Looking at tasks](steering-programs.md#looking-at-tasks).
@@ -12148,7 +12264,7 @@ See also:
 - [`machine syscalls`](#machine-syscalls)
 - [`machine ints`](#machine-ints)
 
-### machine tasks list
+#### machine tasks list
 
 List the tasks.
 
@@ -12177,7 +12293,7 @@ See also:
 - [`machine tasks cgroups`](#machine-tasks-cgroups)
 - [`machine tasks exits`](#machine-tasks-exits)
 
-### machine tasks cgroups
+#### machine tasks cgroups
 
 List the tasks grouped by cgroup.
 See [Holding threads](steering-programs.md#holding-threads).
@@ -12205,7 +12321,7 @@ See also:
 - [`machine tasks exits`](#machine-tasks-exits)
 - [`machine focus add`](#machine-focus-add)
 
-### machine tasks exits
+#### machine tasks exits
 
 List the tasks that exited and how each one ended.
 See [Holding threads](steering-programs.md#holding-threads).
@@ -12239,7 +12355,7 @@ See also:
 - [`machine tasks cgroups`](#machine-tasks-cgroups)
 - [`machine wait`](#machine-wait)
 
-### machine tasks exist
+#### machine tasks exist
 
 Assert that the machine runs a program, a comm, a tid or a tgid.
 
@@ -12274,7 +12390,7 @@ See also:
 - [`machine inject add`](#machine-inject-add)
 - [`machine focus add`](#machine-focus-add)
 
-### machine tasks hold
+#### machine tasks hold
 
 Take a task off the runqueue.
 See [Holding threads](steering-programs.md#holding-threads).
@@ -12303,7 +12419,7 @@ See also:
 - [`machine tasks yield`](#machine-tasks-yield)
 - [`machine irq`](#machine-irq)
 
-### machine tasks yield
+#### machine tasks yield
 
 Put a task behind its peers.
 See [Holding threads](steering-programs.md#holding-threads).
@@ -12331,7 +12447,7 @@ See also:
 - [`machine tasks release`](#machine-tasks-release)
 - [`machine irq`](#machine-irq)
 
-### machine tasks release
+#### machine tasks release
 
 Undo a hold or a yield.
 See [Holding threads](steering-programs.md#holding-threads).
@@ -12358,7 +12474,7 @@ See also:
 - [`machine tasks yield`](#machine-tasks-yield)
 - [`machine irq`](#machine-irq)
 
-### machine tasks slice
+#### machine tasks slice
 
 Set how long a task runs between decisions.
 See [Holding threads](steering-programs.md#holding-threads).
@@ -12389,7 +12505,7 @@ See also:
 - [`machine tasks pin`](#machine-tasks-pin)
 - [`machine irq`](#machine-irq)
 
-### machine tasks pin
+#### machine tasks pin
 
 Place a task on one or more vCPUs when it next wakes.
 See [Holding threads](steering-programs.md#holding-threads).
@@ -12423,7 +12539,7 @@ See also:
 - [`machine tasks hold`](#machine-tasks-hold)
 - [`machine plan`](#machine-plan)
 
-### machine tasks signal
+#### machine tasks signal
 
 Send a task a signal.
 
@@ -12453,7 +12569,7 @@ See also:
 - [`machine tasks`](#machine-tasks)
 - [`machine run`](#machine-run)
 
-## machine meminfo
+### machine meminfo
 
 Show the guest's memory.
 
@@ -12492,7 +12608,7 @@ See also:
 - [`machine tasks`](#machine-tasks)
 - [`machine state`](#machine-state)
 
-## machine diskinfo
+### machine diskinfo
 
 Show the guest's root filesystem.
 
@@ -12534,7 +12650,7 @@ See also:
 - [`machine fs ls`](#machine-fs-ls)
 - [`machine inject`](#machine-inject)
 
-## machine syscalls
+### machine syscalls
 
 List the system calls, by number.
 See [Looking at tasks](steering-programs.md#looking-at-tasks).
@@ -12568,7 +12684,7 @@ See also:
 - [`machine focus`](#machine-focus)
 - [`machine tasks`](#machine-tasks)
 
-## machine ints
+### machine ints
 
 List the interrupt vectors.
 See [Looking at tasks](steering-programs.md#looking-at-tasks).
@@ -12604,7 +12720,7 @@ See also:
 - [`machine focus`](#machine-focus)
 - [`machine irq`](#machine-irq)
 
-## machine focus
+### machine focus
 
 Show and change which tasks a machine steers.
 See [Focus](steering-programs.md#focus).
@@ -12657,7 +12773,7 @@ See also:
 - [`machine syscalls`](#machine-syscalls)
 - [`machine ints`](#machine-ints)
 
-### machine focus add
+#### machine focus add
 
 Steer another program. See [Focus](steering-programs.md#focus).
 
@@ -12688,7 +12804,7 @@ See also:
 - [`machine tasks`](#machine-tasks)
 - [`machine tasks exist`](#machine-tasks-exist)
 
-### machine focus remove
+#### machine focus remove
 
 Stop steering a program. See [Focus](steering-programs.md#focus).
 
@@ -12715,7 +12831,7 @@ See also:
 - [`machine focus clear`](#machine-focus-clear)
 - [`machine tasks`](#machine-tasks)
 
-### machine focus clear
+#### machine focus clear
 
 Empty the list of steered programs. See [Focus](steering-programs.md#focus).
 
@@ -12735,7 +12851,7 @@ See also:
 - [`machine focus remove`](#machine-focus-remove)
 - [`machine tasks`](#machine-tasks)
 
-## machine send
+### machine send
 
 Send input to a device of a run.
 
@@ -12821,7 +12937,7 @@ See also:
 - [`machine irq`](#machine-irq)
 - [`machine control`](#machine-control)
 
-## machine exec
+### machine exec
 
 Execute a command in the guest.
 
@@ -12881,7 +12997,7 @@ See also:
 - [`machine send`](#machine-send)
 - [`machine output`](#machine-output)
 
-### machine exec run
+#### machine exec run
 
 Execute a command and run the machine until it exits.
 
@@ -12953,7 +13069,7 @@ See also:
 - [`machine put`](#machine-put)
 - [`machine get`](#machine-get)
 
-### machine exec start
+#### machine exec start
 
 Send a command to execute and return.
 
@@ -13009,7 +13125,7 @@ See also:
 - [`machine exec proc`](#machine-exec-proc)
 - [`machine run`](#machine-run)
 
-### machine exec proc
+#### machine exec proc
 
 Show a process: its state, its output and its events.
 
@@ -13064,7 +13180,7 @@ See also:
 - [`machine output`](#machine-output)
 - [`machine go`](#machine-go)
 
-## machine put
+### machine put
 
 Put a file into the guest or a container.
 
@@ -13133,7 +13249,7 @@ See also:
 - [`machine fs`](#machine-fs)
 - [`machine checkpoint`](#machine-checkpoint)
 
-## machine get
+### machine get
 
 Get a file from the guest or a container.
 
@@ -13190,7 +13306,7 @@ See also:
 - [`machine fs`](#machine-fs)
 - [`machine output`](#machine-output)
 
-## machine containers
+### machine containers
 
 List the containers, or stop, kill, crash, pause or limit one.
 
@@ -13265,7 +13381,7 @@ See also:
 - [`machine get`](#machine-get)
 - [`machine containers kill`](#machine-containers-kill)
 
-### machine containers stop
+#### machine containers stop
 
 Stop a container.
 
@@ -13315,7 +13431,7 @@ See also:
 - [`machine containers start`](#machine-containers-start)
 - [`machine containers`](#machine-containers)
 
-### machine containers kill
+#### machine containers kill
 
 Kill a container.
 
@@ -13364,7 +13480,7 @@ See also:
 - [`machine containers start`](#machine-containers-start)
 - [`machine tasks signal`](#machine-tasks-signal)
 
-### machine containers crash
+#### machine containers crash
 
 Cut a container as a power cut cuts a node.
 
@@ -13425,7 +13541,7 @@ See also:
 - [`machine containers start`](#machine-containers-start)
 - [`machine catch add`](#machine-catch-add)
 
-### machine containers start
+#### machine containers start
 
 Start a container that is down.
 
@@ -13464,7 +13580,7 @@ See also:
 - [`machine containers kill`](#machine-containers-kill)
 - [`machine containers`](#machine-containers)
 
-### machine containers pause
+#### machine containers pause
 
 Freeze a container.
 
@@ -13503,7 +13619,7 @@ See also:
 - [`machine containers throttle`](#machine-containers-throttle)
 - [`machine tasks hold`](#machine-tasks-hold)
 
-### machine containers resume
+#### machine containers resume
 
 Thaw a frozen container.
 
@@ -13532,7 +13648,7 @@ See also:
 - [`machine containers pause`](#machine-containers-pause)
 - [`machine containers`](#machine-containers)
 
-### machine containers list
+#### machine containers list
 
 List the containers.
 
@@ -13556,7 +13672,7 @@ See also:
 - [`machine containers memory`](#machine-containers-memory)
 - [`machine containers throttle`](#machine-containers-throttle)
 
-### machine containers throttle
+#### machine containers throttle
 
 Limit the CPU of a container.
 
@@ -13599,7 +13715,7 @@ See also:
 - [`machine containers pause`](#machine-containers-pause)
 - [`machine tasks slice`](#machine-tasks-slice)
 
-### machine containers memory
+#### machine containers memory
 
 Limit the memory of a container.
 
@@ -13645,7 +13761,7 @@ See also:
 - [`machine containers`](#machine-containers)
 - [`machine catch`](#machine-catch)
 
-### machine containers pids
+#### machine containers pids
 
 Limit the processes of a container.
 
@@ -13685,7 +13801,7 @@ See also:
 - [`machine containers memory`](#machine-containers-memory)
 - [`machine inject add`](#machine-inject-add)
 
-### machine containers ports
+#### machine containers ports
 
 Narrow the ephemeral ports of a container.
 
@@ -13738,7 +13854,7 @@ See also:
 - [`machine net`](#machine-net)
 - [`machine inject add`](#machine-inject-add)
 
-### machine containers files
+#### machine containers files
 
 Limit the open files of a container.
 
@@ -13782,7 +13898,7 @@ See also:
 - [`machine containers ports`](#machine-containers-ports)
 - [`machine inject add`](#machine-inject-add)
 
-## machine net
+### machine net
 
 Show the faults of each container's link, or put faults on one.
 
@@ -13834,7 +13950,7 @@ See also:
 - [`machine inject`](#machine-inject)
 - [`machine clock`](#machine-clock)
 
-### machine net delay
+#### machine net delay
 
 Delay the packets a container sends.
 
@@ -13893,7 +14009,7 @@ See also:
 - [`machine net heal`](#machine-net-heal)
 - [`machine net`](#machine-net)
 
-### machine net loss
+#### machine net loss
 
 Lose some of the packets a container sends.
 
@@ -13951,7 +14067,7 @@ See also:
 - [`machine net heal`](#machine-net-heal)
 - [`machine net`](#machine-net)
 
-### machine net duplicate
+#### machine net duplicate
 
 Send some of a container's packets twice.
 
@@ -14005,7 +14121,7 @@ See also:
 - [`machine net reorder`](#machine-net-reorder)
 - [`machine net`](#machine-net)
 
-### machine net corrupt
+#### machine net corrupt
 
 Change a bit of some of the packets a container sends.
 
@@ -14060,7 +14176,7 @@ See also:
 - [`machine net duplicate`](#machine-net-duplicate)
 - [`machine net`](#machine-net)
 
-### machine net reorder
+#### machine net reorder
 
 Send some of a container's packets ahead of the others.
 
@@ -14115,7 +14231,7 @@ See also:
 - [`machine net duplicate`](#machine-net-duplicate)
 - [`machine net`](#machine-net)
 
-### machine net rate
+#### machine net rate
 
 Limit how fast a container sends.
 
@@ -14165,7 +14281,7 @@ See also:
 - [`machine net loss`](#machine-net-loss)
 - [`machine net`](#machine-net)
 
-### machine net partition
+#### machine net partition
 
 Cut the link between two containers.
 
@@ -14210,7 +14326,7 @@ See also:
 - [`machine net loss`](#machine-net-loss)
 - [`machine net`](#machine-net)
 
-### machine net list
+#### machine net list
 
 List each container's links and their faults.
 
@@ -14232,7 +14348,7 @@ See also:
 - [`machine net heal`](#machine-net-heal)
 - [`machine containers`](#machine-containers)
 
-### machine net hold
+#### machine net hold
 
 Hold the packets a container sends.
 
@@ -14283,7 +14399,7 @@ See also:
 - [`machine net delay`](#machine-net-delay)
 - [`machine net`](#machine-net)
 
-### machine net release
+#### machine net release
 
 Release the packets a container's links hold.
 
@@ -14320,7 +14436,7 @@ See also:
 - [`machine net heal`](#machine-net-heal)
 - [`machine net`](#machine-net)
 
-### machine net apply
+#### machine net apply
 
 Apply a container's faults to its link again.
 
@@ -14352,7 +14468,7 @@ See also:
 - [`machine net hold`](#machine-net-hold)
 - [`machine net heal`](#machine-net-heal)
 
-### machine net reset
+#### machine net reset
 
 Reset the TCP connections of a container.
 
@@ -14387,7 +14503,7 @@ See also:
 - [`machine inject`](#machine-inject)
 - [`machine net`](#machine-net)
 
-### machine net arp
+#### machine net arp
 
 Show or change a container's neighbour table.
 
@@ -14416,7 +14532,7 @@ See also:
 - [`machine net`](#machine-net)
 - [`machine containers`](#machine-containers)
 
-#### machine net arp show
+##### machine net arp show
 
 List a container's neighbour table.
 
@@ -14443,7 +14559,7 @@ See also:
 - [`machine net arp`](#machine-net-arp)
 - [`machine net`](#machine-net)
 
-#### machine net arp set
+##### machine net arp set
 
 Map a peer's address to a MAC.
 
@@ -14472,7 +14588,7 @@ See also:
 - [`machine net arp`](#machine-net-arp)
 - [`machine net`](#machine-net)
 
-#### machine net arp stale
+##### machine net arp stale
 
 Mark a peer's entry stale.
 
@@ -14499,7 +14615,7 @@ See also:
 - [`machine net arp`](#machine-net-arp)
 - [`machine net`](#machine-net)
 
-#### machine net arp delete
+##### machine net arp delete
 
 Delete a peer's entry.
 
@@ -14526,7 +14642,7 @@ See also:
 - [`machine net arp`](#machine-net-arp)
 - [`machine net`](#machine-net)
 
-#### machine net arp flush
+##### machine net arp flush
 
 Delete every entry of the table.
 
@@ -14552,7 +14668,7 @@ See also:
 - [`machine net arp`](#machine-net-arp)
 - [`machine net`](#machine-net)
 
-#### machine net arp reachable
+##### machine net arp reachable
 
 Set how long an entry stays reachable.
 
@@ -14580,7 +14696,7 @@ See also:
 - [`machine net arp`](#machine-net-arp)
 - [`machine net`](#machine-net)
 
-### machine net heal
+#### machine net heal
 
 Take the faults off a container's links.
 
@@ -14619,7 +14735,7 @@ See also:
 - [`machine net delay`](#machine-net-delay)
 - [`machine net`](#machine-net)
 
-## machine core
+### machine core
 
 Get a core dump of a process.
 
@@ -14681,7 +14797,7 @@ See also:
 - [`machine containers`](#machine-containers)
 - [`machine fork`](#machine-fork)
 
-## machine profile
+### machine profile
 
 Profile what the guest runs.
 
@@ -14770,7 +14886,7 @@ See also:
 - [`machine syscalls`](#machine-syscalls)
 - [`machine containers`](#machine-containers)
 
-## machine irq
+### machine irq
 
 Inject an interrupt into the vCPUs.
 See [Interrupts](steering-programs.md#interrupts).
@@ -14818,7 +14934,7 @@ See also:
 - [`machine ints`](#machine-ints)
 - [`machine vcpu`](#machine-vcpu)
 
-## machine irqs
+### machine irqs
 
 List the interrupts of a machine.
 See [Holding interrupts](steering-programs.md#holding-interrupts).
@@ -14856,7 +14972,7 @@ See also:
 - [`machine run`](#machine-run)
 - [`machine hash`](#machine-hash)
 
-## machine inject
+### machine inject
 
 Inject faults into the guest's system calls and kernel.
 
@@ -14916,7 +15032,7 @@ See also:
 - [`machine syscalls`](#machine-syscalls)
 - [`machine catch add`](#machine-catch-add)
 
-### machine inject add
+#### machine inject add
 
 Inject a fault into a subsystem of the guest.
 
@@ -14961,7 +15077,7 @@ See also:
 - [`machine inject add disk`](#machine-inject-add-disk)
 - [`machine catch add`](#machine-catch-add)
 
-#### machine inject add syscall
+##### machine inject add syscall
 
 Fail calls of system calls with errors, or hold them.
 
@@ -15029,7 +15145,7 @@ See also:
 - [`machine syscalls`](#machine-syscalls)
 - [`machine catch add`](#machine-catch-add)
 
-#### machine inject add function
+##### machine inject add function
 
 Make a function of a program return a value without running.
 
@@ -15083,7 +15199,7 @@ See also:
 - [`machine symbols`](#machine-symbols)
 - [`machine tasks exist`](#machine-tasks-exist)
 
-#### machine inject add disk
+##### machine inject add disk
 
 Fail block requests of the guest's disks with EIO.
 
@@ -15143,7 +15259,7 @@ See also:
 - [`machine inject add disk-timeout`](#machine-inject-add-disk-timeout)
 - [`machine inject add disk-corrupt`](#machine-inject-add-disk-corrupt)
 
-#### machine inject add disk-timeout
+##### machine inject add disk-timeout
 
 Drop the completions of block requests.
 
@@ -15193,7 +15309,7 @@ See also:
 - [`machine inject`](#machine-inject)
 - [`machine inject add disk`](#machine-inject-add-disk)
 
-#### machine inject add slab
+##### machine inject add slab
 
 Fail slab allocations of the guest kernel.
 
@@ -15231,7 +15347,7 @@ See also:
 - [`machine inject`](#machine-inject)
 - [`machine inject add pages`](#machine-inject-add-pages)
 
-#### machine inject add pages
+##### machine inject add pages
 
 Fail page allocations of the guest kernel.
 
@@ -15269,7 +15385,7 @@ See also:
 - [`machine inject`](#machine-inject)
 - [`machine inject add slab`](#machine-inject-add-slab)
 
-#### machine inject add usercopy
+##### machine inject add usercopy
 
 Fail copies between the kernel and a program's memory.
 
@@ -15307,7 +15423,7 @@ See also:
 - [`machine inject`](#machine-inject)
 - [`machine inject add syscall`](#machine-inject-add-syscall)
 
-#### machine inject add futex-access
+##### machine inject add futex-access
 
 Fail a futex's access to a program's memory.
 
@@ -15344,7 +15460,7 @@ See also:
 - [`machine inject`](#machine-inject)
 - [`machine inject add syscall`](#machine-inject-add-syscall)
 
-#### machine inject add disk-corrupt
+##### machine inject add disk-corrupt
 
 Change bytes of reads and writes of the guest's disks.
 
@@ -15400,7 +15516,7 @@ See also:
 - [`machine inject add disk-torn`](#machine-inject-add-disk-torn)
 - [`machine catch add`](#machine-catch-add)
 
-#### machine inject add disk-torn
+##### machine inject add disk-torn
 
 Store part of a write of the guest's disks.
 
@@ -15449,7 +15565,7 @@ See also:
 - [`machine inject`](#machine-inject)
 - [`machine inject add disk-lost`](#machine-inject-add-disk-lost)
 
-#### machine inject add disk-lost
+##### machine inject add disk-lost
 
 Lose writes of the guest's disks.
 
@@ -15497,7 +15613,7 @@ See also:
 - [`machine inject`](#machine-inject)
 - [`machine inject add disk-torn`](#machine-inject-add-disk-torn)
 
-### machine inject delete
+#### machine inject delete
 
 Delete a fault.
 
@@ -15522,7 +15638,7 @@ See also:
 - [`machine inject`](#machine-inject)
 - [`machine inject clear`](#machine-inject-clear)
 
-### machine inject list
+#### machine inject list
 
 List the faults.
 
@@ -15544,7 +15660,7 @@ See also:
 - [`machine inject add`](#machine-inject-add)
 - [`machine inject delete`](#machine-inject-delete)
 
-### machine inject clear
+#### machine inject clear
 
 Delete every fault.
 
@@ -15563,7 +15679,7 @@ See also:
 - [`machine inject`](#machine-inject)
 - [`machine inject delete`](#machine-inject-delete)
 
-## machine axis
+### machine axis
 
 Set the defaults of the draw axes a run uses.
 
@@ -15606,7 +15722,7 @@ See also:
 - [`machine plan`](#machine-plan)
 - [`machine run`](#machine-run)
 
-### machine axis set
+#### machine axis set
 
 Set a default of the draw axes.
 
@@ -15639,7 +15755,7 @@ See also:
 - [`machine axis unset`](#machine-axis-unset)
 - [`machine plan`](#machine-plan)
 
-### machine axis unset
+#### machine axis unset
 
 Remove defaults of the draw axes.
 
@@ -15674,7 +15790,7 @@ See also:
 - [`machine axis`](#machine-axis)
 - [`machine axis set`](#machine-axis-set)
 
-### machine axis clear
+#### machine axis clear
 
 Remove every default.
 
@@ -15693,7 +15809,7 @@ See also:
 - [`machine axis`](#machine-axis)
 - [`machine axis unset`](#machine-axis-unset)
 
-## machine vtime
+### machine vtime
 
 Show and change machine time.
 See [Machine time](steering-programs.md#machine-time).
@@ -15729,7 +15845,7 @@ See also:
 - [`machine now`](#machine-now)
 - [`machine state`](#machine-state)
 
-### machine vtime rate
+#### machine vtime rate
 
 Set how fast machine time passes.
 See [Machine time](steering-programs.md#machine-time).
@@ -15767,7 +15883,7 @@ See also:
 - [`machine vtime`](#machine-vtime)
 - [`machine run`](#machine-run)
 
-### machine vtime add
+#### machine vtime add
 
 Push the clock forward without running the machine.
 See [Machine time](steering-programs.md#machine-time).
@@ -15794,7 +15910,7 @@ See also:
 - [`machine vtime`](#machine-vtime)
 - [`machine fork`](#machine-fork)
 
-### machine vtime cost
+#### machine vtime cost
 
 Set what each exit costs on the machine's clock.
 
@@ -15835,7 +15951,7 @@ See also:
 - [`machine run`](#machine-run)
 - [`machine plan`](#machine-plan)
 
-## machine clock
+### machine clock
 
 Show and change the guest's date and each container's.
 
@@ -15903,7 +16019,7 @@ See also:
 - [`machine containers`](#machine-containers)
 - [`machine vtime`](#machine-vtime)
 
-### machine clock jump
+#### machine clock jump
 
 Step the guest's date forward or back.
 
@@ -15952,7 +16068,7 @@ See also:
 - [`machine clock set`](#machine-clock-set)
 - [`machine clock reset`](#machine-clock-reset)
 
-### machine clock set
+#### machine clock set
 
 Set the guest's date.
 
@@ -15997,7 +16113,7 @@ See also:
 - [`machine clock`](#machine-clock)
 - [`machine clock jump`](#machine-clock-jump)
 
-### machine clock drift
+#### machine clock drift
 
 Make a container's date gain or lose time.
 
@@ -16042,7 +16158,7 @@ See also:
 - [`machine clock jump`](#machine-clock-jump)
 - [`machine vtime`](#machine-vtime)
 
-### machine clock jitter
+#### machine clock jitter
 
 Step the guest's date to a drawn offset each period.
 
@@ -16100,7 +16216,7 @@ See also:
 - [`machine clock jump`](#machine-clock-jump)
 - [`machine clock reset`](#machine-clock-reset)
 
-### machine clock leap
+#### machine clock leap
 
 Insert or delete a second at the next UTC midnight.
 
@@ -16137,7 +16253,7 @@ See also:
 - [`machine clock set`](#machine-clock-set)
 - [`machine clock reset`](#machine-clock-reset)
 
-### machine clock reset
+#### machine clock reset
 
 Step the guest's date and every container's back to machine time.
 
@@ -16168,7 +16284,7 @@ See also:
 - [`machine clock`](#machine-clock)
 - [`machine clock jump`](#machine-clock-jump)
 
-## machine rng
+### machine rng
 
 Show and seed the RNG device of a machine.
 See [Random numbers](running-a-machine.md#random-numbers).
@@ -16204,7 +16320,7 @@ See also:
 - [`machine fork`](#machine-fork)
 - [`machine create`](#machine-create)
 
-### machine rng seed
+#### machine rng seed
 
 Seed the RNG device again.
 
@@ -16231,7 +16347,7 @@ See also:
 - [`machine fork`](#machine-fork)
 - [`machine go`](#machine-go)
 
-## machine decisions
+### machine decisions
 
 Show and change how a program's decisions are answered.
 
@@ -16298,7 +16414,7 @@ See also:
 - [`machine fork`](#machine-fork)
 - [`machine rng`](#machine-rng)
 
-### machine decisions seed
+#### machine decisions seed
 
 Seed the default stream again.
 
@@ -16324,7 +16440,7 @@ See also:
 - [`machine decisions`](#machine-decisions)
 - [`machine rng seed`](#machine-rng-seed)
 
-### machine decisions add
+#### machine decisions add
 
 Add a rule that answers decisions from a list.
 
@@ -16384,7 +16500,7 @@ See also:
 - [`machine decisions delete`](#machine-decisions-delete)
 - [`machine decisions sites`](#machine-decisions-sites)
 
-### machine decisions sites
+#### machine decisions sites
 
 List the sites where programs made decisions.
 
@@ -16416,7 +16532,7 @@ See also:
 - [`machine decisions`](#machine-decisions)
 - [`machine decisions add`](#machine-decisions-add)
 
-### machine decisions delete
+#### machine decisions delete
 
 Delete a rule.
 
@@ -16442,7 +16558,7 @@ See also:
 - [`machine decisions`](#machine-decisions)
 - [`machine decisions add`](#machine-decisions-add)
 
-### machine decisions refill
+#### machine decisions refill
 
 Give a rule a new list of values.
 
@@ -16475,7 +16591,7 @@ See also:
 - [`machine decisions add`](#machine-decisions-add)
 - [`machine catch add`](#machine-catch-add)
 
-### machine decisions functions
+#### machine decisions functions
 
 List the functions whose return values are decisions.
 
@@ -16504,7 +16620,7 @@ See also:
 - [`machine decisions sites`](#machine-decisions-sites)
 - [`machine symbols`](#machine-symbols)
 
-#### machine decisions functions add
+##### machine decisions functions add
 
 Intercept functions of a running program.
 
@@ -16547,7 +16663,7 @@ See also:
 - [`machine decisions add`](#machine-decisions-add)
 - [`machine symbols`](#machine-symbols)
 
-#### machine decisions functions delete
+##### machine decisions functions delete
 
 Stop intercepting a function.
 
@@ -16572,7 +16688,7 @@ See also:
 
 - [`machine decisions functions`](#machine-decisions-functions)
 
-## machine coverage
+### machine coverage
 
 List the coverage modules of a run and the edges hit.
 
@@ -16609,7 +16725,26 @@ See also:
 - [`machine catch add`](#machine-catch-add)
 - [`machine fork`](#machine-fork)
 
-## machine regs
+## Debug
+
+| Command | Does |
+|---|---|
+| [`machine regs`](#machine-regs) | Show the registers of a task |
+| [`machine mem`](#machine-mem) | Show the memory of a tgid |
+| [`machine backtrace`](#machine-backtrace) | Show the stack of a task |
+| [`machine call`](#machine-call) | Call a function in a task |
+| [`machine return`](#machine-return) | Return from a task's innermost function |
+| [`machine print`](#machine-print) | Print the value of an expression |
+| [`machine locals`](#machine-locals) | List the local variables of a frame |
+| [`machine symbols`](#machine-symbols) | Find the symbols of a tgid |
+| [`machine libs`](#machine-libs) | List the program and the libraries a tgid maps |
+| [`machine step`](#machine-step) | Step a task |
+| [`machine points`](#machine-points) | List the breakpoints, watchpoints and catchpoints |
+| [`machine break`](#machine-break) | List and manage breakpoints |
+| [`machine watch`](#machine-watch) | List and manage watchpoints |
+| [`machine catch`](#machine-catch) | List and manage catchpoints |
+
+### machine regs
 
 Show the registers of a task.
 
@@ -16667,7 +16802,7 @@ See also:
 - [`machine tasks`](#machine-tasks)
 - [`machine dump`](#machine-dump)
 
-## machine mem
+### machine mem
 
 Show the memory of a tgid.
 
@@ -16762,7 +16897,7 @@ See also:
 - [`machine libs`](#machine-libs)
 - [`machine dump`](#machine-dump)
 
-## machine backtrace
+### machine backtrace
 
 Show the stack of a task.
 
@@ -16813,7 +16948,7 @@ See also:
 - [`machine symbols`](#machine-symbols)
 - [`machine profile`](#machine-profile)
 
-## machine call
+### machine call
 
 Call a function in a task.
 
@@ -16864,7 +16999,7 @@ See also:
 - [`machine return`](#machine-return)
 - [`machine step`](#machine-step)
 
-## machine return
+### machine return
 
 Return from a task's innermost function.
 
@@ -16915,7 +17050,7 @@ See also:
 - [`machine step`](#machine-step)
 - [`machine regs`](#machine-regs)
 
-## machine print
+### machine print
 
 Print the value of an expression.
 
@@ -16983,7 +17118,7 @@ See also:
 - [`machine mem`](#machine-mem)
 - [`machine symbols`](#machine-symbols)
 
-## machine locals
+### machine locals
 
 List the local variables of a frame.
 
@@ -17028,7 +17163,7 @@ See also:
 - [`machine print`](#machine-print)
 - [`machine backtrace`](#machine-backtrace)
 
-## machine symbols
+### machine symbols
 
 Find the symbols of a tgid.
 
@@ -17084,7 +17219,7 @@ See also:
 - [`machine libs`](#machine-libs)
 - [`machine backtrace`](#machine-backtrace)
 
-## machine libs
+### machine libs
 
 List the program and the libraries a tgid maps.
 
@@ -17120,7 +17255,7 @@ See also:
 - [`machine mem`](#machine-mem)
 - [`machine tasks`](#machine-tasks)
 
-## machine step
+### machine step
 
 Step a task.
 
@@ -17200,7 +17335,7 @@ See also:
 - [`machine run`](#machine-run)
 - [`machine backtrace`](#machine-backtrace)
 
-## machine points
+### machine points
 
 List the breakpoints, watchpoints and catchpoints.
 
@@ -17234,7 +17369,7 @@ See also:
 - [`machine watch`](#machine-watch)
 - [`machine catch`](#machine-catch)
 
-## machine break
+### machine break
 
 List and manage breakpoints.
 
@@ -17286,7 +17421,7 @@ See also:
 - [`machine run`](#machine-run)
 - [`machine symbols`](#machine-symbols)
 
-### machine break list
+#### machine break list
 
 List the breakpoints.
 
@@ -17308,7 +17443,7 @@ See also:
 - [`machine break add`](#machine-break-add)
 - [`machine watch list`](#machine-watch-list)
 
-### machine break add
+#### machine break add
 
 Add a breakpoint.
 
@@ -17368,7 +17503,7 @@ See also:
 - [`machine run`](#machine-run)
 - [`machine symbols`](#machine-symbols)
 
-### machine break delete
+#### machine break delete
 
 Delete breakpoints.
 
@@ -17393,7 +17528,7 @@ See also:
 - [`machine break`](#machine-break)
 - [`machine break add`](#machine-break-add)
 
-### machine break clear
+#### machine break clear
 
 Delete the breakpoints at a location.
 
@@ -17420,7 +17555,7 @@ See also:
 - [`machine break`](#machine-break)
 - [`machine break delete`](#machine-break-delete)
 
-### machine break save
+#### machine break save
 
 Save the breakpoints as the commands that add them.
 
@@ -17448,7 +17583,7 @@ See also:
 - [`machine break`](#machine-break)
 - [`machine break add`](#machine-break-add)
 
-### machine break hits
+#### machine break hits
 
 List the hits of breakpoints.
 
@@ -17485,7 +17620,7 @@ See also:
 - [`machine break`](#machine-break)
 - [`machine run`](#machine-run)
 
-### machine break enable
+#### machine break enable
 
 Enable a breakpoint.
 
@@ -17516,7 +17651,7 @@ See also:
 - [`machine break`](#machine-break)
 - [`machine break disable`](#machine-break-disable)
 
-### machine break disable
+#### machine break disable
 
 Disable a breakpoint.
 
@@ -17542,7 +17677,7 @@ See also:
 - [`machine break`](#machine-break)
 - [`machine break enable`](#machine-break-enable)
 
-### machine break condition
+#### machine break condition
 
 Set the condition of a breakpoint.
 
@@ -17571,7 +17706,7 @@ See also:
 - [`machine break`](#machine-break)
 - [`machine break ignore`](#machine-break-ignore)
 
-### machine break ignore
+#### machine break ignore
 
 Pass the next hits of a breakpoint.
 
@@ -17598,7 +17733,7 @@ See also:
 - [`machine break`](#machine-break)
 - [`machine break condition`](#machine-break-condition)
 
-## machine watch
+### machine watch
 
 List and manage watchpoints.
 
@@ -17639,7 +17774,7 @@ See also:
 - [`machine run`](#machine-run)
 - [`machine mem`](#machine-mem)
 
-### machine watch list
+#### machine watch list
 
 List the watchpoints.
 
@@ -17661,7 +17796,7 @@ See also:
 - [`machine watch add`](#machine-watch-add)
 - [`machine break list`](#machine-break-list)
 
-### machine watch add
+#### machine watch add
 
 Add a watchpoint.
 
@@ -17718,7 +17853,7 @@ See also:
 - [`machine run`](#machine-run)
 - [`machine mem`](#machine-mem)
 
-### machine watch delete
+#### machine watch delete
 
 Delete watchpoints.
 
@@ -17743,7 +17878,7 @@ See also:
 - [`machine watch`](#machine-watch)
 - [`machine watch add`](#machine-watch-add)
 
-### machine watch save
+#### machine watch save
 
 Save the watchpoints as the commands that add them.
 
@@ -17771,7 +17906,7 @@ See also:
 - [`machine watch`](#machine-watch)
 - [`machine watch add`](#machine-watch-add)
 
-### machine watch hits
+#### machine watch hits
 
 List the hits of watchpoints.
 
@@ -17808,7 +17943,7 @@ See also:
 - [`machine watch`](#machine-watch)
 - [`machine run`](#machine-run)
 
-### machine watch enable
+#### machine watch enable
 
 Enable a watchpoint.
 
@@ -17839,7 +17974,7 @@ See also:
 - [`machine watch`](#machine-watch)
 - [`machine watch disable`](#machine-watch-disable)
 
-### machine watch disable
+#### machine watch disable
 
 Disable a watchpoint.
 
@@ -17865,7 +18000,7 @@ See also:
 - [`machine watch`](#machine-watch)
 - [`machine watch enable`](#machine-watch-enable)
 
-### machine watch condition
+#### machine watch condition
 
 Set the condition of a watchpoint.
 
@@ -17894,7 +18029,7 @@ See also:
 - [`machine watch`](#machine-watch)
 - [`machine watch ignore`](#machine-watch-ignore)
 
-### machine watch ignore
+#### machine watch ignore
 
 Pass the next hits of a watchpoint.
 
@@ -17921,7 +18056,7 @@ See also:
 - [`machine watch`](#machine-watch)
 - [`machine watch condition`](#machine-watch-condition)
 
-## machine catch
+### machine catch
 
 List and manage catchpoints.
 
@@ -17961,7 +18096,7 @@ See also:
 - [`machine watch`](#machine-watch)
 - [`machine run`](#machine-run)
 
-### machine catch list
+#### machine catch list
 
 List the catchpoints.
 
@@ -17983,7 +18118,7 @@ See also:
 - [`machine catch add`](#machine-catch-add)
 - [`machine break list`](#machine-break-list)
 
-### machine catch add
+#### machine catch add
 
 Add a catchpoint.
 
@@ -18098,7 +18233,7 @@ See also:
 - [`machine break add`](#machine-break-add)
 - [`machine tasks exist`](#machine-tasks-exist)
 
-### machine catch delete
+#### machine catch delete
 
 Delete catchpoints.
 
@@ -18123,7 +18258,7 @@ See also:
 - [`machine catch`](#machine-catch)
 - [`machine break delete`](#machine-break-delete)
 
-### machine catch save
+#### machine catch save
 
 Save the catchpoints as the commands that add them.
 
@@ -18149,7 +18284,7 @@ See also:
 - [`machine catch`](#machine-catch)
 - [`machine break save`](#machine-break-save)
 
-### machine catch hits
+#### machine catch hits
 
 List the hits of catchpoints.
 
@@ -18187,7 +18322,7 @@ See also:
 - [`machine catch`](#machine-catch)
 - [`machine run`](#machine-run)
 
-### machine catch enable
+#### machine catch enable
 
 Enable a catchpoint.
 
@@ -18218,7 +18353,7 @@ See also:
 - [`machine catch`](#machine-catch)
 - [`machine break enable`](#machine-break-enable)
 
-### machine catch disable
+#### machine catch disable
 
 Disable a catchpoint.
 
@@ -18244,7 +18379,7 @@ See also:
 - [`machine catch`](#machine-catch)
 - [`machine break disable`](#machine-break-disable)
 
-### machine catch condition
+#### machine catch condition
 
 Set the condition of a catchpoint.
 
@@ -18271,7 +18406,7 @@ See also:
 - [`machine catch`](#machine-catch)
 - [`machine break condition`](#machine-break-condition)
 
-### machine catch ignore
+#### machine catch ignore
 
 Pass the next hits of a catchpoint.
 

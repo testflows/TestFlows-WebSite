@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796324793245" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796327111921" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793245" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796327111921" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793245" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796327111921" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793245" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796327111921" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793245" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796327111921" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793245" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796327111921" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793245" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796327111921" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793245" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796327111921" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793245" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796327111921" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793245" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796327111921" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793245" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796327111921" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793245" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796327111921" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793245" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796327111921" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793245" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796327111921" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793245" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796327111921" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793245" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796327111921" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -485,7 +485,7 @@ counted in branches, the hint names <code>--limit-margin</code> instead. At the
 <code>/rewind to #30273</code> and <code>/replay instr-margin 3630</code>. A replay that reaches the stop’s
 address on a later pass, with other registers, gets no margin hint, because
 no margin explains it.</p>
-<p>If a run does diverge, <a href="/docs/machine/commands/#machine-diff"><code>machine diff</code></a> shows how.</p>
+<p>If a run does diverge, <a href="/docs/machine/commands/running/#machine-diff"><code>machine diff</code></a> shows how.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine diff app/try-1</span><br><span class="line">machine diff app/try-1 --entry 5000 --show regs,stack</span><br></pre></td></tr></table></figure>
 
 <p>With no second argument, <code>diff</code> compares the entry against the run it was
@@ -498,10 +498,10 @@ and a recording keeps those only when it was created or forked with
 another run to compare two recordings. A difference
 between two recordings only means they differ; it says nothing about
 determinism.</p>
-<p>There is also <a href="/docs/machine/commands/#machine-play"><code>machine play</code></a>, which plays a log back without checking for
+<p>There is also <a href="/docs/machine/commands/running/#machine-play"><code>machine play</code></a>, which plays a log back without checking for
 divergence. It is for when you want to see what happened, not whether it
 repeated. By default it plays the parent’s log, so it needs a branch. To play
-another run’s log, name it: <a href="/docs/machine/commands/#machine-play"><code>machine play app/try-1 app</code></a>.</p>
+another run’s log, name it: <a href="/docs/machine/commands/running/#machine-play"><code>machine play app/try-1 app</code></a>.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine play app/try-1 -n 16240:16243</span><br><span class="line">machine play app/try-1 --include irq random</span><br></pre></td></tr></table></figure>
 
 <p><code>--include</code> plays only the kinds of entry you name, and <code>--exclude</code> plays every
@@ -553,8 +553,8 @@ command. <a href="/docs/machine/python-sdk/#python-sdk">The SDK</a> has the rest
 
 <section class="handbook-part">
 
-<h2 id="comparing-two-machines"><a href="#comparing-two-machines" class="headerlink" title="Comparing two machines"></a>Comparing two machines</h2><p><a href="/docs/machine/commands/#machine-diff"><code>machine diff</code></a> compares an entry with the one it
-was replayed from. <a href="/docs/machine/commands/#machine-hash"><code>machine hash</code></a> compares two
+<h2 id="comparing-two-machines"><a href="#comparing-two-machines" class="headerlink" title="Comparing two machines"></a>Comparing two machines</h2><p><a href="/docs/machine/commands/running/#machine-diff"><code>machine diff</code></a> compares an entry with the one it
+was replayed from. <a href="/docs/machine/commands/inspect/#machine-hash"><code>machine hash</code></a> compares two
 machines stopped at the same point: a recording, and a branch you drove
 there yourself.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">hash</span> app</span><br><span class="line">machine <span class="built_in">hash</span> app mem,disk</span><br><span class="line">machine <span class="built_in">hash</span> app/try-1 vcpu --vcpu 0</span><br></pre></td></tr></table></figure>
@@ -565,8 +565,8 @@ the interrupts <a href="/docs/machine/steering-programs/#holding-interrupts"><co
 holding. It changes nothing, and the run records nothing. Memory is read
 from all of RAM, so it takes as long as that reading takes. Until <code>hash</code>
 returns, the machine refuses commands that would change it.
-<a href="/docs/machine/commands/#machine-cancel"><code>machine cancel</code></a> stops the <code>hash</code>.</p>
-<p><a href="/docs/machine/commands/#machine-dump"><code>machine dump --show hash</code></a> prints what the newest
+<a href="/docs/machine/commands/running/#machine-cancel"><code>machine cancel</code></a> stops the <code>hash</code>.</p>
+<p><a href="/docs/machine/commands/inspect/#machine-dump"><code>machine dump --show hash</code></a> prints what the newest
 entry recorded, before its exit was handled. Memory and the disk are 0 there
 unless the run hashes them at each entry. <code>machine hash</code> reads the state after
 that entry, with the exit handled, and it hashes memory and the disk whether or not the
@@ -701,9 +701,9 @@ for two machines you have in front of you.</p>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796324793246"></script>
-<script src="/js/download-platforms.js?v=1796324793246"></script>
-<script src="/js/anchor-case.js?v=1796324793246"></script>
+<script src="/js/machine-hero-type.js?v=1796327111922"></script>
+<script src="/js/download-platforms.js?v=1796327111922"></script>
+<script src="/js/anchor-case.js?v=1796327111922"></script>
 
 
 

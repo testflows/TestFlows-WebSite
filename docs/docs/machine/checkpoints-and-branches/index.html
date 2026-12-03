@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796324793244" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796327111920" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793244" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796327111920" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793244" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796327111920" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793244" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796327111920" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793244" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796327111920" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793244" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796327111920" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793244" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796327111920" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793244" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796327111920" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793244" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796327111920" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793244" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796327111920" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793244" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796327111920" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793244" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796327111920" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793244" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796327111920" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793244" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796327111920" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793244" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796327111920" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793244" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796327111920" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -442,10 +442,10 @@ like “just after boot” or “right before the request”.</p>
 digit. It can’t be a number, because numbers name the checkpoints taken without
 one, and it can’t read as a time, like <code>10ms</code>, because a time names a point too.</p>
 <p>Machine also takes checkpoints of its own, at the interval <code>create</code> sets, and
-names them after the entry they were taken at (like <code>10000</code>), so <a href="/docs/machine/commands/#machine-checkpoints"><code>machine checkpoints app</code></a> lists yours next to those.</p>
+names them after the entry they were taken at (like <code>10000</code>), so <a href="/docs/machine/commands/history/#machine-checkpoints"><code>machine checkpoints app</code></a> lists yours next to those.</p>
 <p>The DURABLE column says whether a checkpoint is in your account’s storage or
 only in the session. A new checkpoint shows <code>no</code> until the run is published,
-with <a href="/docs/machine/commands/#machine-sync"><code>machine sync app</code></a> or by stopping the machine. On a branch, the listing
+with <a href="/docs/machine/commands/disks/#machine-sync"><code>machine sync app</code></a> or by stopping the machine. On a branch, the listing
 includes its ancestors’ checkpoints, named in the ANCESTOR column. The point a
 branch was forked at is listed once, as its ancestor’s checkpoint, because
 that is the one a fork there starts from.</p>
@@ -459,26 +459,26 @@ another session can start the run from:</p>
 
 <section class="handbook-part">
 
-<h2 id="starting-a-branch"><a href="#starting-a-branch" class="headerlink" title="Starting a branch"></a>Starting a branch</h2><p><a href="/docs/machine/commands/#machine-fork"><code>machine fork</code></a> creates a new branch at a point. The branch runs in its own
+<h2 id="starting-a-branch"><a href="#starting-a-branch" class="headerlink" title="Starting a branch"></a>Starting a branch</h2><p><a href="/docs/machine/commands/branches/#machine-fork"><code>machine fork</code></a> creates a new branch at a point. The branch runs in its own
 machine, alongside its parent, and the parent keeps running.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine fork app                            <span class="comment"># at the current point</span></span><br><span class="line">machine fork app --at ^booted               <span class="comment"># at a checkpoint</span></span><br><span class="line">machine fork app --at console:120           <span class="comment"># where line 120 was printed</span></span><br><span class="line">machine fork app --at ^booted --name try-1  <span class="comment"># and give it a name</span></span><br></pre></td></tr></table></figure>
 
 <p>Give a branch a name with <code>--name</code>. If you don’t, it is named after the
 entry it was forked at. Add <code>--no-start</code> to create the branch without starting it.</p>
 <p>A branch’s full name is the name of the run its tree starts from, a slash, and
-the name you gave it. So <a href="/docs/machine/commands/#machine-fork"><code>machine fork app --name try-1</code></a> makes <code>app/try-1</code>,
+the name you gave it. So <a href="/docs/machine/commands/branches/#machine-fork"><code>machine fork app --name try-1</code></a> makes <code>app/try-1</code>,
 and a branch of <code>app/try-1</code> named <code>try-2</code> is <code>app/try-2</code>. Every other command
-takes the name you gave it, <a href="/docs/machine/commands/#machine-lineage"><code>machine lineage try-1</code></a>,
+takes the name you gave it, <a href="/docs/machine/commands/history/#machine-lineage"><code>machine lineage try-1</code></a>,
 as long as no other run has a branch of that name. When two trees both have a
 <code>try-1</code>, Machine refuses the short name and lists both, so use the full name:
-<a href="/docs/machine/commands/#machine-lineage"><code>machine lineage app/try-1</code></a>.</p>
+<a href="/docs/machine/commands/history/#machine-lineage"><code>machine lineage app/try-1</code></a>.</p>
 <p>From Python, <code>run.fork(at=&quot;^booted&quot;, name=&quot;try-1&quot;)</code> returns the branch as a
 <code>Run</code>, so you drive it like any other: <code>branch.run(...)</code>, <code>branch.replay()</code>.</p>
 </section>
 
 <section class="handbook-part">
 
-<h2 id="switching-the-machine"><a href="#switching-the-machine" class="headerlink" title="Switching the machine"></a>Switching the machine</h2><p><a href="/docs/machine/commands/#machine-fork"><code>machine fork</code></a> gives the new branch a machine of its own and leaves you where
+<h2 id="switching-the-machine"><a href="#switching-the-machine" class="headerlink" title="Switching the machine"></a>Switching the machine</h2><p><a href="/docs/machine/commands/branches/#machine-fork"><code>machine fork</code></a> gives the new branch a machine of its own and leaves you where
 you were. <code>go</code>, <code>switch</code> and <code>rewind</code> work in place instead: they change the
 machine you are on. <code>detach</code> does neither and is described at the end of this
 section.</p>
@@ -490,19 +490,19 @@ section.</p>
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="/docs/machine/commands/#machine-go"><code>machine go app ^booted</code></a></td>
+<td><a href="/docs/machine/commands/branches/#machine-go"><code>machine go app ^booted</code></a></td>
 <td>creates a branch at a point and switches this machine onto it, in place</td>
 </tr>
 <tr>
-<td><a href="/docs/machine/commands/#machine-switch"><code>machine switch app app/try-1</code></a></td>
+<td><a href="/docs/machine/commands/branches/#machine-switch"><code>machine switch app app/try-1</code></a></td>
 <td>switches the machine onto a branch that already exists, and never creates one</td>
 </tr>
 <tr>
-<td><a href="/docs/machine/commands/#machine-detach"><code>machine detach app --at ^booted</code></a></td>
+<td><a href="/docs/machine/commands/branches/#machine-detach"><code>machine detach app --at ^booted</code></a></td>
 <td>copies a point into a new root, a self-contained run in a tree of its own</td>
 </tr>
 <tr>
-<td><a href="/docs/machine/commands/#machine-rewind"><code>machine rewind app to ^booted</code></a></td>
+<td><a href="/docs/machine/commands/branches/#machine-rewind"><code>machine rewind app to ^booted</code></a></td>
 <td>puts the run back at a point and throws away what came after</td>
 </tr>
 </tbody></table>
@@ -512,7 +512,7 @@ it doesn’t start another machine. It switches the one you are on, in place.</p
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">✔ Branched app/g1 (whUxiqseEZ7Si8R4osT8K) at entry 16239 and switched onto it.</span><br></pre></td></tr></table></figure>
 
 <p>After a <code>go</code> or a <code>switch</code>, the run the machine left is listed as <code>switched</code>
-and no longer running. <a href="/docs/machine/commands/#machine-start"><code>machine start app</code></a> brings it back at its tip, and tells
+and no longer running. <a href="/docs/machine/commands/lifecycle/#machine-start"><code>machine start app</code></a> brings it back at its tip, and tells
 you how many entries it had to replay to get there. The machine you switched is
 now the new branch, so talk to it by that name: <code>app/g1</code>.</p>
 <p>A <code>switch</code> needs a branch that isn’t running somewhere else. Machine refuses a
@@ -531,7 +531,7 @@ data, which is what keeps it cheap. <code>detach</code> copies everything into a
 that owns all of its data and belongs to no tree but its own. That is much
 slower than a fork, so use it only when you want to delete the original.</p>
 <p>If you only want a branch to have its own copy of the data, run
-<a href="/docs/machine/commands/#machine-fork"><code>machine fork --rebase</code></a>, which is quicker. Add <code>--lean</code> and the branch keeps no
+<a href="/docs/machine/commands/branches/#machine-fork"><code>machine fork --rebase</code></a>, which is quicker. Add <code>--lean</code> and the branch keeps no
 history shared with its ancestors, so they can be deleted.</p>
 </section>
 
@@ -682,9 +682,9 @@ takes the mark off, and <code>client.marks.list()</code> lists every mark.</p>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796324793245"></script>
-<script src="/js/download-platforms.js?v=1796324793245"></script>
-<script src="/js/anchor-case.js?v=1796324793245"></script>
+<script src="/js/machine-hero-type.js?v=1796327111921"></script>
+<script src="/js/download-platforms.js?v=1796327111921"></script>
+<script src="/js/anchor-case.js?v=1796327111921"></script>
 
 
 

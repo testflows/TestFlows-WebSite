@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796324793246" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796327111923" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793246" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796327111923" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793246" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796327111923" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793246" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796327111923" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793246" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796327111923" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793246" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796327111923" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793246" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796327111923" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793246" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796327111923" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793246" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796327111923" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793246" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796327111923" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793247" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796327111923" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793247" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796327111923" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793247" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796327111923" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793247" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796327111923" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793247" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796327111923" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793247" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796327111923" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -440,13 +440,13 @@ exactly.</p>
 
 <p>That lists the tasks in the machine, one row per task by its tid, with the
 tgid each one belongs to. You will want a tid, or a program’s path, in the
-commands below. <a href="/docs/machine/commands/#machine-syscalls"><code>machine syscalls app</code></a> and <a href="/docs/machine/commands/#machine-ints"><code>machine ints app</code></a> list the kernel’s
+commands below. <a href="/docs/machine/commands/inside-the-machine/#machine-syscalls"><code>machine syscalls app</code></a> and <a href="/docs/machine/commands/inside-the-machine/#machine-ints"><code>machine ints app</code></a> list the kernel’s
 system calls and interrupt vectors.</p>
 </section>
 
 <section class="handbook-part">
 
-<h2 id="focus"><a href="#focus" class="headerlink" title="Focus"></a>Focus</h2><p><a href="/docs/machine/commands/#machine-focus-add"><code>machine focus</code></a> tells Machine which programs
+<h2 id="focus"><a href="#focus" class="headerlink" title="Focus"></a>Focus</h2><p><a href="/docs/machine/commands/inside-the-machine/#machine-focus-add"><code>machine focus</code></a> tells Machine which programs
 to watch and steer. It matches a program by its absolute path in the machine:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine focus app add /app</span><br><span class="line">machine run app --<span class="keyword">until</span> /app:<span class="built_in">exit</span></span><br></pre></td></tr></table></figure>
 
@@ -519,7 +519,7 @@ what the run says when it stops.</p>
 
 <p>Each of these takes effect at the next scheduling decision. If you hold the
 last task that could run, the machine has nothing to run. Release it, then
-force a decision with <a href="/docs/machine/commands/#machine-irq"><code>machine irq app preempt --vcpu all</code></a>.</p>
+force a decision with <a href="/docs/machine/commands/inside-the-machine/#machine-irq"><code>machine irq app preempt --vcpu all</code></a>.</p>
 <p>There is also <code>pin</code>, which places a thread on the vCPUs you choose the next
 time it wakes:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine tasks app pin 56 2      <span class="comment"># on vCPU 2</span></span><br><span class="line">machine tasks app pin 56 0-1    <span class="comment"># on vCPU 0 or 1</span></span><br><span class="line">machine tasks app pin 56 none   <span class="comment"># on no vCPU, so it does not run</span></span><br><span class="line">machine tasks app pin 56 free   <span class="comment"># on any vCPU again</span></span><br></pre></td></tr></table></figure>
@@ -528,8 +528,8 @@ time it wakes:</p>
 thread goes when it wakes, so a thread already queued on another vCPU stays
 there until then. <code>none</code> keeps a thread from running at all, until you pin it
 somewhere again.</p>
-<p><code>tasks</code> has two more lists. <a href="/docs/machine/commands/#machine-tasks-exits"><code>machine tasks app exits</code></a> lists the
-tasks that have left and how each one ended, and <a href="/docs/machine/commands/#machine-tasks-cgroups"><code>machine tasks app cgroups</code></a>
+<p><code>tasks</code> has two more lists. <a href="/docs/machine/commands/inside-the-machine/#machine-tasks-exits"><code>machine tasks app exits</code></a> lists the
+tasks that have left and how each one ended, and <a href="/docs/machine/commands/inside-the-machine/#machine-tasks-cgroups"><code>machine tasks app cgroups</code></a>
 groups them by cgroup. <code>machine tasks app --focused</code> shows only the tasks you
 are steering.</p>
 <p>From Python, the same verbs are <code>run.tasks.hold(56)</code>, <code>run.tasks.release(56)</code>,
@@ -550,7 +550,7 @@ clause overrides an earlier one. <code>else</code> covers whatever nothing match
 own code, and <code>/test:kernel</code> is the program running in the kernel). After the
 condition come the choices the clause makes for each dispatch it covers, such
 as the mode, how many conditional branches to run, or what to do with the
-scheduler. <a href="/docs/machine/commands/#machine-plan"><code>machine plan</code></a>
+scheduler. <a href="/docs/machine/commands/running/#machine-plan"><code>machine plan</code></a>
 <code>--help</code> lists all of them.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine plan app plan.txt</span><br><span class="line">machine run app</span><br></pre></td></tr></table></figure>
 
@@ -631,7 +631,7 @@ while it has interrupts turned off, so you can test how a program or
 the kernel handles one:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine irq app --nmi --vcpu 0</span><br></pre></td></tr></table></figure>
 
-<h3 id="holding-interrupts"><a href="#holding-interrupts" class="headerlink" title="Holding interrupts"></a>Holding interrupts</h3><p><a href="/docs/machine/commands/#machine-run"><code>machine run</code></a> can hold each interrupt a drawn time
+<h3 id="holding-interrupts"><a href="#holding-interrupts" class="headerlink" title="Holding interrupts"></a>Holding interrupts</h3><p><a href="/docs/machine/commands/running/#machine-run"><code>machine run</code></a> can hold each interrupt a drawn time
 before it is delivered, at most one second:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine run app --irq-delay 0:2ms</span><br><span class="line">machine run app --irq-delay timer=0:2ms,blk=1ms</span><br></pre></td></tr></table></figure>
 
@@ -640,12 +640,12 @@ before it is delivered, at most one second:</p>
 <code>all</code>. The most specific target wins. An interrupt is never delivered before
 one held earlier on its line, its MSI vector, or its vCPU’s timer, IPI
 vector, or INIT and SIPI.</p>
-<p><a href="/docs/machine/commands/#machine-irqs"><code>machine irqs</code></a> lists every interrupt the machine
-owes or holds, then the vectors <a href="/docs/machine/commands/#machine-irq"><code>machine irq</code></a>
+<p><a href="/docs/machine/commands/inside-the-machine/#machine-irqs"><code>machine irqs</code></a> lists every interrupt the machine
+owes or holds, then the vectors <a href="/docs/machine/commands/inside-the-machine/#machine-irq"><code>machine irq</code></a>
 injects. An owed interrupt was raised by a device or a timer and is injected
 at the next dispatch. A held one waits for the time the draw gave it. The
 state hash <code>irq_pending</code> covers the held interrupts, and
-<a href="/docs/machine/commands/#machine-state"><code>machine state</code></a> shows how many are held.</p>
+<a href="/docs/machine/commands/inspect/#machine-state"><code>machine state</code></a> shows how many are held.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine irqs app</span><br></pre></td></tr></table></figure>
 
 <p>The run log keeps each hold, and a checkpoint keeps what is held. At the
@@ -656,13 +656,13 @@ state hash <code>irq_pending</code> covers the held interrupts, and
 
 <section class="handbook-part">
 
-<h2 id="machine-time"><a href="#machine-time" class="headerlink" title="Machine time"></a>Machine time</h2><p>Machine time is not the host’s. <a href="/docs/machine/commands/#machine-vtime-rate"><code>machine vtime app rate</code></a>
-changes how fast it passes, and <a href="/docs/machine/commands/#machine-vtime-add"><code>machine vtime app add</code></a> pushes it forward
+<h2 id="machine-time"><a href="#machine-time" class="headerlink" title="Machine time"></a>Machine time</h2><p>Machine time is not the host’s. <a href="/docs/machine/commands/inside-the-machine/#machine-vtime-rate"><code>machine vtime app rate</code></a>
+changes how fast it passes, and <a href="/docs/machine/commands/inside-the-machine/#machine-vtime-add"><code>machine vtime app add</code></a> pushes it forward
 without running anything.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine vtime app add 5s</span><br></pre></td></tr></table></figure>
 
 <p>Neither command moves the clock back, because the machine’s clock only goes
-forward. To return to an earlier time, branch there with <a href="/docs/machine/commands/#machine-go"><code>machine go app 1.5s</code></a>.</p>
+forward. To return to an earlier time, branch there with <a href="/docs/machine/commands/branches/#machine-go"><code>machine go app 1.5s</code></a>.</p>
 <h3 id="starting-date"><a href="#starting-date" class="headerlink" title="Starting date"></a>Starting date</h3><p>Every machine’s clock starts at 2026-03-01 00:00 UTC, whatever the date is on
 your computer, so a program that reads the date reads the same one in every
 run. To test code that depends on the date, such as a certificate that
@@ -708,22 +708,22 @@ itself and writes its events to <code>sdk.jsonl</code>, which <code>machine even
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="/docs/machine/commands/#machine-decisions"><code>machine decisions</code></a></td>
+<td><a href="/docs/machine/commands/inside-the-machine/#machine-decisions"><code>machine decisions</code></a></td>
 <td>the program’s decisions, the seed of their default answers, and the rules that answer them with values you choose</td>
 </tr>
 <tr>
-<td><a href="/docs/machine/commands/#machine-events"><code>machine events</code></a></td>
+<td><a href="/docs/machine/commands/inspect/#machine-events"><code>machine events</code></a></td>
 <td>the events the program reported: assertions that passed or failed, its setup, and events of its own</td>
 </tr>
 <tr>
-<td><a href="/docs/machine/commands/#machine-coverage"><code>machine coverage</code></a></td>
+<td><a href="/docs/machine/commands/inside-the-machine/#machine-coverage"><code>machine coverage</code></a></td>
 <td>the modules of an instrumented program and the code edges it reached</td>
 </tr>
 </tbody></table>
 <p>A decision no rule answers takes the next value of a default stream, seeded
 by <code>machine create --rng-seed</code>. To see what the program does with another
 answer, fork the run before the decision and add a rule on the branch with
-<a href="/docs/machine/commands/#machine-decisions-add"><code>machine decisions add</code></a>.</p>
+<a href="/docs/machine/commands/inside-the-machine/#machine-decisions-add"><code>machine decisions add</code></a>.</p>
 <p><a href="/docs/machine/fault-injection/#fault-injection">Fault injection</a> makes things fail: system calls, the
 kernel and the disk, a service’s container, and the date the machine and its
 containers read.</p>
@@ -855,9 +855,9 @@ containers read.</p>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796324793247"></script>
-<script src="/js/download-platforms.js?v=1796324793247"></script>
-<script src="/js/anchor-case.js?v=1796324793247"></script>
+<script src="/js/machine-hero-type.js?v=1796327111924"></script>
+<script src="/js/download-platforms.js?v=1796327111924"></script>
+<script src="/js/anchor-case.js?v=1796327111924"></script>
 
 
 

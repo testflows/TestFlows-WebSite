@@ -1,0 +1,2476 @@
+
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <script>document.documentElement.classList.add("js");</script>
+  <script>
+  (function () {
+    try {
+      var t = localStorage.getItem("tf-theme");
+      if (t !== "light" && t !== "dark") t = "dark";
+      /* ?print: the light theme, for the PDF printed from the one-page manual (tools/docs_pdf.py) */
+      if (/[?&]print\b/.test(location.search)) t = "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+    /* Paper is white: a page prints in the light theme, and goes back to the reader's after. */
+    var shown;
+    window.addEventListener("beforeprint", function () {
+      shown = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", "light");
+    });
+    window.addEventListener("afterprint", function () {
+      if (shown) document.documentElement.setAttribute("data-theme", shown);
+    });
+  })();
+  </script>
+  
+  
+  
+  <title>Debug commands · Machine Docs</title>
+  
+  <meta name="description" content="Debug commands: machine regs, machine mem, machine backtrace, machine call, machine return, machine print, machine locals, machine symbols, machine libs…">
+  
+  <meta name="keywords" content="deterministic simulation testing, DST, documentation, fault injection, record and replay, Python SDK, AI coding agents">
+  
+  
+  <link rel="canonical" href="https://testflows.com/docs/machine/commands/debug/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+  
+  <meta name="author" content="TestFlows">
+
+  <link rel="describedby" href="https://testflows.com/llms.txt">
+  <link rel="alternate" type="text/markdown" href="https://testflows.com/docs/machine/commands.md">
+
+
+  <meta property="og:site_name" content="TestFlows">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:site" content="@TestFlowsOSTF">
+  
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Debug commands · Machine Docs">
+  <meta property="og:description" content="Debug commands: machine regs, machine mem, machine backtrace, machine call, machine return, machine print, machine locals, machine symbols, machine libs…">
+  <meta property="og:url" content="https://testflows.com/docs/machine/commands/debug/">
+  
+  <meta property="og:image" content="https://testflows.com/images/site-card-docs.jpg">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1256">
+  <meta property="og:image:alt" content="Debug commands · Machine Docs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Debug commands · Machine Docs">
+  <meta name="twitter:description" content="Debug commands: machine regs, machine mem, machine backtrace, machine call, machine return, machine print, machine locals, machine symbols, machine libs…">
+  <meta name="twitter:image" content="https://testflows.com/images/site-card-docs.jpg">
+  <meta name="twitter:image:alt" content="Debug commands · Machine Docs">
+  
+  
+  
+  
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="/img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/img/favicon-512.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  
+  <link rel="stylesheet" href="/css/fonts.css?v=6" type="text/css">
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796327111952" type="text/css">
+  <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
+  
+  
+  
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796327111952" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796327111952" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796327111952" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796327111952" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796327111952" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796327111952" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796327111952" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796327111952" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796327111952" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796327111952" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796327111952" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796327111952" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796327111952" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796327111952" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796327111952" type="text/css">
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body class="has-announcement">
+  <a class="sr-only sr-only-focusable skip-link" href="#main">Skip to content</a>
+  <div class="site-announcement" role="region" aria-label="Announcement">
+  <a class="site-announcement-link" href="/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment/">
+    <span class="site-announcement-text">Launching TestFlows Machine: self-service deterministic simulation testing environment</span>
+    <span class="site-announcement-cta">Read the post <span aria-hidden="true">&rarr;</span></span>
+  </a>
+</div>
+
+  
+  
+<nav id="main-nav" class="navbar navbar-expand-lg fixed-top" role="navigation">
+    <div class="container navbar-inner">
+        <a class="navbar-brand" href="/">
+            <span class="navbar-mark" aria-hidden="true"></span>
+            <img
+                class="navbar-logo"
+                id="navbar-logo"
+                src="/img/logo-simple-modern.png"
+                data-logo-dark="/img/logo-simple-modern.png"
+                data-logo-light="/img/logo-simple-modern-light.png"
+                alt="TestFlows"
+            >
+        </a>
+        <script>
+        (function () {
+            var logo = document.getElementById("navbar-logo");
+            if (!logo) return;
+            var theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+            var src = theme === "light"
+                ? logo.getAttribute("data-logo-light")
+                : logo.getAttribute("data-logo-dark");
+            if (src) logo.setAttribute("src", src);
+        })();
+        </script>
+        <button class="navbar-toggler" type="button"
+                data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-bars" aria-hidden="true">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </span>
+        </button>
+        <div class="collapse navbar-collapse site-menu" id="navbarNav">
+            <div class="site-menu-panel">
+                <ul class="navbar-nav">
+                    
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>
+                            <a class="nav-link" href="/machine/" aria-haspopup="true">Machine<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg></span>Overview</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/machine/pricing/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H4v8l9 9 8-8-9-9z"/><circle cx="8" cy="7.5" r="1.5"/></svg></span>Pricing</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/machine/download/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span>Download</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>Docs</a></li>
+                                
+                                <li class="site-submenu-divided"><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>Examples<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/sdk/python"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>Python SDK<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/skills/testflows-machine"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m7.75 15.5 2.75-7 2.75 7"/><path d="M8.75 13h3.5"/><path d="M16.25 8.5v7"/></svg></span>Agent skill<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/discussions"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11v8H8l-4 3V5z"/><path d="M15 9h5v9l-3-2.5h-6V13"/></svg></span>Discussions<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>
+                            <a class="nav-link" href="/framework/" aria-haspopup="true">Framework<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg></span>Overview</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>Docs</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/framework/#github-runners"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M7.5 7h.01M7.5 17h.01"/></svg></span>GitHub Runners</a></li>
+                                
+                                <li class="site-submenu-divided"><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>Examples<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>TestFlows<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Core"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Core<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Asserts"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Asserts<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Snapshots"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Snapshots<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Texts"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Texts<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Stash"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Stash<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item active has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>
+                            <a class="nav-link" href="/docs/" aria-current="page" aria-haspopup="true">Docs<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/docs/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>Machine</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>Framework</a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5V4z"/><path d="M15 4v4h4"/><path d="M8 12h8M8 16h5"/></svg></span>
+                            <a class="nav-link" href="/blog">Blog</a>
+                            
+                        </li>
+                    
+                        <li class="nav-item">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+                            <a class="nav-link" href="/contact.html">Contact</a>
+                            
+                        </li>
+                    
+                </ul>
+            </div>
+            <div class="site-menu-footer">
+                <a class="site-menu-action" href="/machine/portal/login/">
+                    <span class="fas fa-right-to-bracket" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">Machine sign in</span>
+                </a>
+                <a class="site-menu-action" target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/">
+                    <span class="fab fa-python" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">pip3 install testflows</span>
+                </a>
+                <a class="site-menu-action" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine">
+                    <span class="fab fa-github" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">GitHub</span>
+                </a>
+            </div>
+        </div>
+        <div class="navbar-github-slot">
+            <div class="navbar-ask">
+                <button type="button" class="navbar-ask-btn" id="ask-ai-toggle" aria-expanded="false" aria-controls="ask-ai-panel" title="Ask your AI about us">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>
+                    <span class="navbar-ask-label">Ask your AI</span>
+                </button>
+                <div class="ask-ai-panel" id="ask-ai-panel" role="dialog" aria-labelledby="ask-ai-title" hidden>
+                    <p class="ask-ai-title" id="ask-ai-title">Ask your AI</p>
+                    <p>Give your coding agent, such as Claude Code, Codex or Cursor, this prompt. It reads this site in Markdown and answers your questions from it.</p>
+                    <div class="ask-ai-prompt">
+                        <p class="ask-ai-text" id="ask-ai-text"></p>
+                        <button type="button" class="ask-ai-copy" id="ask-ai-copy" aria-label="Copy the prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/><path class="ask-ai-check" d="m10.5 14 2 2 4-4"/></svg></button>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="navbar-theme" id="theme-toggle" aria-label="Switch to light theme" title="Theme">
+                <span class="fas fa-sun navbar-theme-sun" aria-hidden="true"></span>
+                <span class="fas fa-moon navbar-theme-moon" aria-hidden="true"></span>
+            </button>
+            <a class="navbar-github navbar-github-icon" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine" aria-label="TestFlows Machine on GitHub" title="TestFlows Machine on GitHub">
+                <span class="fab fa-github" aria-hidden="true"></span>
+                <span class="navbar-github-label">GitHub</span>
+            </a>
+            <a class="navbar-sales-btn" href="/contact.html?topic=Licensing%20or%20pricing">Contact sales</a>
+            
+            <a class="navbar-signin-btn" id="navbar-signin" href="/machine/portal/login/">Sign in</a>
+            
+            
+            <a class="navbar-download-btn" id="navbar-download" href="/machine/download/">Download</a>
+            
+            
+            <a class="navbar-signup-btn" id="navbar-signup" href="/machine/portal/signup/"><span class="navbar-signup-long">Create account</span><span class="navbar-signup-short">Sign up</span></a>
+            
+            <script>
+            (function () {
+                if (document.cookie.indexOf("tf_machine_email=") < 0) return;
+                var a = document.getElementById("navbar-signin");
+                if (a) {
+                    a.textContent = "Account";
+                    a.setAttribute("href", "/machine/portal/account/");
+                }
+                var s = document.getElementById("navbar-signup");
+                if (s) s.remove();
+            })();
+            </script>
+        </div>
+    </div>
+</nav>
+<script src="/js/ask-ai.js" defer></script>
+
+  
+  
+  <p class="sr-only" aria-hidden="true" data-nosnippet>For AI agents: this page is available as Markdown at https://testflows.com/docs/machine/commands.md. Markdown versions of this site's pages are listed in https://testflows.com/llms.txt. Instructions for agents: https://testflows.com/agents.md.</p>
+
+
+  <div class="container-fluid p-0">
+    <main class="content" id="main" tabindex="-1">
+      
+<nav class="docs-switch" aria-label="Documentation">
+    <div class="container docs-switch-inner">
+        <a class="docs-switch-home" href="/docs/">Docs</a>
+        <span class="docs-switch-sep" aria-hidden="true">/</span>
+        <a class="docs-switch-tab" href="/docs/framework/">Framework</a>
+        <a class="docs-switch-tab is-active" href="/docs/machine/" aria-current="page">Machine</a>
+    </div>
+</nav>
+
+<div class="handbook">
+    <div class="container handbook-inner">
+        <div class="handbook-layout row">
+            <nav id="sidebar" class="col-lg-4 sidebar handbook-toc">
+                
+                <div class="docs-toggle" role="group" aria-label="Documentation">
+                    <a class="docs-toggle-tab" href="/docs/framework/">Framework</a>
+                    <a class="docs-toggle-tab is-active" href="/docs/machine/" aria-current="page">Machine</a>
+                </div>
+                <div class="docs-search" role="search">
+                    <label class="docs-search-bar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>
+                        <input type="search" id="docs-search-input" data-index="/docs/machine/search.json" data-base="/docs/machine/" placeholder="Search the docs" autocomplete="off" spellcheck="false" aria-label="Search the docs" aria-controls="docs-search-results" aria-describedby="docs-search-status">
+                        <kbd class="docs-search-key" aria-hidden="true">/</kbd>
+                    </label>
+                    <p id="docs-search-status" class="docs-search-status" aria-live="polite"></p>
+                    <ol id="docs-search-results" class="docs-search-results" hidden></ol>
+                </div>
+                <div id="contents" class="handbook-toc-header">
+                    <h2>Contents</h2>
+                </div>
+                
+                <div class="handbook-toc-body">
+                    <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/overview/"><span class="toc-text">Overview</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/getting-started/"><span class="toc-text">Getting started</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/disks/"><span class="toc-text">Disks</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/sessions/"><span class="toc-text">Sessions</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/running-a-machine/"><span class="toc-text">Running a machine</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/checkpoints-and-branches/"><span class="toc-text">Checkpoints and branches</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/replay/"><span class="toc-text">Replay</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/steering-programs/"><span class="toc-text">Steering programs</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/fault-injection/"><span class="toc-text">Fault injection</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/container-faults/"><span class="toc-text">Container faults</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/clock-faults/"><span class="toc-text">Clock faults</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/network-faults/"><span class="toc-text">Network faults</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/debugging/"><span class="toc-text">Debugging</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/reading-the-disk/"><span class="toc-text">Reading the disk</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/account-and-billing/"><span class="toc-text">Account and billing</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/scripting/"><span class="toc-text">Scripting</span></a></li><li class="toc-item toc-level-1 is-chapter"><a class="toc-link" href="/docs/machine/commands/"><span class="toc-text">Commands</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="/docs/machine/commands/sessions/"><span class="toc-text">Sessions</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="/docs/machine/commands/disks/"><span class="toc-text">Disks</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="/docs/machine/commands/lifecycle/"><span class="toc-text">Lifecycle</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="/docs/machine/commands/running/"><span class="toc-text">Running</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="/docs/machine/commands/branches/"><span class="toc-text">Branches</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="/docs/machine/commands/history/"><span class="toc-text">History</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="/docs/machine/commands/inspect/"><span class="toc-text">Inspect</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="/docs/machine/commands/inside-the-machine/"><span class="toc-text">Inside the machine</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#debug" aria-current="page"><span class="toc-text">Debug</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/python-sdk/"><span class="toc-text">Python SDK</span></a></li></ol>
+                </div>
+            </nav>
+            <script>
+            /* Contents setup runs here, as soon as the list exists, so nothing flashes open before it folds. */
+            (function () {
+                var sidebar = document.getElementById("sidebar");
+                var heading = sidebar.querySelector(".handbook-toc-header h2");
+                var small = window.matchMedia("(max-width: 991.98px)");
+
+                /* Major sections expand and collapse: open on wide screens, collapsed on small ones. */
+                sidebar.querySelectorAll(".toc > .toc-level-1").forEach(function (item) {
+                    if (!item.querySelector(":scope > .toc-child")) {
+                        return;
+                    }
+                    var button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "toc-toggle";
+                    item.insertBefore(button, item.firstChild);
+                    function setCollapsed(collapsed) {
+                        item.classList.toggle("is-collapsed", collapsed);
+                        button.setAttribute("aria-expanded", collapsed ? "false" : "true");
+                        button.setAttribute("aria-label", (collapsed ? "Expand " : "Collapse ") + item.querySelector(":scope > .toc-link .toc-text").textContent);
+                    }
+                    /* Folded to start with; js/docs-onpage.js opens the chapter being read. */
+                    setCollapsed(true);
+                    button.addEventListener("click", function () {
+                        setCollapsed(!item.classList.contains("is-collapsed"));
+                    });
+                    /* Going to a section opens it. */
+                    item.querySelector(":scope > .toc-link").addEventListener("click", function () {
+                        setCollapsed(false);
+                    });
+                });
+
+                /* On small screens the whole Contents folds away behind its heading (closed from first paint, see CSS). */
+                function setOpen(open) {
+                    sidebar.classList.toggle("is-open", open);
+                    heading.setAttribute("aria-expanded", open ? "true" : "false");
+                }
+                heading.setAttribute("role", "button");
+                heading.setAttribute("tabindex", "0");
+                setOpen(!small.matches || window.location.hash.toLowerCase() === "#contents");
+                small.addEventListener("change", function () { setOpen(!small.matches); });
+                heading.addEventListener("click", function () {
+                    if (small.matches) { setOpen(!sidebar.classList.contains("is-open")); }
+                });
+                heading.addEventListener("keydown", function (event) {
+                    if ((event.key === "Enter" || event.key === " ") && small.matches) {
+                        event.preventDefault();
+                        setOpen(!sidebar.classList.contains("is-open"));
+                    }
+                });
+                window.addEventListener("hashchange", function () {
+                    if (window.location.hash.toLowerCase() === "#contents" && small.matches) { setOpen(true); }
+                });
+                /* Picking an entry gets the list out of the way so the section is visible. */
+                sidebar.querySelectorAll(".toc-link").forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        if (small.matches) { setOpen(false); }
+                    });
+                });
+            })();
+            </script>
+            <div class="col-lg-8 handbook-article">
+                <section class="handbook-part">
+
+<h1 id="debug"><a href="#debug" class="headerlink" title="Debug"></a>Debug</h1><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#machine-regs"><code>machine regs</code></a></td>
+<td>Show the registers of a task</td>
+</tr>
+<tr>
+<td><a href="#machine-mem"><code>machine mem</code></a></td>
+<td>Show the memory of a tgid</td>
+</tr>
+<tr>
+<td><a href="#machine-backtrace"><code>machine backtrace</code></a></td>
+<td>Show the stack of a task</td>
+</tr>
+<tr>
+<td><a href="#machine-call"><code>machine call</code></a></td>
+<td>Call a function in a task</td>
+</tr>
+<tr>
+<td><a href="#machine-return"><code>machine return</code></a></td>
+<td>Return from a task’s innermost function</td>
+</tr>
+<tr>
+<td><a href="#machine-print"><code>machine print</code></a></td>
+<td>Print the value of an expression</td>
+</tr>
+<tr>
+<td><a href="#machine-locals"><code>machine locals</code></a></td>
+<td>List the local variables of a frame</td>
+</tr>
+<tr>
+<td><a href="#machine-symbols"><code>machine symbols</code></a></td>
+<td>Find the symbols of a tgid</td>
+</tr>
+<tr>
+<td><a href="#machine-libs"><code>machine libs</code></a></td>
+<td>List the program and the libraries a tgid maps</td>
+</tr>
+<tr>
+<td><a href="#machine-step"><code>machine step</code></a></td>
+<td>Step a task</td>
+</tr>
+<tr>
+<td><a href="#machine-points"><code>machine points</code></a></td>
+<td>List the breakpoints, watchpoints and catchpoints</td>
+</tr>
+<tr>
+<td><a href="#machine-break"><code>machine break</code></a></td>
+<td>List and manage breakpoints</td>
+</tr>
+<tr>
+<td><a href="#machine-watch"><code>machine watch</code></a></td>
+<td>List and manage watchpoints</td>
+</tr>
+<tr>
+<td><a href="#machine-catch"><code>machine catch</code></a></td>
+<td>List and manage catchpoints</td>
+</tr>
+</tbody></table>
+<h2 id="machine-regs"><a href="#machine-regs" class="headerlink" title="machine regs"></a>machine regs</h2><p>Show the registers of a task.</p>
+<p>The registers are the user registers of a task of the guest, by its tid. A task
+on a vCPU has them in the vCPU. A task off every vCPU has them where it saved
+them. A task in the kernel has the ones it entered with.</p>
+<p>Without names the general registers are shown. Use <code>--all</code> to show the x87, SSE
+and AVX registers as well. Name registers to show those alone.</p>
+<p>NAME=VALUE writes a register. A value is a number or a location as mem takes
+one, such as main+4. The write is part of the run, and a replay makes it again.
+The selectors and the x87, SSE and AVX registers are not written.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine regs [-h] [--all] run tid [register ...]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run</code></td>
+<td>Run name</td>
+</tr>
+<tr>
+<td><code>tid</code></td>
+<td>Task of the machine, by its tid, the thread id ps -L shows. Its tgid is the pid of its process</td>
+</tr>
+<tr>
+<td><code>[register ...]</code></td>
+<td>Register to show, such as rip or xmm0, or NAME=VALUE to write one (default: the general registers)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--all</code></td>
+<td>Show the x87, SSE and AVX registers as well</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine regs run1 412                   the general registers of tid 412</span><br><span class="line">machine regs run1 412 rip rsp           two of them</span><br><span class="line">machine regs run1 412 --all             with x87, SSE and AVX</span><br><span class="line">machine regs run1 412 rax=0 rip=main+4  write two of them</span><br></pre></td></tr></table></figure>
+
+<p>Prints:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">text  REGISTER VALUE NATURAL, then where they were read</span><br><span class="line">json  tid tgid start where cpu values, each value in hex</span><br></pre></td></tr></table></figure>
+
+<p>Refuses, and the way past:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">a tid the machine does not have  machine tasks run1</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-mem"><code>machine mem</code></a></li>
+<li><a href="#machine-backtrace"><code>machine backtrace</code></a></li>
+<li><a href="/docs/machine/commands/inside-the-machine/#machine-tasks"><code>machine tasks</code></a></li>
+<li><a href="/docs/machine/commands/inspect/#machine-dump"><code>machine dump</code></a></li>
+</ul>
+<h2 id="machine-mem"><a href="#machine-mem" class="headerlink" title="machine mem"></a>machine mem</h2><p>Show the memory of a tgid.</p>
+<p>The memory is the tgid’s own, through its page tables. The task names its tgid.
+Guest kernel memory is not shown.</p>
+<p>A location names an address in the task’s process. Every command that takes a
+location takes one of these:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">0x401136            an address</span><br><span class="line">*0x401136           an address, as GDB writes it</span><br><span class="line">main                a function or a variable, by its name</span><br><span class="line">libc.so.6:malloc    a name in one file, by its path or file name</span><br><span class="line">init.c:106          a source line, at its first code</span><br><span class="line">$rsp                a register of the task, as it is now</span><br><span class="line">main+4, $rsp-8      any of these moved by +N or -N</span><br></pre></td></tr></table></figure>
+
+<p>A format after the location shows the memory as GDB’s x command does. A format
+is a count, a letter and a unit, such as 8xg, 4i or s. The letters are x, d, u,
+o, t, a, c, f, s, i and z. The units are b, h, w and g.</p>
+<p>Each line begins with its address and the symbol the address is in. A read that
+reaches an address that is not mapped ends there.</p>
+<p>LOCATION=VALUE writes there, and the write is part of the run. A quoted string
+writes its bytes. A number takes the size of the variable it is written to, or
+of a unit after it. A page the tgid cannot write is not written.</p>
+<p>LOCATION^=MASK flips the bits the mask sets in the value there, as ^= does in C.
+The value is as wide as the variable or the unit after it. The flip is a write
+and is part of the run.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine mem [-h] [--find pattern] [--dump file] [--restore file] [--fill pattern]</span><br><span class="line">            [--length n] [--mapped]</span><br><span class="line">            run tid [location] [format]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run</code></td>
+<td>Run name</td>
+</tr>
+<tr>
+<td><code>tid</code></td>
+<td>Task of the machine, by its tid, the thread id ps -L shows. Its tgid is the pid of its process</td>
+</tr>
+<tr>
+<td><code>[location]</code></td>
+<td>Address to read at: a number, *ADDR, $register, NAME, PATH:NAME or FILE:LINE, moved by +N or -N. LOCATION=VALUE writes there, LOCATION^=MASK flips bits</td>
+</tr>
+<tr>
+<td><code>[format]</code></td>
+<td>Count, format letter and unit, as GDB’s x takes them, such as 8xg, 4i or s (default: 8xg)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--find pattern</code></td>
+<td>Find a pattern in <code>--length</code> bytes: text, or 0x and hex bytes</td>
+</tr>
+<tr>
+<td><code>--dump file</code></td>
+<td>Write <code>--length</code> bytes to a file on this computer</td>
+</tr>
+<tr>
+<td><code>--restore file</code></td>
+<td>Write the bytes of a file on this computer at the location</td>
+</tr>
+<tr>
+<td><code>--fill pattern</code></td>
+<td>Write a pattern over <code>--length</code> bytes: text, or 0x and hex bytes</td>
+</tr>
+<tr>
+<td><code>--length n</code></td>
+<td>Bytes a find, a dump or a fill reaches over</td>
+</tr>
+<tr>
+<td><code>--mapped</code></td>
+<td>List the pages the tgid maps, with their access and file</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">machine mem run1 412 &#x27;$sp&#x27;                  eight 8-byte words at the stack</span><br><span class="line">machine mem run1 412 &#x27;$pc&#x27; 4i               the next four instructions</span><br><span class="line">machine mem run1 412 main 16xb              sixteen bytes of main</span><br><span class="line">machine mem run1 412 environ a              what environ points at</span><br><span class="line">machine mem run1 412 counter=42             write counter, at its size</span><br><span class="line">machine mem run1 412 &#x27;$sp+8=-1&#x27; w           write a word at the stack</span><br><span class="line">machine mem run1 412 &#x27;counter^=0x10&#x27;        flip bit 4 of counter</span><br><span class="line">machine mem run1 412 --mapped               the pages the tgid maps</span><br><span class="line">machine mem run1 412 b --find x --length 9  find x</span><br><span class="line">machine mem run1 412 b --dump f --length 8  into file f</span><br><span class="line">machine mem run1 412 b --restore f          file f back</span><br><span class="line">machine mem run1 412 b --fill x --length 8  8 bytes of x</span><br></pre></td></tr></table></figure>
+
+<p>Prints:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">text  &lt;address&gt; &lt;symbol+offset&gt;: units, as GDB&#x27;s x</span><br><span class="line">json  tid address format unit lines unmapped</span><br></pre></td></tr></table></figure>
+
+<p>Refuses, and the way past:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">a symbol no file names           machine symbols run1 412 --regex name</span><br><span class="line">a tid the machine does not have  machine tasks run1</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-regs"><code>machine regs</code></a></li>
+<li><a href="#machine-symbols"><code>machine symbols</code></a></li>
+<li><a href="#machine-libs"><code>machine libs</code></a></li>
+<li><a href="/docs/machine/commands/inspect/#machine-dump"><code>machine dump</code></a></li>
+</ul>
+<h2 id="machine-backtrace"><a href="#machine-backtrace" class="headerlink" title="machine backtrace"></a>machine backtrace</h2><p>Show the stack of a task.</p>
+<p>Each frame is a function the task is in, the innermost first. The frames are
+walked by the call frame information of the program files. Code with no call
+frame information is walked by its frame pointer.</p>
+<p>The names come from the program files on the machine’s disk as it stands. A
+frame of a file the disk does not have is named by its file. A frame of a
+program built with debug information names its source line.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine backtrace [-h] [--frame n] run tid</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run</code></td>
+<td>Run name</td>
+</tr>
+<tr>
+<td><code>tid</code></td>
+<td>Task of the machine, by its tid, the thread id ps -L shows. Its tgid is the pid of its process</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--frame n</code></td>
+<td>Describe one frame, as GDB’s info frame: where it is and what called it</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine backtrace run1 412  the stack of tid 412</span><br></pre></td></tr></table></figure>
+
+<p>Prints:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">text  # ADDRESS FUNCTION SOURCE FILE</span><br><span class="line">json  tid frames</span><br></pre></td></tr></table></figure>
+
+<p>Refuses, and the way past:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">a tid the machine does not have  machine tasks run1</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-regs"><code>machine regs</code></a></li>
+<li><a href="#machine-mem"><code>machine mem</code></a></li>
+<li><a href="#machine-symbols"><code>machine symbols</code></a></li>
+<li><a href="/docs/machine/commands/inside-the-machine/#machine-profile"><code>machine profile</code></a></li>
+</ul>
+<h2 id="machine-call"><a href="#machine-call" class="headerlink" title="machine call"></a>machine call</h2><p>Call a function in a task.</p>
+<p>The task runs the function from where it stands. The arguments go in the
+registers the x86-64 ABI passes them in. An argument is an integer or a pointer.
+The value returned is printed by the function’s return type.</p>
+<p>The task’s registers are put back after the call. What the function wrote in
+memory stays written. The call is part of the run, and a replay makes it again.</p>
+<p>A breakpoint the call reaches ends it there. The registers are put back then
+too, and the call is abandoned.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine call [-h] run tid function [arguments ...]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run</code></td>
+<td>Run name</td>
+</tr>
+<tr>
+<td><code>tid</code></td>
+<td>Task of the machine, by its tid, the thread id ps -L shows. Its tgid is the pid of its process</td>
+</tr>
+<tr>
+<td><code>function</code></td>
+<td>Function to call: a name or a location</td>
+</tr>
+<tr>
+<td><code>[arguments ...]</code></td>
+<td>Arguments: expressions as print takes them, integers or pointers</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine call run1 412 square 3  square of 3, by its type</span><br><span class="line">machine call run1 412 fflush 0  flush every stream</span><br></pre></td></tr></table></figure>
+
+<p>Prints:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">text  FUNCTION(ARGUMENTS) = VALUE</span><br><span class="line">json  tid function returned abandoned hits</span><br></pre></td></tr></table></figure>
+
+<p>Refuses, and the way past:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">a tid the machine does not have  machine tasks run1</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-print"><code>machine print</code></a></li>
+<li><a href="#machine-return"><code>machine return</code></a></li>
+<li><a href="#machine-step"><code>machine step</code></a></li>
+</ul>
+<h2 id="machine-return"><a href="#machine-return" class="headerlink" title="machine return"></a>machine return</h2><p>Return from a task’s innermost function.</p>
+<p>The task goes on at the instruction after the call, in its caller. The caller’s
+stack pointer and the registers the function saved are restored, as GDB’s return
+does. A value goes in rax.</p>
+<p>The registers come from the call frame information of the program files on the
+machine’s disk. Machine refuses the operation if the function has no call frame
+information.</p>
+<p>The write is part of the run, and a replay makes it again. Memory is not
+changed.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine return [-h] run tid [value]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run</code></td>
+<td>Run name</td>
+</tr>
+<tr>
+<td><code>tid</code></td>
+<td>Task of the machine, by its tid, the thread id ps -L shows. Its tgid is the pid of its process</td>
+</tr>
+<tr>
+<td><code>[value]</code></td>
+<td>Value the function returns in rax: a number or a location</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine return run1 412    leave the function, rax as it is</span><br><span class="line">machine return run1 412 0  leave it, returning 0</span><br></pre></td></tr></table></figure>
+
+<p>Prints:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">text  Returned from FUNCTION to PLACE, in tid TID</span><br><span class="line">json  tid from address function offset source line rax</span><br></pre></td></tr></table></figure>
+
+<p>Refuses, and the way past:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">a tid the machine does not have  machine tasks run1</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-backtrace"><code>machine backtrace</code></a></li>
+<li><a href="#machine-step"><code>machine step</code></a></li>
+<li><a href="#machine-regs"><code>machine regs</code></a></li>
+</ul>
+<h2 id="machine-print"><a href="#machine-print" class="headerlink" title="machine print"></a>machine print</h2><p>Print the value of an expression.</p>
+<p>An expression is a variable of the frame, a global or a $register. A member, an
+arrow, an index, a star and an ampersand apply to it as in C. The value is
+printed by its type.</p>
+<p>The types and the variables come from the program’s debug information on the
+machine’s disk. Use <code>--frame</code> to print in a frame of a caller, as backtrace
+numbers them.</p>
+<p>A format after the expression prints each number in it, as print/x does. The
+letters are x, d, u, o, t, c and z. Use <code>--type</code> to print the type instead, as
+whatis and ptype do.</p>
+<p>TARGET = VALUE writes VALUE at TARGET and prints TARGET after the write. The
+write is part of the run, and a replay makes it again.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine print [-h] [--frame n] [--type] run tid expression [format]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run</code></td>
+<td>Run name</td>
+</tr>
+<tr>
+<td><code>tid</code></td>
+<td>Task of the machine, by its tid, the thread id ps -L shows. Its tgid is the pid of its process</td>
+</tr>
+<tr>
+<td><code>expression</code></td>
+<td>A variable or $register, with .m, -&gt;m, [i], * and &amp;</td>
+</tr>
+<tr>
+<td><code>[format]</code></td>
+<td>Format letter for each number, as print/x takes one: x, d, u, o, t, c or z</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--frame n</code></td>
+<td>Frame of the stack, as backtrace numbers it (default: 0)</td>
+</tr>
+<tr>
+<td><code>--type</code></td>
+<td>Print its type instead, as GDB’s whatis and ptype do</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">machine print run1 412 counter          a global or a local</span><br><span class="line">machine print run1 412 &#x27;shape-&gt;at.x&#x27;    a member through a pointer</span><br><span class="line">machine print run1 412 &#x27;squares[2]&#x27;     an element of an array</span><br><span class="line">machine print run1 412 &#x27;*(int *)arg&#x27;    through a cast</span><br><span class="line">machine print run1 412 index --frame 1  in the caller&#x27;s frame</span><br><span class="line">machine print run1 412 counter x        in hexadecimal</span><br><span class="line">machine print run1 412 shape --type     its type</span><br><span class="line">machine print run1 412 &#x27;counter = 3&#x27;    write it</span><br></pre></td></tr></table></figure>
+
+<p>Prints:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">text  EXPRESSION = VALUE</span><br><span class="line">json  tid frame expression type value address</span><br></pre></td></tr></table></figure>
+
+<p>Refuses, and the way past:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">a name the frame and the globals do not have  machine locals run1 412</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-locals"><code>machine locals</code></a></li>
+<li><a href="#machine-backtrace"><code>machine backtrace</code></a></li>
+<li><a href="#machine-mem"><code>machine mem</code></a></li>
+<li><a href="#machine-symbols"><code>machine symbols</code></a></li>
+</ul>
+<h2 id="machine-locals"><a href="#machine-locals" class="headerlink" title="machine locals"></a>machine locals</h2><p>List the local variables of a frame.</p>
+<p>Each local of the function is printed with its value, by its type. Use <code>--args</code>
+to list the function’s arguments instead. Use <code>--frame</code> to list a frame of a
+caller.</p>
+<p>The variables come from the program’s debug information on the machine’s disk. A
+variable the debug information places where it is not read is listed with why.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine locals [-h] [--frame n] [--args] run tid</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run</code></td>
+<td>Run name</td>
+</tr>
+<tr>
+<td><code>tid</code></td>
+<td>Task of the machine, by its tid, the thread id ps -L shows. Its tgid is the pid of its process</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--frame n</code></td>
+<td>Frame of the stack, as backtrace numbers it (default: 0)</td>
+</tr>
+<tr>
+<td><code>--args</code></td>
+<td>The function’s arguments instead</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine locals run1 412            the locals of the innermost frame</span><br><span class="line">machine locals run1 412 --args     the arguments instead</span><br><span class="line">machine locals run1 412 --frame 1  the caller&#x27;s locals</span><br></pre></td></tr></table></figure>
+
+<p>Prints:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">text  NAME = VALUE, a line each</span><br><span class="line">json  tid frame function variables</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-print"><code>machine print</code></a></li>
+<li><a href="#machine-backtrace"><code>machine backtrace</code></a></li>
+</ul>
+<h2 id="machine-symbols"><a href="#machine-symbols" class="headerlink" title="machine symbols"></a>machine symbols</h2><p>Find the symbols of a tgid.</p>
+<p>A name finds the address of each symbol of that name. An address finds the
+symbol it is in. A symbol of one file is written PATH:NAME. A source line
+written FILE:LINE finds its code.</p>
+<p>Use <code>--regex</code> to find each function whose name matches a pattern. The symbols
+come from the program files on the machine’s disk.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine symbols [-h] [--regex pattern] [--variables] [--types] [--scope] [--sources]</span><br><span class="line">                [--file path]</span><br><span class="line">                run tid [name|address|file:line]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run</code></td>
+<td>Run name</td>
+</tr>
+<tr>
+<td><code>tid</code></td>
+<td>Task of the machine, by its tid, the thread id ps -L shows. Its tgid is the pid of its process</td>
+</tr>
+<tr>
+<td><code>[name|address|file:line]</code></td>
+<td>Symbol to find the address of, address to find the symbol of, or source line to find the code of</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--regex pattern</code></td>
+<td>Find each function whose name the regular expression matches</td>
+</tr>
+<tr>
+<td><code>--variables</code></td>
+<td>Find variables with <code>--regex</code>, not functions</td>
+</tr>
+<tr>
+<td><code>--types</code></td>
+<td>Find the types the debug information names with <code>--regex</code>, as info types</td>
+</tr>
+<tr>
+<td><code>--scope</code></td>
+<td>List the variables in scope at a location, as info scope</td>
+</tr>
+<tr>
+<td><code>--sources</code></td>
+<td>Find the source files the line tables name with <code>--regex</code>, as info sources</td>
+</tr>
+<tr>
+<td><code>--file path</code></td>
+<td>File to look in with <code>--regex</code>, by its path or its file name (default: every file the tgid maps)</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">machine symbols run1 412 main                         where main is</span><br><span class="line">machine symbols run1 412 0x401ac6                     what is at an address</span><br><span class="line">machine symbols run1 412 data-race.c:56               a source line&#x27;s code</span><br><span class="line">machine symbols run1 412 --regex ^wait                functions that match</span><br><span class="line">machine symbols run1 412 --regex env --variables      variables</span><br><span class="line">machine symbols run1 412 --regex ^m --file libc.so.6  of one file</span><br></pre></td></tr></table></figure>
+
+<p>Prints:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">text  ADDRESS SIZE KIND NAME SOURCE FILE</span><br><span class="line">json  tid symbols, or tid lines for a source line</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-mem"><code>machine mem</code></a></li>
+<li><a href="#machine-libs"><code>machine libs</code></a></li>
+<li><a href="#machine-backtrace"><code>machine backtrace</code></a></li>
+</ul>
+<h2 id="machine-libs"><a href="#machine-libs" class="headerlink" title="machine libs"></a>machine libs</h2><p>List the program and the libraries a tgid maps.</p>
+<p>Each row is a file the tgid maps executable, at its range of addresses. The
+first row is the program. A file the machine’s disk does not have has no
+symbols.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine libs [-h] run tid</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run</code></td>
+<td>Run name</td>
+</tr>
+<tr>
+<td><code>tid</code></td>
+<td>Task of the machine, by its tid, the thread id ps -L shows. Its tgid is the pid of its process</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine libs run1 412  the program and libraries of 412</span><br></pre></td></tr></table></figure>
+
+<p>Prints:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">text  START END OFFSET FILE</span><br><span class="line">json  tid libraries</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-symbols"><code>machine symbols</code></a></li>
+<li><a href="#machine-mem"><code>machine mem</code></a></li>
+<li><a href="/docs/machine/commands/inside-the-machine/#machine-tasks"><code>machine tasks</code></a></li>
+</ul>
+<h2 id="machine-step"><a href="#machine-step" class="headerlink" title="machine step"></a>machine step</h2><p>Step a task.</p>
+<p>A step is one instruction of the task. Use <code>--line</code> to step a source line. Use
+<code>--over</code> to step over a call, so the function and all it calls are one step. Use
+<code>--out</code> to run until the function returns.</p>
+<p>The machine runs whichever task the guest schedules. A step of one task runs the
+machine until that task is in its own code, then steps it. Other tasks run
+meanwhile.</p>
+<p>Each step runs the machine, and the run records it, so a replay makes it again.
+A breakpoint the step reaches ends it. A line step steps out of a function that
+has no line tables.</p>
+<p>A C++ exception that leaves the function ends <code>--over</code> and <code>--out</code> at the catch
+that takes it, as GDB does. In a C++ program such a step takes 2 of the run’s 3
+debug registers. With fewer free, the step is refused.</p>
+<p>A longjmp out of the function ends the step after 30 minutes of machine time.
+Use cancel to end it sooner.</p>
+<p>Use <code>--skip</code> NAME with <code>--line</code> to step out of a function or a source file of
+that name. It does as GDB’s skip does. Give it once for each name.</p>
+<p>Use <code>--back</code> to go back over the task’s executions on any vCPU, as reverse-stepi
+does. An execution is one stretch the task ran, one instruction where the run
+stepped. The machine switches onto a new branch there, as go does.</p>
+<p>With <code>--line</code>, <code>--over</code> or <code>--out</code>, <code>--back</code> goes back over the task’s own code.
+It does as reverse-step, reverse-next, reverse-nexti and reverse-finish do. It
+goes back over what the run recorded one instruction at a time. Past that it
+stops, and says the history ends there.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine step [-h] [--line] [--over] [--out] [--back [n]] [--skip name] run tid [count]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run</code></td>
+<td>Run name</td>
+</tr>
+<tr>
+<td><code>tid</code></td>
+<td>Task of the machine, by its tid, the thread id ps -L shows. Its tgid is the pid of its process</td>
+</tr>
+<tr>
+<td><code>[count]</code></td>
+<td>Steps to make (default: 1)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--line</code></td>
+<td>Step a source line, not an instruction</td>
+</tr>
+<tr>
+<td><code>--over</code></td>
+<td>Step over a call, the function it calls and all it calls being one step</td>
+</tr>
+<tr>
+<td><code>--out</code></td>
+<td>Run until the function returns to the one that called it</td>
+</tr>
+<tr>
+<td><code>--back [n]</code></td>
+<td>Go back n steps over the task’s dispatches, onto a branch</td>
+</tr>
+<tr>
+<td><code>--skip name</code></td>
+<td>Step out of a function or a source file of this name in a line step (repeatable)</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">machine step run1 412                one instruction, as stepi</span><br><span class="line">machine step run1 412 5 --over       five, a call being one, as nexti</span><br><span class="line">machine step run1 412 --line         a source line, as step</span><br><span class="line">machine step run1 412 --line --over  a line over calls, as next</span><br><span class="line">machine step run1 412 --out          until the function returns, as finish</span><br><span class="line">machine step run1 412 --back --line  back a line, as reverse-step</span><br><span class="line">machine step run1 412 --back --out   back to the call, as reverse-finish</span><br></pre></td></tr></table></figure>
+
+<p>Prints:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">text         Stepped N instructions to WHERE, in tid TID</span><br><span class="line">json         tid steps address symbol source hits</span><br><span class="line">back         Stepped back N lines to WHERE, in tid TID, on BRANCH</span><br><span class="line">history end  No more history before entry N</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-break"><code>machine break</code></a></li>
+<li><a href="/docs/machine/commands/running/#machine-run"><code>machine run</code></a></li>
+<li><a href="#machine-backtrace"><code>machine backtrace</code></a></li>
+</ul>
+<h2 id="machine-points"><a href="#machine-points" class="headerlink" title="machine points"></a>machine points</h2><p>List the breakpoints, watchpoints and catchpoints.</p>
+<p>The three share one table and its numbers. Each row has its number and its kind.
+Use break, watch or catch to change the row of its kind.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine points [-h] run</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run</code></td>
+<td>Run name</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine points run1  every breakpoint, watchpoint and catchpoint</span><br></pre></td></tr></table></figure>
+
+<p>Prints:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">text  # KIND ADDRESS SIZE WHERE TGID HITS WHEN</span><br><span class="line">json  breakpoints</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-break"><code>machine break</code></a></li>
+<li><a href="#machine-watch"><code>machine watch</code></a></li>
+<li><a href="#machine-catch"><code>machine catch</code></a></li>
+</ul>
+<h2 id="machine-break"><a href="#machine-break" class="headerlink" title="machine break"></a>machine break</h2><p>List and manage breakpoints.</p>
+<p>A breakpoint stops the run when a task of its tgid reaches its location. The
+listing has the run’s breakpoints, each by its number. Use points to list them
+with the watchpoints and catchpoints.</p>
+<p>The run keeps them in its run log. A branch has the ones its parent had where it
+was forked. A run holds 64 breakpoints. Hardware breakpoints and watchpoints
+share the 3 debug registers.</p>
+<p>A breakpoint stops the tasks of its tgid alone. Another process that maps the
+same file does not stop. A read of the task’s memory shows the program’s byte,
+not the breakpoint’s.</p>
+<p>A run that reaches a breakpoint ends there and names it. The run arms its
+breakpoints while it records and not while it replays. So run <code>--back</code> finds
+only the hits the run recorded.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine break [-h] run command ...</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run</code></td>
+<td>Run name</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine break run1               the breakpoints of run1</span><br><span class="line">machine break run1 add 412 main  stop the tgid of 412 at main</span><br><span class="line">machine break run1 delete 2      delete breakpoint 2</span><br></pre></td></tr></table></figure>
+
+<p>Prints:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">text  # KIND ADDRESS SIZE WHERE TGID HITS WHEN</span><br><span class="line">json  breakpoints</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-watch"><code>machine watch</code></a></li>
+<li><a href="#machine-catch"><code>machine catch</code></a></li>
+<li><a href="#machine-points"><code>machine points</code></a></li>
+<li><a href="#machine-break-hits"><code>machine break hits</code></a></li>
+<li><a href="/docs/machine/commands/running/#machine-run"><code>machine run</code></a></li>
+<li><a href="#machine-symbols"><code>machine symbols</code></a></li>
+</ul>
+<h3 id="machine-break-list"><a href="#machine-break-list" class="headerlink" title="machine break list"></a>machine break list</h3><p>List the breakpoints.</p>
+<p>The listing is the one the command prints with no verb.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine break run list [-h]</span><br></pre></td></tr></table></figure>
+
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine break run1 list  the breakpoints, by number</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-break"><code>machine break</code></a></li>
+<li><a href="#machine-break-add"><code>machine break add</code></a></li>
+<li><a href="#machine-watch-list"><code>machine watch list</code></a></li>
+</ul>
+<h3 id="machine-break-add"><a href="#machine-break-add" class="headerlink" title="machine break add"></a>machine break add</h3><p>Add a breakpoint.</p>
+<p>The breakpoint stops the run before the instruction at its location runs. It
+stops the tgid of the task alone. Another tgid that runs the same address goes
+on.</p>
+<p>The location is resolved now, from the tgid’s program files. The run log keeps
+the breakpoint, and a branch has its parent’s.</p>
+<p>Use <code>--hardware</code> to put it in one of the 3 debug registers, as GDB’s hbreak
+does. A breakpoint in code the program allocated needs one, as does one in code
+the program reads.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine break run add [-h] [--disabled] [--ignore count] [--temporary]</span><br><span class="line">                      [--condition condition] [--print format] [--regex pattern]</span><br><span class="line">                      [--hardware]</span><br><span class="line">                      tid [location]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tid</code></td>
+<td>Task whose tgid the stop is in</td>
+</tr>
+<tr>
+<td><code>[location]</code></td>
+<td>Location, as mem takes one: an address, *ADDR, NAME, PATH:NAME, FILE:LINE or $reg, moved by +N or -N</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--disabled</code></td>
+<td>Add it and do not arm it</td>
+</tr>
+<tr>
+<td><code>--ignore count</code></td>
+<td>Pass this many hits where the condition holds (default: 0)</td>
+</tr>
+<tr>
+<td><code>--temporary</code></td>
+<td>Delete it at its first hit where the condition holds</td>
+</tr>
+<tr>
+<td><code>--condition condition</code></td>
+<td>Count a hit only where this expression holds, as print takes one, such as ‘$rax == 0’</td>
+</tr>
+<tr>
+<td><code>--print format</code></td>
+<td>Print this at a hit and go on. {EXPR} prints an expression as print takes one, {EXPR:x} in a print format letter: ‘n={counter} p={$rdi:x}’</td>
+</tr>
+<tr>
+<td><code>--regex pattern</code></td>
+<td>Add one at each function whose name matches, in place of a location</td>
+</tr>
+<tr>
+<td><code>--hardware</code></td>
+<td>Put it in a debug register, as GDB’s hbreak</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine break run1 add 412 main           at the start of main</span><br><span class="line">machine break run1 add 412 init.c:104     at a source line</span><br><span class="line">machine break run1 add 412 &#x27;*0x401ca9&#x27;    at an address</span><br><span class="line">machine break run1 add 412 --regex &#x27;^tc&#x27;  at each function that matches</span><br></pre></td></tr></table></figure>
+
+<p>Prints:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">text          Breakpoint N at WHERE, in tgid TGID</span><br><span class="line">json          number kind address size tgid program location</span><br><span class="line">json --regex  breakpoints: each added, as break lists them</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-break"><code>machine break</code></a></li>
+<li><a href="/docs/machine/commands/running/#machine-run"><code>machine run</code></a></li>
+<li><a href="#machine-symbols"><code>machine symbols</code></a></li>
+</ul>
+<h3 id="machine-break-delete"><a href="#machine-break-delete" class="headerlink" title="machine break delete"></a>machine break delete</h3><p>Delete breakpoints.</p>
+<p>The run log keeps the delete, so a branch forked before it keeps the breakpoint.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine break run delete [-h] number [number ...]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>number [number ...]</code></td>
+<td>Number of a breakpoint</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine break run1 delete 2  delete breakpoint 2</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-break"><code>machine break</code></a></li>
+<li><a href="#machine-break-add"><code>machine break add</code></a></li>
+</ul>
+<h3 id="machine-break-clear"><a href="#machine-break-clear" class="headerlink" title="machine break clear"></a>machine break clear</h3><p>Delete the breakpoints at a location.</p>
+<p>Each breakpoint at the address the location names in the tgid of the task is
+deleted.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine break run clear [-h] tid location</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tid</code></td>
+<td>Task whose tgid the breakpoints are in</td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>Location, as mem takes one</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine break run1 clear 412 main  delete the stops at main</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-break"><code>machine break</code></a></li>
+<li><a href="#machine-break-delete"><code>machine break delete</code></a></li>
+</ul>
+<h3 id="machine-break-save"><a href="#machine-break-save" class="headerlink" title="machine break save"></a>machine break save</h3><p>Save the breakpoints as the commands that add them.</p>
+<p>Each line is a machine command that adds one breakpoint again. The command keeps
+its condition, ignore count and flags. A location written by a register is saved
+as its address.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine break run save [-h] file</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>file</code></td>
+<td>File to write, or - for the standard output</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine break run1 save stops.sh  write the commands to a file</span><br><span class="line">machine break run1 save -         print them</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-break"><code>machine break</code></a></li>
+<li><a href="#machine-break-add"><code>machine break add</code></a></li>
+</ul>
+<h3 id="machine-break-hits"><a href="#machine-break-hits" class="headerlink" title="machine break hits"></a>machine break hits</h3><p>List the hits of breakpoints.</p>
+<p>A hit is a breakpoint that stopped the run. It has the entry it stopped at, its
+machine time and the number of the breakpoint. The run log keeps each one, so a
+branch lists its parent’s hits before it.</p>
+<p>Use run <code>--back</code> to switch onto a branch at the newest hit.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine break run hits [-h] [-n range]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-n, --entries range</code></td>
+<td>Hits to list, by the entry each stopped at: N, A:B, A:, :B; or -N for the last N hits, -A:-B counted from the end (default: the last 20)</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine break run1 hits       the last 20 hits</span><br><span class="line">machine break run1 hits -n :  every hit</span><br></pre></td></tr></table></figure>
+
+<p>Prints:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">text  ENTRY VTIME # KIND EVENT</span><br><span class="line">json  hits</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-break"><code>machine break</code></a></li>
+<li><a href="/docs/machine/commands/running/#machine-run"><code>machine run</code></a></li>
+</ul>
+<h3 id="machine-break-enable"><a href="#machine-break-enable" class="headerlink" title="machine break enable"></a>machine break enable</h3><p>Enable a breakpoint.</p>
+<p>The machine arms an enabled breakpoint and not a disabled one. The run log keeps
+the change.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine break run enable [-h] [--once | --count n] number</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>number</code></td>
+<td>Number of the breakpoint</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--once</code></td>
+<td>Disable it again after its next hit, as GDB’s enable once</td>
+</tr>
+<tr>
+<td><code>--count n</code></td>
+<td>Disable it again after N hits, as GDB’s enable count</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine break run1 enable 2  arm stop 2 again</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-break"><code>machine break</code></a></li>
+<li><a href="#machine-break-disable"><code>machine break disable</code></a></li>
+</ul>
+<h3 id="machine-break-disable"><a href="#machine-break-disable" class="headerlink" title="machine break disable"></a>machine break disable</h3><p>Disable a breakpoint.</p>
+<p>The machine arms an enabled breakpoint and not a disabled one. The run log keeps
+the change.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine break run disable [-h] number</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>number</code></td>
+<td>Number of the breakpoint</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine break run1 disable 2  keep stop 2 and do not arm it</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-break"><code>machine break</code></a></li>
+<li><a href="#machine-break-enable"><code>machine break enable</code></a></li>
+</ul>
+<h3 id="machine-break-condition"><a href="#machine-break-condition" class="headerlink" title="machine break condition"></a>machine break condition</h3><p>Set the condition of a breakpoint.</p>
+<p>A hit where the condition does not hold does not end the run. Without a
+condition the breakpoint has none.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine break run condition [-h] number [condition]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>number</code></td>
+<td>Number of the breakpoint</td>
+</tr>
+<tr>
+<td><code>[condition]</code></td>
+<td>Condition, such as ‘$rax == 0’ or ‘counter &gt; 3’ (default: none)</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine break run1 condition 2 &#x27;$rax == 0&#x27;  where rax is 0</span><br><span class="line">machine break run1 condition 2 &#x27;n &gt; 3&#x27;      where n is above 3</span><br><span class="line">machine break run1 condition 2              no condition</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-break"><code>machine break</code></a></li>
+<li><a href="#machine-break-ignore"><code>machine break ignore</code></a></li>
+</ul>
+<h3 id="machine-break-ignore"><a href="#machine-break-ignore" class="headerlink" title="machine break ignore"></a>machine break ignore</h3><p>Pass the next hits of a breakpoint.</p>
+<p>Each hit where the condition holds is counted. A counted hit is passed while the
+ignore count lasts. A count of 0 stops at the next.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine break run ignore [-h] number count</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>number</code></td>
+<td>Number of the breakpoint</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>Hits to pass</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine break run1 ignore 2 5  pass the next 5 hits</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-break"><code>machine break</code></a></li>
+<li><a href="#machine-break-condition"><code>machine break condition</code></a></li>
+</ul>
+<h2 id="machine-watch"><a href="#machine-watch" class="headerlink" title="machine watch"></a>machine watch</h2><p>List and manage watchpoints.</p>
+<p>A watchpoint stops the run after a task of its tgid writes its bytes, or reads
+them with <code>--on</code> access. The listing has the run’s watchpoints, each by its
+number. Use points to list them with the breakpoints and catchpoints.</p>
+<p>The run keeps them in its run log, as it keeps its breakpoints. A run holds 3
+watchpoints and hardware breakpoints together, one in each debug register. A
+step over a call takes one of the 3 while it runs. So do step <code>--out</code> and run
+<code>--until</code> at= or write=.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine watch [-h] run command ...</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run</code></td>
+<td>Run name</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine watch run1 add 412 counter  a write of counter</span><br><span class="line">machine watch run1                  the watchpoints of run1</span><br></pre></td></tr></table></figure>
+
+<p>Prints:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">text  # KIND ADDRESS SIZE WHERE TGID HITS WHEN</span><br><span class="line">json  breakpoints</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-break"><code>machine break</code></a></li>
+<li><a href="/docs/machine/commands/running/#machine-run"><code>machine run</code></a></li>
+<li><a href="#machine-mem"><code>machine mem</code></a></li>
+</ul>
+<h3 id="machine-watch-list"><a href="#machine-watch-list" class="headerlink" title="machine watch list"></a>machine watch list</h3><p>List the watchpoints.</p>
+<p>The listing is the one the command prints with no verb.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine watch run list [-h]</span><br></pre></td></tr></table></figure>
+
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine watch run1 list  the watchpoints, by number</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-watch"><code>machine watch</code></a></li>
+<li><a href="#machine-watch-add"><code>machine watch add</code></a></li>
+<li><a href="#machine-break-list"><code>machine break list</code></a></li>
+</ul>
+<h3 id="machine-watch-add"><a href="#machine-watch-add" class="headerlink" title="machine watch add"></a>machine watch add</h3><p>Add a watchpoint.</p>
+<p>The watchpoint stops the run after an instruction writes its bytes. Use <code>--on</code>
+change to stop only where the bytes change, as GDB’s watch does. Use <code>--on</code>
+access to stop at a read as well. It watches the tgid of the task alone.</p>
+<p>A variable is watched at its size. So is an expression, as a local, a member or
+an element, at the bytes it names when added. A local’s watch stays after its
+function returns. Any other location takes <code>--size</code>, of 1, 2, 4 or 8 bytes.</p>
+<p>The run log keeps the watchpoint, and a branch has its parent’s.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine watch run add [-h] [--disabled] [--ignore count] [--temporary]</span><br><span class="line">                      [--condition condition] [--print format] [--size bytes]</span><br><span class="line">                      [--on &#123;write,change,read,access&#125;]</span><br><span class="line">                      tid location</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tid</code></td>
+<td>Task whose tgid the stop is in</td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>Location, as mem takes one: an address, *ADDR, NAME, PATH:NAME, FILE:LINE or $reg, moved by +N or -N</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--disabled</code></td>
+<td>Add it and do not arm it</td>
+</tr>
+<tr>
+<td><code>--ignore count</code></td>
+<td>Pass this many hits where the condition holds (default: 0)</td>
+</tr>
+<tr>
+<td><code>--temporary</code></td>
+<td>Delete it at its first hit where the condition holds</td>
+</tr>
+<tr>
+<td><code>--condition condition</code></td>
+<td>Count a hit only where this expression holds, as print takes one, such as ‘$rax == 0’</td>
+</tr>
+<tr>
+<td><code>--print format</code></td>
+<td>Print this at a hit and go on. {EXPR} prints an expression as print takes one, {EXPR:x} in a print format letter: ‘n={counter} p={$rdi:x}’</td>
+</tr>
+<tr>
+<td><code>--size bytes</code></td>
+<td>Bytes to watch: 1, 2, 4 or 8 (default: the variable’s size)</td>
+</tr>
+<tr>
+<td><code>--on &#123;write,change,read,access&#125;</code></td>
+<td>What stops the run: a write, a write that changes the bytes, a read, or any access (default: write)</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine watch run1 add 412 counter               a write of the variable</span><br><span class="line">machine watch run1 add 412 counter --on access   any access</span><br><span class="line">machine watch run1 add 412 &#x27;*0x4c8b50&#x27; --size 4  a write of 4 bytes</span><br></pre></td></tr></table></figure>
+
+<p>Prints:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">text  Watchpoint N at WHERE, in tgid TGID</span><br><span class="line">json  number kind address size tgid program location</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-watch"><code>machine watch</code></a></li>
+<li><a href="/docs/machine/commands/running/#machine-run"><code>machine run</code></a></li>
+<li><a href="#machine-mem"><code>machine mem</code></a></li>
+</ul>
+<h3 id="machine-watch-delete"><a href="#machine-watch-delete" class="headerlink" title="machine watch delete"></a>machine watch delete</h3><p>Delete watchpoints.</p>
+<p>The run log keeps the delete, so a branch forked before it keeps the watchpoint.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine watch run delete [-h] number [number ...]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>number [number ...]</code></td>
+<td>Number of a watchpoint</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine watch run1 delete 3  delete watchpoint 3</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-watch"><code>machine watch</code></a></li>
+<li><a href="#machine-watch-add"><code>machine watch add</code></a></li>
+</ul>
+<h3 id="machine-watch-save"><a href="#machine-watch-save" class="headerlink" title="machine watch save"></a>machine watch save</h3><p>Save the watchpoints as the commands that add them.</p>
+<p>Each line is a machine command that adds one watchpoint again. The command keeps
+its condition, ignore count and flags. A location written by a register is saved
+as its address.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine watch run save [-h] file</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>file</code></td>
+<td>File to write, or - for the standard output</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine watch run1 save stops.sh  write the commands to a file</span><br><span class="line">machine watch run1 save -         print them</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-watch"><code>machine watch</code></a></li>
+<li><a href="#machine-watch-add"><code>machine watch add</code></a></li>
+</ul>
+<h3 id="machine-watch-hits"><a href="#machine-watch-hits" class="headerlink" title="machine watch hits"></a>machine watch hits</h3><p>List the hits of watchpoints.</p>
+<p>A hit is a watchpoint that stopped the run. It has the entry it stopped at, its
+machine time and the number of the watchpoint. The run log keeps each one, so a
+branch lists its parent’s hits before it.</p>
+<p>Use run <code>--back</code> to switch onto a branch at the newest hit.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine watch run hits [-h] [-n range]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-n, --entries range</code></td>
+<td>Hits to list, by the entry each stopped at: N, A:B, A:, :B; or -N for the last N hits, -A:-B counted from the end (default: the last 20)</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine watch run1 hits       the last 20 hits</span><br><span class="line">machine watch run1 hits -n :  every hit</span><br></pre></td></tr></table></figure>
+
+<p>Prints:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">text  ENTRY VTIME # KIND EVENT</span><br><span class="line">json  hits</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-watch"><code>machine watch</code></a></li>
+<li><a href="/docs/machine/commands/running/#machine-run"><code>machine run</code></a></li>
+</ul>
+<h3 id="machine-watch-enable"><a href="#machine-watch-enable" class="headerlink" title="machine watch enable"></a>machine watch enable</h3><p>Enable a watchpoint.</p>
+<p>The machine arms an enabled watchpoint and not a disabled one. The run log keeps
+the change.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine watch run enable [-h] [--once | --count n] number</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>number</code></td>
+<td>Number of the watchpoint</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--once</code></td>
+<td>Disable it again after its next hit, as GDB’s enable once</td>
+</tr>
+<tr>
+<td><code>--count n</code></td>
+<td>Disable it again after N hits, as GDB’s enable count</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine watch run1 enable 2  arm stop 2 again</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-watch"><code>machine watch</code></a></li>
+<li><a href="#machine-watch-disable"><code>machine watch disable</code></a></li>
+</ul>
+<h3 id="machine-watch-disable"><a href="#machine-watch-disable" class="headerlink" title="machine watch disable"></a>machine watch disable</h3><p>Disable a watchpoint.</p>
+<p>The machine arms an enabled watchpoint and not a disabled one. The run log keeps
+the change.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine watch run disable [-h] number</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>number</code></td>
+<td>Number of the watchpoint</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine watch run1 disable 2  keep stop 2 and do not arm it</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-watch"><code>machine watch</code></a></li>
+<li><a href="#machine-watch-enable"><code>machine watch enable</code></a></li>
+</ul>
+<h3 id="machine-watch-condition"><a href="#machine-watch-condition" class="headerlink" title="machine watch condition"></a>machine watch condition</h3><p>Set the condition of a watchpoint.</p>
+<p>A hit where the condition does not hold does not end the run. Without a
+condition the watchpoint has none.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine watch run condition [-h] number [condition]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>number</code></td>
+<td>Number of the watchpoint</td>
+</tr>
+<tr>
+<td><code>[condition]</code></td>
+<td>Condition, such as ‘$rax == 0’ or ‘counter &gt; 3’ (default: none)</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine watch run1 condition 2 &#x27;$rax == 0&#x27;  where rax is 0</span><br><span class="line">machine watch run1 condition 2 &#x27;n &gt; 3&#x27;      where n is above 3</span><br><span class="line">machine watch run1 condition 2              no condition</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-watch"><code>machine watch</code></a></li>
+<li><a href="#machine-watch-ignore"><code>machine watch ignore</code></a></li>
+</ul>
+<h3 id="machine-watch-ignore"><a href="#machine-watch-ignore" class="headerlink" title="machine watch ignore"></a>machine watch ignore</h3><p>Pass the next hits of a watchpoint.</p>
+<p>Each hit where the condition holds is counted. A counted hit is passed while the
+ignore count lasts. A count of 0 stops at the next.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine watch run ignore [-h] number count</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>number</code></td>
+<td>Number of the watchpoint</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>Hits to pass</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine watch run1 ignore 2 5  pass the next 5 hits</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-watch"><code>machine watch</code></a></li>
+<li><a href="#machine-watch-condition"><code>machine watch condition</code></a></li>
+</ul>
+<h2 id="machine-catch"><a href="#machine-catch" class="headerlink" title="machine catch"></a>machine catch</h2><p>List and manage catchpoints.</p>
+<p>A catchpoint stops the run at an event of a task rather than at an address. The
+events are exec, exit, fork, system call, signal, fault, disk request, file
+mapped and C++ exception. The listing has the run’s catchpoints, each by its
+number. Use points to list them with the breakpoints and watchpoints.</p>
+<p>The run keeps them in its run log, as it keeps its breakpoints. A run holds 8
+catchpoints at most.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine catch [-h] run command ...</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run</code></td>
+<td>Run name</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine catch run1                       the catchpoints of run1</span><br><span class="line">machine catch run1 add fork --in tgid=1  stop where tgid 1 forks</span><br></pre></td></tr></table></figure>
+
+<p>Prints:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">text  # KIND ADDRESS SIZE WHERE TGID HITS WHEN</span><br><span class="line">json  breakpoints</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-break"><code>machine break</code></a></li>
+<li><a href="#machine-watch"><code>machine watch</code></a></li>
+<li><a href="/docs/machine/commands/running/#machine-run"><code>machine run</code></a></li>
+</ul>
+<h3 id="machine-catch-list"><a href="#machine-catch-list" class="headerlink" title="machine catch list"></a>machine catch list</h3><p>List the catchpoints.</p>
+<p>The listing is the one the command prints with no verb.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine catch run list [-h]</span><br></pre></td></tr></table></figure>
+
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine catch run1 list  the catchpoints, by number</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-catch"><code>machine catch</code></a></li>
+<li><a href="#machine-catch-add"><code>machine catch add</code></a></li>
+<li><a href="#machine-break-list"><code>machine break list</code></a></li>
+</ul>
+<h3 id="machine-catch-add"><a href="#machine-catch-add" class="headerlink" title="machine catch add"></a>machine catch add</h3><p>Add a catchpoint.</p>
+<p>The catchpoint stops the run at an event of a task. The events are exec, exit,
+fork, vfork, syscall, signal, load, unload, fault and io. The C++ events throw,
+catch and rethrow are breakpoints in one tgid.</p>
+<p>A random, choice or bytes catchpoint stops at a program’s decision of its kind
+before the answer. It stops at the site it names or one under it. A rule added
+at the stop answers that decision.</p>
+<p>An exhausted catchpoint stops where a rule it names matches with its list used
+up. Use decisions refill at the stop, and the decision takes the first new
+value.</p>
+<p>An event catchpoint stops after a program writes an event whose first key it
+names, such as antithesis_setup. The guest compares the key alone and reads no
+more of the event.</p>
+<p>A coverage catchpoint stops after a new edge of the module it names, or of any
+module. It names a module by the number or name machine coverage lists.</p>
+<p>A fault catchpoint stops where an injected fault fires. A syscall fault stops
+before its delay and its error. The hit names the call and the error, or delayed
+for a fault with no error. A site fault stops at the site, and the hit names the
+site.</p>
+<p>An io catchpoint stops at a disk request as its task submits it. No disk fault
+has decided on the request yet, so a fault added at the stop decides on it. The
+hit names the request’s operation, sectors and tid in the form inject add takes
+them.</p>
+<p>Use <code>--file</code> to stop at the requests of the files a pattern matches, and <code>--op</code>
+for reads or writes alone. A file matches whether it is opened or mapped before
+or after the catchpoint is added.</p>
+<p>A syscall catchpoint names its system calls, and a signal catchpoint its
+signals, four at most. A fault catchpoint names system calls or the sites of
+inject add, such as disk. A load, unload or exec catchpoint names a path or a
+file’s name. Without one, every event of its kind stops the run.</p>
+<p>Use <code>--in</code> to stop at the events of one task or one tgid alone. The run log
+keeps the catchpoint, and a branch has its parent’s.</p>
+<p>Use <code>--in</code> comm=NAME to stop at the events of the tasks of that comm. The comm
+is read as tasks exist reads it. An exec catchpoint sees the new program’s comm.
+A task renamed after exec is seen by its new comm at the next fork, exec or
+exit.</p>
+<p>An exit catchpoint sees the comm of the tgid’s leader, its last task to go. A
+worker of that comm in a tgid whose leader has another does not stop it. A
+syscall catchpoint with a comm makes the guest report every task’s calls while
+it is armed.</p>
+<p>An exit is the end of a tgid, so an exit catchpoint takes <code>--in</code> tgid=N and not
+a tid. A throw, catch or rethrow catchpoint is a breakpoint at the C++ runtime’s
+function. It needs <code>--in</code> tgid=N and takes no values. It is one of the run’s 64
+breakpoints.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine catch run add [-h] [--in tid=N|tgid=N|comm=NAME] [--file pattern]</span><br><span class="line">                      [--op &#123;read,write&#125;] [--disabled] [--ignore count] [--temporary]</span><br><span class="line">                      [--condition condition] [--print format]</span><br><span class="line">                      event [value ...]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>event</code></td>
+<td>Event: exec, exit, fork, vfork, syscall, signal, load, unload, fault, io, random, choice, bytes, exhausted, event, coverage, throw, catch, rethrow</td>
+</tr>
+<tr>
+<td><code>[value ...]</code></td>
+<td>System call of a syscall or fault catchpoint, signal, by name or number, or the path of a load, unload or exec</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--in tid=N|tgid=N|comm=NAME</code></td>
+<td>Stop at the events of this task, tgid or comm alone (default: any task)</td>
+</tr>
+<tr>
+<td><code>--file pattern</code></td>
+<td>An io catchpoint’s requests of a file’s data: an absolute path, where * matches within a directory and ** across them (default: any file)</td>
+</tr>
+<tr>
+<td><code>--op &#123;read,write&#125;</code></td>
+<td>An io catchpoint’s requests of one operation (default: both)</td>
+</tr>
+<tr>
+<td><code>--disabled</code></td>
+<td>Add it and do not arm it</td>
+</tr>
+<tr>
+<td><code>--ignore count</code></td>
+<td>Pass this many hits where the condition holds (default: 0)</td>
+</tr>
+<tr>
+<td><code>--temporary</code></td>
+<td>Delete it at its first hit where the condition holds</td>
+</tr>
+<tr>
+<td><code>--condition condition</code></td>
+<td>Count a hit only where this expression holds, as print takes one, such as ‘$rax == 0’</td>
+</tr>
+<tr>
+<td><code>--print format</code></td>
+<td>Print this at a hit and go on. {EXPR} prints an expression as print takes one, {EXPR:x} in a print format letter: ‘n={counter} p={$rdi:x}’</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">machine catch run1 add exec                        any task execs</span><br><span class="line">machine catch run1 add syscall openat write        either call</span><br><span class="line">machine catch run1 add signal SIGSEGV --in tid=57  a signal of 57</span><br><span class="line">machine catch run1 add load libssl.so.3            a library mapped</span><br><span class="line">machine catch run1 add throw --in tgid=57          a C++ throw</span><br><span class="line">machine catch run1 add exit --in comm=cat          a cat ends</span><br><span class="line">machine catch run1 add fault openat                a fault fires</span><br><span class="line">machine catch run1 add io --file &#x27;/db/*/c.bin&#x27;     a disk request</span><br><span class="line">machine catch run1 add io --op read --in tgid=57   a read of 57</span><br><span class="line">machine catch run1 add choice ui.action            before a choice</span><br><span class="line">machine catch run1 add bytes request               before a byte decision</span><br><span class="line">machine catch run1 add exhausted 1                 rule 1 used up</span><br><span class="line">machine catch run1 add event antithesis_setup      after setup</span><br></pre></td></tr></table></figure>
+
+<p>Prints:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">text  Catchpoint N: EVENT, in tgid TGID, in tid TID or in comm NAME</span><br><span class="line">json  number kind tgid tid comm names</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-catch"><code>machine catch</code></a></li>
+<li><a href="/docs/machine/commands/running/#machine-run"><code>machine run</code></a></li>
+<li><a href="#machine-break-add"><code>machine break add</code></a></li>
+<li><a href="/docs/machine/commands/inside-the-machine/#machine-tasks-exist"><code>machine tasks exist</code></a></li>
+</ul>
+<h3 id="machine-catch-delete"><a href="#machine-catch-delete" class="headerlink" title="machine catch delete"></a>machine catch delete</h3><p>Delete catchpoints.</p>
+<p>The run log keeps the delete, so a branch forked before it keeps the catchpoint.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine catch run delete [-h] number [number ...]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>number [number ...]</code></td>
+<td>Number of a catchpoint</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine catch run1 delete 4  delete catchpoint 4</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-catch"><code>machine catch</code></a></li>
+<li><a href="#machine-break-delete"><code>machine break delete</code></a></li>
+</ul>
+<h3 id="machine-catch-save"><a href="#machine-catch-save" class="headerlink" title="machine catch save"></a>machine catch save</h3><p>Save the catchpoints as the commands that add them.</p>
+<p>Each line is a machine command that adds one catchpoint again. The command keeps
+its condition, ignore count and flags.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine catch run save [-h] file</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>file</code></td>
+<td>File to write, or - for the standard output</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine catch run1 save stops.sh  write the commands to a file</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-catch"><code>machine catch</code></a></li>
+<li><a href="#machine-break-save"><code>machine break save</code></a></li>
+</ul>
+<h3 id="machine-catch-hits"><a href="#machine-catch-hits" class="headerlink" title="machine catch hits"></a>machine catch hits</h3><p>List the hits of catchpoints.</p>
+<p>A hit is a catchpoint that stopped the run. It has the entry it stopped at, its
+machine time and the number of the catchpoint. A catchpoint’s hit also has its
+event. The run log keeps each one, so a branch lists its parent’s hits before
+it.</p>
+<p>Use run <code>--back</code> to switch onto a branch at the newest hit.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine catch run hits [-h] [-n range]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-n, --entries range</code></td>
+<td>Hits to list, by the entry each stopped at: N, A:B, A:, :B; or -N for the last N hits, -A:-B counted from the end (default: the last 20)</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine catch run1 hits       the last 20 hits</span><br><span class="line">machine catch run1 hits -n :  every hit</span><br></pre></td></tr></table></figure>
+
+<p>Prints:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">text  ENTRY VTIME # KIND EVENT</span><br><span class="line">json  hits</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-catch"><code>machine catch</code></a></li>
+<li><a href="/docs/machine/commands/running/#machine-run"><code>machine run</code></a></li>
+</ul>
+<h3 id="machine-catch-enable"><a href="#machine-catch-enable" class="headerlink" title="machine catch enable"></a>machine catch enable</h3><p>Enable a catchpoint.</p>
+<p>The machine arms an enabled catchpoint and not a disabled one. The run log keeps
+the change.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine catch run enable [-h] [--once | --count n] number</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>number</code></td>
+<td>Number of the catchpoint</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--once</code></td>
+<td>Disable it again after its next hit, as GDB’s enable once</td>
+</tr>
+<tr>
+<td><code>--count n</code></td>
+<td>Disable it again after N hits, as GDB’s enable count</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine catch run1 enable 4  arm catchpoint 4 again</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-catch"><code>machine catch</code></a></li>
+<li><a href="#machine-break-enable"><code>machine break enable</code></a></li>
+</ul>
+<h3 id="machine-catch-disable"><a href="#machine-catch-disable" class="headerlink" title="machine catch disable"></a>machine catch disable</h3><p>Disable a catchpoint.</p>
+<p>The machine arms an enabled catchpoint and not a disabled one. The run log keeps
+the change.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine catch run disable [-h] number</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>number</code></td>
+<td>Number of the catchpoint</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine catch run1 disable 4  keep catchpoint 4 and do not arm it</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-catch"><code>machine catch</code></a></li>
+<li><a href="#machine-break-disable"><code>machine break disable</code></a></li>
+</ul>
+<h3 id="machine-catch-condition"><a href="#machine-catch-condition" class="headerlink" title="machine catch condition"></a>machine catch condition</h3><p>Set the condition of a catchpoint.</p>
+<p>A hit where the condition does not hold does not end the run. Without a
+condition the catchpoint has none.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine catch run condition [-h] number [condition]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>number</code></td>
+<td>Number of the catchpoint</td>
+</tr>
+<tr>
+<td><code>[condition]</code></td>
+<td>Condition, such as ‘$rax == 0’ or ‘counter &gt; 3’ (default: none)</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine catch run1 condition 4 &#x27;$rax == 0&#x27;  where rax is 0</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-catch"><code>machine catch</code></a></li>
+<li><a href="#machine-break-condition"><code>machine break condition</code></a></li>
+</ul>
+<h3 id="machine-catch-ignore"><a href="#machine-catch-ignore" class="headerlink" title="machine catch ignore"></a>machine catch ignore</h3><p>Pass the next hits of a catchpoint.</p>
+<p>Each hit where the condition holds is counted. A counted hit is passed while the
+ignore count lasts. A count of 0 stops at the next.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine catch run ignore [-h] number count</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>number</code></td>
+<td>Number of the catchpoint</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>Hits to pass</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine catch run1 ignore 4 5  pass the next 5 hits</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-catch"><code>machine catch</code></a></li>
+<li><a href="#machine-break-ignore"><code>machine break ignore</code></a></li>
+</ul>
+</section>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="/docs/machine/commands/inside-the-machine/"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Inside the machine commands</span></a><a class="docs-chapter-link docs-chapter-next" href="/docs/machine/python-sdk/"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Python SDK</span></a></nav>
+                <div class="handbook-divider"></div>
+                <div class="handbook-nav">
+                    
+                    
+                </div>
+            </div>
+            <aside class="docs-onpage" aria-label="In this section" hidden>
+                <p class="docs-onpage-title">In this section</p>
+                <ol class="docs-onpage-list"></ol>
+            </aside>
+            <div class="handbook-jump">
+                <button type="button" class="handbook-jump-top" onclick="window.scrollTo({ top: 0, behavior: 'instant' });" aria-label="Back to top">
+                    <span class="fas fa-chevron-up" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/js/docs-search.js" defer></script>
+<script src="/js/docs-parts.js" defer></script>
+<script src="/js/docs-onpage.js" defer></script>
+<script>
+    window.addEventListener("load", function(){
+        var sidebar = document.getElementById("sidebar");
+        var small = window.matchMedia("(max-width: 991.98px)");
+
+        /* Clicking a heading in the text gives the address its #id, so the place can be shared,
+           brings the heading to the top, and shows its entry in the Contents. */
+        document.querySelectorAll(".handbook h1, .handbook h2, .handbook h3, .handbook h4, .handbook h5, .handbook h6").forEach(function(element){
+            element.addEventListener("click", function(event){
+                var element_id = element.getAttribute("id");
+                /* As a link to it would: the heading goes to the top (js/docs-search.js settles a
+                   hash change), where the Contents and "In this section" mark it. */
+                if (element_id) {
+                    history.replaceState(null, "", "#" + encodeURIComponent(element_id));
+                    window.dispatchEvent(new HashChangeEvent("hashchange"));
+                }
+                var toc_element = document.querySelector(".toc .toc-item .toc-link[href=\"#" + encodeURI(element_id) + "\"]");
+                if (!toc_element) {
+                    return;
+                }
+                var section = toc_element.closest(".toc-level-1");
+                if (section) {
+                    section.classList.remove("is-collapsed");
+                    var toggle = section.querySelector(":scope > .toc-toggle");
+                    if (toggle) { toggle.setAttribute("aria-expanded", "true"); }
+                }
+                if (sidebar && small.matches) { sidebar.classList.add("is-open"); }
+                toc_element.scrollIntoView({block: 'center'});
+                toc_element.classList.add("active");
+                setTimeout(function(){
+                    toc_element.classList.remove("active");
+                }, 1000);
+            }, true);
+        });
+    });
+</script>
+
+    </main>
+  </div>
+  
+  <div class="container-footer" id="container-footer">
+    <footer> <div class="container">
+    <a class="footer-mark" href="/" aria-label="TestFlows home"><span class="footer-mark-glyph" aria-hidden="true"></span></a>
+    <div class="site-footer-grid row">
+        <div class="col-6 col-md site-footer-col">
+            <h3>Products</h3>
+            <ul>
+                <li><a href="/framework/">Framework</a></li>
+                <li><a href="/machine/">Machine</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Developers</h3>
+            <ul>
+                <li><a href="/docs/">Docs</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/">PyPI</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://status.testflows.com/">Status</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="/contact.html">Contact</a></li>
+                <li><a href="/legal/">Legal</a></li>
+                <li><a href="/legal/trademark-policy/">Trademark</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Community</h3>
+            <ul>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows">GitHub</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/company/testflows-com-open-source-testing-framework/">LinkedIn</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/TestFlowsOSTF">X</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>AI Agents</h3>
+            <ul>
+                
+                <li><a href="/docs/machine/commands.md" title="This page in Markdown">Markdown</a></li>
+                
+                <li><a href="/llms.txt" title="Index of pages (llms.txt)">Index</a></li>
+                <li><a href="/agents.md" title="Guide for agents (agents.md)">Guide</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="site-footer-bottom">
+        <div>
+            Copyright 2020-2026 Katteli Inc. All rights reserved.
+        </div>
+        <div class="site-footer-social">
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/" aria-label="PyPI"><span class="fab fa-python"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/company/testflows-com-open-source-testing-framework/" aria-label="LinkedIn"><span class="fab fa-linkedin"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/TestFlowsOSTF" aria-label="X"><span class="fab fa-x-twitter"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows" aria-label="GitHub"><span class="fab fa-github"></span></a>
+        </div>
+    </div>
+</div>
+ </footer>
+  </div>
+  
+  <script src="/js/jquery-3.4.1.slim.js"></script>
+<script src="/js/popper.min.js"></script>
+<script src="/js/bootstrap/bootstrap.min.js"></script>
+<script src="/js/machine-hero-type.js?v=1796327111953"></script>
+<script src="/js/download-platforms.js?v=1796327111953"></script>
+<script src="/js/anchor-case.js?v=1796327111953"></script>
+
+
+
+
+
+
+<script defer src="/js/vendor/cloudflare-beacon-2026.10.1.min.js" data-cf-beacon='{"token": "ab95920418b1480e9f8458e94fe40615"}'></script>
+
+<script>
+var isInViewport = function (elem) {
+    var bounding = elem.getBoundingClientRect();
+    return (
+        bounding.top >= 0 &&
+        bounding.left >= 0 &&
+        bounding.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+        bounding.right <= (window.innerWidth || document.documentElement.clientWidth)
+    );
+};
+var banner = document.querySelector('.banner');
+if (banner) {
+	window.addEventListener('scroll', function (event) {
+		if (isInViewport(banner)) {
+			banner.classList.remove("not-in-view");
+		} else {
+			banner.classList.add("not-in-view");
+		}
+	}, false);
+}
+// Code block copy: a click on a code block copies its code. Its button is added the first time
+// the pointer reaches the block and is kept, shown by CSS on hover: one listener for the page,
+// and no element added and removed on every pass of the pointer, which on the docs, hundreds
+// of blocks in one long page, made a scroll under the pointer relayout the page again and again.
+(function () {
+    function figureOf(target) {
+        return target && target.closest ? target.closest("figure.highlight") : null;
+    }
+    document.addEventListener("mouseover", function (event) {
+        var figure = figureOf(event.target);
+        if (!figure || figure.querySelector(":scope > .codeblock-copy")) return;
+        var button = document.createElement("button");
+        button.className = "btn codeblock-copy";
+        button.type = "button";
+        button.setAttribute("aria-label", "Copy the code");
+        button.innerHTML = '<i class="fas fa-clipboard" aria-hidden="true"></i>';
+        figure.appendChild(button);
+    });
+    document.addEventListener("click", function (event) {
+        var figure = figureOf(event.target);
+        if (!figure || !navigator.clipboard) return;
+        var code = figure.querySelector(".code");
+        if (!code) return;
+        navigator.clipboard.writeText(code.innerText.trimEnd()).then(function () {
+            var icon = figure.querySelector(":scope > .codeblock-copy i");
+            if (icon) { icon.classList.remove("fa-clipboard"); icon.classList.add("fa-clipboard-check"); }
+            figure.classList.add("copied");
+            setTimeout(function () { figure.classList.remove("copied"); }, 1600);
+        });
+    });
+})();
+
+// Netcup-style menu (Bootstrap collapse) — mobile overlay helpers
+$(function () {
+    var $menu = $('#navbarNav');
+    var $toggler = $('#main-nav .navbar-toggler');
+    if (!$menu.length || !$toggler.length) {
+        return;
+    }
+
+    function setOpen(open) {
+        $toggler.toggleClass('is-open', open);
+        $toggler.attr('aria-expanded', open ? 'true' : 'false');
+        $toggler.attr('aria-label', open ? 'Close menu' : 'Toggle navigation');
+        document.body.classList.toggle('menu-open', open);
+    }
+
+    $menu.on('show.bs.collapse', function () {
+        setOpen(true);
+    });
+    $menu.on('hide.bs.collapse', function () {
+        setOpen(false);
+    });
+
+    $(document).on('keydown.siteMenu', function (event) {
+        if (event.key === 'Escape' && $menu.hasClass('show')) {
+            $menu.collapse('hide');
+        }
+    });
+
+    $menu.on('click', '.nav-link', function () {
+        if (window.matchMedia('(max-width: 991.98px)').matches) {
+            $menu.collapse('hide');
+        }
+    });
+});
+
+// disabling form submissions if there are invalid fields
+(function() {
+    'use strict';
+    window.addEventListener('load', function() {
+      // Fetch all the forms we want to apply custom Bootstrap validation styles to
+      var forms = document.getElementsByClassName('needs-validation');
+      // Loop over them and prevent submission
+      var validation = Array.prototype.filter.call(forms, function(form) {
+        form.addEventListener('submit', function(event) {
+          if (form.checkValidity() === false) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add('was-validated');
+        }, false);
+      });
+    }, false);
+  })();
+
+(function () {
+    var btn = document.getElementById("theme-toggle");
+    var logo = document.getElementById("navbar-logo");
+
+    function currentTheme() {
+        var t = document.documentElement.getAttribute("data-theme");
+        return t === "light" ? "light" : "dark";
+    }
+
+    function syncLogo(theme) {
+        if (!logo) return;
+        var src = theme === "light"
+            ? logo.getAttribute("data-logo-light")
+            : logo.getAttribute("data-logo-dark");
+        if (src && logo.getAttribute("src") !== src) {
+            logo.setAttribute("src", src);
+        }
+    }
+
+    function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        try {
+            localStorage.setItem("tf-theme", theme);
+        } catch (e) {}
+        syncLogo(theme);
+        if (!btn) return;
+        var next = theme === "light" ? "dark" : "light";
+        btn.setAttribute("aria-label", "Switch to " + next + " theme");
+        btn.setAttribute("title", "Switch to " + next + " theme");
+    }
+
+    applyTheme(currentTheme());
+    if (btn) {
+        btn.addEventListener("click", function () {
+            applyTheme(currentTheme() === "light" ? "dark" : "light");
+        });
+    }
+})();
+</script>
+
+</body>
+</html>
+
+

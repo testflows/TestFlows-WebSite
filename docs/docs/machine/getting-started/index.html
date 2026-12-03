@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796324793237" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796327111913" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793237" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796327111913" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793237" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796327111913" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793237" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796327111913" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793237" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796327111913" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793237" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796327111913" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793237" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796327111913" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793237" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796327111913" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793237" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796327111913" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793237" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796327111913" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793237" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796327111913" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793237" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796327111913" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793237" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796327111913" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793237" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796327111913" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793237" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796327111913" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793237" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796327111913" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -527,7 +527,7 @@ version when you <a href="#getting-help">report a problem</a>.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine --version</span><br></pre></td></tr></table></figure>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">  ---- o o o ----</span><br><span class="line"> |   o       o   |</span><br><span class="line"> | 1 o 10010 o 0 |</span><br><span class="line"> |   o       o   |  TestFlows Machine Client YYYYMMDD-HHMM</span><br><span class="line">  ---  o o oxx --   https://testflows.com</span><br><span class="line"> /           xx   \</span><br><span class="line">/  ^^^        xx   \</span><br><span class="line"> ------------------</span><br><span class="line"></span><br><span class="line">Copyright (C) 2026 Katteli Inc. All rights reserved.</span><br><span class="line"></span><br><span class="line">Licensed under the Client EULA:</span><br><span class="line">https://testflows.com/machine/legal/client-eula/</span><br></pre></td></tr></table></figure>
 
-<p>If something does not work, <a href="/docs/machine/commands/#machine-ping"><code>machine ping</code></a> checks that you can reach the
+<p>If something does not work, <a href="/docs/machine/commands/sessions/#machine-ping"><code>machine ping</code></a> checks that you can reach the
 service and your sessions, and how long the round trip takes.</p>
 <p>In <code>machine-env</code>, Tab already completes commands, options and their values,
 and the names of your runs. Where <code>machine</code> is the client in every shell, as on
@@ -550,7 +550,7 @@ from the terminal.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine login</span><br></pre></td></tr></table></figure>
 
 <p>Machine emails you a one-time code and asks for it. You stay signed in until
-you sign out with <a href="/docs/machine/commands/#machine-logout"><code>machine logout</code></a>. <a href="/docs/machine/commands/#machine-account-show"><code>machine account show</code></a> tells you who you
+you sign out with <a href="/docs/machine/commands/sessions/#machine-logout"><code>machine logout</code></a>. <a href="/docs/machine/commands/sessions/#machine-account-show"><code>machine account show</code></a> tells you who you
 are signed in as.</p>
 <p>For scripts and CI there is no need to sign in at all. Create an API key and
 put it in the <code>TESTFLOWS_MACHINE_API_KEY</code> environment variable.</p>
@@ -565,13 +565,13 @@ client, so the client stays signed in after the login ends:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine login --email you@example.com --code 482913</span><br><span class="line">machine account api-keys create laptop --save</span><br></pre></td></tr></table></figure>
 
 <p>The client uses <code>TESTFLOWS_MACHINE_API_KEY</code> when it is set, then the login,
-then the saved key. <a href="/docs/machine/commands/#machine-account-whoami"><code>machine account whoami</code></a>
+then the saved key. <a href="/docs/machine/commands/sessions/#machine-account-whoami"><code>machine account whoami</code></a>
 says which account and which of them the client uses. Signing out with
 <code>machine logout</code> leaves the saved key, and deleting the key with
 <code>machine account api-keys delete</code> removes it from the client.</p>
 <p>When you create your first session, Machine sets up your account’s storage
 first, so that session takes longer to create. To do that step on its own
-beforehand, run <a href="/docs/machine/commands/#machine-account-provision"><code>machine account provision</code></a>.</p>
+beforehand, run <a href="/docs/machine/commands/sessions/#machine-account-provision"><code>machine account provision</code></a>.</p>
 </section>
 
 <section class="handbook-part">
@@ -603,7 +603,7 @@ commands. With <code>--no-daemon</code>, it would boot and run to the end by its
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine create hello-run --disk hello</span><br></pre></td></tr></table></figure>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">✔ Started hello-run (wiceT2fDBSIct7ewdeiAb)</span><br></pre></td></tr></table></figure>
 
-<p>Now the run is waiting. It only moves when you drive it, and <a href="/docs/machine/commands/#machine-run"><code>machine run</code></a> is how
+<p>Now the run is waiting. It only moves when you drive it, and <a href="/docs/machine/commands/running/#machine-run"><code>machine run</code></a> is how
 you drive it. The <code>--until tasks</code> part means “keep going until Linux is up.”</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine run hello-run --<span class="keyword">until</span> tasks</span><br></pre></td></tr></table></figure>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">iterations: 15647  run ic: 276752606  vtime: +0.785224370s  checkpoints: 1</span><br><span class="line"></span><br><span class="line">VCPU  EXIT       ID     RUN IC     RCB     TOTAL IC   REGS HASH           RIP                 RCX       ITER</span><br><span class="line">0     HYPERCALL  15790  276752606  310967  276752606  0x149d66b90aed56a7  0xffffffff81fb3074  43778048  15646</span><br></pre></td></tr></table></figure>
@@ -621,7 +621,7 @@ start a branch from there.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine checkpoint hello-run booted</span><br></pre></td></tr></table></figure>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">  Checkpointing: writing state 100%  130ms</span><br><span class="line">✔ Created checkpoint booted at entry 15790</span><br><span class="line">  Make it durable machine <span class="built_in">sync</span> hello-run</span><br></pre></td></tr></table></figure>
 
-<p>The checkpoint is in your session. <a href="/docs/machine/commands/#machine-sync"><code>machine sync</code></a> publishes the run, so the
+<p>The checkpoint is in your session. <a href="/docs/machine/commands/disks/#machine-sync"><code>machine sync</code></a> publishes the run, so the
 checkpoint outlasts the session and another session can start from it.
 Stopping the machine publishes it too.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine fork hello-run --at ^booted --name try-1</span><br></pre></td></tr></table></figure>
@@ -804,9 +804,9 @@ abuse to <code>abuse@testflows.com</code>. Report security vulnerabilities to
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796324793238"></script>
-<script src="/js/download-platforms.js?v=1796324793238"></script>
-<script src="/js/anchor-case.js?v=1796324793238"></script>
+<script src="/js/machine-hero-type.js?v=1796327111914"></script>
+<script src="/js/download-platforms.js?v=1796327111914"></script>
+<script src="/js/anchor-case.js?v=1796327111914"></script>
 
 
 

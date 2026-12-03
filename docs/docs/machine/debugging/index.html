@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796324793254" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796327111931" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793254" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796327111931" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793254" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796327111931" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793254" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796327111931" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793254" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796327111931" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793254" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796327111931" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793254" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796327111931" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793254" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796327111931" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793254" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796327111931" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793254" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796327111931" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793254" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796327111931" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793254" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796327111931" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793254" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796327111931" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793254" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796327111931" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793254" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796327111931" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793254" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796327111931" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -441,7 +441,7 @@ the same state.</p>
 <section class="handbook-part">
 
 <h2 id="machine’s-debugger"><a href="#machine’s-debugger" class="headerlink" title="Machine’s debugger"></a>Machine’s debugger</h2><p>Each command takes the run and a task by its tid, which
-<a href="/docs/machine/commands/#machine-tasks"><code>machine tasks</code></a> lists. A task’s tgid is its
+<a href="/docs/machine/commands/inside-the-machine/#machine-tasks"><code>machine tasks</code></a> lists. A task’s tgid is its
 process. The commands work while the machine is stopped, between two
 <code>machine run</code> commands, on a task that is on a vCPU or off one.</p>
 <p>Symbols, types and source lines come from the program files on the machine’s
@@ -529,7 +529,7 @@ is placed past its prologue. Without it, the breakpoint is at the function’s
 first instruction.</p>
 <h3 id="registers-and-memory"><a href="#registers-and-memory" class="headerlink" title="Registers and memory"></a>Registers and memory</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine regs app 412                   <span class="comment"># the general registers of tid 412</span></span><br><span class="line">machine regs app 412 rip rsp           <span class="comment"># two of them</span></span><br><span class="line">machine regs app 412 --all             <span class="comment"># with x87, SSE and AVX</span></span><br><span class="line">machine regs app 412 rax=0 rip=main+4  <span class="comment"># write two of them</span></span><br></pre></td></tr></table></figure>
 
-<p><a href="/docs/machine/commands/#machine-mem"><code>machine mem</code></a> shows memory in the format given
+<p><a href="/docs/machine/commands/debug/#machine-mem"><code>machine mem</code></a> shows memory in the format given
 after the location: a count, a letter and a unit, such as <code>8xg</code>, <code>4i</code> or <code>s</code>:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">machine mem app 412 <span class="string">&#x27;$sp&#x27;</span>                   <span class="comment"># eight giant words at the stack</span></span><br><span class="line">machine mem app 412 <span class="string">&#x27;$pc&#x27;</span> 4i                <span class="comment"># the next four instructions</span></span><br><span class="line">machine mem app 412 main 16xb               <span class="comment"># sixteen bytes of main</span></span><br><span class="line">machine mem app 412 counter=42              <span class="comment"># write counter, at its size</span></span><br><span class="line">machine mem app 412 <span class="string">&#x27;counter^=0x10&#x27;</span>         <span class="comment"># flip bit 4 of counter, as ^= does in C</span></span><br><span class="line">machine mem app 412 --mapped                <span class="comment"># the pages the tgid maps, as info proc mappings</span></span><br><span class="line">machine mem app 412 buf --find GET --length 4096</span><br><span class="line">machine mem app 412 buf --dump buf.bin --length 4096</span><br><span class="line">machine mem app 412 buf --restore buf.bin</span><br><span class="line">machine mem app 412 buf --fill 0xde --length 4096   <span class="comment"># a pattern written over a span</span></span><br></pre></td></tr></table></figure>
 
@@ -546,7 +546,7 @@ with the machine stopped, and prints the value before and after.</p>
 <p><code>print</code> takes a variable of the frame, a global or a <code>$register</code>, with <code>.m</code>,
 <code>-&gt;m</code>, <code>[i]</code>, <code>*</code>, <code>&amp;</code> and casts, and prints it by its type. <code>print</code> and
 <code>locals</code> need the program’s debug information.</p>
-<h3 id="stepping"><a href="#stepping" class="headerlink" title="Stepping"></a>Stepping</h3><p><a href="/docs/machine/commands/#machine-step"><code>machine step</code></a> steps one task. The machine runs
+<h3 id="stepping"><a href="#stepping" class="headerlink" title="Stepping"></a>Stepping</h3><p><a href="/docs/machine/commands/debug/#machine-step"><code>machine step</code></a> steps one task. The machine runs
 whichever task the machine’s kernel schedules, so other tasks run meanwhile:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">machine step app 412                   <span class="comment"># one instruction, as stepi</span></span><br><span class="line">machine step app 412 5 --over          <span class="comment"># five, a call being one, as nexti</span></span><br><span class="line">machine step app 412 --line            <span class="comment"># a source line, as step</span></span><br><span class="line">machine step app 412 --line --over     <span class="comment"># a line over calls, as next</span></span><br><span class="line">machine step app 412 --out             <span class="comment"># until the function returns, as finish</span></span><br><span class="line">machine step app 412 --line --skip memcpy   <span class="comment"># step out of memcpy, as GDB&#x27;s skip</span></span><br></pre></td></tr></table></figure>
 
@@ -709,7 +709,7 @@ a run on the disk:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine disks build --image clickhouse-server:26.8.31.2 clickhouse-server</span><br><span class="line">machine create ch --disk clickhouse-server --mem 4096 --cpus 2</span><br></pre></td></tr></table></figure>
 
 <p>Run the machine to the point you want to debug, and take a checkpoint there.
-Then run GDB with <a href="/docs/machine/commands/#machine-exec"><code>machine exec</code></a>. Here the
+Then run GDB with <a href="/docs/machine/commands/inside-the-machine/#machine-exec"><code>machine exec</code></a>. Here the
 example’s server prints <code>clickhouse: ready</code> once it answers queries:</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine run ch --<span class="keyword">until</span> <span class="string">&#x27;console~clickhouse: ready&#x27;</span></span><br><span class="line">machine checkpoint ch ready</span><br><span class="line">machine <span class="built_in">exec</span> ch run --container app --user clickhouse \</span><br><span class="line">    -c <span class="string">&#x27;gdb -batch -ex &quot;handle SIGUSR1 SIGUSR2 nostop noprint&quot; -ex &quot;break DB::executeQuery&quot; -ex continue -ex &quot;bt 3&quot; -p $(pidof clickhouse-server)&#x27;</span></span><br></pre></td></tr></table></figure>
 
@@ -973,9 +973,9 @@ and the next session starts from the same instruction:</p>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796324793255"></script>
-<script src="/js/download-platforms.js?v=1796324793255"></script>
-<script src="/js/anchor-case.js?v=1796324793255"></script>
+<script src="/js/machine-hero-type.js?v=1796327111932"></script>
+<script src="/js/download-platforms.js?v=1796327111932"></script>
+<script src="/js/anchor-case.js?v=1796327111932"></script>
 
 
 

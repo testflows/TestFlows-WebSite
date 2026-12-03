@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796324793248" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796327111925" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793248" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796327111925" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793248" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796327111925" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793248" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796327111925" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793248" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796327111925" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793248" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796327111925" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793248" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796327111925" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793248" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796327111925" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793248" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796327111925" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793248" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796327111925" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793248" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796327111925" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793248" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796327111925" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793248" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796327111925" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793248" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796327111925" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793248" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796327111925" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793248" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796327111925" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -542,7 +542,7 @@ the faults and their counts, and a branch has its parent’s.</p>
 every task running that program, and to the processes it forks without
 starting another program, such as a server’s workers. It starts with the
 program, so you can add it before the program runs. Use the path
-<a href="/docs/machine/commands/#machine-tasks"><code>machine tasks app</code></a> shows as EXE: a symlink
+<a href="/docs/machine/commands/inside-the-machine/#machine-tasks"><code>machine tasks app</code></a> shows as EXE: a symlink
 counts as the file it points to, so BusyBox’s <code>/bin/cat</code> is <code>/bin/busybox</code>.
 A program that loads shared libraries opens and reads them after it starts,
 so add a fault on <code>openat</code>, <code>read</code> or <code>stat</code> once it is up, or it fails the
@@ -1247,7 +1247,7 @@ each a whole number of milliseconds from 1ms to a day.</p>
 After the second command it reads:</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">#   INJECT                 ERRORS                   DELAY        IN               FIRES                 PROB       SEED  MATCHED   FIRED</span><br><span class="line">1   syscall open           ENOENT                   -            tgid=63          every call               1          5        0       0</span><br><span class="line">    on 2s  off 3s  now on, 2s left</span><br><span class="line">2   syscall openat         ENOENT                   -            tgid=63          every call               1          5        0       0</span><br><span class="line">    on 2s  off 3s  now on, 2s left</span><br></pre></td></tr></table></figure>
 
-<p><a href="/docs/machine/commands/#machine-inject"><code>machine inject app</code></a> later shows the window
+<p><a href="/docs/machine/commands/inside-the-machine/#machine-inject"><code>machine inject app</code></a> later shows the window
 moving: <code>now on, 996ms left</code> one second in, and <code>now off, 2496ms left</code> at two
 and a half seconds.</p>
 <p>A shell loop that opens a file twice a second under the second command sees
@@ -1303,7 +1303,7 @@ their counts. <a href="/docs/machine/python-sdk/#faults">The SDK’s Faults</a> 
 <li><strong>A C function is not always the system call of its name, and C libraries
 differ.</strong> glibc’s <code>open()</code> calls <code>openat</code>, musl’s calls <code>open</code>, and glibc’s
 <code>stat()</code> calls <code>newfstatat</code>. Name both, <code>open,openat</code>, to cover either.
-<a href="/docs/machine/commands/#machine-syscalls"><code>machine syscalls app</code></a> lists the names the
+<a href="/docs/machine/commands/inside-the-machine/#machine-syscalls"><code>machine syscalls app</code></a> lists the names the
 kernel uses.</li>
 <li><strong>Give <code>--seed</code> in a script that records again.</strong> Without it each run draws
 its own seed. A replay needs none: the run keeps the fault as it was added.</li>
@@ -1451,9 +1451,9 @@ Stop at the call and fail that one instead.</li>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796324793249"></script>
-<script src="/js/download-platforms.js?v=1796324793249"></script>
-<script src="/js/anchor-case.js?v=1796324793249"></script>
+<script src="/js/machine-hero-type.js?v=1796327111926"></script>
+<script src="/js/download-platforms.js?v=1796327111926"></script>
+<script src="/js/anchor-case.js?v=1796327111926"></script>
 
 
 

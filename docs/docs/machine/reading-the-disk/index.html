@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796324793256" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796327111933" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793256" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796327111933" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793256" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796327111933" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793256" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796327111933" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793256" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796327111933" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793256" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796327111933" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793256" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796327111933" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793256" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796327111933" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793256" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796327111933" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793256" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796327111933" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793256" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796327111933" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793256" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796327111933" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793256" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796327111933" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793256" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796327111933" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793256" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796327111933" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793256" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796327111933" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -428,7 +428,7 @@
                 <section class="handbook-part">
 
 <h1 id="reading-the-disk"><a href="#reading-the-disk" class="headerlink" title="Reading the disk"></a>Reading the disk</h1><p>You can read files from a run’s disk without touching the run.
-<a href="/docs/machine/commands/#machine-fs"><code>machine fs</code></a> reads the filesystem on the disk as a
+<a href="/docs/machine/commands/disks/#machine-fs"><code>machine fs</code></a> reads the filesystem on the disk as a
 checkpoint saved it, so it never changes how the machine executes.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine fs <span class="built_in">ls</span> app /var/log --at ^<span class="keyword">done</span></span><br><span class="line">machine fs <span class="built_in">cat</span> app /var/log/app.log --at ^<span class="keyword">done</span></span><br><span class="line">machine fs <span class="built_in">cp</span> -r app /results ./results --at ^<span class="keyword">done</span></span><br></pre></td></tr></table></figure>
 
@@ -457,10 +457,10 @@ checkpoint only until the machine runs again; after that, name the checkpoint
 itself.</p>
 <p>A run created with <code>--fs-sync</code> writes every change of a file to the disk as it
 is made, and one created with <code>--fs-dirsync</code> does so for every change of a
-directory. Both are options of <a href="/docs/machine/commands/#machine-create"><code>machine create</code></a>
+directory. Both are options of <a href="/docs/machine/commands/lifecycle/#machine-create"><code>machine create</code></a>
 and are off by default.</p>
 <p>To read the files of the machine as it runs, execute a command in it:
-<a href="/docs/machine/commands/#machine-exec"><code>machine exec app run -- ls /tmp</code></a>. The command reads
+<a href="/docs/machine/commands/inside-the-machine/#machine-exec"><code>machine exec app run -- ls /tmp</code></a>. The command reads
 the files as they are now, synced or not, and the run records it.</p>
 <p>At the <a href="/docs/machine/running-a-machine/#interactive-mode">control prompt</a> the command is
 <code>/fs</code>, and the point follows the word <code>at</code>:</p>
@@ -597,9 +597,9 @@ the files as they are now, synced or not, and the run records it.</p>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796324793257"></script>
-<script src="/js/download-platforms.js?v=1796324793257"></script>
-<script src="/js/anchor-case.js?v=1796324793257"></script>
+<script src="/js/machine-hero-type.js?v=1796327111934"></script>
+<script src="/js/download-platforms.js?v=1796327111934"></script>
+<script src="/js/anchor-case.js?v=1796327111934"></script>
 
 
 

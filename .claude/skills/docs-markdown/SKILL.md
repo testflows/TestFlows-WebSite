@@ -107,7 +107,10 @@ both come from the same files, so there is nothing to keep in step.
   `/docs/<product>/manual/`, kept out of search engines; the whole manual as one Markdown file,
   `/docs/<product>/manual.md`; and the search index, `/docs/<product>/search.json`. A chapter page has one `h1`:
   a part that starts with `##` is moved up a level, and a part with several `#` headings is moved down under its
-  title. Ids do not change. A link to a heading in another part goes to that part's page, and so does a link
+  title. Ids do not change. A part in its `SPLIT` list, `machine/commands`, has a page for each `##` section
+  that has sections of its own, at `/docs/<product>/<part>/<group>/`: Commands has one for each group of
+  `machine --help`, and its own page keeps the introduction and the options. `tools/website_commands.py` in
+  Machine-Private writes `commands.md` in those groups. A link to a heading in another part goes to that part's page, and so does a link
   anywhere on the site to `/docs/<product>/#Id`; an address with such an id is sent on to the chapter by the
   search script.
 - **The PDF**, `source/docs/<product>/testflows-<product>-manual.pdf`, is printed from the one-page manual by

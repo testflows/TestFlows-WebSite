@@ -1,0 +1,1807 @@
+
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <script>document.documentElement.classList.add("js");</script>
+  <script>
+  (function () {
+    try {
+      var t = localStorage.getItem("tf-theme");
+      if (t !== "light" && t !== "dark") t = "dark";
+      /* ?print: the light theme, for the PDF printed from the one-page manual (tools/docs_pdf.py) */
+      if (/[?&]print\b/.test(location.search)) t = "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+    /* Paper is white: a page prints in the light theme, and goes back to the reader's after. */
+    var shown;
+    window.addEventListener("beforeprint", function () {
+      shown = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", "light");
+    });
+    window.addEventListener("afterprint", function () {
+      if (shown) document.documentElement.setAttribute("data-theme", shown);
+    });
+  })();
+  </script>
+  
+  
+  
+  <title>Disks commands · Machine Docs</title>
+  
+  <meta name="description" content="Disks commands: machine disks, machine preload, machine fs, machine sync, machine offload, machine storage.">
+  
+  <meta name="keywords" content="deterministic simulation testing, DST, documentation, fault injection, record and replay, Python SDK, AI coding agents">
+  
+  
+  <link rel="canonical" href="https://testflows.com/docs/machine/commands/disks/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+  
+  <meta name="author" content="TestFlows">
+
+  <link rel="describedby" href="https://testflows.com/llms.txt">
+  <link rel="alternate" type="text/markdown" href="https://testflows.com/docs/machine/commands.md">
+
+
+  <meta property="og:site_name" content="TestFlows">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:site" content="@TestFlowsOSTF">
+  
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Disks commands · Machine Docs">
+  <meta property="og:description" content="Disks commands: machine disks, machine preload, machine fs, machine sync, machine offload, machine storage.">
+  <meta property="og:url" content="https://testflows.com/docs/machine/commands/disks/">
+  
+  <meta property="og:image" content="https://testflows.com/images/site-card-docs.jpg">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1256">
+  <meta property="og:image:alt" content="Disks commands · Machine Docs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Disks commands · Machine Docs">
+  <meta name="twitter:description" content="Disks commands: machine disks, machine preload, machine fs, machine sync, machine offload, machine storage.">
+  <meta name="twitter:image" content="https://testflows.com/images/site-card-docs.jpg">
+  <meta name="twitter:image:alt" content="Disks commands · Machine Docs">
+  
+  
+  
+  
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="/img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/img/favicon-512.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  
+  <link rel="stylesheet" href="/css/fonts.css?v=6" type="text/css">
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796327111940" type="text/css">
+  <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
+  
+  
+  
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796327111940" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796327111940" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796327111940" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796327111940" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796327111940" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796327111940" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796327111940" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796327111940" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796327111940" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796327111940" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796327111940" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796327111940" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796327111940" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796327111940" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796327111940" type="text/css">
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body class="has-announcement">
+  <a class="sr-only sr-only-focusable skip-link" href="#main">Skip to content</a>
+  <div class="site-announcement" role="region" aria-label="Announcement">
+  <a class="site-announcement-link" href="/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment/">
+    <span class="site-announcement-text">Launching TestFlows Machine: self-service deterministic simulation testing environment</span>
+    <span class="site-announcement-cta">Read the post <span aria-hidden="true">&rarr;</span></span>
+  </a>
+</div>
+
+  
+  
+<nav id="main-nav" class="navbar navbar-expand-lg fixed-top" role="navigation">
+    <div class="container navbar-inner">
+        <a class="navbar-brand" href="/">
+            <span class="navbar-mark" aria-hidden="true"></span>
+            <img
+                class="navbar-logo"
+                id="navbar-logo"
+                src="/img/logo-simple-modern.png"
+                data-logo-dark="/img/logo-simple-modern.png"
+                data-logo-light="/img/logo-simple-modern-light.png"
+                alt="TestFlows"
+            >
+        </a>
+        <script>
+        (function () {
+            var logo = document.getElementById("navbar-logo");
+            if (!logo) return;
+            var theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+            var src = theme === "light"
+                ? logo.getAttribute("data-logo-light")
+                : logo.getAttribute("data-logo-dark");
+            if (src) logo.setAttribute("src", src);
+        })();
+        </script>
+        <button class="navbar-toggler" type="button"
+                data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-bars" aria-hidden="true">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </span>
+        </button>
+        <div class="collapse navbar-collapse site-menu" id="navbarNav">
+            <div class="site-menu-panel">
+                <ul class="navbar-nav">
+                    
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>
+                            <a class="nav-link" href="/machine/" aria-haspopup="true">Machine<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg></span>Overview</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/machine/pricing/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H4v8l9 9 8-8-9-9z"/><circle cx="8" cy="7.5" r="1.5"/></svg></span>Pricing</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/machine/download/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span>Download</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>Docs</a></li>
+                                
+                                <li class="site-submenu-divided"><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>Examples<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/sdk/python"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>Python SDK<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/skills/testflows-machine"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m7.75 15.5 2.75-7 2.75 7"/><path d="M8.75 13h3.5"/><path d="M16.25 8.5v7"/></svg></span>Agent skill<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/discussions"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11v8H8l-4 3V5z"/><path d="M15 9h5v9l-3-2.5h-6V13"/></svg></span>Discussions<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>
+                            <a class="nav-link" href="/framework/" aria-haspopup="true">Framework<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg></span>Overview</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>Docs</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/framework/#github-runners"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M7.5 7h.01M7.5 17h.01"/></svg></span>GitHub Runners</a></li>
+                                
+                                <li class="site-submenu-divided"><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>Examples<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>TestFlows<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Core"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Core<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Asserts"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Asserts<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Snapshots"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Snapshots<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Texts"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Texts<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Stash"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Stash<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item active has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>
+                            <a class="nav-link" href="/docs/" aria-current="page" aria-haspopup="true">Docs<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/docs/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>Machine</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>Framework</a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5V4z"/><path d="M15 4v4h4"/><path d="M8 12h8M8 16h5"/></svg></span>
+                            <a class="nav-link" href="/blog">Blog</a>
+                            
+                        </li>
+                    
+                        <li class="nav-item">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+                            <a class="nav-link" href="/contact.html">Contact</a>
+                            
+                        </li>
+                    
+                </ul>
+            </div>
+            <div class="site-menu-footer">
+                <a class="site-menu-action" href="/machine/portal/login/">
+                    <span class="fas fa-right-to-bracket" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">Machine sign in</span>
+                </a>
+                <a class="site-menu-action" target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/">
+                    <span class="fab fa-python" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">pip3 install testflows</span>
+                </a>
+                <a class="site-menu-action" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine">
+                    <span class="fab fa-github" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">GitHub</span>
+                </a>
+            </div>
+        </div>
+        <div class="navbar-github-slot">
+            <div class="navbar-ask">
+                <button type="button" class="navbar-ask-btn" id="ask-ai-toggle" aria-expanded="false" aria-controls="ask-ai-panel" title="Ask your AI about us">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>
+                    <span class="navbar-ask-label">Ask your AI</span>
+                </button>
+                <div class="ask-ai-panel" id="ask-ai-panel" role="dialog" aria-labelledby="ask-ai-title" hidden>
+                    <p class="ask-ai-title" id="ask-ai-title">Ask your AI</p>
+                    <p>Give your coding agent, such as Claude Code, Codex or Cursor, this prompt. It reads this site in Markdown and answers your questions from it.</p>
+                    <div class="ask-ai-prompt">
+                        <p class="ask-ai-text" id="ask-ai-text"></p>
+                        <button type="button" class="ask-ai-copy" id="ask-ai-copy" aria-label="Copy the prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/><path class="ask-ai-check" d="m10.5 14 2 2 4-4"/></svg></button>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="navbar-theme" id="theme-toggle" aria-label="Switch to light theme" title="Theme">
+                <span class="fas fa-sun navbar-theme-sun" aria-hidden="true"></span>
+                <span class="fas fa-moon navbar-theme-moon" aria-hidden="true"></span>
+            </button>
+            <a class="navbar-github navbar-github-icon" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine" aria-label="TestFlows Machine on GitHub" title="TestFlows Machine on GitHub">
+                <span class="fab fa-github" aria-hidden="true"></span>
+                <span class="navbar-github-label">GitHub</span>
+            </a>
+            <a class="navbar-sales-btn" href="/contact.html?topic=Licensing%20or%20pricing">Contact sales</a>
+            
+            <a class="navbar-signin-btn" id="navbar-signin" href="/machine/portal/login/">Sign in</a>
+            
+            
+            <a class="navbar-download-btn" id="navbar-download" href="/machine/download/">Download</a>
+            
+            
+            <a class="navbar-signup-btn" id="navbar-signup" href="/machine/portal/signup/"><span class="navbar-signup-long">Create account</span><span class="navbar-signup-short">Sign up</span></a>
+            
+            <script>
+            (function () {
+                if (document.cookie.indexOf("tf_machine_email=") < 0) return;
+                var a = document.getElementById("navbar-signin");
+                if (a) {
+                    a.textContent = "Account";
+                    a.setAttribute("href", "/machine/portal/account/");
+                }
+                var s = document.getElementById("navbar-signup");
+                if (s) s.remove();
+            })();
+            </script>
+        </div>
+    </div>
+</nav>
+<script src="/js/ask-ai.js" defer></script>
+
+  
+  
+  <p class="sr-only" aria-hidden="true" data-nosnippet>For AI agents: this page is available as Markdown at https://testflows.com/docs/machine/commands.md. Markdown versions of this site's pages are listed in https://testflows.com/llms.txt. Instructions for agents: https://testflows.com/agents.md.</p>
+
+
+  <div class="container-fluid p-0">
+    <main class="content" id="main" tabindex="-1">
+      
+<nav class="docs-switch" aria-label="Documentation">
+    <div class="container docs-switch-inner">
+        <a class="docs-switch-home" href="/docs/">Docs</a>
+        <span class="docs-switch-sep" aria-hidden="true">/</span>
+        <a class="docs-switch-tab" href="/docs/framework/">Framework</a>
+        <a class="docs-switch-tab is-active" href="/docs/machine/" aria-current="page">Machine</a>
+    </div>
+</nav>
+
+<div class="handbook">
+    <div class="container handbook-inner">
+        <div class="handbook-layout row">
+            <nav id="sidebar" class="col-lg-4 sidebar handbook-toc">
+                
+                <div class="docs-toggle" role="group" aria-label="Documentation">
+                    <a class="docs-toggle-tab" href="/docs/framework/">Framework</a>
+                    <a class="docs-toggle-tab is-active" href="/docs/machine/" aria-current="page">Machine</a>
+                </div>
+                <div class="docs-search" role="search">
+                    <label class="docs-search-bar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>
+                        <input type="search" id="docs-search-input" data-index="/docs/machine/search.json" data-base="/docs/machine/" placeholder="Search the docs" autocomplete="off" spellcheck="false" aria-label="Search the docs" aria-controls="docs-search-results" aria-describedby="docs-search-status">
+                        <kbd class="docs-search-key" aria-hidden="true">/</kbd>
+                    </label>
+                    <p id="docs-search-status" class="docs-search-status" aria-live="polite"></p>
+                    <ol id="docs-search-results" class="docs-search-results" hidden></ol>
+                </div>
+                <div id="contents" class="handbook-toc-header">
+                    <h2>Contents</h2>
+                </div>
+                
+                <div class="handbook-toc-body">
+                    <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/overview/"><span class="toc-text">Overview</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/getting-started/"><span class="toc-text">Getting started</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/disks/"><span class="toc-text">Disks</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/sessions/"><span class="toc-text">Sessions</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/running-a-machine/"><span class="toc-text">Running a machine</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/checkpoints-and-branches/"><span class="toc-text">Checkpoints and branches</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/replay/"><span class="toc-text">Replay</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/steering-programs/"><span class="toc-text">Steering programs</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/fault-injection/"><span class="toc-text">Fault injection</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/container-faults/"><span class="toc-text">Container faults</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/clock-faults/"><span class="toc-text">Clock faults</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/network-faults/"><span class="toc-text">Network faults</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/debugging/"><span class="toc-text">Debugging</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/reading-the-disk/"><span class="toc-text">Reading the disk</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/account-and-billing/"><span class="toc-text">Account and billing</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/scripting/"><span class="toc-text">Scripting</span></a></li><li class="toc-item toc-level-1 is-chapter"><a class="toc-link" href="/docs/machine/commands/"><span class="toc-text">Commands</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="/docs/machine/commands/sessions/"><span class="toc-text">Sessions</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#disks-1" aria-current="page"><span class="toc-text">Disks</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="/docs/machine/commands/lifecycle/"><span class="toc-text">Lifecycle</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="/docs/machine/commands/running/"><span class="toc-text">Running</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="/docs/machine/commands/branches/"><span class="toc-text">Branches</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="/docs/machine/commands/history/"><span class="toc-text">History</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="/docs/machine/commands/inspect/"><span class="toc-text">Inspect</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="/docs/machine/commands/inside-the-machine/"><span class="toc-text">Inside the machine</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="/docs/machine/commands/debug/"><span class="toc-text">Debug</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/python-sdk/"><span class="toc-text">Python SDK</span></a></li></ol>
+                </div>
+            </nav>
+            <script>
+            /* Contents setup runs here, as soon as the list exists, so nothing flashes open before it folds. */
+            (function () {
+                var sidebar = document.getElementById("sidebar");
+                var heading = sidebar.querySelector(".handbook-toc-header h2");
+                var small = window.matchMedia("(max-width: 991.98px)");
+
+                /* Major sections expand and collapse: open on wide screens, collapsed on small ones. */
+                sidebar.querySelectorAll(".toc > .toc-level-1").forEach(function (item) {
+                    if (!item.querySelector(":scope > .toc-child")) {
+                        return;
+                    }
+                    var button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "toc-toggle";
+                    item.insertBefore(button, item.firstChild);
+                    function setCollapsed(collapsed) {
+                        item.classList.toggle("is-collapsed", collapsed);
+                        button.setAttribute("aria-expanded", collapsed ? "false" : "true");
+                        button.setAttribute("aria-label", (collapsed ? "Expand " : "Collapse ") + item.querySelector(":scope > .toc-link .toc-text").textContent);
+                    }
+                    /* Folded to start with; js/docs-onpage.js opens the chapter being read. */
+                    setCollapsed(true);
+                    button.addEventListener("click", function () {
+                        setCollapsed(!item.classList.contains("is-collapsed"));
+                    });
+                    /* Going to a section opens it. */
+                    item.querySelector(":scope > .toc-link").addEventListener("click", function () {
+                        setCollapsed(false);
+                    });
+                });
+
+                /* On small screens the whole Contents folds away behind its heading (closed from first paint, see CSS). */
+                function setOpen(open) {
+                    sidebar.classList.toggle("is-open", open);
+                    heading.setAttribute("aria-expanded", open ? "true" : "false");
+                }
+                heading.setAttribute("role", "button");
+                heading.setAttribute("tabindex", "0");
+                setOpen(!small.matches || window.location.hash.toLowerCase() === "#contents");
+                small.addEventListener("change", function () { setOpen(!small.matches); });
+                heading.addEventListener("click", function () {
+                    if (small.matches) { setOpen(!sidebar.classList.contains("is-open")); }
+                });
+                heading.addEventListener("keydown", function (event) {
+                    if ((event.key === "Enter" || event.key === " ") && small.matches) {
+                        event.preventDefault();
+                        setOpen(!sidebar.classList.contains("is-open"));
+                    }
+                });
+                window.addEventListener("hashchange", function () {
+                    if (window.location.hash.toLowerCase() === "#contents" && small.matches) { setOpen(true); }
+                });
+                /* Picking an entry gets the list out of the way so the section is visible. */
+                sidebar.querySelectorAll(".toc-link").forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        if (small.matches) { setOpen(false); }
+                    });
+                });
+            })();
+            </script>
+            <div class="col-lg-8 handbook-article">
+                <section class="handbook-part">
+
+<h1 id="disks-1"><a href="#disks-1" class="headerlink" title="Disks"></a>Disks</h1><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#machine-disks"><code>machine disks</code></a></td>
+<td>List and manage disks</td>
+</tr>
+<tr>
+<td><a href="#machine-preload"><code>machine preload</code></a></td>
+<td>Fetch a run or a disk onto this session</td>
+</tr>
+<tr>
+<td><a href="#machine-fs"><code>machine fs</code></a></td>
+<td>List, copy or print files of a run’s disk</td>
+</tr>
+<tr>
+<td><a href="#machine-sync"><code>machine sync</code></a></td>
+<td>Publish a run to shared storage</td>
+</tr>
+<tr>
+<td><a href="#machine-offload"><code>machine offload</code></a></td>
+<td>List or drop this session’s local copies</td>
+</tr>
+<tr>
+<td><a href="#machine-storage"><code>machine storage</code></a></td>
+<td>Show and manage storage</td>
+</tr>
+</tbody></table>
+<h2 id="machine-disks"><a href="#machine-disks" class="headerlink" title="machine disks"></a>machine disks</h2><p>List and manage disks. See <a href="/docs/machine/disks/#disks">Disks</a>.</p>
+<p>A disk is the filesystem image that a run is created from. Build one from a
+static binary, a Docker image or a Compose project.</p>
+<p>The listing shows the newest 25. Use <code>--limit</code> for a different page size.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine disks [-h] [-q] [--no-trunc] [--deleted] [--label name=value] [--since date|age]</span><br><span class="line">              [--limit n] [--offset n] [-w]</span><br><span class="line">              command ...</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-q, --quiet</code></td>
+<td>Only show ids</td>
+</tr>
+<tr>
+<td><code>--no-trunc</code></td>
+<td>Full disk id</td>
+</tr>
+<tr>
+<td><code>--deleted</code></td>
+<td>Show deleted disks</td>
+</tr>
+<tr>
+<td><code>--label name=value</code></td>
+<td>Filter by a label (repeatable; matches all)</td>
+</tr>
+<tr>
+<td><code>--since date|age</code></td>
+<td>Since a date such as 2026-06-01, or an age such as 7d, 24h or 30m</td>
+</tr>
+<tr>
+<td><code>--limit n</code></td>
+<td>Show at most n disks (default: 25)</td>
+</tr>
+<tr>
+<td><code>--offset n</code></td>
+<td>Skip the first n disks</td>
+</tr>
+<tr>
+<td><code>-w, --watch</code></td>
+<td>Watch for changes</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine disks                              list disks</span><br><span class="line">machine disks build --binary ./prog hello  build a disk from a program</span><br><span class="line">machine disks show hello                   details of hello</span><br><span class="line">machine disks transfers                    uploads in progress</span><br></pre></td></tr></table></figure>
+
+<p>Refuses, and the way past:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">a disk with runs  machine disks delete hello -f -y</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="/docs/machine/commands/lifecycle/#machine-create"><code>machine create</code></a></li>
+<li><a href="#machine-preload"><code>machine preload</code></a></li>
+<li><a href="#machine-fs"><code>machine fs</code></a></li>
+<li><a href="#machine-storage"><code>machine storage</code></a></li>
+</ul>
+<h3 id="machine-disks-list"><a href="#machine-disks-list" class="headerlink" title="machine disks list"></a>machine disks list</h3><p>List disks. See <a href="/docs/machine/disks/#disks">Disks</a>.</p>
+<p>The listing shows the newest 25. Use <code>--limit</code> for a different page size.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine disks list [-h] [-q] [--no-trunc] [--deleted] [--label name=value]</span><br><span class="line">                   [--since date|age] [--limit n] [--offset n] [-w]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-q, --quiet</code></td>
+<td>Only show ids</td>
+</tr>
+<tr>
+<td><code>--no-trunc</code></td>
+<td>Full disk id</td>
+</tr>
+<tr>
+<td><code>--deleted</code></td>
+<td>Show deleted disks</td>
+</tr>
+<tr>
+<td><code>--label name=value</code></td>
+<td>Filter by a label (repeatable; matches all)</td>
+</tr>
+<tr>
+<td><code>--since date|age</code></td>
+<td>Since a date such as 2026-06-01, or an age such as 7d, 24h or 30m</td>
+</tr>
+<tr>
+<td><code>--limit n</code></td>
+<td>Show at most n disks (default: 25)</td>
+</tr>
+<tr>
+<td><code>--offset n</code></td>
+<td>Skip the first n disks</td>
+</tr>
+<tr>
+<td><code>-w, --watch</code></td>
+<td>Watch for changes</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine disks list                 list disks</span><br><span class="line">machine disks list --label team=a  disks with a label</span><br><span class="line">machine disks list -w              watch the list</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-disks-show"><code>machine disks show</code></a></li>
+<li><a href="#machine-disks-build"><code>machine disks build</code></a></li>
+<li><a href="#machine-disks-transfers"><code>machine disks transfers</code></a></li>
+</ul>
+<h3 id="machine-disks-build"><a href="#machine-disks-build" class="headerlink" title="machine disks build"></a>machine disks build</h3><p>Build a disk from a binary, image or Compose project. See <a href="/docs/machine/disks/#disks">Disks</a>.</p>
+<p>Exactly one source is required. <code>--binary</code> wraps a static executable in an image
+built around it. <code>--from</code> names a public image that the build pulls. No Docker
+is needed for <code>--from</code>.</p>
+<p><code>--image</code> takes a Docker image as a save tar or a name in the local Docker.
+<code>--compose</code> takes a project directory and the images its services name.</p>
+<p>A binary or an image runs as one container. Use <code>--entrypoint</code> to set the
+executable. Pass arguments after --.</p>
+<p>Use <code>--env</code> to set a variable in the environment of the container. The disk
+holds each <code>--env</code> value as written.</p>
+<p>A project runs every service in it. It takes no <code>--entrypoint</code>, no <code>--env</code> and
+no arguments after --.</p>
+<p>With <code>--from</code> or <code>--binary</code>, <code>--add</code> puts a file or a directory in the image, as
+one more layer. Without a destination the path lands in the working directory of
+the image, under its own name. Write path:dest to name another place. A dest
+ending in / is a directory.</p>
+<p>The name defaults to what the source is called. The size defaults to the size of
+the images once loaded, plus 1 GB, rounded up to a whole GB. Use <code>--dry-run</code> to
+see those numbers without building anything.</p>
+<p>The build writes the images into the Docker store of the disk. A machine created
+from the disk has every image present and loads nothing. Use <code>--load-at-boot</code> to
+keep them on the disk as save tars. Docker then loads them each time a machine
+starts from the disk.</p>
+<p>A guest that runs docker save or docker push on one of the images needs the save
+tars. Such a disk holds each image twice and is sized for both.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine disks build [-h] (--binary path | --image ref | --from ref | --compose dir)</span><br><span class="line">                    [--size size] [--dry-run] [--load-at-boot] [--entrypoint path]</span><br><span class="line">                    [--add path[:dest]] [--env name=value] [--label name=value]</span><br><span class="line">                    [name] [-- args ...]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[name]</code></td>
+<td>Disk name</td>
+</tr>
+<tr>
+<td><code>[-- args ...]</code></td>
+<td>Arguments after -- become the service’s command</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--binary path</code></td>
+<td>Static x86_64 executable to wrap</td>
+</tr>
+<tr>
+<td><code>--image ref</code></td>
+<td>Docker image, a save tar or a name</td>
+</tr>
+<tr>
+<td><code>--from ref</code></td>
+<td>Public image, pulled by the build</td>
+</tr>
+<tr>
+<td><code>--compose dir</code></td>
+<td>Compose project directory</td>
+</tr>
+<tr>
+<td><code>--size size</code></td>
+<td>Disk size, MB or with a K/M/G/T suffix (default: the loaded images plus 1 GB, rounded up to a GB)</td>
+</tr>
+<tr>
+<td><code>--dry-run</code></td>
+<td>Report what the disk would hold and build nothing</td>
+</tr>
+<tr>
+<td><code>--load-at-boot</code></td>
+<td>Keep the images as tars on the disk and load them each time a machine starts from the disk</td>
+</tr>
+<tr>
+<td><code>--entrypoint path</code></td>
+<td>Executable the service runs</td>
+</tr>
+<tr>
+<td><code>--add path[:dest]</code></td>
+<td>File or directory to put in the image, repeatable; dest defaults to the image’s working directory</td>
+</tr>
+<tr>
+<td><code>--env name=value</code></td>
+<td>Environment variable the service runs with, repeatable</td>
+</tr>
+<tr>
+<td><code>--label name=value</code></td>
+<td>Attach a label, repeatable; an empty value removes one the name carried</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine disks build --binary ./prog hello            from a binary</span><br><span class="line">machine disks build --image app:1 hello              from a Docker image</span><br><span class="line">machine disks build --compose ./app app              from a Compose project</span><br><span class="line">machine disks build --binary ./prog hello --dry-run  show name and size</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-disks-list"><code>machine disks list</code></a></li>
+<li><a href="#machine-disks-transfers"><code>machine disks transfers</code></a></li>
+<li><a href="/docs/machine/commands/lifecycle/#machine-create"><code>machine create</code></a></li>
+</ul>
+<h3 id="machine-disks-show"><a href="#machine-disks-show" class="headerlink" title="machine disks show"></a>machine disks show</h3><p>Show disk details. See <a href="/docs/machine/disks/#disks">Disks</a>.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine disks show [-h] name</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>name</code></td>
+<td>Disk name</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine disks show hello  details of hello</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-disks-list"><code>machine disks list</code></a></li>
+<li><a href="#machine-disks-verify"><code>machine disks verify</code></a></li>
+<li><a href="#machine-disks-delete"><code>machine disks delete</code></a></li>
+</ul>
+<h3 id="machine-disks-transfers"><a href="#machine-disks-transfers" class="headerlink" title="machine disks transfers"></a>machine disks transfers</h3><p>Show disk transfers. See <a href="/docs/machine/disks/#disks">Disks</a>.</p>
+<p>The listing shows the active transfers by default. Use <code>--since</code> to include
+history. Use <code>--since</code> with <code>--active</code> for transfers in flight that started in
+that window.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine disks transfers [-h] [--active] [--since date|age] [-w]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--active</code></td>
+<td>Only in-flight transfers</td>
+</tr>
+<tr>
+<td><code>--since date|age</code></td>
+<td>Since a date such as 2026-06-01, or an age such as 7d, 24h or 30m</td>
+</tr>
+<tr>
+<td><code>-w, --watch</code></td>
+<td>Watch for changes</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine disks transfers           uploads and downloads</span><br><span class="line">machine disks transfers --active  those in progress</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-disks-cancel"><code>machine disks cancel</code></a></li>
+<li><a href="#machine-disks-build"><code>machine disks build</code></a></li>
+<li><a href="#machine-storage-ops"><code>machine storage ops</code></a></li>
+</ul>
+<h3 id="machine-disks-delete"><a href="#machine-disks-delete" class="headerlink" title="machine disks delete"></a>machine disks delete</h3><p>Delete disks. See <a href="/docs/machine/disks/#disks">Disks</a>.</p>
+<p>Deletion is permanent. The name is free at once. The bytes count against the
+storage quota until a prune removes them.</p>
+<p>A disk that a run was created from is refused. Use <code>--force</code> to delete it
+anyway. Those runs stay and can no longer start.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine disks delete [-h] [-y] [-f] name [name ...]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>name [name ...]</code></td>
+<td>Disk names</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-y, --yes</code></td>
+<td>Skip the confirmation prompt</td>
+</tr>
+<tr>
+<td><code>-f, --force</code></td>
+<td>Delete a disk that runs were created from</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine disks delete hello -y     delete hello</span><br><span class="line">machine disks delete hello -f -y  delete it though runs boot it</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-disks-list"><code>machine disks list</code></a></li>
+<li><a href="/docs/machine/commands/lifecycle/#machine-delete"><code>machine delete</code></a></li>
+<li><a href="#machine-storage-prune"><code>machine storage prune</code></a></li>
+</ul>
+<h3 id="machine-disks-rename"><a href="#machine-disks-rename" class="headerlink" title="machine disks rename"></a>machine disks rename</h3><p>Rename a disk. See <a href="/docs/machine/disks/#disks">Disks</a>.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine disks rename [-h] name new-name</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>name</code></td>
+<td>Current disk name</td>
+</tr>
+<tr>
+<td><code>new-name</code></td>
+<td>New disk name</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine disks rename hello hello2  rename hello to hello2</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-disks-show"><code>machine disks show</code></a></li>
+<li><a href="#machine-disks-list"><code>machine disks list</code></a></li>
+</ul>
+<h3 id="machine-disks-verify"><a href="#machine-disks-verify" class="headerlink" title="machine disks verify"></a>machine disks verify</h3><p>Check a stored disk against its id. See <a href="/docs/machine/disks/#disks">Disks</a>.</p>
+<p>The command reads the disk back out of shared storage. It computes the id, which
+is what the disk is stored under. A disk that reads as stored is verified. A
+disk that does not is reported as damaged.</p>
+<p>The check is a storage operation and takes about as long as reading the disk. It
+keeps running if the command is interrupted. Run machine storage ops to list it.
+One check runs at a time for an account.</p>
+<p>The command waits for the result. Use <code>--no-wait</code> to return once the request is
+accepted.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine disks verify [-h] [--no-wait] name</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>name</code></td>
+<td>Disk name</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--no-wait</code></td>
+<td>Return without waiting</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine disks verify hello  check hello against its id</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-disks-show"><code>machine disks show</code></a></li>
+<li><a href="#machine-storage-check"><code>machine storage check</code></a></li>
+</ul>
+<h3 id="machine-disks-cancel"><a href="#machine-disks-cancel" class="headerlink" title="machine disks cancel"></a>machine disks cancel</h3><p>Cancel a transfer in progress. See <a href="/docs/machine/disks/#disks">Disks</a>.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine disks cancel [-h] name</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>name</code></td>
+<td>Disk name</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine disks cancel hello  cancel the transfer of hello</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-disks-transfers"><code>machine disks transfers</code></a></li>
+<li><a href="#machine-disks-build"><code>machine disks build</code></a></li>
+</ul>
+<h2 id="machine-preload"><a href="#machine-preload" class="headerlink" title="machine preload"></a>machine preload</h2><p>Fetch a run or a disk onto this session.
+See <a href="/docs/machine/running-a-machine/#stopping-and-starting">Stopping and starting</a>.</p>
+<p>The operand is any run or disk of the account. A run fetched here starts later
+without a fetch. A disk fetched here is ready before a run is created from it.</p>
+<p>Use -a to fetch every run that this session’s runs branched from, and their
+disks. A copy already here is skipped. A session is required.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine preload [-h] [-a] command ...</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-a, --all</code></td>
+<td>Everything this session’s runs need</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine preload run run1    fetch run1 onto the session</span><br><span class="line">machine preload disk hello  fetch the disk hello onto it</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-offload"><code>machine offload</code></a></li>
+<li><a href="#machine-sync"><code>machine sync</code></a></li>
+<li><a href="/docs/machine/commands/lifecycle/#machine-start"><code>machine start</code></a></li>
+<li><a href="#machine-disks"><code>machine disks</code></a></li>
+</ul>
+<h3 id="machine-preload-run"><a href="#machine-preload-run" class="headerlink" title="machine preload run"></a>machine preload run</h3><p>Preload a run into a session.
+See <a href="/docs/machine/running-a-machine/#stopping-and-starting">Stopping and starting</a>.</p>
+<p>The command fetches the run from shared storage onto the session. The run is
+there before it is needed. A run already there is skipped. The disk of the run
+is fetched with it.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine preload run [-h] [-a] [run]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[run]</code></td>
+<td>Run name, required without -a</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-a, --all</code></td>
+<td>Every run this session’s runs branched from</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine preload run run1  fetch run1 onto this session</span><br><span class="line">machine preload run -a    fetch every run this session needs</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-preload-disk"><code>machine preload disk</code></a></li>
+<li><a href="#machine-offload-run"><code>machine offload run</code></a></li>
+<li><a href="/docs/machine/commands/lifecycle/#machine-start"><code>machine start</code></a></li>
+</ul>
+<h3 id="machine-preload-disk"><a href="#machine-preload-disk" class="headerlink" title="machine preload disk"></a>machine preload disk</h3><p>Preload a disk into a session.
+See <a href="/docs/machine/running-a-machine/#stopping-and-starting">Stopping and starting</a>.</p>
+<p>The command fetches the account disk onto the session. The disk is there before
+a start. A disk already there is skipped.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine preload disk [-h] [-a] [disk]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[disk]</code></td>
+<td>Disk name or id</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-a, --all</code></td>
+<td>Every disk this session’s runs need</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine preload disk hello  fetch the disk hello</span><br><span class="line">machine preload disk -a     fetch every disk this session needs</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-preload-run"><code>machine preload run</code></a></li>
+<li><a href="#machine-offload-disk"><code>machine offload disk</code></a></li>
+<li><a href="#machine-disks-list"><code>machine disks list</code></a></li>
+</ul>
+<h2 id="machine-fs"><a href="#machine-fs" class="headerlink" title="machine fs"></a>machine fs</h2><p>List, copy or print files of a run’s disk.</p>
+<p>The command reads the filesystem on the disk as a checkpoint saved it. It never
+reads the live machine. It needs no program in the machine and does not change
+how the machine executes.</p>
+<p>Every read names its checkpoint with <code>--at</code>. A point that is not a checkpoint is
+refused, and the refusal names the checkpoint before it. The point now is the
+checkpoint the run stands at, until the machine runs again.</p>
+<p>Data the machine has not synced to its disk is not visible. A file a program
+wrote a moment before the checkpoint can be missing, short or empty.</p>
+<p>To read the files as they are, execute sync in the machine with exec. Then take
+a checkpoint and read with <code>--at</code> now. Use exec run with cat to read a file of
+the live machine.</p>
+<p>A run created with <code>--fs-sync</code> writes every change of a file to the disk as it
+is made. A run created with <code>--fs-dirsync</code> does so for every change of a
+directory. Both are options of create and are off by default.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine fs [-h] command ...</span><br></pre></td></tr></table></figure>
+
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">machine fs ls run1 /etc --at ^cp1             list a directory at cp1</span><br><span class="line">machine fs cat run1 /etc/hostname --at ^cp1   print a file</span><br><span class="line">machine fs cp run1 /etc/hostname . --at ^cp1  copy a file out</span><br><span class="line">machine fs ls run1 / --at &#x27;#300&#x27;              at the checkpoint at entry 300</span><br><span class="line">machine fs ls run1 / --at now                 at the checkpoint just taken</span><br></pre></td></tr></table></figure>
+
+<p>Refuses, and the way past:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">a read with no checkpoint named   machine checkpoints run1</span><br><span class="line">a point with no checkpoint at it  machine checkpoint run1</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="/docs/machine/commands/history/#machine-checkpoints"><code>machine checkpoints</code></a></li>
+<li><a href="/docs/machine/commands/branches/#machine-checkpoint"><code>machine checkpoint</code></a></li>
+<li><a href="/docs/machine/commands/inside-the-machine/#machine-exec"><code>machine exec</code></a></li>
+<li><a href="#machine-disks"><code>machine disks</code></a></li>
+</ul>
+<h3 id="machine-fs-ls"><a href="#machine-fs-ls" class="headerlink" title="machine fs ls"></a>machine fs ls</h3><p>List files on a run’s disk at a checkpoint.</p>
+<p>The files are read from the disk as a checkpoint saved it, not from the live
+machine. Use <code>--at</code> to name the checkpoint. Data the machine has not synced to
+its disk is not visible.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine fs ls [-h] [--at point] [-l] [-a] run [path]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run</code></td>
+<td>Run name</td>
+</tr>
+<tr>
+<td><code>[path]</code></td>
+<td>Path (default: /)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--at point</code></td>
+<td>Required. The checkpoint to read the disk at: ^name, ‘#entry’ of a checkpoint, or now</td>
+</tr>
+<tr>
+<td><code>-l</code></td>
+<td>Long format (mode, size, mtime, name)</td>
+</tr>
+<tr>
+<td><code>-a, --all</code></td>
+<td>Include the current and parent directory entries</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine fs ls run1 /etc --at ^cp1        list a directory at cp1</span><br><span class="line">machine fs ls -l -a run1 /etc --at ^cp1  long form</span><br></pre></td></tr></table></figure>
+
+<p>Prints:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">text  checkpoint &lt;entry&gt; path &lt;path&gt;, then a name a line</span><br><span class="line">json  checkpoint path entries</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-fs-cat"><code>machine fs cat</code></a></li>
+<li><a href="#machine-fs-cp"><code>machine fs cp</code></a></li>
+<li><a href="/docs/machine/commands/history/#machine-checkpoints"><code>machine checkpoints</code></a></li>
+</ul>
+<h3 id="machine-fs-cp"><a href="#machine-fs-cp" class="headerlink" title="machine fs cp"></a>machine fs cp</h3><p>Copy a file or directory from a run’s disk at a checkpoint.</p>
+<p>The files are read from the disk as a checkpoint saved it, not from the live
+machine. Use <code>--at</code> to name the checkpoint. Data the machine has not synced to
+its disk is not visible. Use -r to copy a directory.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine fs cp [-h] [--at point] [-r] run path [dest]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run</code></td>
+<td>Run name</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>Path to copy</td>
+</tr>
+<tr>
+<td><code>[dest]</code></td>
+<td>Local destination file or directory (default: .)</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--at point</code></td>
+<td>Required. The checkpoint to read the disk at: ^name, ‘#entry’ of a checkpoint, or now</td>
+</tr>
+<tr>
+<td><code>-r, --recursive</code></td>
+<td>Copy directories recursively</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine fs cp run1 /etc/hostname . --at ^cp1  copy a file out</span><br><span class="line">machine fs cp -r run1 /etc ./etc --at ^cp1    copy a directory out</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-fs-ls"><code>machine fs ls</code></a></li>
+<li><a href="#machine-fs-cat"><code>machine fs cat</code></a></li>
+<li><a href="/docs/machine/commands/history/#machine-checkpoints"><code>machine checkpoints</code></a></li>
+</ul>
+<h3 id="machine-fs-cat"><a href="#machine-fs-cat" class="headerlink" title="machine fs cat"></a>machine fs cat</h3><p>Print a file from a run’s disk at a checkpoint.</p>
+<p>The files are read from the disk as a checkpoint saved it, not from the live
+machine. Use <code>--at</code> to name the checkpoint. Data the machine has not synced to
+its disk is not visible.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine fs cat [-h] [--at point] run path</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run</code></td>
+<td>Run name</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>File path</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--at point</code></td>
+<td>Required. The checkpoint to read the disk at: ^name, ‘#entry’ of a checkpoint, or now</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine fs cat run1 /etc/hostname --at ^cp1    print a file</span><br><span class="line">machine fs cat run1 /etc/hostname --at &#x27;#300&#x27;  at entry 300</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-fs-ls"><code>machine fs ls</code></a></li>
+<li><a href="#machine-fs-cp"><code>machine fs cp</code></a></li>
+<li><a href="/docs/machine/commands/history/#machine-checkpoints"><code>machine checkpoints</code></a></li>
+</ul>
+<h2 id="machine-sync"><a href="#machine-sync" class="headerlink" title="machine sync"></a>machine sync</h2><p>Publish a run to shared storage.
+See <a href="/docs/machine/running-a-machine/#stopping-and-starting">Stopping and starting</a>.</p>
+<p>Any session can then start the run. The command runs in the session that holds
+the run.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine sync [-h] run</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run</code></td>
+<td>Run name</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine sync run1  publish run1 to shared storage</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-preload"><code>machine preload</code></a></li>
+<li><a href="#machine-offload"><code>machine offload</code></a></li>
+<li><a href="/docs/machine/commands/lifecycle/#machine-start"><code>machine start</code></a></li>
+</ul>
+<h2 id="machine-offload"><a href="#machine-offload" class="headerlink" title="machine offload"></a>machine offload</h2><p>List or drop this session’s local copies.
+See <a href="/docs/machine/running-a-machine/#stopping-and-starting">Stopping and starting</a>.</p>
+<p>Offload alone lists the copies this session can drop. It counts the copies in
+use.</p>
+<p>The run and disk subcommands drop one kind. Use -a to drop every run and disk
+not in use. The copy in shared storage stays.</p>
+<p>Start or preload brings a run back. The next start fetches a disk again. A
+session is required.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine offload [-h] [--runs] [--disks] [-a] command ...</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--runs</code></td>
+<td>Only session run folders</td>
+</tr>
+<tr>
+<td><code>--disks</code></td>
+<td>Only session disk files</td>
+</tr>
+<tr>
+<td><code>-a, --all</code></td>
+<td>Every run and disk not in use</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine offload             list the copies that can be dropped</span><br><span class="line">machine offload run run1    drop the session&#x27;s copy of run1</span><br><span class="line">machine offload disk hello  drop its copy of the disk hello</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-preload"><code>machine preload</code></a></li>
+<li><a href="#machine-sync"><code>machine sync</code></a></li>
+<li><a href="#machine-storage"><code>machine storage</code></a></li>
+</ul>
+<h3 id="machine-offload-list"><a href="#machine-offload-list" class="headerlink" title="machine offload list"></a>machine offload list</h3><p>List the copies that can be dropped.
+See <a href="/docs/machine/running-a-machine/#stopping-and-starting">Stopping and starting</a>.</p>
+<p>The listing shows the copies on this session that are not in use. The rest are
+counted below the table. Use <code>--runs</code> or <code>--disks</code> to show one kind. Omit both,
+or pass both, to show both.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine offload list [-h] [--runs] [--disks]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--runs</code></td>
+<td>Only session run folders</td>
+</tr>
+<tr>
+<td><code>--disks</code></td>
+<td>Only session disk files</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine offload list         copies that can be dropped</span><br><span class="line">machine offload list --runs  runs only</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-offload-run"><code>machine offload run</code></a></li>
+<li><a href="#machine-offload-disk"><code>machine offload disk</code></a></li>
+<li><a href="#machine-storage-show"><code>machine storage show</code></a></li>
+</ul>
+<h3 id="machine-offload-run"><a href="#machine-offload-run" class="headerlink" title="machine offload run"></a>machine offload run</h3><p>Offload a run from a session.
+See <a href="/docs/machine/running-a-machine/#stopping-and-starting">Stopping and starting</a>.</p>
+<p>The command drops the session’s copy of the run and frees its storage. The run
+itself stays in shared storage. Stop does not drop the copy.</p>
+<p>Start or preload brings the run back. The command does not drop the disk of the
+run.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine offload run [-h] [-a] [run]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[run]</code></td>
+<td>Run name</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-a, --all</code></td>
+<td>Every run not in use</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine offload run run1  drop the copy of run1</span><br><span class="line">machine offload run -a    drop every run not in use</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-offload-disk"><code>machine offload disk</code></a></li>
+<li><a href="#machine-preload-run"><code>machine preload run</code></a></li>
+<li><a href="/docs/machine/commands/lifecycle/#machine-start"><code>machine start</code></a></li>
+</ul>
+<h3 id="machine-offload-disk"><a href="#machine-offload-disk" class="headerlink" title="machine offload disk"></a>machine offload disk</h3><p>Offload a disk from a session.
+See <a href="/docs/machine/running-a-machine/#stopping-and-starting">Stopping and starting</a>.</p>
+<p>The command drops the session’s copy of the disk. The account disk stays. A disk
+in use by a live machine is refused. The next start fetches the disk again.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine offload disk [-h] [-a] [disk]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[disk]</code></td>
+<td>Disk name or id</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-a, --all</code></td>
+<td>Every disk not in use</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine offload disk hello  drop the copy of the disk hello</span><br><span class="line">machine offload disk -a     drop every disk not in use</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-offload-run"><code>machine offload run</code></a></li>
+<li><a href="#machine-preload-disk"><code>machine preload disk</code></a></li>
+<li><a href="#machine-disks-list"><code>machine disks list</code></a></li>
+</ul>
+<h2 id="machine-storage"><a href="#machine-storage" class="headerlink" title="machine storage"></a>machine storage</h2><p>Show and manage storage. See <a href="/docs/machine/account-and-billing/#account-and-billing">Account and billing</a>.</p>
+<p>Storage holds the runs and disks of the account. The subcommands report its use,
+list its operations, reclaim space and read every object back.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine storage [-h] [--refresh] command ...</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--refresh</code></td>
+<td>Measure again instead of using the last measurement</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine storage show   storage the account uses</span><br><span class="line">machine storage ops    storage operations</span><br><span class="line">machine storage prune  reclaim space held by deleted runs</span><br><span class="line">machine storage check  check every object can be read</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-disks"><code>machine disks</code></a></li>
+<li><a href="/docs/machine/commands/lifecycle/#machine-delete"><code>machine delete</code></a></li>
+<li><a href="#machine-offload"><code>machine offload</code></a></li>
+<li><a href="/docs/machine/commands/sessions/#machine-account"><code>machine account</code></a></li>
+</ul>
+<h3 id="machine-storage-show"><a href="#machine-storage-show" class="headerlink" title="machine storage show"></a>machine storage show</h3><p>Show the storage the account uses.
+See <a href="/docs/machine/account-and-billing/#account-and-billing">Account and billing</a>.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine storage show [-h] [--refresh]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--refresh</code></td>
+<td>Measure again instead of using the last measurement</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine storage show            storage the account uses</span><br><span class="line">machine storage show --refresh  measure again</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-storage-ops"><code>machine storage ops</code></a></li>
+<li><a href="#machine-storage-prune"><code>machine storage prune</code></a></li>
+<li><a href="#machine-disks-list"><code>machine disks list</code></a></li>
+</ul>
+<h3 id="machine-storage-ops"><a href="#machine-storage-ops" class="headerlink" title="machine storage ops"></a>machine storage ops</h3><p>List operations on the account’s storage.</p>
+<p>The listing shows the newest 25 operations in every state. Use <code>--limit</code> for a
+different page size. Use <code>--state</code> to show some states.</p>
+<p>STATUS says why an operation failed. It also says how many objects a running
+check has read.</p>
+<p>These operations act on the account’s storage, not on a run. The ops command
+does not list them. The command needs no session.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine storage ops [-h] [--op-id id] [--state [^]state] [--type [^]type]</span><br><span class="line">                    [--since date|age] [--until date|age] [--limit n] [--offset n] [-w]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--op-id id</code></td>
+<td>Show one operation, by its id (ignores <code>--state</code> and <code>--type</code>)</td>
+</tr>
+<tr>
+<td><code>--state [^]state</code></td>
+<td>Filter by state: pending, running, done, failed (default: all; repeat = OR; ^ excludes)</td>
+</tr>
+<tr>
+<td><code>--type [^]type</code></td>
+<td>Filter by type: measure, prune, verify, check (default: all; repeat = OR; ^ excludes)</td>
+</tr>
+<tr>
+<td><code>--since date|age</code></td>
+<td>Since a date such as 2026-06-01, or an age such as 7d, 24h or 30m</td>
+</tr>
+<tr>
+<td><code>--until date|age</code></td>
+<td>Until a date such as 2026-06-01, or an age such as 7d, 24h or 30m</td>
+</tr>
+<tr>
+<td><code>--limit n</code></td>
+<td>Show at most n operations (default: 25)</td>
+</tr>
+<tr>
+<td><code>--offset n</code></td>
+<td>Skip the first n operations</td>
+</tr>
+<tr>
+<td><code>-w, --watch</code></td>
+<td>Watch for changes</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine storage ops                  the newest operations</span><br><span class="line">machine storage ops --state running  those still running</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-storage-check"><code>machine storage check</code></a></li>
+<li><a href="#machine-storage-prune"><code>machine storage prune</code></a></li>
+<li><a href="/docs/machine/commands/inspect/#machine-ops"><code>machine ops</code></a></li>
+</ul>
+<h3 id="machine-storage-prune"><a href="#machine-storage-prune" class="headerlink" title="machine storage prune"></a>machine storage prune</h3><p>Reclaim space held by deleted runs and disks.
+See <a href="/docs/machine/account-and-billing/#account-and-billing">Account and billing</a>.</p>
+<p>The command does nothing while unused data is below 5% of storage.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine storage prune [-h] [-y] [--status]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-y, --yes</code></td>
+<td>Do not ask for confirmation</td>
+</tr>
+<tr>
+<td><code>--status</code></td>
+<td>Show the current or last prune and exit</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine storage prune -y        reclaim space without asking</span><br><span class="line">machine storage prune --status  the current or last prune</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-storage-ops"><code>machine storage ops</code></a></li>
+<li><a href="#machine-storage-show"><code>machine storage show</code></a></li>
+<li><a href="/docs/machine/commands/lifecycle/#machine-delete"><code>machine delete</code></a></li>
+</ul>
+<h3 id="machine-storage-check"><a href="#machine-storage-check" class="headerlink" title="machine storage check"></a>machine storage check</h3><p>Check that every stored object can be read.
+See <a href="/docs/machine/account-and-billing/#account-and-billing">Account and billing</a>.</p>
+<p>The command reads everything in the account’s storage back and reports what
+could not be read.</p>
+<p>Nothing is written. The check can run while sessions and a prune run. An object
+deleted while the check runs is counted apart, not as unreadable.</p>
+<p>The command waits for the check. It shows the objects and bytes read as it goes.
+Use <code>--no-wait</code> to return once the request is accepted.</p>
+<p>The check is an operation. It goes on if the command is interrupted. Run machine
+storage ops to list it.</p>
+<p>The command fails when an object could not be read. It names each one with the
+id of the failed request.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine storage check [-h] [--status] [--no-wait]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--status</code></td>
+<td>Show the current or last check and exit</td>
+</tr>
+<tr>
+<td><code>--no-wait</code></td>
+<td>Return once the check is started</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine storage check           read every stored object</span><br><span class="line">machine storage check --status  the current or last check</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-storage-ops"><code>machine storage ops</code></a></li>
+<li><a href="#machine-disks-verify"><code>machine disks verify</code></a></li>
+</ul>
+</section>
+
+
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="/docs/machine/commands/sessions/"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Sessions commands</span></a><a class="docs-chapter-link docs-chapter-next" href="/docs/machine/commands/lifecycle/"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Lifecycle commands</span></a></nav>
+                <div class="handbook-divider"></div>
+                <div class="handbook-nav">
+                    
+                    
+                </div>
+            </div>
+            <aside class="docs-onpage" aria-label="In this section" hidden>
+                <p class="docs-onpage-title">In this section</p>
+                <ol class="docs-onpage-list"></ol>
+            </aside>
+            <div class="handbook-jump">
+                <button type="button" class="handbook-jump-top" onclick="window.scrollTo({ top: 0, behavior: 'instant' });" aria-label="Back to top">
+                    <span class="fas fa-chevron-up" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/js/docs-search.js" defer></script>
+<script src="/js/docs-parts.js" defer></script>
+<script src="/js/docs-onpage.js" defer></script>
+<script>
+    window.addEventListener("load", function(){
+        var sidebar = document.getElementById("sidebar");
+        var small = window.matchMedia("(max-width: 991.98px)");
+
+        /* Clicking a heading in the text gives the address its #id, so the place can be shared,
+           brings the heading to the top, and shows its entry in the Contents. */
+        document.querySelectorAll(".handbook h1, .handbook h2, .handbook h3, .handbook h4, .handbook h5, .handbook h6").forEach(function(element){
+            element.addEventListener("click", function(event){
+                var element_id = element.getAttribute("id");
+                /* As a link to it would: the heading goes to the top (js/docs-search.js settles a
+                   hash change), where the Contents and "In this section" mark it. */
+                if (element_id) {
+                    history.replaceState(null, "", "#" + encodeURIComponent(element_id));
+                    window.dispatchEvent(new HashChangeEvent("hashchange"));
+                }
+                var toc_element = document.querySelector(".toc .toc-item .toc-link[href=\"#" + encodeURI(element_id) + "\"]");
+                if (!toc_element) {
+                    return;
+                }
+                var section = toc_element.closest(".toc-level-1");
+                if (section) {
+                    section.classList.remove("is-collapsed");
+                    var toggle = section.querySelector(":scope > .toc-toggle");
+                    if (toggle) { toggle.setAttribute("aria-expanded", "true"); }
+                }
+                if (sidebar && small.matches) { sidebar.classList.add("is-open"); }
+                toc_element.scrollIntoView({block: 'center'});
+                toc_element.classList.add("active");
+                setTimeout(function(){
+                    toc_element.classList.remove("active");
+                }, 1000);
+            }, true);
+        });
+    });
+</script>
+
+    </main>
+  </div>
+  
+  <div class="container-footer" id="container-footer">
+    <footer> <div class="container">
+    <a class="footer-mark" href="/" aria-label="TestFlows home"><span class="footer-mark-glyph" aria-hidden="true"></span></a>
+    <div class="site-footer-grid row">
+        <div class="col-6 col-md site-footer-col">
+            <h3>Products</h3>
+            <ul>
+                <li><a href="/framework/">Framework</a></li>
+                <li><a href="/machine/">Machine</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Developers</h3>
+            <ul>
+                <li><a href="/docs/">Docs</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/">PyPI</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://status.testflows.com/">Status</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="/contact.html">Contact</a></li>
+                <li><a href="/legal/">Legal</a></li>
+                <li><a href="/legal/trademark-policy/">Trademark</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Community</h3>
+            <ul>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows">GitHub</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/company/testflows-com-open-source-testing-framework/">LinkedIn</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/TestFlowsOSTF">X</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>AI Agents</h3>
+            <ul>
+                
+                <li><a href="/docs/machine/commands.md" title="This page in Markdown">Markdown</a></li>
+                
+                <li><a href="/llms.txt" title="Index of pages (llms.txt)">Index</a></li>
+                <li><a href="/agents.md" title="Guide for agents (agents.md)">Guide</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="site-footer-bottom">
+        <div>
+            Copyright 2020-2026 Katteli Inc. All rights reserved.
+        </div>
+        <div class="site-footer-social">
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/" aria-label="PyPI"><span class="fab fa-python"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/company/testflows-com-open-source-testing-framework/" aria-label="LinkedIn"><span class="fab fa-linkedin"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/TestFlowsOSTF" aria-label="X"><span class="fab fa-x-twitter"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows" aria-label="GitHub"><span class="fab fa-github"></span></a>
+        </div>
+    </div>
+</div>
+ </footer>
+  </div>
+  
+  <script src="/js/jquery-3.4.1.slim.js"></script>
+<script src="/js/popper.min.js"></script>
+<script src="/js/bootstrap/bootstrap.min.js"></script>
+<script src="/js/machine-hero-type.js?v=1796327111941"></script>
+<script src="/js/download-platforms.js?v=1796327111941"></script>
+<script src="/js/anchor-case.js?v=1796327111941"></script>
+
+
+
+
+
+
+<script defer src="/js/vendor/cloudflare-beacon-2026.10.1.min.js" data-cf-beacon='{"token": "ab95920418b1480e9f8458e94fe40615"}'></script>
+
+<script>
+var isInViewport = function (elem) {
+    var bounding = elem.getBoundingClientRect();
+    return (
+        bounding.top >= 0 &&
+        bounding.left >= 0 &&
+        bounding.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+        bounding.right <= (window.innerWidth || document.documentElement.clientWidth)
+    );
+};
+var banner = document.querySelector('.banner');
+if (banner) {
+	window.addEventListener('scroll', function (event) {
+		if (isInViewport(banner)) {
+			banner.classList.remove("not-in-view");
+		} else {
+			banner.classList.add("not-in-view");
+		}
+	}, false);
+}
+// Code block copy: a click on a code block copies its code. Its button is added the first time
+// the pointer reaches the block and is kept, shown by CSS on hover: one listener for the page,
+// and no element added and removed on every pass of the pointer, which on the docs, hundreds
+// of blocks in one long page, made a scroll under the pointer relayout the page again and again.
+(function () {
+    function figureOf(target) {
+        return target && target.closest ? target.closest("figure.highlight") : null;
+    }
+    document.addEventListener("mouseover", function (event) {
+        var figure = figureOf(event.target);
+        if (!figure || figure.querySelector(":scope > .codeblock-copy")) return;
+        var button = document.createElement("button");
+        button.className = "btn codeblock-copy";
+        button.type = "button";
+        button.setAttribute("aria-label", "Copy the code");
+        button.innerHTML = '<i class="fas fa-clipboard" aria-hidden="true"></i>';
+        figure.appendChild(button);
+    });
+    document.addEventListener("click", function (event) {
+        var figure = figureOf(event.target);
+        if (!figure || !navigator.clipboard) return;
+        var code = figure.querySelector(".code");
+        if (!code) return;
+        navigator.clipboard.writeText(code.innerText.trimEnd()).then(function () {
+            var icon = figure.querySelector(":scope > .codeblock-copy i");
+            if (icon) { icon.classList.remove("fa-clipboard"); icon.classList.add("fa-clipboard-check"); }
+            figure.classList.add("copied");
+            setTimeout(function () { figure.classList.remove("copied"); }, 1600);
+        });
+    });
+})();
+
+// Netcup-style menu (Bootstrap collapse) — mobile overlay helpers
+$(function () {
+    var $menu = $('#navbarNav');
+    var $toggler = $('#main-nav .navbar-toggler');
+    if (!$menu.length || !$toggler.length) {
+        return;
+    }
+
+    function setOpen(open) {
+        $toggler.toggleClass('is-open', open);
+        $toggler.attr('aria-expanded', open ? 'true' : 'false');
+        $toggler.attr('aria-label', open ? 'Close menu' : 'Toggle navigation');
+        document.body.classList.toggle('menu-open', open);
+    }
+
+    $menu.on('show.bs.collapse', function () {
+        setOpen(true);
+    });
+    $menu.on('hide.bs.collapse', function () {
+        setOpen(false);
+    });
+
+    $(document).on('keydown.siteMenu', function (event) {
+        if (event.key === 'Escape' && $menu.hasClass('show')) {
+            $menu.collapse('hide');
+        }
+    });
+
+    $menu.on('click', '.nav-link', function () {
+        if (window.matchMedia('(max-width: 991.98px)').matches) {
+            $menu.collapse('hide');
+        }
+    });
+});
+
+// disabling form submissions if there are invalid fields
+(function() {
+    'use strict';
+    window.addEventListener('load', function() {
+      // Fetch all the forms we want to apply custom Bootstrap validation styles to
+      var forms = document.getElementsByClassName('needs-validation');
+      // Loop over them and prevent submission
+      var validation = Array.prototype.filter.call(forms, function(form) {
+        form.addEventListener('submit', function(event) {
+          if (form.checkValidity() === false) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add('was-validated');
+        }, false);
+      });
+    }, false);
+  })();
+
+(function () {
+    var btn = document.getElementById("theme-toggle");
+    var logo = document.getElementById("navbar-logo");
+
+    function currentTheme() {
+        var t = document.documentElement.getAttribute("data-theme");
+        return t === "light" ? "light" : "dark";
+    }
+
+    function syncLogo(theme) {
+        if (!logo) return;
+        var src = theme === "light"
+            ? logo.getAttribute("data-logo-light")
+            : logo.getAttribute("data-logo-dark");
+        if (src && logo.getAttribute("src") !== src) {
+            logo.setAttribute("src", src);
+        }
+    }
+
+    function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        try {
+            localStorage.setItem("tf-theme", theme);
+        } catch (e) {}
+        syncLogo(theme);
+        if (!btn) return;
+        var next = theme === "light" ? "dark" : "light";
+        btn.setAttribute("aria-label", "Switch to " + next + " theme");
+        btn.setAttribute("title", "Switch to " + next + " theme");
+    }
+
+    applyTheme(currentTheme());
+    if (btn) {
+        btn.addEventListener("click", function () {
+            applyTheme(currentTheme() === "light" ? "dark" : "light");
+        });
+    }
+})();
+</script>
+
+</body>
+</html>
+
+
