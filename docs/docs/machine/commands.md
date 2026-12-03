@@ -12,7 +12,7 @@ Each goes before the command. `--version` and `--manual` take no command.
 
 | Option | Does |
 |---|---|
-| `-o, --format {text,raw,json}` | Format of what is printed: text, raw, or json, which carries every field (default: text) |
+| `-o, --format {text,raw,json,jsonl}` | Format of what is printed: text, raw, json, which carries every field, or jsonl, the json answer as one object a line (default: text) |
 | `--version` | Show version and license |
 | `--manual` | Show the manual, a guide and every command's help: Markdown into a pipe or file, paged on a terminal |
 | `--no-colors` | Disable terminal color highlighting |
@@ -565,7 +565,7 @@ Examples:
 
 ```
 machine account           plan, credits and quotas
-machine account signup    create an account
+machine account signup    open the signup page
 machine account credits   credit balance
 machine account activity  charges and credits
 ```
@@ -886,8 +886,9 @@ See also:
 
 Cancel the subscription. See [Account and billing](account-and-billing.md).
 
-The plan stays until renewal, then drops to Free. Usage credits stay. Use
-`--link` to print the URL without opening a browser.
+The plan stays until renewal, then drops to Free. Free includes plan credits
+only in an account's first 60 days. Usage credits stay. Use `--link` to print
+the URL without opening a browser.
 
 ```
 machine account cancel [-h] [--link]
@@ -1364,15 +1365,18 @@ See also:
 
 ### machine account signup
 
-Create an account. See [Signing up](getting-started.md#signing-up).
+Open the signup page in a browser.
+See [Signing up](getting-started.md#signing-up).
 
-The command shows the Terms of Service and the Client EULA in full and asks for
-their acceptance. The account is made accepting them. A link is emailed to
-finish signing up.
+A person creates an account on the signup page, in a browser. The page checks
+that a person signs up. The client cannot make that check.
 
-With `--email` the command emails the link and returns, so a coding agent never
-waits. The link's page shows the Terms for acceptance and then a sign-in code.
-Give the code to login `--code`.
+The command opens the page when the computer has a screen to show it on. It
+prints the address of the page in every case. It exits with code 2 because it
+creates no account.
+
+Use `--email` to fill in the address on the page. Use the login command to sign
+in after the signup.
 
 ```
 machine account signup [-h] [--email address]
@@ -1380,13 +1384,13 @@ machine account signup [-h] [--email address]
 
 | Option | Does |
 |---|---|
-| `--email address` | The email address of the account, instead of asking for it |
+| `--email address` | The email address to fill in on the signup page |
 
 Examples:
 
 ```
-machine account signup                         sign up at a terminal
-machine account signup --email me@example.com  email a link
+machine account signup                         open the signup page
+machine account signup --email me@example.com  with the address filled in
 ```
 
 See also:
@@ -2534,6 +2538,9 @@ name and no bytes. A program writes under /output/drop through
 MACHINE_DROP_OUTPUT_DIR. It writes under /output/keep through
 MACHINE_OUTPUT_DIR.
 
+A run stores the events an Antithesis SDK writes to /output/drop/sdk.jsonl and
+/output/drop/*/sdk.jsonl. A name the run keeps or drops decides before that.
+
 A name given to either option may be a pattern, such as /output/drop/*/*.log. A
 star matches within one directory name, a leading dot included, and never a
 slash. Two stars match any number of directories.
@@ -2978,12 +2985,18 @@ A vtime predicate holds once the clock of the machine reaches a time. vtime>=T
 counts from the start of the run. vtime=+T counts from where the run is. The run
 stops at the end of the iteration that reaches the time.
 
+A decisions, events or coverage predicate counts what a program makes through
+the guest API. Use decisions=+N to stop N decisions from now, before the last
+one is answered. Use events>=N to stop after event N is written. The guest stops
+there itself, so the stop is exact.
+
 Options vary the run. They draw the mode, the limit and the virtual time rate.
 They also draw a scheduling mark, slice and interrupt for a task. The same seed
 draws the same values.
 
-The `--until` predicates are those of wait. The console\~ predicate signals that
-boot is done. The halted and activity=idle predicates do not.
+The `--until` predicates are those of wait, with decisions, events and coverage.
+The console\~ predicate signals that boot is done. The halted and activity=idle
+predicates do not.
 
 A console\~ predicate takes a regular expression. The run stops at the entry
 that ends the line the match is on. A match on a line with no end, such as a
@@ -3799,6 +3812,9 @@ name and no bytes. A program writes under /output/drop through
 MACHINE_DROP_OUTPUT_DIR. It writes under /output/keep through
 MACHINE_OUTPUT_DIR.
 
+A run stores the events an Antithesis SDK writes to /output/drop/sdk.jsonl and
+/output/drop/*/sdk.jsonl. A name the run keeps or drops decides before that.
+
 A name given to either option may be a pattern, such as /output/drop/*/*.log. A
 star matches within one directory name, a leading dot included, and never a
 slash. Two stars match any number of directories.
@@ -3821,7 +3837,8 @@ machine fork [-h] [--at point [point ...]] [--from point [point ...]] [--name na
              [--repeatable | --no-repeatable] [--limit-margin n] [--timer-slack duration]
              [--instr-margin n] [--dispatch-bound duration] [--fast-backstop n]
              [--irq-wait n] [--disk-hash | --no-disk-hash] [--rng-seed n]
-             [--keep-output name] [--drop-output name] [--no-wait] [--daemon | --no-daemon]
+             [--decisions | --no-decisions] [--events | --no-events] [--keep-output name]
+             [--drop-output name] [--no-wait] [--daemon | --no-daemon]
              [--single-step | --no-single-step] [--limit n] [--backstop-limit n]
              [--pin-cpu n]
              run
@@ -3851,7 +3868,9 @@ machine fork [-h] [--at point [point ...]] [--from point [point ...]] [--name na
 | `--fast-backstop n` | Instructions a fast dispatch may run with no other stop, 0 for 100000000 (default: the run's) |
 | `--irq-wait n` | Conditional branches a dispatch runs while an interrupt waits for the guest to take it, 0 for 200 (default: the run's) |
 | `--disk-hash, --no-disk-hash` | Hash the guest's disk at every entry, whatever the run it comes from records |
-| `--rng-seed n` | Seed the new run's RNG device from n once it is up, so its guest draws other random numbers |
+| `--rng-seed n` | Seed the new run's RNG device from n once it is up, and its decisions' default stream where the run records decisions |
+| `--decisions, --no-decisions` | Record the program's decisions; `--no-decisions` answers them by the default stream and records none |
+| `--events, --no-events` | Write the program's events; `--no-events` writes none, and the call returns inside the guest |
 | `--keep-output name` | Source that the run stores though it is dropped: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
 | `--drop-output name` | Source that the run does not store: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
 | `--no-wait` | Return without waiting |
@@ -3928,6 +3947,9 @@ name and no bytes. A program writes under /output/drop through
 MACHINE_DROP_OUTPUT_DIR. It writes under /output/keep through
 MACHINE_OUTPUT_DIR.
 
+A run stores the events an Antithesis SDK writes to /output/drop/sdk.jsonl and
+/output/drop/*/sdk.jsonl. A name the run keeps or drops decides before that.
+
 A name given to either option may be a pattern, such as /output/drop/*/*.log. A
 star matches within one directory name, a leading dot included, and never a
 slash. Two stars match any number of directories.
@@ -3967,7 +3989,9 @@ machine go [options] <run> <point>
 | `--fast-backstop n` | Instructions a fast dispatch may run with no other stop, 0 for 100000000 (default: the run's) |
 | `--irq-wait n` | Conditional branches a dispatch runs while an interrupt waits for the guest to take it, 0 for 200 (default: the run's) |
 | `--disk-hash, --no-disk-hash` | Hash the guest's disk at every entry, whatever the run it comes from records |
-| `--rng-seed n` | Seed the new run's RNG device from n once it is up, so its guest draws other random numbers |
+| `--rng-seed n` | Seed the new run's RNG device from n once it is up, and its decisions' default stream where the run records decisions |
+| `--decisions, --no-decisions` | Record the program's decisions; `--no-decisions` answers them by the default stream and records none |
+| `--events, --no-events` | Write the program's events; `--no-events` writes none, and the call returns inside the guest |
 | `--keep-output name` | Source that the run stores though it is dropped: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
 | `--drop-output name` | Source that the run does not store: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
 | `--no-wait` | Return without waiting |
@@ -4115,6 +4139,9 @@ name and no bytes. A program writes under /output/drop through
 MACHINE_DROP_OUTPUT_DIR. It writes under /output/keep through
 MACHINE_OUTPUT_DIR.
 
+A run stores the events an Antithesis SDK writes to /output/drop/sdk.jsonl and
+/output/drop/*/sdk.jsonl. A name the run keeps or drops decides before that.
+
 A name given to either option may be a pattern, such as /output/drop/*/*.log. A
 star matches within one directory name, a leading dot included, and never a
 slash. Two stars match any number of directories.
@@ -4133,10 +4160,10 @@ machine detach [-h] [--at point [point ...]] [--from point [point ...]] [--name 
                [--mem-hash | --no-mem-hash] [--repeatable | --no-repeatable]
                [--limit-margin n] [--timer-slack duration] [--instr-margin n]
                [--dispatch-bound duration] [--fast-backstop n] [--irq-wait n]
-               [--disk-hash | --no-disk-hash] [--rng-seed n] [--keep-output name]
-               [--drop-output name] [--no-wait] [--daemon | --no-daemon]
-               [--single-step | --no-single-step] [--limit n] [--backstop-limit n]
-               [--pin-cpu n]
+               [--disk-hash | --no-disk-hash] [--rng-seed n] [--decisions | --no-decisions]
+               [--events | --no-events] [--keep-output name] [--drop-output name]
+               [--no-wait] [--daemon | --no-daemon] [--single-step | --no-single-step]
+               [--limit n] [--backstop-limit n] [--pin-cpu n]
                run
 ```
 
@@ -4161,7 +4188,9 @@ machine detach [-h] [--at point [point ...]] [--from point [point ...]] [--name 
 | `--fast-backstop n` | Instructions a fast dispatch may run with no other stop, 0 for 100000000 (default: the run's) |
 | `--irq-wait n` | Conditional branches a dispatch runs while an interrupt waits for the guest to take it, 0 for 200 (default: the run's) |
 | `--disk-hash, --no-disk-hash` | Hash the guest's disk at every entry, whatever the run it comes from records |
-| `--rng-seed n` | Seed the new run's RNG device from n once it is up, so its guest draws other random numbers |
+| `--rng-seed n` | Seed the new run's RNG device from n once it is up, and its decisions' default stream where the run records decisions |
+| `--decisions, --no-decisions` | Record the program's decisions; `--no-decisions` answers them by the default stream and records none |
+| `--events, --no-events` | Write the program's events; `--no-events` writes none, and the call returns inside the guest |
 | `--keep-output name` | Source that the run stores though it is dropped: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
 | `--drop-output name` | Source that the run does not store: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
 | `--no-wait` | Return without waiting |
@@ -4742,7 +4771,7 @@ machine output [-h] [-n range] [--entries range] [-f] [--wide] [--plain] [--sour
 | `-f, --follow` | Follow new output (like tail -f) |
 | `--wide` | Show the entries and the source that printed each line, and its number (default on a terminal) |
 | `--plain` | Print the lines alone (default into a pipe or a file) |
-| `--source name` | Source to read: console, all, ttyS0 to ttyS3, hvc0, debugcon, or the path of an output file or directory under /output (default: console) |
+| `--source name` | Source to read: console, all, ttyS0 to ttyS3, hvc0, debugcon, events, or the path of an output file or directory under /output (default: console) |
 
 Examples:
 
@@ -4813,7 +4842,7 @@ machine output run entry [-h] [--source name] offset
 
 | Option | Does |
 |---|---|
-| `--source name` | Source to read: console, all, ttyS0 to ttyS3, hvc0, debugcon, or the path of an output file or directory under /output (default: console) |
+| `--source name` | Source to read: console, all, ttyS0 to ttyS3, hvc0, debugcon, events, or the path of an output file or directory under /output (default: console) |
 
 Examples:
 
@@ -4910,7 +4939,7 @@ machine output run bytes [-h] [--source name]
 
 | Option | Does |
 |---|---|
-| `--source name` | Source to read: console, all, ttyS0 to ttyS3, hvc0, debugcon, or the path of an output file or directory under /output (default: console) |
+| `--source name` | Source to read: console, all, ttyS0 to ttyS3, hvc0, debugcon, events, or the path of an output file or directory under /output (default: console) |
 
 Examples:
 
@@ -4975,7 +5004,7 @@ machine output run search [-h] [-f] [--max n] [--from point [point ...]]
 | `--max n` | Stop after n matches |
 | `--from point [point ...]` | Point the search begins at: ^checkpoint, #entry, -N for N entries back, a time such as 10ms or -10ms, console\~regex, console:N where line N was printed, parent [n], root, or %mark (default: the start of the output) |
 | `--to point [point ...]` | Point the search ends at, as `--from` takes one (default: the end of the output) |
-| `--source name` | Source to read: console, all, ttyS0 to ttyS3, hvc0, debugcon, or the path of an output file or directory under /output (default: console) |
+| `--source name` | Source to read: console, all, ttyS0 to ttyS3, hvc0, debugcon, events, or the path of an output file or directory under /output (default: console) |
 
 Examples:
 
@@ -5016,6 +5045,160 @@ See also:
 - [`machine output entry`](#machine-output-entry)
 - [`machine go`](#machine-go)
 - [`machine wait`](#machine-wait)
+
+## machine events
+
+Show the events a program reported.
+
+A program built with an Antithesis SDK reports assertions, its setup and events
+of its own. The library the machine serves writes each event to /output/events.
+A program that does not load the library writes the same lines to sdk.jsonl in
+its ANTITHESIS_OUTPUT_DIR. The command lists the events of both by the entry
+that wrote them.
+
+Each event shows its entries, its source and line, the task that wrote it and
+its key. The command shows the last 25 events by default. Use -n to show others,
+as output does. The sources subcommand lists the files.
+
+Use `--key`, `--outcome`, `--in`, `--entries` and `--source` to show some events
+alone. Every filter given has to hold. The search subcommand finds a pattern in
+them. Use -o jsonl and jq to filter on any field.
+
+The run stores sdk.jsonl at the top of the drop directory and of each service's
+directory there. A name the run keeps or drops decides first.
+
+An assertion shows whether it was declared, passed or failed. An Always
+assertion fails where it is false. An Unreachable assertion fails where it is
+reached. A Sometimes assertion that is false has not failed.
+
+A source and a line such as /output/events:57 are a point for `--at` and other
+options. Use run `--until` with the source's name, \~ and a pattern to stop
+where an event is written.
+
+An event is what the program says. The machine stores it as it was written and
+does not check it. A line that is not one JSON object of one key is shown as its
+text. A line longer than 65536 bytes is shown up to that limit and marked
+truncated.
+
+Use -o jsonl to write each event's fields as a row, for a JSONL reader such as
+clickhouse local. Use -o raw to write each line as the program wrote it. A line
+over the limit becomes a machine_error line with its bytes, source and line.
+
+The command reads what the run stored, across its lineage. The machine does not
+need to run. The events are printed as they are read.
+
+```
+machine events [-h] [-n range] [--key key] [--outcome outcomes] [--in who]
+               [--entries range] [--source name] [--wide]
+               run command ...
+```
+
+| Argument | Does |
+|---|---|
+| `run` | Run name |
+
+| Option | Does |
+|---|---|
+| `-n, --lines range` | Events: N for one, A:B for A through B, A: from A on, :B up to B, : for all, -N or -N: for the last N, and -A:-B counted from the end |
+| `--key key` | Events of this key alone, such as antithesis_setup |
+| `--outcome outcomes` | Assertions of these outcomes alone, comma-separated: declared, passed, false, failed |
+| `--in who` | Events a task wrote: comm=NAME, tid=N, tgid=N or all |
+| `--entries range` | Events of entry N, or of entries A:B, both ends included |
+| `--source name` | Events of one file: events, or the path of an sdk.jsonl |
+| `--wide` | Show each event whole, an assertion's outcome in a column of its own |
+
+Examples:
+
+```
+machine events run1                         the last 25 events
+machine -o jsonl events run1 -n :           every event, a row each
+machine -o raw events run1 -n :             every event as written
+machine events run1 --outcome failed        the assertions that failed
+machine events run1 --key antithesis_setup  one key's events
+machine events run1 --in comm=app           the events app wrote
+```
+
+See also:
+
+- [`machine events search`](#machine-events-search)
+- [`machine events sources`](#machine-events-sources)
+- [`machine output`](#machine-output)
+- [`machine decisions`](#machine-decisions)
+
+### machine events sources
+
+List the files that hold the events and how many each holds.
+
+The library the machine serves writes events to /output/events. A program that
+does not load it writes them to sdk.jsonl. The command prints a row for each
+file the run stored.
+
+Use the name with `--source` to read the events of one file.
+
+```
+machine events run sources [-h]
+```
+
+Examples:
+
+```
+machine events run1 sources  the files of events
+```
+
+See also:
+
+- [`machine events`](#machine-events)
+- [`machine output sources`](#machine-output-sources)
+
+### machine events search
+
+Find a pattern in the events and the entry of each match.
+
+The pattern is a regular expression, matched against the line of each event as
+the program wrote it. A pattern that matches without any text is refused, as
+output search refuses it.
+
+The events that match are listed as the events are, with the filters the events
+take.
+
+Use `--from` and `--to` to search the events between two points. Use `--max` to
+stop after a number of matches.
+
+```
+machine events run search [-h] [--max n] [--from point [point ...]]
+                          [--to point [point ...]] [--key key] [--outcome outcomes]
+                          [--in who] [--entries range] [--source name] [--wide]
+                          regex
+```
+
+| Argument | Does |
+|---|---|
+| `regex` | Regular expression to find |
+
+| Option | Does |
+|---|---|
+| `--max n` | Stop after n matches |
+| `--from point [point ...]` | Point the search begins at: ^checkpoint, #entry, -N for N entries back, a time such as 10ms or -10ms, console\~regex, console:N where line N was printed, parent [n], root, or %mark (default: the first event) |
+| `--to point [point ...]` | Point the search ends at, as `--from` takes one (default: the last event) |
+| `--key key` | Events of this key alone, such as antithesis_setup |
+| `--outcome outcomes` | Assertions of these outcomes alone, comma-separated: declared, passed, false, failed |
+| `--in who` | Events a task wrote: comm=NAME, tid=N, tgid=N or all |
+| `--entries range` | Events of entry N, or of entries A:B, both ends included |
+| `--source name` | Events of one file: events, or the path of an sdk.jsonl |
+| `--wide` | Show each event whole, an assertion's outcome in a column of its own |
+
+Examples:
+
+```
+machine events run1 search leader               events whose line matches
+machine events run1 search order --max 1        the first match
+machine events run1 search x --from ^a --to 1s  between two points
+```
+
+See also:
+
+- [`machine events`](#machine-events)
+- [`machine output search`](#machine-output-search)
 
 ## machine dump
 
@@ -5355,7 +5538,7 @@ machine tasks run1 --focused  only the focused tasks
 Prints:
 
 ```
-TID TGID        the task, and the tgid it belongs to
+TGID TID        the tgid, and the task of it
 PID             the tgid as its container names it, blank for the machine's own
 COMM EXE        the name of the task, and the path of its program
 CPU             the vCPU the task is on, blank when it is on none
@@ -5458,7 +5641,7 @@ machine tasks run1 exits  tasks that left, newest last
 Prints:
 
 ```
-text     TID TGID COMM OUTCOME
+text     TGID TID COMM OUTCOME
 OUTCOME  status <n>, or killed by <signal>
 json     tid tgid comm exit_code signal status outcome
 head     how many tasks have exited since the machine started
@@ -8233,7 +8416,7 @@ machine inject run add syscall [-h] [--delay span] [--pick n] --in who [--prob p
 |---|---|
 | `--delay span` | Hold each call the fault fires on for a time drawn from a span such as 0:20ms, at most 1s |
 | `--pick n` | Pick n of the errors at random when the fault is added (default: all of them) |
-| `--in who` | Whose calls the fault acts on: a program by the absolute path of its file, comm=name, tid=n, tgid=n, or all for every task |
+| `--in who` | Whose calls the fault acts on: a program by the absolute path of its file, comm=name, tid=n, tgid=n, container=name for its tasks, or all for every task |
 | `--prob p` | Chance a matching call fires the fault, 0 to 1, such as 0.1 (default: 1) |
 | `--after n` | Let n matching calls through first (default: 0) |
 | `--times n` | Fire on at most n calls, then let the rest through (default: no end) |
@@ -8292,7 +8475,7 @@ machine inject run add function [-h] [--return value] [--at tid] --in who [--pro
 |---|---|
 | `--return value` | Value it returns, such as 0 or -1; 0 by default |
 | `--at tid` | Task whose files the function is found in, when `--in` names none running |
-| `--in who` | Whose calls the fault acts on: a program by the absolute path of its file, comm=name, tid=n, tgid=n, or all for every task |
+| `--in who` | Whose calls the fault acts on: a program by the absolute path of its file, comm=name, tid=n, tgid=n, container=name for its tasks, or all for every task |
 | `--prob p` | Chance a matching call fires the fault, 0 to 1, such as 0.1 (default: 1) |
 | `--after n` | Let n matching calls through first (default: 0) |
 | `--times n` | Fire on at most n calls, then let the rest through (default: no end) |
@@ -8349,7 +8532,7 @@ machine inject run add disk [-h] --in who [--prob p] [--after n] [--times n] [--
 
 | Option | Does |
 |---|---|
-| `--in who` | Whose calls the fault acts on: a program by the absolute path of its file, comm=name, tid=n, tgid=n, or all for every task |
+| `--in who` | Whose calls the fault acts on: a program by the absolute path of its file, comm=name, tid=n, tgid=n, container=name for its tasks, or all for every task |
 | `--prob p` | Chance a matching call fires the fault, 0 to 1, such as 0.1 (default: 1) |
 | `--after n` | Let n matching calls through first (default: 0) |
 | `--times n` | Fire on at most n calls, then let the rest through (default: no end) |
@@ -8403,7 +8586,7 @@ machine inject run add disk-timeout [-h] --in who [--prob p] [--after n] [--time
 
 | Option | Does |
 |---|---|
-| `--in who` | Whose calls the fault acts on: a program by the absolute path of its file, comm=name, tid=n, tgid=n, or all for every task |
+| `--in who` | Whose calls the fault acts on: a program by the absolute path of its file, comm=name, tid=n, tgid=n, container=name for its tasks, or all for every task |
 | `--prob p` | Chance a matching call fires the fault, 0 to 1, such as 0.1 (default: 1) |
 | `--after n` | Let n matching calls through first (default: 0) |
 | `--times n` | Fire on at most n calls, then let the rest through (default: no end) |
@@ -8444,7 +8627,7 @@ machine inject run add slab [-h] --in who [--prob p] [--after n] [--times n] [--
 
 | Option | Does |
 |---|---|
-| `--in who` | Whose calls the fault acts on: a program by the absolute path of its file, comm=name, tid=n, tgid=n, or all for every task |
+| `--in who` | Whose calls the fault acts on: a program by the absolute path of its file, comm=name, tid=n, tgid=n, container=name for its tasks, or all for every task |
 | `--prob p` | Chance a matching call fires the fault, 0 to 1, such as 0.1 (default: 1) |
 | `--after n` | Let n matching calls through first (default: 0) |
 | `--times n` | Fire on at most n calls, then let the rest through (default: no end) |
@@ -8482,7 +8665,7 @@ machine inject run add pages [-h] --in who [--prob p] [--after n] [--times n] [-
 
 | Option | Does |
 |---|---|
-| `--in who` | Whose calls the fault acts on: a program by the absolute path of its file, comm=name, tid=n, tgid=n, or all for every task |
+| `--in who` | Whose calls the fault acts on: a program by the absolute path of its file, comm=name, tid=n, tgid=n, container=name for its tasks, or all for every task |
 | `--prob p` | Chance a matching call fires the fault, 0 to 1, such as 0.1 (default: 1) |
 | `--after n` | Let n matching calls through first (default: 0) |
 | `--times n` | Fire on at most n calls, then let the rest through (default: no end) |
@@ -8520,7 +8703,7 @@ machine inject run add usercopy [-h] --in who [--prob p] [--after n] [--times n]
 
 | Option | Does |
 |---|---|
-| `--in who` | Whose calls the fault acts on: a program by the absolute path of its file, comm=name, tid=n, tgid=n, or all for every task |
+| `--in who` | Whose calls the fault acts on: a program by the absolute path of its file, comm=name, tid=n, tgid=n, container=name for its tasks, or all for every task |
 | `--prob p` | Chance a matching call fires the fault, 0 to 1, such as 0.1 (default: 1) |
 | `--after n` | Let n matching calls through first (default: 0) |
 | `--times n` | Fire on at most n calls, then let the rest through (default: no end) |
@@ -8557,7 +8740,7 @@ machine inject run add futex-access [-h] --in who [--prob p] [--after n] [--time
 
 | Option | Does |
 |---|---|
-| `--in who` | Whose calls the fault acts on: a program by the absolute path of its file, comm=name, tid=n, tgid=n, or all for every task |
+| `--in who` | Whose calls the fault acts on: a program by the absolute path of its file, comm=name, tid=n, tgid=n, container=name for its tasks, or all for every task |
 | `--prob p` | Chance a matching call fires the fault, 0 to 1, such as 0.1 (default: 1) |
 | `--after n` | Let n matching calls through first (default: 0) |
 | `--times n` | Fire on at most n calls, then let the rest through (default: no end) |
@@ -8605,7 +8788,7 @@ machine inject run add disk-corrupt [-h] --in who [--prob p] [--after n] [--time
 
 | Option | Does |
 |---|---|
-| `--in who` | Whose calls the fault acts on: a program by the absolute path of its file, comm=name, tid=n, tgid=n, or all for every task |
+| `--in who` | Whose calls the fault acts on: a program by the absolute path of its file, comm=name, tid=n, tgid=n, container=name for its tasks, or all for every task |
 | `--prob p` | Chance a matching call fires the fault, 0 to 1, such as 0.1 (default: 1) |
 | `--after n` | Let n matching calls through first (default: 0) |
 | `--times n` | Fire on at most n calls, then let the rest through (default: no end) |
@@ -8659,7 +8842,7 @@ machine inject run add disk-torn [-h] --in who [--prob p] [--after n] [--times n
 
 | Option | Does |
 |---|---|
-| `--in who` | Whose calls the fault acts on: a program by the absolute path of its file, comm=name, tid=n, tgid=n, or all for every task |
+| `--in who` | Whose calls the fault acts on: a program by the absolute path of its file, comm=name, tid=n, tgid=n, container=name for its tasks, or all for every task |
 | `--prob p` | Chance a matching call fires the fault, 0 to 1, such as 0.1 (default: 1) |
 | `--after n` | Let n matching calls through first (default: 0) |
 | `--times n` | Fire on at most n calls, then let the rest through (default: no end) |
@@ -8707,7 +8890,7 @@ machine inject run add disk-lost [-h] --in who [--prob p] [--after n] [--times n
 
 | Option | Does |
 |---|---|
-| `--in who` | Whose calls the fault acts on: a program by the absolute path of its file, comm=name, tid=n, tgid=n, or all for every task |
+| `--in who` | Whose calls the fault acts on: a program by the absolute path of its file, comm=name, tid=n, tgid=n, container=name for its tasks, or all for every task |
 | `--prob p` | Chance a matching call fires the fault, 0 to 1, such as 0.1 (default: 1) |
 | `--after n` | Let n matching calls through first (default: 0) |
 | `--times n` | Fire on at most n calls, then let the rest through (default: no end) |
@@ -9462,6 +9645,384 @@ See also:
 - [`machine rng`](#machine-rng)
 - [`machine fork`](#machine-fork)
 - [`machine go`](#machine-go)
+
+## machine decisions
+
+Show and change how a program's decisions are answered.
+
+A program built with an Antithesis SDK draws its random values through the
+library the machine serves. Each draw is a decision. The guest kernel answers it
+from a seeded default stream. A run takes the stream's seed from create
+`--rng-seed`.
+
+Use add to answer decisions from a list of values, and delete to remove the
+rule. Use seed to seed the stream again here. A branch starts with its parent's
+seed, settings and rules, and changes its own.
+
+The command also turns parts of the guest API off and on. Use `--no-decisions`
+to stop recording decisions, and `--decisions` to record them again. Use
+`--no-events` to write no events, and `--events` to write them again.
+
+Use `--intercept` to make the random draws of programs started after it
+decisions, though the programs never call the library. The draws taken are rand
+of libc, random of Python, rand of Perl, Math.random of Node, java.util.Random
+and std::random_device. Each is a decision at its stack site, such as
+random/randbelow/main.py:42. With no rule a draw keeps its own value, so the
+numbers change only where a rule says.
+
+The run records every change, and a replay makes it at the same point.
+
+A run created before decisions were recorded draws from seed 0, and a change to
+it is refused. A guest kernel without the API is refused.
+
+```
+machine decisions [-h] [--decisions | --no-decisions] [--events | --no-events]
+                  [--intercept | --no-intercept]
+                  run command ...
+```
+
+| Argument | Does |
+|---|---|
+| `run` | Run name |
+
+| Option | Does |
+|---|---|
+| `--decisions, --no-decisions` | Record the program's decisions; `--no-decisions` answers them by the default stream and records none |
+| `--events, --no-events` | Write the program's events; `--no-events` writes none, and the call returns inside the guest |
+| `--intercept, --no-intercept` | Intercept the random draws of programs started after, each a decision at its stack site |
+
+Examples:
+
+```
+machine decisions run1                            the seed, decisions, rules
+machine decisions run1 add random --values 1,2,3  3 draws
+machine decisions run1 seed 7                     the stream from 7
+machine decisions run1 --no-decisions             stop recording
+machine decisions run1 --decisions                record them again
+machine decisions run1 --no-events                write no events
+```
+
+See also:
+
+- [`machine decisions add`](#machine-decisions-add)
+- [`machine decisions delete`](#machine-decisions-delete)
+- [`machine decisions sites`](#machine-decisions-sites)
+- [`machine decisions seed`](#machine-decisions-seed)
+- [`machine decisions functions`](#machine-decisions-functions)
+- [`machine events`](#machine-events)
+- [`machine fork`](#machine-fork)
+- [`machine rng`](#machine-rng)
+
+### machine decisions seed
+
+Seed the default stream again.
+
+The default stream draws from the new seed. The run records the seed, so a
+replay seeds the stream at the same point.
+
+```
+machine decisions run seed [-h] n
+```
+
+| Argument | Does |
+|---|---|
+| `n` | Seed, 0 to 2^64-1 |
+
+Examples:
+
+```
+machine decisions run1 seed 7  seed the default stream from 7
+```
+
+See also:
+
+- [`machine decisions`](#machine-decisions)
+- [`machine rng seed`](#machine-rng-seed)
+
+### machine decisions add
+
+Add a rule that answers decisions from a list.
+
+The rules answer in order, the new rule after every rule before it. The first
+rule that matches a decision answers with the next value of its list. A rule
+whose list is used up stops matching. A decision no rule answers takes the
+default stream.
+
+Use `--site` to answer the decisions of one site and the sites under it. Use
+`--in` to answer the decisions of one program or task.
+
+A choice rule answers with the index of an option. The rule is pinned to the
+options of its site's last choice, as decisions sites lists them. A choice that
+offers other options stops the run before its answer. Use `--options` any to
+answer any options.
+
+A bytes rule answers a byte decision with an input, one `--values-file` each,
+such as a corpus file. A call takes the next input, its first bytes up to the
+length the call asks for.
+
+The run records the rule and its list, so a replay answers the same decisions
+the same way. A run holds 16 rules.
+
+```
+machine decisions run add [-h] [--options hash] [--in who] [--site path] [--after n]
+                          (--values list | --values-file file)
+                          kind
+```
+
+| Argument | Does |
+|---|---|
+| `kind` | The decisions the rule answers: random, choice or bytes |
+
+| Option | Does |
+|---|---|
+| `--options hash` | A choice rule's options: any, or a hash as decisions sites shows it in JSON (default: the site's) |
+| `--in who` | Whose decisions: a program by the absolute path of its file, comm=name, tid=n, tgid=n, container=name, or all (default: all) |
+| `--site path` | Site path such as level1/enemy, matching the sites under it too (default: any) |
+| `--after n` | Matching decisions let through first (default: 0) |
+| `--values list` | Values, comma-separated, each 0 to 2^64-1 |
+| `--values-file file` | File of values, each 8 bytes little-endian; for bytes, one input a file (repeatable) |
+
+Examples:
+
+```
+machine decisions run1 add random --values 1,2,3                 3 draws
+machine decisions run1 add random --in comm=app --values 7       app's
+machine decisions run1 add random --after 9 --values 5           from 10
+machine decisions run1 add random --site level1 --values 1       level1/*
+machine decisions run1 add choice --site ui.action --values 1,0  type, click
+machine decisions run1 add bytes --values-file a                 input a
+```
+
+See also:
+
+- [`machine decisions`](#machine-decisions)
+- [`machine decisions delete`](#machine-decisions-delete)
+- [`machine decisions sites`](#machine-decisions-sites)
+
+### machine decisions sites
+
+List the sites where programs made decisions.
+
+A site is a path of names that a program gives a decision, such as level1/enemy.
+A program names it with fuzz_get_random_id from the library the machine serves.
+A decision of an Antithesis SDK is at the site antithesis.
+
+Each program counts the decisions of each site apart. One site drawing more
+moves no other site's defaults. A program is its file: its copies in every
+container share each site's count, and the table names the first container.
+
+The command reads the sites from the machine's memory. Nothing runs and nothing
+is recorded. The machine lists 512 sites. The lines after the table say how many
+it holds and count the sites it could not list.
+
+```
+machine decisions run sites [-h]
+```
+
+Examples:
+
+```
+machine decisions run1 sites          every site and its decisions
+machine -o json decisions run1 sites  the same as JSON
+```
+
+See also:
+
+- [`machine decisions`](#machine-decisions)
+- [`machine decisions add`](#machine-decisions-add)
+
+### machine decisions delete
+
+Delete a rule.
+
+The rule's decisions go to the rules after it, or to the default stream. The run
+records the delete, so a replay makes it at the same point.
+
+```
+machine decisions run delete [-h] n
+```
+
+| Argument | Does |
+|---|---|
+| `n` | Rule number, as listed |
+
+Examples:
+
+```
+machine decisions run1 delete 1  rule 1 gone
+```
+
+See also:
+
+- [`machine decisions`](#machine-decisions)
+- [`machine decisions add`](#machine-decisions-add)
+
+### machine decisions refill
+
+Give a rule a new list of values.
+
+The rule keeps what it matches and answers from the first new value. A decision
+an exhausted catchpoint stopped at takes it.
+
+The run records the refill, so a replay makes it at the same point.
+
+```
+machine decisions run refill [-h] (--values list | --values-file file) n
+```
+
+| Argument | Does |
+|---|---|
+| `n` | Rule number, as listed |
+
+| Option | Does |
+|---|---|
+| `--values list` | Values, comma-separated, each 0 to 2^64-1 |
+| `--values-file file` | File of values, each 8 bytes little-endian; for bytes, one input a file (repeatable) |
+
+Examples:
+
+```
+machine decisions run1 refill 1 --values 8,7  8, then 7
+```
+
+See also:
+
+- [`machine decisions add`](#machine-decisions-add)
+- [`machine catch add`](#machine-catch-add)
+
+### machine decisions functions
+
+List the functions whose return values are decisions.
+
+An intercepted function returns a decision at random/`<function>`/`<caller>`.
+With no rule the decision is the function's own value. This reaches what
+`--intercept` does not: a static binary, a Go program, a program's own
+generator.
+
+The machine reads the caller by the frame pointers. A program built without
+frame pointers has the first frame of its caller alone.
+
+```
+machine decisions run functions [-h] command ...
+```
+
+Examples:
+
+```
+machine decisions run1 functions               every one intercepted
+machine decisions run1 functions add 412 --go  a Go program's
+```
+
+See also:
+
+- [`machine decisions functions add`](#machine-decisions-functions-add)
+- [`machine decisions sites`](#machine-decisions-sites)
+- [`machine symbols`](#machine-symbols)
+
+#### machine decisions functions add
+
+Intercept functions of a running program.
+
+The command finds each function by its name in the files of the task. The
+machine takes the function's value where each of its return instructions
+returns. Every process of the file is intercepted, those started after included.
+
+Use `--go` to intercept the generators of Go's math/rand and math/rand/v2. Use
+`--range` for the values a function returns, such as 2147483648 for rand of
+libc.
+
+The run records each function, so a replay intercepts it at the same point. A
+run intercepts 32 return instructions, and a function takes one for each of its
+own.
+
+```
+machine decisions run functions add [-h] [--go] [--range n] tid [function ...]
+```
+
+| Argument | Does |
+|---|---|
+| `tid` | A task that runs the program |
+| `[function ...]` | Function name, as machine symbols lists it |
+
+| Option | Does |
+|---|---|
+| `--go` | Intercept the generators of Go's math/rand and math/rand/v2 |
+| `--range n` | Values the functions return, 0 to n-1 (default: all of 64 bits) |
+
+Examples:
+
+```
+machine decisions run1 functions add 412 --go  Go's math/rand
+machine decisions run1 functions add 412 rand  a static rand
+```
+
+See also:
+
+- [`machine decisions functions`](#machine-decisions-functions)
+- [`machine decisions add`](#machine-decisions-add)
+- [`machine symbols`](#machine-symbols)
+
+#### machine decisions functions delete
+
+Stop intercepting a function.
+
+The function's calls return their own values again. The run records the delete,
+so a replay makes it at the same point.
+
+```
+machine decisions run functions delete [-h] n
+```
+
+| Argument | Does |
+|---|---|
+| `n` | Function number, as listed |
+
+Examples:
+
+```
+machine decisions run1 functions delete 1  function 1 gone
+```
+
+See also:
+
+- [`machine decisions functions`](#machine-decisions-functions)
+
+## machine coverage
+
+List the coverage modules of a run and the edges hit.
+
+A program built with coverage instrumentation registers its modules through the
+library the machine serves. The machine keeps a bit for each edge of each
+module. It records an edge the first time any process of the program hits it. A
+branch has its parent's edges, so an edge is new once along a lineage.
+
+Name a module, by its number or its name, to list its edges hit. The output
+source coverage has a line for each new edge, in order.
+
+The command reads the machine's memory. Nothing runs and nothing is recorded.
+
+```
+machine coverage [-h] run [module]
+```
+
+| Argument | Does |
+|---|---|
+| `run` | Run name |
+| `[module]` | Module number or name, as listed: its edges hit |
+
+Examples:
+
+```
+machine coverage run1                  the modules and their edges hit
+machine coverage run1 1                module 1's edges hit
+machine output run1 --source coverage  a line for each new edge
+```
+
+See also:
+
+- [`machine output`](#machine-output)
+- [`machine catch add`](#machine-catch-add)
+- [`machine fork`](#machine-fork)
 
 ## machine regs
 
@@ -10845,6 +11406,21 @@ The catchpoint stops the run at an event of a task. The events are exec, exit,
 fork, vfork, syscall, signal, load, unload, fault and io. The C++ events throw,
 catch and rethrow are breakpoints in one tgid.
 
+A random, choice or bytes catchpoint stops at a program's decision of its kind
+before the answer. It stops at the site it names or one under it. A rule added
+at the stop answers that decision.
+
+An exhausted catchpoint stops where a rule it names matches with its list used
+up. Use decisions refill at the stop, and the decision takes the first new
+value.
+
+An event catchpoint stops after a program writes an event whose first key it
+names, such as antithesis_setup. The guest compares the key alone and reads no
+more of the event.
+
+A coverage catchpoint stops after a new edge of the module it names, or of any
+module. It names a module by the number or name machine coverage lists.
+
 A fault catchpoint stops where an injected fault fires. A syscall fault stops
 before its delay and its error. The hit names the call and the error, or delayed
 for a fault with no error. A site fault stops at the site, and the hit names the
@@ -10891,7 +11467,7 @@ machine catch run add [-h] [--in tid=N|tgid=N|comm=NAME] [--file pattern]
 
 | Argument | Does |
 |---|---|
-| `event` | Event: exec, exit, fork, vfork, syscall, signal, load, unload, fault, io, throw, catch, rethrow |
+| `event` | Event: exec, exit, fork, vfork, syscall, signal, load, unload, fault, io, random, choice, bytes, exhausted, event, coverage, throw, catch, rethrow |
 | `[value ...]` | System call of a syscall or fault catchpoint, signal, by name or number, or the path of a load, unload or exec |
 
 | Option | Does |
@@ -10917,6 +11493,10 @@ machine catch run1 add exit --in comm=cat          a cat ends
 machine catch run1 add fault openat                a fault fires
 machine catch run1 add io --file '/db/*/c.bin'     a disk request
 machine catch run1 add io --op read --in tgid=57   a read of 57
+machine catch run1 add choice ui.action            before a choice
+machine catch run1 add bytes request               before a byte decision
+machine catch run1 add exhausted 1                 rule 1 used up
+machine catch run1 add event antithesis_setup      after setup
 ```
 
 Prints:
