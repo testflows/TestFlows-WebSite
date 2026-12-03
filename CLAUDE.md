@@ -61,6 +61,26 @@ Write as an experienced engineer explaining the system to another engineer.
   Not "Steps add up." in a paragraph, but "Two jumps add up: `+5s` and then
   `-2s` leave the date 3 seconds ahead."
 
+### The machine, Machine, and the names around them
+
+- **"the machine"**, lowercase with the article, is the virtual machine a run
+  executes: "the machine's kernel", "the machine's date", "a program in the
+  machine". Never "the guest".
+- **"Machine"**, capitalized with no article, is the product and service:
+  "Machine refuses the change", "Machine records every exit". A page names it
+  "TestFlows Machine" at its first mention.
+- **"the Machine"** appears only as part of a name: the Machine API, the
+  Machine SDK, the Machine skill, the Machine client. Never "the Machine"
+  alone for the product, which reads as the virtual machine at the start of a
+  sentence.
+- **Machine API** is the service the `machine` client talks to.
+  **Machine SDK** is the interface a program calls inside the machine for
+  decisions, events and coverage; it is compatible with the Antithesis SDK,
+  which the docs may say and the CLI help does not. **Python SDK** controls
+  Machine from outside, as the `machine` client does, and runs on the
+  **Python SDK Core**, the defined term of the Client EULA.
+- **machine time** is a run's clock, lowercase in a sentence.
+
 ## Layout
 
 - **Space and size step by the golden ratio, φ ≈ 1.618.** Pick a base, usually

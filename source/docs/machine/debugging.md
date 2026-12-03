@@ -13,7 +13,7 @@ Both are recorded. A replay repeats every step, every write and every stop,
 and a checkpoint taken before you start debugging lets you debug again from
 the same state.
 
-## The machine's debugger
+## Machine's debugger
 
 Each command takes the run and a task by its tid, which
 [`machine tasks`](commands.md#machine-tasks) lists. A task's tgid is its
