@@ -122,7 +122,10 @@ function navSection(item) {
             <a class="navbar-signin-btn" id="navbar-signin" href="<%- url_for('machine/portal/login/') %>">Sign in</a>
             <% } %>
             <% if (navPath.indexOf('/machine/download/') !== 0) { %>
-            <a class="navbar-signup-btn" id="navbar-download" href="<%- url_for('machine/download/') %>">Download</a>
+            <a class="navbar-download-btn" id="navbar-download" href="<%- url_for('machine/download/') %>">Download</a>
+            <% } %>
+            <% if (navPath.indexOf('/machine/portal/signup/') !== 0) { %>
+            <a class="navbar-signup-btn" id="navbar-signup" href="<%- url_for('machine/portal/signup/') %>"><span class="navbar-signup-long">Create account</span><span class="navbar-signup-short">Sign up</span></a>
             <% } %>
             <script>
             (function () {
@@ -132,6 +135,8 @@ function navSection(item) {
                     a.textContent = "Account";
                     a.setAttribute("href", "<%- url_for('machine/portal/account/') %>");
                 }
+                var s = document.getElementById("navbar-signup");
+                if (s) s.remove();
             })();
             </script>
         </div>

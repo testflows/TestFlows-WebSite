@@ -738,10 +738,11 @@ a.header-anchor {
     white-space: nowrap;
 }
 
-/* Contact sales a plain link, Sign in outlined, and Download the one filled button, last, at
-   the bar's right edge. */
+/* Contact sales a plain link, Sign in and Download outlined, and Create account the one
+   filled button, last, at the bar's right edge. */
 #main-nav .navbar-signin-btn,
 #main-nav .navbar-sales-btn,
+#main-nav .navbar-download-btn,
 #main-nav .navbar-signup-btn {
     display: inline-flex;
     align-items: center;
@@ -757,14 +758,17 @@ a.header-anchor {
     transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
 
-#main-nav .navbar-signin-btn {
+#main-nav .navbar-signin-btn,
+#main-nav .navbar-download-btn {
     background: transparent;
     border: 1px solid var(--tf-ghost-border);
     color: var(--tf-text-strong) !important;
 }
 
 #main-nav .navbar-signin-btn:hover,
-#main-nav .navbar-signin-btn:focus {
+#main-nav .navbar-signin-btn:focus,
+#main-nav .navbar-download-btn:hover,
+#main-nav .navbar-download-btn:focus {
     background: var(--tf-ghost-hover-bg);
     color: var(--tf-text-strong) !important;
 }
@@ -793,13 +797,22 @@ a.header-anchor {
     color: var(--tf-ink-on-primary) !important;
 }
 
-/* Below a desktop, Contact sales leaves the bar for the menu's Contact; a phone keeps
-   Sign in and Download. */
+/* Below a desktop, Contact sales leaves the bar for the menu's Contact. A phone keeps Sign in
+   and Sign up, the short label, and leaves Download to the Machine menu. */
+#main-nav .navbar-signup-short { display: none; }
+
 @media (max-width: 1199.98px) {
     #main-nav .navbar-sales-btn { display: none; }
 }
 
+@media (max-width: 575.98px) {
+    #main-nav .navbar-download-btn { display: none; }
+}
+
 @media (max-width: 479.98px) {
+    #main-nav .navbar-signup-long { display: none; }
+    #main-nav .navbar-signup-short { display: inline; }
+
     #main-nav .navbar-signin-btn,
     #main-nav .navbar-signup-btn {
         margin-left: 0.35rem;
