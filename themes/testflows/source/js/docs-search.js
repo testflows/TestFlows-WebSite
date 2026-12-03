@@ -1,16 +1,21 @@
-// Search in the docs page. A docs page is one product's whole manual, so its text is all here:
-// the search reads the page itself, needs no index file and sends nothing anywhere.
+// Search in the docs. Each chapter is a page of its own, so the search reads the product's index,
+// search.json beside its chapters (scripts/docs-chapters.js): every section and every passage, a
+// paragraph, list item, table row, quote or code block, under the section heading above it. The
+// index is fetched from this site the first time the reader searches, and nothing is sent anywhere.
 //
-// Each passage of the article, a paragraph, list item, table row, quote or code block, is
-// filed under the section heading above it. A query matches the passages and section headings
-// that contain every word of it, a heading ahead of the passages, and a result jumps to its
-// passage and marks it for a moment. "/" focuses the box, the arrows move through the results,
-// Enter opens one and Escape clears the query.
+// A query matches the passages and section headings that contain every word of it, a heading ahead
+// of the passages. A result on this page jumps to its passage and marks it for a moment; a result
+// in another chapter opens that chapter there. "/" focuses the box, the arrows move through the
+// results, Enter opens one and Escape clears the query.
+//
+// An address with the id of a heading in another chapter, as a link to the one-page manual of
+// before was, goes on to the chapter that has it.
 (function () {
     var MAX_RESULTS = 30;
     var SNIPPET_BEFORE = 60, SNIPPET_LENGTH = 180;
     var MARK_MS = 2000;
     var PASSAGES = "p, li, tr, blockquote, pre, dt, dd";
+    var HIT_KEY = "docs-search-hit";
 
     var input = document.getElementById("docs-search-input");
     var list = document.getElementById("docs-search-results");
@@ -20,11 +25,18 @@
     var toc = sidebar && sidebar.querySelector(".handbook-toc-body");
     if (!input || !list || !article) return;
 
+    var indexUrl = input.getAttribute("data-index");
+    var base = input.getAttribute("data-base");
     var entries = null;
+    var loading = null;
     var active = -1;
 
     function clean(text) {
         return text.replace(/\s+/g, " ").trim();
+    }
+
+    function squeeze(text) {
+        return text.replace(/\s+/g, "");
     }
 
     function escapeHtml(text) {
@@ -33,21 +45,27 @@
         });
     }
 
-    // The passages, built on the first search: each with the section it is in. A passage
-    // inside another one, a paragraph in a list item, is left to the outer one.
-    function build() {
-        entries = [];
-        var section = null;
-        var walker = document.createTreeWalker(article, NodeFilter.SHOW_ELEMENT);
-        for (var el = walker.currentNode; el; el = walker.nextNode()) {
-            if (/^H[1-6]$/.test(el.tagName) && el.id) {
-                section = { id: el.id, title: clean(el.textContent) };
-                entries.push({ el: el, section: section, text: section.title, heading: true });
-            } else if (section && el.matches(PASSAGES) && !el.parentElement.closest(PASSAGES)) {
-                var text = clean(el.textContent);
-                if (text) entries.push({ el: el, section: section, text: text, heading: false });
-            }
+    // The index, fetched once: { chapters: [[name, title]], sections: [[chapter, id, title]],
+    // passages: [[section, text]] }, made into entries with the section and chapter of each.
+    function load() {
+        if (!loading) {
+            loading = fetch(indexUrl).then(function (response) {
+                if (!response.ok) throw new Error(response.status);
+                return response.json();
+            }).then(function (index) {
+                var sections = index.sections.map(function (s) {
+                    var chapter = index.chapters[s[0]];
+                    return { name: chapter[0], chapter: chapter[1], id: s[1], title: s[2] };
+                });
+                entries = sections.map(function (section) {
+                    return { section: section, text: section.title, heading: true };
+                }).concat(index.passages.map(function (p) {
+                    return { section: sections[p[0]], text: p[1], heading: false };
+                }));
+                return sections;
+            });
         }
+        return loading;
     }
 
     function terms(query) {
@@ -68,9 +86,7 @@
     }
 
     function search(query) {
-        if (!entries) build();
         var words = terms(query);
-        if (!words.length) return [];
         var found = entries.filter(function (entry) {
             var lower = entry.text.toLowerCase();
             return words.every(function (word) { return lower.indexOf(word) !== -1; });
@@ -78,6 +94,17 @@
         var headings = found.filter(function (e) { return e.heading; });
         var passages = found.filter(function (e) { return !e.heading; });
         return { words: words, total: found.length, shown: headings.concat(passages).slice(0, MAX_RESULTS) };
+    }
+
+    // A heading of this page, by id, or null when it is in another chapter.
+    function here(id) {
+        var el = document.getElementById(id);
+        return el && article.contains(el) ? el : null;
+    }
+
+    function href(section) {
+        var hash = "#" + encodeURIComponent(section.id);
+        return here(section.id) ? hash : base + section.name + "/" + hash;
     }
 
     function render() {
@@ -90,16 +117,27 @@
             if (toc) toc.hidden = false;
             return;
         }
+        if (!entries) {
+            status.textContent = "Loading…";
+            load().then(function () { if (input.value === query) render(); }, function () {
+                status.textContent = "Search is unavailable. Reload the page to try again.";
+            });
+            return;
+        }
         var result = search(query);
         result.shown.forEach(function (entry, index) {
             var item = document.createElement("li");
             var link = document.createElement("a");
-            link.href = "#" + encodeURIComponent(entry.section.id);
+            var section = entry.section;
+            link.href = href(section);
             link.className = "docs-search-result";
             link.id = "docs-search-result-" + index;
-            link.innerHTML = '<span class="docs-search-section">' + snippet(entry.section.title, result.words) + "</span>"
+            var where = section.chapter !== section.title
+                ? '<span class="docs-search-chapter">' + escapeHtml(section.chapter) + "</span>" : "";
+            link.innerHTML = '<span class="docs-search-section">' + where + snippet(section.title, result.words) + "</span>"
                 + (entry.heading ? "" : '<span class="docs-search-snippet">' + snippet(entry.text, result.words) + "</span>");
             link.addEventListener("click", function (event) {
+                if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                 event.preventDefault();
                 open(entry);
             });
@@ -150,26 +188,79 @@
         })();
     }
 
-    // Go to a result, mark it for a moment, and give the address its section, so the page can
-    // be shared at that place.
+    // The passage of a section with the text the index has, the first after the section's heading.
+    function passageAfter(heading, text) {
+        var want = squeeze(text), after = false;
+        var all = article.querySelectorAll(PASSAGES);
+        for (var i = 0; i < all.length; i++) {
+            var el = all[i];
+            if (!after) {
+                after = !!(heading.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
+                if (!after) continue;
+            }
+            if (el.parentElement.closest(PASSAGES)) continue;
+            if (squeeze(el.textContent) === want) return el;
+        }
+        return null;
+    }
+
+    function mark(el) {
+        el.classList.add("docs-search-hit");
+        setTimeout(function () { el.classList.remove("docs-search-hit"); }, MARK_MS);
+    }
+
+    // Go to a result and mark it for a moment, giving the address its section so the page can be
+    // shared at that place. A result in another chapter opens that page, which marks it on load.
     function open(entry) {
-        settle(entry.el, entry.heading);
-        entry.el.classList.add("docs-search-hit");
-        setTimeout(function () { entry.el.classList.remove("docs-search-hit"); }, MARK_MS);
+        var heading = here(entry.section.id);
+        if (!heading) {
+            try { sessionStorage.setItem(HIT_KEY, JSON.stringify({ id: entry.section.id, text: entry.heading ? "" : entry.text })); } catch (e) { /* marked or not, the page opens */ }
+            location.href = href(entry.section);
+            return;
+        }
+        var target = entry.heading ? heading : passageAfter(heading, entry.text) || heading;
+        settle(target, target === heading);
+        mark(target);
         history.replaceState(null, "", "#" + encodeURIComponent(entry.section.id));
         if (sidebar && window.matchMedia("(max-width: 991.98px)").matches) {
             sidebar.classList.remove("is-open");
         }
     }
 
+    // A result opened from another chapter: mark the passage it named.
+    function markOpened() {
+        var hit = null;
+        try { hit = JSON.parse(sessionStorage.getItem(HIT_KEY) || "null"); sessionStorage.removeItem(HIT_KEY); } catch (e) { hit = null; }
+        var heading = hit && here(hit.id);
+        if (!heading || decodeURIComponent(location.hash.slice(1)) !== hit.id) return false;
+        var target = hit.text ? passageAfter(heading, hit.text) || heading : heading;
+        settle(target, target === heading);
+        mark(target);
+        return true;
+    }
+
     function settleHash() {
         var id = decodeURIComponent(location.hash.slice(1));
-        var el = id && document.getElementById(id);
-        if (el && article.contains(el)) settle(el, true);
+        if (!id) return;
+        var el = here(id);
+        if (el) { settle(el, true); return; }
+        // Not on this page: a heading of another chapter, as in a link to the one-page manual of before.
+        load().then(function (sections) {
+            for (var i = 0; i < sections.length; i++) {
+                if (sections[i].id === id || sections[i].id.toLowerCase() === id.toLowerCase()) {
+                    location.replace(base + sections[i].name + "/#" + encodeURIComponent(sections[i].id));
+                    return;
+                }
+            }
+        }, function () { /* the page stays as it is */ });
     }
 
     window.addEventListener("hashchange", settleHash);
-    if (location.hash) window.addEventListener("load", settleHash);
+    if (location.hash) {
+        window.addEventListener("load", function () {
+            if (!markOpened()) settleHash();
+        });
+    }
 
     function select(index) {
         var links = list.querySelectorAll(".docs-search-result");
@@ -180,6 +271,7 @@
         input.setAttribute("aria-activedescendant", links[active].id);
     }
 
+    input.addEventListener("focus", function () { load().catch(function () { /* said on search */ }); });
     input.addEventListener("input", render);
     input.addEventListener("keydown", function (event) {
         if (event.key === "ArrowDown") { event.preventDefault(); select(active + 1); }

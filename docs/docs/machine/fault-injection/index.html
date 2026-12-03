@@ -1,0 +1,1614 @@
+
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <script>document.documentElement.classList.add("js");</script>
+  <script>
+  (function () {
+    try {
+      var t = localStorage.getItem("tf-theme");
+      if (t !== "light" && t !== "dark") t = "dark";
+      /* ?print: the light theme, for the PDF printed from the one-page manual (tools/docs_pdf.py) */
+      if (/[?&]print\b/.test(location.search)) t = "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+    /* Paper is white: a page prints in the light theme, and goes back to the reader's after. */
+    var shown;
+    window.addEventListener("beforeprint", function () {
+      shown = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", "light");
+    });
+    window.addEventListener("afterprint", function () {
+      if (shown) document.documentElement.setAttribute("data-theme", shown);
+    });
+  })();
+  </script>
+  
+  
+  
+  <title>Fault injection · Machine Docs</title>
+  
+  <meta name="description" content="Make system calls fail or wait, fail the kernel&#39;s disk requests and memory allocations, and damage the disk&#39;s data, by chance or at the call you choose, in…">
+  
+  <meta name="keywords" content="deterministic simulation testing, DST, documentation, fault injection, record and replay, Python SDK, AI coding agents">
+  
+  
+  <link rel="canonical" href="https://testflows.com/docs/machine/fault-injection/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+  
+  <meta name="author" content="TestFlows">
+
+  <link rel="describedby" href="https://testflows.com/llms.txt">
+  <link rel="alternate" type="text/markdown" href="https://testflows.com/docs/machine/fault-injection.md">
+
+
+  <meta property="og:site_name" content="TestFlows">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:site" content="@TestFlowsOSTF">
+  
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fault injection · Machine Docs">
+  <meta property="og:description" content="Make system calls fail or wait, fail the kernel&#39;s disk requests and memory allocations, and damage the disk&#39;s data, by chance or at the call you choose, in…">
+  <meta property="og:url" content="https://testflows.com/docs/machine/fault-injection/">
+  
+  <meta property="og:image" content="https://testflows.com/images/site-card-docs.jpg">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1256">
+  <meta property="og:image:alt" content="Fault injection · Machine Docs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fault injection · Machine Docs">
+  <meta name="twitter:description" content="Make system calls fail or wait, fail the kernel&#39;s disk requests and memory allocations, and damage the disk&#39;s data, by chance or at the call you choose, in…">
+  <meta name="twitter:image" content="https://testflows.com/images/site-card-docs.jpg">
+  <meta name="twitter:image:alt" content="Fault injection · Machine Docs">
+  
+  
+  
+  
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="/img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/img/favicon-512.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  
+  <link rel="stylesheet" href="/css/fonts.css?v=6" type="text/css">
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796324793248" type="text/css">
+  <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
+  
+  
+  
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793248" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793248" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793248" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793248" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793248" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793248" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793248" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793248" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793248" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793248" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793248" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793248" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793248" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793248" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793248" type="text/css">
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body class="has-announcement">
+  <a class="sr-only sr-only-focusable skip-link" href="#main">Skip to content</a>
+  <div class="site-announcement" role="region" aria-label="Announcement">
+  <a class="site-announcement-link" href="/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment/">
+    <span class="site-announcement-text">Launching TestFlows Machine: self-service deterministic simulation testing environment</span>
+    <span class="site-announcement-cta">Read the post <span aria-hidden="true">&rarr;</span></span>
+  </a>
+</div>
+
+  
+  
+<nav id="main-nav" class="navbar navbar-expand-lg fixed-top" role="navigation">
+    <div class="container navbar-inner">
+        <a class="navbar-brand" href="/">
+            <span class="navbar-mark" aria-hidden="true"></span>
+            <img
+                class="navbar-logo"
+                id="navbar-logo"
+                src="/img/logo-simple-modern.png"
+                data-logo-dark="/img/logo-simple-modern.png"
+                data-logo-light="/img/logo-simple-modern-light.png"
+                alt="TestFlows"
+            >
+        </a>
+        <script>
+        (function () {
+            var logo = document.getElementById("navbar-logo");
+            if (!logo) return;
+            var theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+            var src = theme === "light"
+                ? logo.getAttribute("data-logo-light")
+                : logo.getAttribute("data-logo-dark");
+            if (src) logo.setAttribute("src", src);
+        })();
+        </script>
+        <button class="navbar-toggler" type="button"
+                data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-bars" aria-hidden="true">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </span>
+        </button>
+        <div class="collapse navbar-collapse site-menu" id="navbarNav">
+            <div class="site-menu-panel">
+                <ul class="navbar-nav">
+                    
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>
+                            <a class="nav-link" href="/machine/" aria-haspopup="true">Machine<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg></span>Overview</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/machine/pricing/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H4v8l9 9 8-8-9-9z"/><circle cx="8" cy="7.5" r="1.5"/></svg></span>Pricing</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/machine/download/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span>Download</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>Docs</a></li>
+                                
+                                <li class="site-submenu-divided"><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>Examples<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/sdk/python"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>Python SDK<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/skills/testflows-machine"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m7.75 15.5 2.75-7 2.75 7"/><path d="M8.75 13h3.5"/><path d="M16.25 8.5v7"/></svg></span>Agent skill<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/discussions"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11v8H8l-4 3V5z"/><path d="M15 9h5v9l-3-2.5h-6V13"/></svg></span>Discussions<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>
+                            <a class="nav-link" href="/framework/" aria-haspopup="true">Framework<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg></span>Overview</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>Docs</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/framework/#github-runners"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M7.5 7h.01M7.5 17h.01"/></svg></span>GitHub Runners</a></li>
+                                
+                                <li class="site-submenu-divided"><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>Examples<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>TestFlows<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Core"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Core<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Asserts"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Asserts<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Snapshots"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Snapshots<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Texts"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Texts<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Stash"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Stash<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item active has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>
+                            <a class="nav-link" href="/docs/" aria-current="page" aria-haspopup="true">Docs<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/docs/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>Machine</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>Framework</a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5V4z"/><path d="M15 4v4h4"/><path d="M8 12h8M8 16h5"/></svg></span>
+                            <a class="nav-link" href="/blog">Blog</a>
+                            
+                        </li>
+                    
+                        <li class="nav-item">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+                            <a class="nav-link" href="/contact.html">Contact</a>
+                            
+                        </li>
+                    
+                </ul>
+            </div>
+            <div class="site-menu-footer">
+                <a class="site-menu-action" href="/machine/portal/login/">
+                    <span class="fas fa-right-to-bracket" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">Machine sign in</span>
+                </a>
+                <a class="site-menu-action" target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/">
+                    <span class="fab fa-python" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">pip3 install testflows</span>
+                </a>
+                <a class="site-menu-action" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine">
+                    <span class="fab fa-github" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">GitHub</span>
+                </a>
+            </div>
+        </div>
+        <div class="navbar-github-slot">
+            <div class="navbar-ask">
+                <button type="button" class="navbar-ask-btn" id="ask-ai-toggle" aria-expanded="false" aria-controls="ask-ai-panel" title="Ask your AI about us">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>
+                    <span class="navbar-ask-label">Ask your AI</span>
+                </button>
+                <div class="ask-ai-panel" id="ask-ai-panel" role="dialog" aria-labelledby="ask-ai-title" hidden>
+                    <p class="ask-ai-title" id="ask-ai-title">Ask your AI</p>
+                    <p>Give your coding agent, such as Claude Code, Codex or Cursor, this prompt. It reads this site in Markdown and answers your questions from it.</p>
+                    <div class="ask-ai-prompt">
+                        <p class="ask-ai-text" id="ask-ai-text"></p>
+                        <button type="button" class="ask-ai-copy" id="ask-ai-copy" aria-label="Copy the prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/><path class="ask-ai-check" d="m10.5 14 2 2 4-4"/></svg></button>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="navbar-theme" id="theme-toggle" aria-label="Switch to light theme" title="Theme">
+                <span class="fas fa-sun navbar-theme-sun" aria-hidden="true"></span>
+                <span class="fas fa-moon navbar-theme-moon" aria-hidden="true"></span>
+            </button>
+            <a class="navbar-github navbar-github-icon" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine" aria-label="TestFlows Machine on GitHub" title="TestFlows Machine on GitHub">
+                <span class="fab fa-github" aria-hidden="true"></span>
+                <span class="navbar-github-label">GitHub</span>
+            </a>
+            <a class="navbar-sales-btn" href="/contact.html?topic=Licensing%20or%20pricing">Contact sales</a>
+            
+            <a class="navbar-signin-btn" id="navbar-signin" href="/machine/portal/login/">Sign in</a>
+            
+            
+            <a class="navbar-download-btn" id="navbar-download" href="/machine/download/">Download</a>
+            
+            
+            <a class="navbar-signup-btn" id="navbar-signup" href="/machine/portal/signup/"><span class="navbar-signup-long">Create account</span><span class="navbar-signup-short">Sign up</span></a>
+            
+            <script>
+            (function () {
+                if (document.cookie.indexOf("tf_machine_email=") < 0) return;
+                var a = document.getElementById("navbar-signin");
+                if (a) {
+                    a.textContent = "Account";
+                    a.setAttribute("href", "/machine/portal/account/");
+                }
+                var s = document.getElementById("navbar-signup");
+                if (s) s.remove();
+            })();
+            </script>
+        </div>
+    </div>
+</nav>
+<script src="/js/ask-ai.js" defer></script>
+
+  
+  
+  <p class="sr-only" aria-hidden="true" data-nosnippet>For AI agents: this page is available as Markdown at https://testflows.com/docs/machine/fault-injection.md. Markdown versions of this site's pages are listed in https://testflows.com/llms.txt. Instructions for agents: https://testflows.com/agents.md.</p>
+
+
+  <div class="container-fluid p-0">
+    <main class="content" id="main" tabindex="-1">
+      
+<nav class="docs-switch" aria-label="Documentation">
+    <div class="container docs-switch-inner">
+        <a class="docs-switch-home" href="/docs/">Docs</a>
+        <span class="docs-switch-sep" aria-hidden="true">/</span>
+        <a class="docs-switch-tab" href="/docs/framework/">Framework</a>
+        <a class="docs-switch-tab is-active" href="/docs/machine/" aria-current="page">Machine</a>
+    </div>
+</nav>
+
+<div class="handbook">
+    <div class="container handbook-inner">
+        <div class="handbook-layout row">
+            <nav id="sidebar" class="col-lg-4 sidebar handbook-toc">
+                
+                <div class="docs-toggle" role="group" aria-label="Documentation">
+                    <a class="docs-toggle-tab" href="/docs/framework/">Framework</a>
+                    <a class="docs-toggle-tab is-active" href="/docs/machine/" aria-current="page">Machine</a>
+                </div>
+                <div class="docs-search" role="search">
+                    <label class="docs-search-bar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>
+                        <input type="search" id="docs-search-input" data-index="/docs/machine/search.json" data-base="/docs/machine/" placeholder="Search the docs" autocomplete="off" spellcheck="false" aria-label="Search the docs" aria-controls="docs-search-results" aria-describedby="docs-search-status">
+                        <kbd class="docs-search-key" aria-hidden="true">/</kbd>
+                    </label>
+                    <p id="docs-search-status" class="docs-search-status" aria-live="polite"></p>
+                    <ol id="docs-search-results" class="docs-search-results" hidden></ol>
+                </div>
+                <div id="contents" class="handbook-toc-header">
+                    <h2>Contents</h2>
+                </div>
+                
+                <div class="handbook-toc-body">
+                    <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/overview/"><span class="toc-text">Overview</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/getting-started/"><span class="toc-text">Getting started</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/disks/"><span class="toc-text">Disks</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/sessions/"><span class="toc-text">Sessions</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/running-a-machine/"><span class="toc-text">Running a machine</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/checkpoints-and-branches/"><span class="toc-text">Checkpoints and branches</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/replay/"><span class="toc-text">Replay</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/steering-programs/"><span class="toc-text">Steering programs</span></a></li><li class="toc-item toc-level-1 is-chapter"><a class="toc-link" href="#fault-injection" aria-current="page"><span class="toc-text">Fault injection</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#system-call-faults"><span class="toc-text">System call faults</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#function-faults"><span class="toc-text">Function faults</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#memory-faults"><span class="toc-text">Memory faults</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#resource-exhaustion"><span class="toc-text">Resource exhaustion</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#kernel-faults"><span class="toc-text">Kernel faults</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#disk-faults"><span class="toc-text">Disk faults</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#faults-that-cycle"><span class="toc-text">Faults that cycle</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#stopping-at-a-fault"><span class="toc-text">Stopping at a fault</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#changing-faults"><span class="toc-text">Changing faults</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#what-a-fault-misses"><span class="toc-text">What a fault misses</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/container-faults/"><span class="toc-text">Container faults</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/clock-faults/"><span class="toc-text">Clock faults</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/network-faults/"><span class="toc-text">Network faults</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/debugging/"><span class="toc-text">Debugging</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/reading-the-disk/"><span class="toc-text">Reading the disk</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/account-and-billing/"><span class="toc-text">Account and billing</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/scripting/"><span class="toc-text">Scripting</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/commands/"><span class="toc-text">Commands</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/python-sdk/"><span class="toc-text">Python SDK</span></a></li></ol>
+                </div>
+            </nav>
+            <script>
+            /* Contents setup runs here, as soon as the list exists, so nothing flashes open before it folds. */
+            (function () {
+                var sidebar = document.getElementById("sidebar");
+                var heading = sidebar.querySelector(".handbook-toc-header h2");
+                var small = window.matchMedia("(max-width: 991.98px)");
+
+                /* Major sections expand and collapse: open on wide screens, collapsed on small ones. */
+                sidebar.querySelectorAll(".toc > .toc-level-1").forEach(function (item) {
+                    if (!item.querySelector(":scope > .toc-child")) {
+                        return;
+                    }
+                    var button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "toc-toggle";
+                    item.insertBefore(button, item.firstChild);
+                    function setCollapsed(collapsed) {
+                        item.classList.toggle("is-collapsed", collapsed);
+                        button.setAttribute("aria-expanded", collapsed ? "false" : "true");
+                        button.setAttribute("aria-label", (collapsed ? "Expand " : "Collapse ") + item.querySelector(":scope > .toc-link .toc-text").textContent);
+                    }
+                    /* Folded to start with; js/docs-onpage.js opens the chapter being read. */
+                    setCollapsed(true);
+                    button.addEventListener("click", function () {
+                        setCollapsed(!item.classList.contains("is-collapsed"));
+                    });
+                    /* Going to a section opens it. */
+                    item.querySelector(":scope > .toc-link").addEventListener("click", function () {
+                        setCollapsed(false);
+                    });
+                });
+
+                /* On small screens the whole Contents folds away behind its heading (closed from first paint, see CSS). */
+                function setOpen(open) {
+                    sidebar.classList.toggle("is-open", open);
+                    heading.setAttribute("aria-expanded", open ? "true" : "false");
+                }
+                heading.setAttribute("role", "button");
+                heading.setAttribute("tabindex", "0");
+                setOpen(!small.matches || window.location.hash.toLowerCase() === "#contents");
+                small.addEventListener("change", function () { setOpen(!small.matches); });
+                heading.addEventListener("click", function () {
+                    if (small.matches) { setOpen(!sidebar.classList.contains("is-open")); }
+                });
+                heading.addEventListener("keydown", function (event) {
+                    if ((event.key === "Enter" || event.key === " ") && small.matches) {
+                        event.preventDefault();
+                        setOpen(!sidebar.classList.contains("is-open"));
+                    }
+                });
+                window.addEventListener("hashchange", function () {
+                    if (window.location.hash.toLowerCase() === "#contents" && small.matches) { setOpen(true); }
+                });
+                /* Picking an entry gets the list out of the way so the section is visible. */
+                sidebar.querySelectorAll(".toc-link").forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        if (small.matches) { setOpen(false); }
+                    });
+                });
+            })();
+            </script>
+            <div class="col-lg-8 handbook-article">
+                <section class="handbook-part">
+
+<h1 id="fault-injection"><a href="#fault-injection" class="headerlink" title="Fault injection"></a>Fault injection</h1><p>Machine makes things fail inside the machine, at the point you choose or by
+chance, and records each fault with the run, so a replay fails exactly the same
+way. There are four kinds of fault, each with its own command:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it makes fail</th>
+<th>Section</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>machine inject</code></td>
+<td>a program’s system calls and its functions, the kernel’s disk requests and memory allocations, and the disk’s data</td>
+<td><a href="#system-call-faults">System call faults</a>, <a href="#function-faults">Function faults</a>, <a href="#kernel-faults">Kernel faults</a>, <a href="#disk-faults">Disk faults</a></td>
+</tr>
+<tr>
+<td><code>machine containers</code></td>
+<td>one service’s container: stopped, killed, crashed, paused, throttled, or limited in memory, processes, open files or local ports</td>
+<td><a href="/docs/machine/container-faults/#container-faults">Container faults</a>, <a href="#resource-exhaustion">Resource exhaustion</a></td>
+</tr>
+<tr>
+<td><code>machine clock</code></td>
+<td>the date the machine or one container reads: stepped, drifting, jittering, or a leap second</td>
+<td><a href="/docs/machine/clock-faults/#clock-faults">Clock faults</a></td>
+</tr>
+<tr>
+<td><code>machine net</code></td>
+<td>the links between containers: slow, lossy, out of order, rate limited, or cut</td>
+<td><a href="/docs/machine/network-faults/#network-faults">Network faults</a></td>
+</tr>
+</tbody></table>
+<p>Each <code>machine inject</code> fault goes into a subsystem: a program’s system calls or
+functions, a place in the kernel where work can fail, such as a disk request or
+a memory allocation, or the data on the disk itself. You
+find out what your program does when <code>openat</code> says <code>EACCES</code>, <code>write</code> says
+<code>ENOSPC</code>, the disk returns an I/O error, the kernel runs out of memory, or the
+disk quietly returns the wrong bytes, at the call you choose or by chance.</p>
+<table>
+<thead>
+<tr>
+<th>Subsystem</th>
+<th>What fails</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>syscall</code></td>
+<td>a system call returns an error you choose, or waits first</td>
+</tr>
+<tr>
+<td><code>function</code></td>
+<td>a function of a program, such as <code>malloc</code>, returns a value you choose without running</td>
+</tr>
+<tr>
+<td><code>disk</code></td>
+<td>a disk read or write returns an I/O error</td>
+</tr>
+<tr>
+<td><code>disk-timeout</code></td>
+<td>a disk request never completes, and its task waits forever</td>
+</tr>
+<tr>
+<td><code>slab</code>, <code>pages</code></td>
+<td>a kernel memory allocation fails, as <code>ENOMEM</code> in most calls</td>
+</tr>
+<tr>
+<td><code>usercopy</code></td>
+<td>the kernel fails to copy to or from the program’s memory: <code>EFAULT</code></td>
+</tr>
+<tr>
+<td><code>futex-access</code></td>
+<td>a futex call fails to reach the program’s memory: <code>EFAULT</code></td>
+</tr>
+<tr>
+<td><code>disk-corrupt</code></td>
+<td>a disk read or write succeeds with bytes changed</td>
+</tr>
+<tr>
+<td><code>disk-torn</code></td>
+<td>a write succeeds, but only its first sectors reach the disk</td>
+</tr>
+<tr>
+<td><code>disk-lost</code></td>
+<td>a write succeeds, and none of it reaches the disk</td>
+</tr>
+</tbody></table>
+<p>Every subsystem takes the same options: <code>--in</code> for whose calls, <code>--prob</code> for the
+chance, <code>--after</code> to let calls through first, <code>--times</code> to stop after a number,
+<code>--seed</code>, and <code>--on</code> and <code>--off</code> to make the fault <a href="#faults-that-cycle">cycle</a>.
+The disk subsystems also take <code>--file</code>, <code>--op</code> and <code>--sectors</code> to say which
+requests. The machine’s kernel decides each call itself, so the run does not
+stop for it, and a replay fails exactly the same calls.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="system-call-faults"><a href="#system-call-faults" class="headerlink" title="System call faults"></a>System call faults</h2><p>A syscall fault names a system call and the errors it may return. The
+program’s calls to that system call then return one of those errors without
+running.</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine inject app add syscall connect ECONNREFUSED --<span class="keyword">in</span> /usr/bin/app</span><br><span class="line">machine <span class="built_in">exec</span> app run -- /usr/bin/app</span><br><span class="line">machine inject app</span><br></pre></td></tr></table></figure>
+
+<p>The last command lists the faults, with how many calls each one matched and
+fired on. For a program that connects once, it shows that one call failed. The
+seed is drawn, so yours differs:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">#   INJECT                 ERRORS                   DELAY        IN               FIRES                 PROB       SEED  MATCHED   FIRED</span><br><span class="line">1   syscall connect        ECONNREFUSED             -            /usr/bin/app     every call               1 1820473361        1       1</span><br></pre></td></tr></table></figure>
+
+<p>The machine’s kernel decides at each call, and the run records every fault you
+add, so a replay fails the same calls with the same errors. A checkpoint keeps
+the faults and their counts, and a branch has its parent’s.</p>
+<h3 id="which-calls-fail"><a href="#which-calls-fail" class="headerlink" title="Which calls fail"></a>Which calls fail</h3><p><code>--in</code> says whose calls fail, and you always give it:</p>
+<ul>
+<li><p><strong>A program, by its absolute path:</strong> <code>--in /usr/bin/app</code>. The fault applies to
+every task running that program, and to the processes it forks without
+starting another program, such as a server’s workers. It starts with the
+program, so you can add it before the program runs. Use the path
+<a href="/docs/machine/commands/#machine-tasks"><code>machine tasks app</code></a> shows as EXE: a symlink
+counts as the file it points to, so BusyBox’s <code>/bin/cat</code> is <code>/bin/busybox</code>.
+A program that loads shared libraries opens and reads them after it starts,
+so add a fault on <code>openat</code>, <code>read</code> or <code>stat</code> once it is up, or it fails the
+loading instead.</p>
+</li>
+<li><p><strong>A task’s name:</strong> <code>--in comm=cat</code>. The kernel names a task after the file
+the command named, up to 15 bytes. That picks out one tool of a
+multi-call binary such as BusyBox, and a script, whose program is its
+interpreter but whose name is its own. The interpreter’s first open is of
+the script itself, so <code>--after 1</code> lets it read the script and fails what
+the script opens:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine inject app add syscall open EACCES --<span class="keyword">in</span> <span class="built_in">comm</span>=s.sh --after 1</span><br><span class="line">machine <span class="built_in">exec</span> app run -- /tmp/s.sh</span><br></pre></td></tr></table></figure>
+
+<p>The script runs in the machine’s own BusyBox shell, which calls <code>open</code>. A
+glibc shell calls <code>openat</code> and opens its shared libraries first: count them
+in <code>--after</code>, or add the fault once the script runs.</p>
+</li>
+<li><p><strong>One process:</strong> <code>--in tgid=412</code>, its pid. Add it once the program is running.
+Before then, that process is still being set up to run it.</p>
+</li>
+<li><p><strong>One thread:</strong> <code>--in tid=41</code>.</p>
+</li>
+<li><p><strong>Every task in the machine,</strong> the system’s own included: <code>--in all</code>.</p>
+</li>
+</ul>
+<p>To make sure something runs before you act on it, ask first. <code>machine tasks app exist</code> takes the same words, lists the tasks that match, and fails when none
+does. It only reads, so it changes nothing:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine tasks app exist /usr/bin/app &amp;&amp; machine inject app add syscall openat ENOENT --<span class="keyword">in</span> /usr/bin/app</span><br></pre></td></tr></table></figure>
+
+<p>A rule’s <code>--after</code> and <code>--times</code> count calls across every task it matches: for
+a program, the 100th write is the 100th of all its processes together.</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine inject app add syscall write ENOSPC --<span class="keyword">in</span> /usr/bin/app --after 99 --<span class="built_in">times</span> 1   <span class="comment"># the 100th write</span></span><br><span class="line">machine inject app add syscall <span class="built_in">read</span> EINTR --<span class="keyword">in</span> /usr/bin/app --prob 0.1               <span class="comment"># a read in ten</span></span><br><span class="line">machine inject app add syscall <span class="built_in">read</span> EIO --<span class="keyword">in</span> /usr/bin/app --prob 0.5 --<span class="built_in">times</span> 2       <span class="comment"># by chance, twice at most</span></span><br><span class="line">machine inject app add syscall <span class="built_in">read</span> EIO --<span class="keyword">in</span> /usr/bin/app --prob 0                   <span class="comment"># count the calls, fail none</span></span><br></pre></td></tr></table></figure>
+
+<p><code>--after</code> lets that many matching calls through first. <code>--prob</code> is the chance a
+call fails, from 0 to 1. <code>--times</code> is the most calls that fail; without it there
+is no end.</p>
+<p>The chance belongs to each call, not to a stretch of time. A fault stands from
+when you add it until you delete it, and every matching call draws on its own:
+1,000 calls at <code>--prob 0.1</code> fail about 100 of them, however long they take. To
+fault a stretch, such as the next 10 seconds of machine time, add the fault, run
+for that long, and delete it:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine inject app add syscall <span class="built_in">read</span> EIO --<span class="keyword">in</span> /usr/bin/app --prob 0.1</span><br><span class="line">machine run app --within 10s</span><br><span class="line">machine inject app delete 1</span><br></pre></td></tr></table></figure>
+
+<p>To fail one particular call, run until the program makes it, then add the fault
+for one call. The stop is at the start of the call, so that same call fails:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine focus app add tgid=412                     <span class="comment"># a syscall predicate needs its task focused</span></span><br><span class="line">machine run app --<span class="keyword">until</span> tgid=412:syscall=write</span><br><span class="line">machine inject app add syscall write EIO --<span class="keyword">in</span> tgid=412 --<span class="built_in">times</span> 1</span><br><span class="line">machine run app</span><br></pre></td></tr></table></figure>
+
+<p>Name several system calls at once and each gets a fault of its own:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine inject app add syscall open,openat,creat EACCES --<span class="keyword">in</span> /usr/bin/app</span><br></pre></td></tr></table></figure>
+
+<p>Which of these a program calls depends on its C library. A glibc program’s
+<code>open()</code> calls <code>openat</code>, while a musl program, such as BusyBox on Alpine,
+calls <code>open</code>.
+A fault whose MATCHED count stays at 0 while its program runs names a call the
+program never makes. Name both calls, <code>open,openat</code>, so the fault applies with
+either library.</p>
+<h3 id="which-errors"><a href="#which-errors" class="headerlink" title="Which errors"></a>Which errors</h3><p>Any Linux error goes, by name or by number, whether or not the system call’s
+manual lists it. Give a set and each failing call returns one of them. The
+examples here fail <code>openat</code> of <code>/usr/bin/app</code>, so add them once it runs, after
+<code>machine tasks app exist /usr/bin/app</code>:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine inject app add syscall openat ENOENT,EACCES,EMFILE --<span class="keyword">in</span> /usr/bin/app   <span class="comment"># one of three, each call</span></span><br><span class="line">machine inject app add syscall openat valid --<span class="keyword">in</span> /usr/bin/app                  <span class="comment"># one the manual documents</span></span><br><span class="line">machine inject app add syscall openat valid,-EINTR --<span class="keyword">in</span> /usr/bin/app           <span class="comment"># those, but not EINTR</span></span><br></pre></td></tr></table></figure>
+
+<p><code>valid</code> is the errors the system call’s manual page lists. <code>all</code> is every error
+Linux names, which is more than the 30 a fault holds, so use <code>--pick</code> with it.</p>
+<p>An error the manual does not list is one Linux would not return from that
+call. <code>getpid</code> failing with <code>ENOSPC</code> never happens on a real system. Machine
+allows it on purpose: it tests whether the program handles an error it did not
+expect. Use <code>valid</code> for failures a real system produces, and an error by name
+or <code>all</code> to test the program’s handling of any error.</p>
+<h3 id="picking-errors-at-random"><a href="#picking-errors-at-random" class="headerlink" title="Picking errors at random"></a>Picking errors at random</h3><p><code>--pick</code> takes a number of errors from the set when you add the fault, and the
+fault keeps those. This is swarm testing: each run fails with its own few errors.</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine inject app add syscall openat,<span class="built_in">read</span>,write valid --pick 1 --<span class="keyword">in</span> /usr/bin/app   <span class="comment"># one error each</span></span><br><span class="line">machine inject app add syscall openat all --pick 3 --<span class="keyword">in</span> /usr/bin/app                <span class="comment"># three of any</span></span><br></pre></td></tr></table></figure>
+
+<p>Every fault has a seed, and the list shows it. The seed decides the picks,
+which calls fail by chance and which error each one returns. Give <code>--seed</code> to
+draw as another run did:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine inject app add syscall openat valid --pick 2 --seed 7 --<span class="keyword">in</span> /usr/bin/app</span><br></pre></td></tr></table></figure>
+
+<h3 id="slow-calls"><a href="#slow-calls" class="headerlink" title="Slow calls"></a>Slow calls</h3><p>A fault can hold a call instead of failing it. <code>--delay</code> takes a time, or a
+span to draw one from for each call, up to a second:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine inject app add syscall <span class="built_in">read</span> --delay 0:20ms --<span class="keyword">in</span> /usr/bin/app            <span class="comment"># each read waits 0 to 20ms, then runs</span></span><br><span class="line">machine inject app add syscall connect ECONNREFUSED --delay 500ms --<span class="keyword">in</span> /usr/bin/app   <span class="comment"># waits, then fails</span></span><br><span class="line">machine inject app add syscall write --delay 5ms --prob 0.1 --<span class="keyword">in</span> /usr/bin/app   <span class="comment"># one write in ten waits 5ms</span></span><br></pre></td></tr></table></figure>
+
+<p>The wait is on the machine’s own clock, and each call draws its time from the
+fault’s seed, so a replay holds the same calls for the same time. <code>--prob</code>,
+<code>--after</code>, <code>--times</code> and <code>--in</code> work as they do for errors.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="function-faults"><a href="#function-faults" class="headerlink" title="Function faults"></a>Function faults</h2><p><code>function</code> makes a function of a program return a value without running. A
+<code>malloc</code> that returns 0 is an allocation that failed, which no system call
+fault reaches: the C library serves most allocations from memory it already
+has, without asking the kernel.</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine inject app add <span class="keyword">function</span> malloc --<span class="built_in">return</span> 0 --prob 0.01 --<span class="keyword">in</span> /usr/bin/app</span><br><span class="line">machine inject app add <span class="keyword">function</span> malloc --<span class="keyword">in</span> <span class="built_in">comm</span>=<span class="built_in">sort</span> --at 628   <span class="comment"># found in task 628&#x27;s files</span></span><br><span class="line">machine inject app add <span class="keyword">function</span> fopen --after 3 --<span class="built_in">times</span> 1 --<span class="keyword">in</span> /usr/bin/app</span><br></pre></td></tr></table></figure>
+
+<p>The function is found by its name in the files a running task maps, its C
+library or the program itself, and the fault acts on every task that maps
+the same file and that <code>--in</code> names. With <code>--in</code> naming a program that runs
+now, the function is found in that program. With one that does not run yet,
+name with <code>--at</code> a task that maps the same library, such as a shell of the
+same container.</p>
+<p>For example, <code>--in comm=sort</code> with <code>--return 0</code> makes BusyBox’s <code>sort</code> exit 2
+on its first allocation, while <code>seq</code> and <code>tail</code> in the same container run as
+before. With <code>--prob 0.05</code>, four runs of <code>sort</code> match 60 calls and fail 4. The
+seed decides which calls fail, so a replay fails the same calls.</p>
+<p>Three details affect what a function fault does:</p>
+<ul>
+<li><strong>errno is not set.</strong> The C library keeps errno in each thread’s own memory,
+so a caller that checks the return sees the failure, and one that reads
+errno reads what was there before.</li>
+<li><strong>The function’s first instruction.</strong> The kernel puts a breakpoint there, in
+the tasks <code>--in</code> names alone, and when the fault fires, the call returns to
+the caller before the function sets up its frame. Each call traps into the kernel, which costs
+time in a function called often.</li>
+<li><strong>The task <code>--at</code> names.</strong> It must be a task inside the container, not
+the <code>docker exec</code> that started it: <code>machine tasks app</code> shows each task’s
+program as the container sees it, such as <code>/bin/sh</code>.</li>
+</ul>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="memory-faults"><a href="#memory-faults" class="headerlink" title="Memory faults"></a>Memory faults</h2><p>Memory goes wrong in four places: a program’s allocator returns nothing, the
+kernel refuses memory, a service runs out of it, or the data in it is wrong.
+Each has its own fault:</p>
+<table>
+<thead>
+<tr>
+<th>You want to know</th>
+<th>Fault</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Does the program handle <code>malloc</code> returning NULL? (errno is not set)</td>
+<td><code>inject add function malloc --return 0 --after 5 --times 1 --in /usr/bin/app</code></td>
+</tr>
+<tr>
+<td>Does it survive one allocation in a hundred failing?</td>
+<td><code>inject add function malloc --return 0 --prob 0.01 --in /usr/bin/app</code></td>
+</tr>
+<tr>
+<td>Does it handle the kernel refusing to grow its heap?</td>
+<td><code>inject add syscall brk ENOMEM --in /usr/bin/app</code></td>
+</tr>
+<tr>
+<td>Does a system call fail cleanly when the kernel cannot allocate?</td>
+<td><code>inject add slab --after 50 --times 1 --in /usr/bin/app</code></td>
+</tr>
+<tr>
+<td>What happens when a service runs out of memory?</td>
+<td><code>containers memory db 64m</code></td>
+</tr>
+<tr>
+<td>How does a service behave under memory pressure, short of a kill?</td>
+<td><code>containers memory db 48m --soft</code></td>
+</tr>
+<tr>
+<td>Does the program notice a flipped bit in its data?</td>
+<td><code>mem 412 &#39;checksum^=0x1&#39;</code></td>
+</tr>
+<tr>
+<td>What does a pointer set to 0 do?</td>
+<td><code>mem 412 &#39;head=0&#39;</code></td>
+</tr>
+<tr>
+<td>What does a buffer of garbage do?</td>
+<td><code>mem 412 buf --fill 0xde --length 4096</code></td>
+</tr>
+</tbody></table>
+<h3 id="a-program’s-allocations"><a href="#a-program’s-allocations" class="headerlink" title="A program’s allocations"></a>A program’s allocations</h3><p>A program asks its C library for memory, and the library serves most
+requests from memory it already has, without a system call. A
+<a href="#function-faults">function fault</a> on <code>malloc</code> reaches every allocation:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine inject app add <span class="keyword">function</span> malloc --<span class="built_in">return</span> 0 --after 5 --<span class="built_in">times</span> 1 --<span class="keyword">in</span> <span class="built_in">comm</span>=<span class="built_in">sort</span> --at 628</span><br><span class="line">machine <span class="built_in">exec</span> app run --container api -- <span class="built_in">sort</span> -n /tmp/numbers</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sort: out of memory</span><br></pre></td></tr></table></figure>
+
+<p><code>sort</code> failed on its sixth allocation, and the next run, with the fault used
+up, sorted as before. <code>calloc</code>, <code>realloc</code> and <code>strdup</code> are functions of their
+own: name each that the program calls.</p>
+<h3 id="the-kernel’s-answer"><a href="#the-kernel’s-answer" class="headerlink" title="The kernel’s answer"></a>The kernel’s answer</h3><p><code>brk</code> grows the heap and <code>mmap</code> maps new memory. A fault on them is the
+kernel refusing, which the C library sees first: it turns a refused <code>brk</code>
+into an <code>mmap</code>, and a refused <code>mmap</code> into <code>malloc</code> returning NULL.</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine inject app add syscall brk ENOMEM --<span class="keyword">in</span> /usr/bin/app</span><br></pre></td></tr></table></figure>
+
+<p>A refused <code>brk</code> returns the break unchanged, as the kernel’s own refusal does,
+and the C library moves to <code>mmap</code>: with every <code>brk</code> of <code>sort</code> failing, it
+sorted 100,000 lines and exited 0. That is the test of a program that
+assumes its heap is contiguous.</p>
+<p>A program’s first <code>mmap</code> calls are its dynamic loader’s, mapping its
+libraries, and a fault on those stops the program before it runs. In a
+service <code>deb</code> built from <code>debian:bookworm-slim</code>, <code>sort</code> makes 8 <code>mmap</code> calls in all, and with
+<code>--after 5</code> it failed with <code>error while loading shared libraries: libc.so.6: failed to map segment from shared object</code>:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine inject app add syscall mmap ENOMEM --<span class="keyword">in</span> <span class="built_in">comm</span>=<span class="built_in">sort</span> --after 5</span><br><span class="line">machine <span class="built_in">exec</span> app run --container deb -- <span class="built_in">sort</span> /etc/hostname</span><br></pre></td></tr></table></figure>
+
+<p>The count of the loader’s calls depends on the program and its libraries, so
+add the fault with <code>--prob 0</code> first and read MATCHED to count them. A program
+with a small heap makes no <code>mmap</code> calls of its own, so for that program
+<code>function malloc</code> is the fault that reaches its allocations.</p>
+<h3 id="the-kernel’s-own-allocations"><a href="#the-kernel’s-own-allocations" class="headerlink" title="The kernel’s own allocations"></a>The kernel’s own allocations</h3><p><code>slab</code> and <code>pages</code> fail allocations inside the kernel, for work a system call
+or a page fault does for the program, as <a href="#kernel-faults">Kernel faults</a>
+describes. The program sees what the kernel does with the failure: a system
+call that returns <code>ENOMEM</code>, or a page fault that cannot be served. In one
+test, failing the 51st slab allocation of <code>sort</code> killed it with <code>SIGSEGV</code>.</p>
+<h3 id="a-service-out-of-memory"><a href="#a-service-out-of-memory" class="headerlink" title="A service out of memory"></a>A service out of memory</h3><p><a href="/docs/machine/container-faults/#container-faults"><code>machine containers memory</code></a> limits a container’s
+memory. Past the limit the machine’s kernel reclaims memory, and its
+out-of-memory killer kills a process of the container when it cannot:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine containers app memory api 32m</span><br><span class="line">machine <span class="built_in">exec</span> app run --container api -- sh -c <span class="string">&#x27;x=$(head -c 64000000 /dev/zero | tr &quot;\0&quot; a)&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">⚠ Exit status 137: killed by SIGKILL, as Docker reports a signal</span><br></pre></td></tr></table></figure>
+
+<p><code>--soft</code> sets a limit past which the kernel reclaims memory and slows the
+container’s processes without killing any of them, as memory pressure does.
+The machine has no swap, so what the program sees depends on what the kernel
+can reclaim:</p>
+<ul>
+<li><strong>Files the program reads</strong> are cached in memory the kernel can drop and
+read again. Past a soft limit the program keeps running, slower. For
+example, reading a 100MB file takes 0.20 seconds of machine time against a
+soft limit of 16MB and 0.02 seconds without. Its cache falls from 103MB to
+8MB, the cgroup counts 202 times over the limit, and nothing is killed.</li>
+<li><strong>Memory the program allocates</strong> has nowhere to go without swap, so past a
+soft limit its processes slow to a crawl. For example, a shell holding 40MB
+against a soft limit of 16MB makes no progress in 2 seconds of machine
+time. The cgroup counts 27,935 times over the limit and kills nothing, and
+the shell goes on once the limit is lifted:</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine containers app memory db 16m --soft</span><br><span class="line">machine containers app memory db 0 --soft       <span class="comment"># the soft limit lifted</span></span><br></pre></td></tr></table></figure>
+
+<p><code>machine containers app</code> shows each container’s limits in its LIMITS column,
+such as <code>memory 64MB soft 48MB</code>.</p>
+<h3 id="wrong-data"><a href="#wrong-data" class="headerlink" title="Wrong data"></a>Wrong data</h3><p><a href="/docs/machine/debugging/#debugging"><code>machine mem</code></a> writes a program’s memory while the machine is
+stopped. <code>^=</code> flips bits of a value, as it does in C, and <code>--fill</code> writes a
+pattern over a span of memory. Stop the program where the data is live first, at a
+breakpoint or a <code>run --until</code>. The names below stand for the program’s own
+variables and function:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">break</span> app add 412 process_record</span><br><span class="line">machine run app --iters 0                              <span class="comment"># until the breakpoint</span></span><br><span class="line">machine mem app 412 <span class="string">&#x27;checksum^=0x1&#x27;</span>                    <span class="comment"># one bit of checksum flipped</span></span><br><span class="line">machine mem app 412 <span class="string">&#x27;head=0&#x27;</span>                           <span class="comment"># a pointer set to NULL</span></span><br><span class="line">machine mem app 412 <span class="string">&#x27;$sp+8=-1&#x27;</span> g                       <span class="comment"># a word of the stack overwritten</span></span><br><span class="line">machine mem app 412 buf --fill 0xde --length 4096      <span class="comment"># a buffer of garbage</span></span><br></pre></td></tr></table></figure>
+
+<p>The answer names the bits, the address and the value before and after. In the
+next example the target is <code>optind</code>, a variable of the C library that a
+container’s shell maps. The shell has its own <code>optind</code> too, so the write names
+the library’s variable by its file, as <code>machine symbols</code> lists it:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine mem app 628 <span class="string">&#x27;/lib/libc.so.6:optind^=0x1&#x27;</span></span><br><span class="line">machine mem app 628 <span class="string">&#x27;$sp-64&#x27;</span> --fill AB --length 5</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">✔ Flipped 0x1 at 0x7fe1a2385248 &lt;optind&gt; of tid 628: 0x00000001 became 0x00000000</span><br><span class="line">✔ Filled 5 bytes at 0x7ffe41563260 of tid 628 with AB</span><br></pre></td></tr></table></figure>
+
+<p>Each write is recorded with the run, so a replay corrupts the same value at
+the same point, and a branch forked at a point before the write runs the
+program unharmed.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="resource-exhaustion"><a href="#resource-exhaustion" class="headerlink" title="Resource exhaustion"></a>Resource exhaustion</h2><p>A program runs out of a resource in two ways, and Machine tests both:</p>
+<ul>
+<li><strong>The resource runs out.</strong> A Linux limit on one container makes its
+processes meet the limit, as they would on a full production host. Use it
+to see how a service behaves as a whole when it hits the limit. Memory,
+processes and CPU are shared by the container’s processes. The open-file
+limit is each process’s own count.</li>
+<li><strong>One call fails.</strong> A system call fault makes one program get the error
+the resource gives, at the call chosen, while everything else runs on.
+Use it to test one error path, exactly and repeatably.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Run it out</th>
+<th>Fail one call</th>
+<th>The error</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CPU</td>
+<td><code>containers throttle db --cpus 0.1</code></td>
+<td></td>
+<td>none: everything slows</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td><code>containers memory db 64m</code></td>
+<td><code>inject add function malloc --return 0</code></td>
+<td>SIGKILL, or <code>malloc</code> returns NULL</td>
+</tr>
+<tr>
+<td>Processes</td>
+<td><code>containers pids db 50</code></td>
+<td><code>inject add syscall fork,vfork,clone EAGAIN</code></td>
+<td>EAGAIN</td>
+</tr>
+<tr>
+<td>Open files</td>
+<td><code>containers files api 64</code></td>
+<td><code>inject add syscall openat EMFILE</code></td>
+<td>EMFILE</td>
+</tr>
+<tr>
+<td>Ephemeral ports</td>
+<td><code>containers ports api 40000-40009</code></td>
+<td><code>inject add syscall connect EADDRNOTAVAIL</code></td>
+<td>EADDRNOTAVAIL</td>
+</tr>
+<tr>
+<td>Disk space, inodes</td>
+<td>fill a volume of its own</td>
+<td><code>inject add syscall write ENOSPC</code></td>
+<td>ENOSPC</td>
+</tr>
+</tbody></table>
+<p>A fault that fails one call also takes <code>--in</code>, which names the program whose
+call fails, as <a href="#one-failed-call">One failed call</a> shows. Memory is covered in
+<a href="#memory-faults">Memory faults</a>, and the rest of this section covers the other
+resources.</p>
+<table>
+<thead>
+<tr>
+<th>You want to know</th>
+<th>Command</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Does a service survive when it cannot start a process?</td>
+<td><code>containers pids db 10</code></td>
+<td><a href="/docs/machine/running-a-machine/#processes">Processes</a></td>
+</tr>
+<tr>
+<td>Does a program cope when it runs out of file descriptors?</td>
+<td><code>containers files api 32</code></td>
+<td><a href="#open-files">Open files</a></td>
+</tr>
+<tr>
+<td>Does a client cope when it runs out of local ports, or churns through them?</td>
+<td><code>containers ports api 40000-40001</code></td>
+<td><a href="#ephemeral-ports">Ephemeral ports</a></td>
+</tr>
+<tr>
+<td>Does the system cope with one slow service?</td>
+<td><code>containers throttle db --cpus 0.1</code></td>
+<td><a href="#cpu">CPU</a></td>
+</tr>
+<tr>
+<td>Does a service that crashes on a limit recover once the limit is lifted?</td>
+<td><code>containers memory hog 64m</code>, then <code>memory hog 0</code></td>
+<td><a href="#a-service-that-crashes-on-its-limit">A service that crashes on its limit</a></td>
+</tr>
+<tr>
+<td>Does a service survive its disk filling up?</td>
+<td>a volume of 64MB, filled with <code>dd</code></td>
+<td><a href="#a-full-disk">A full disk</a></td>
+</tr>
+<tr>
+<td>Does a program report a failed fork, a full disk or no inodes?</td>
+<td><code>inject add syscall fork,vfork,clone EAGAIN</code>, <code>write ENOSPC</code>, <code>mkdir ENOSPC</code></td>
+<td><a href="#one-failed-call">One failed call</a></td>
+</tr>
+</tbody></table>
+<h3 id="limits-on-a-container"><a href="#limits-on-a-container" class="headerlink" title="Limits on a container"></a>Limits on a container</h3><p><code>machine containers</code> sets each limit on one container. The limit holds across
+restarts until it is lifted, so a service that crashes on the limit and
+restarts meets it again. Each start applies the limit before the container’s
+program runs its first instruction, and a limit set on a stopped container
+applies when the container starts. A container that Compose recreates is a
+new container and starts without the limit. Use <code>--for 30s</code> to set the previous limit back after 30 seconds
+of machine time, on whichever start of the container runs then. A disk built
+before the machine’s kernel kept container limits is refused, with a hint to build the
+disk again.</p>
+<p>A limit of 0 sets back the container’s own: what its Compose file gives it,
+such as <code>mem_limit</code> or <code>pids_limit</code>, or no limit. A container with
+<code>mem_limit: 512m</code> and <code>memory api 128m</code> goes back to 512MB on <code>memory api 0</code>,
+running or stopped.</p>
+<p>After <code>pids db 10</code>, <code>machine containers app</code> shows the limit in the LIMITS
+column:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine containers app pids db 10</span><br><span class="line">machine containers app</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">SERVICE  CONTAINER       ID            STATE    IMAGE            ADDRESS     LINK         LIMITS</span><br><span class="line">api      compose-api-1   0474e6006f79  running  clockprobe:test  172.18.0.3  veth3ede11a  -</span><br><span class="line">db       compose-db-1    8ef3a4936249  running  clockprobe:test  172.18.0.4  veth31535d2  pids 10</span><br><span class="line">nest     compose-nest-1  6830a8b2a2fc  running  clockprobe:test  172.18.0.2  vetha032499  -</span><br></pre></td></tr></table></figure>
+
+<p>The other limits are set the same way, and a limit of 0 sets each one back:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">machine containers app pids db 20                <span class="comment"># 20 processes and threads</span></span><br><span class="line">machine containers app files api 64              <span class="comment"># 64 open files a process</span></span><br><span class="line">machine containers app ports api 40000-40009     <span class="comment"># 10 local ports for each destination</span></span><br><span class="line">machine containers app pids db 20 --<span class="keyword">for</span> 30s      <span class="comment"># set back after 30 seconds of machine time</span></span><br><span class="line">machine containers app pids db 0                 <span class="comment"># the container&#x27;s own limit</span></span><br><span class="line">machine containers app files api 0               <span class="comment"># the container&#x27;s own limit</span></span><br><span class="line">machine containers app ports api 0               <span class="comment"># the container&#x27;s own range</span></span><br></pre></td></tr></table></figure>
+
+<p>Each limit is set by a command the run records, so a replay sets it at the
+same point, the restarts included.</p>
+<h3 id="a-service-that-crashes-on-its-limit"><a href="#a-service-that-crashes-on-its-limit" class="headerlink" title="A service that crashes on its limit"></a>A service that crashes on its limit</h3><p>A service that dies of a limit and restarts by its Compose file’s
+<code>restart:</code> policy meets the limit again, and the run goes on. Here <code>hog</code>
+grows to 100MB five seconds after it starts, under <code>restart: always</code>:</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">services:</span></span><br><span class="line">  <span class="attr">hog:</span></span><br><span class="line">    <span class="attr">image:</span> <span class="string">clockprobe:test</span></span><br><span class="line">    <span class="attr">restart:</span> <span class="string">always</span></span><br><span class="line">    <span class="attr">command:</span> [<span class="string">&quot;sh&quot;</span>, <span class="string">&quot;-c&quot;</span>, <span class="string">&quot;sleep 5; x=$$(head -c 100000000 /dev/zero | tr &#x27;\\0&#x27; a); echo grew; sleep 100000&quot;</span>]</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine containers app memory hog 64m</span><br><span class="line">machine containers app stop hog</span><br><span class="line">machine containers app start hog</span><br><span class="line">machine run app --within 40s</span><br></pre></td></tr></table></figure>
+
+<p>The out-of-memory killer takes it each time it grows, 3 times in 40 seconds
+of machine time, and the console reports each exit:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">=== hog exited by itself: code 137. Its restart policy starts it again ===</span><br></pre></td></tr></table></figure>
+
+<p>Lifting the limit with <code>memory hog 0</code> while <code>hog</code> restarts lets it grow, and
+it prints <code>grew</code>. A
+service with no <code>restart:</code> policy that exits by itself ends the run, with
+its code.</p>
+<h3 id="processes-1"><a href="#processes-1" class="headerlink" title="Processes"></a>Processes</h3><p><code>pids</code> limits the processes and threads of a container. Past the limit, a
+<code>fork</code> or a new thread fails with EAGAIN, and the processes already running
+go on. Here a shell in <code>db</code> starts background jobs under a limit of 10:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine containers app pids db 10</span><br><span class="line">machine <span class="built_in">exec</span> app run --container db -- sh -c <span class="string">&#x27;for i in $(seq 20); do sleep 30 &amp; done&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sh: can&#x27;t fork: Resource temporarily unavailable</span><br></pre></td></tr></table></figure>
+
+<p>After <code>pids db 0</code>, running that command again starts all 20.</p>
+<h3 id="open-files"><a href="#open-files" class="headerlink" title="Open files"></a>Open files</h3><p><code>files</code> limits the files each process of a container may hold open.
+Sockets and pipes count as files. Past the limit, an <code>open</code>, a <code>socket</code> or
+an <code>accept</code> fails with EMFILE, and files already open stay open.</p>
+<p>The limit is set on the processes running now, and the processes they start
+take it. A process that <code>docker exec</code> starts, <code>machine exec --container</code>
+included, takes the container’s own limit. So set the limit while the
+program runs. Here a shell in <code>api</code> was already running when the limit was
+set:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">exec</span> app start --container api -- sh -c \</span><br><span class="line">  <span class="string">&#x27;cd /tmp; for i in $(seq 100); do : &gt; f$i; done; sleep 10; ulimit -n; timeout 2 tail -f f*&#x27;</span></span><br><span class="line">machine containers app files api 32</span><br><span class="line">machine run app --within 15s</span><br></pre></td></tr></table></figure>
+
+<p>The shell prints <code>32</code>. Then <code>tail</code> opens the files <code>f1</code> to <code>f100</code>, in the
+order <code>f1</code>, <code>f10</code> to <code>f19</code>, <code>f100</code>, <code>f2</code>. It holds 29 of them and its
+standard input, output and error, 32 files, and every file after that fails:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">tail: can&#x27;t open &#x27;f35&#x27;: Too many open files</span><br></pre></td></tr></table></figure>
+
+<p>A later <code>machine exec --container api -- sh -c &#39;ulimit -n&#39;</code> prints 1024,
+because a process <code>docker exec</code> starts does not take the limit set on the
+processes already running. It takes the container’s own limit. <code>files api 0</code>
+sets the running processes back to the container’s own limit, both its soft
+and its hard number.</p>
+<h3 id="ephemeral-ports"><a href="#ephemeral-ports" class="headerlink" title="Ephemeral ports"></a>Ephemeral ports</h3><p><code>ports</code> narrows the range of local ports a container’s connections take
+from. A connection is told apart by its local and remote address and port,
+so connections to different servers can share a local port. The range is
+not a count of connections: it runs out for one destination at a time. Here
+<code>db</code> runs a server on port 9000, and <code>api</code> connects to
+db’s address from the listing above, <code>172.18.0.4</code>, with 2 ports:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">exec</span> app start --container db -- tcpsvd 0 9000 <span class="built_in">cat</span></span><br><span class="line">machine containers app ports api 40000-40001</span><br><span class="line">machine <span class="built_in">exec</span> app run --container api -- sh -c \</span><br><span class="line">  <span class="string">&#x27;for i in 1 2 3; do (sleep 5 | telnet 172.18.0.4 9000 &gt;/dev/null) &amp; done; wait&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">telnet: can&#x27;t connect to remote host (172.18.0.4): Cannot assign requested address</span><br></pre></td></tr></table></figure>
+
+<p>Two connections take both ports, and the third fails with EADDRNOTAVAIL.
+Four things follow from how the kernel gives out ports:</p>
+<ul>
+<li><strong>A closed connection keeps its port for 60 seconds.</strong> Its side stays in
+TIME_WAIT. Short connections in a loop therefore run out of a small range
+even though no more than one is open at a time. Right after two
+connections close, <code>netstat -tan</code> shows both ports in TIME_WAIT, and 65
+seconds later neither.</li>
+<li><strong>Name lookups need a port too.</strong> A DNS query takes a UDP port from the
+same range. With both ports held, a client connecting to <code>db</code> by name
+failed with <code>telnet: bad address &#39;db&#39;</code>, before it tried to connect.</li>
+<li><strong>A program that binds port 0 before it connects gets EADDRINUSE.</strong>
+BusyBox <code>nc</code> does this: <code>nc: bind: Address already in use</code>.</li>
+<li><strong>A program that binds port 0 uses an even count of the range.</strong> Of a
+range of 3 ports, <code>nc</code> used 2.</li>
+</ul>
+<p>The range belongs to the container’s network. The command refuses a
+container on the machine’s network, whose range is every process’s. It also
+refuses a container on another container’s network, with a hint to set the
+range on the container whose network it is:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">✗ Not set: compose-sidecar-1 is on the network of compose-db-1.</span><br><span class="line">  Narrow the ports of compose-db-1 machine containers app ports compose-db-1 40000-40009</span><br></pre></td></tr></table></figure>
+
+<h3 id="a-full-disk"><a href="#a-full-disk" class="headerlink" title="A full disk"></a>A full disk</h3><p>A container’s own files are on the machine’s disk, shared by every
+container, so filling them fills the machine. A volume that is a filesystem
+of its own fills alone: only the services that mount it meet the full disk.
+A Compose file makes one in two ways:</p>
+<table>
+<thead>
+<tr>
+<th>Volume</th>
+<th>Full as a disk is</th>
+<th>After a restart</th>
+<th>Costs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A volume named in <code>x-machine</code>, with its size</td>
+<td>yes: an ext4 filesystem on a block device, with a journal, metadata and <code>fsync</code></td>
+<td>its files are kept</td>
+<td>room on the disk, up to its size</td>
+</tr>
+<tr>
+<td>A tmpfs volume, <code>driver_opts</code> with <code>size=</code></td>
+<td>no: in memory, where <code>fsync</code> does nothing and no write is delayed</td>
+<td>its files are gone</td>
+<td>the machine’s memory, up to its size</td>
+</tr>
+</tbody></table>
+<p>Use the <code>x-machine</code> volume to see what a service does on a full disk. A
+tmpfs volume answers whether it handles ENOSPC on a write, with no change to
+how the disk is built. Here <code>db</code> has a volume of 64MB at <code>/data</code>:</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">services:</span></span><br><span class="line">  <span class="attr">db:</span></span><br><span class="line">    <span class="attr">image:</span> <span class="string">clockprobe:test</span></span><br><span class="line">    <span class="attr">volumes:</span> [<span class="string">db-data:/data</span>]</span><br><span class="line"><span class="attr">volumes:</span></span><br><span class="line">  <span class="attr">db-data:</span> &#123;&#125;</span><br><span class="line"><span class="attr">x-machine:</span></span><br><span class="line">  <span class="attr">volumes:</span></span><br><span class="line">    <span class="attr">db-data:</span> <span class="string">64M</span></span><br></pre></td></tr></table></figure>
+
+<p>Filling it with one file runs it out of space, and many empty files run it
+out of inodes:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">exec</span> app run --container db -- <span class="built_in">dd</span> <span class="keyword">if</span>=/dev/zero of=/data/fill bs=1M</span><br><span class="line">machine <span class="built_in">exec</span> app run --container db -- <span class="built_in">dd</span> <span class="keyword">if</span>=/dev/zero of=/data/more bs=4k count=10 conv=fsync</span><br><span class="line">machine <span class="built_in">exec</span> app run --container db -- <span class="built_in">rm</span> /data/fill /data/more</span><br><span class="line">machine <span class="built_in">exec</span> app run --container db -- sh -c \</span><br><span class="line">  <span class="string">&#x27;mkdir /data/many; cd /data/many; i=0; while : &gt; f$i; do i=$((i+1)); done&#x27;</span></span><br><span class="line">machine <span class="built_in">exec</span> app run --container db -- <span class="built_in">rm</span> -r /data/many</span><br></pre></td></tr></table></figure>
+
+<p>The fill stops at 54.7MB of the filesystem’s 57MB, and the write after it
+stores one block of 10 and fails. The files stop at the 16,373rd, with
+blocks still free:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sh: can&#x27;t create f16372: No space left on device</span><br></pre></td></tr></table></figure>
+
+<p>Meanwhile <code>db</code> writes its own files outside <code>/data</code>, <code>api</code> writes its files,
+and the machine’s disk is untouched. Deleting the files ends the full disk.
+A tmpfs volume of 40MB stops a <code>dd</code> at 40MB with <code>No space left on device</code>,
+and is empty after its container restarts.</p>
+<p>Filling the machine’s own disk instead makes every container meet it, and
+the container runtime with them: <code>machine exec --container</code> then fails with
+<code>OCI runtime exec failed</code>. <code>machine exec</code> without <code>--container</code> still runs.</p>
+<h3 id="cpu"><a href="#cpu" class="headerlink" title="CPU"></a>CPU</h3><p><code>throttle</code> gives a container a share of a CPU. Nothing fails: every process
+of the container runs slower. For example, a loop in <code>db</code> that counts to
+200,000 takes 4.58 seconds of machine time, and 46.80 seconds with
+<code>--cpus 0.1</code>:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine containers app throttle db --cpus 0.1</span><br><span class="line">machine <span class="built_in">exec</span> app run --container db -- sh -c <span class="string">&#x27;i=0; while [ $i -lt 200000 ]; do i=$((i+1)); done&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="one-failed-call"><a href="#one-failed-call" class="headerlink" title="One failed call"></a>One failed call</h3><p>A <a href="#system-call-faults">system call fault</a> gives one program the error a
+resource gives, at the call chosen. Nothing runs out, and every other
+program runs on. Each fault below was added, then the program after it was
+run, then the fault was deleted with <code>machine inject app clear</code>. The
+programs are BusyBox’s, in the containers of the
+<a href="#ephemeral-ports">ports example</a>, and <code>tail</code> reads the files of the
+<a href="#open-files">open-files example</a>. <code>worker.sh</code> starts 3 background jobs and
+waits for them, and <code>machine put</code> copies it into <code>db</code>:</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#!/bin/sh</span></span><br><span class="line"><span class="keyword">for</span> i <span class="keyword">in</span> 1 2 3; <span class="keyword">do</span> <span class="built_in">sleep</span> 1 &amp; <span class="keyword">done</span></span><br><span class="line"><span class="built_in">wait</span></span><br><span class="line"><span class="built_in">echo</span> all started</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line">machine put app ./worker.sh /tmp/worker.sh --container db --mode 755</span><br><span class="line"></span><br><span class="line"><span class="comment"># A failed fork: the script&#x27;s second</span></span><br><span class="line">machine inject app add syscall fork,vfork,<span class="built_in">clone</span> EAGAIN --after 1 --<span class="built_in">times</span> 1 --<span class="keyword">in</span> <span class="built_in">comm</span>=worker.sh</span><br><span class="line">machine <span class="built_in">exec</span> app run --container db -- /tmp/worker.sh</span><br><span class="line">machine inject app clear</span><br><span class="line"></span><br><span class="line"><span class="comment"># Out of descriptors: the third file of 8</span></span><br><span class="line">machine inject app add syscall openat EMFILE --after 14 --<span class="built_in">times</span> 1 --<span class="keyword">in</span> <span class="built_in">comm</span>=<span class="built_in">tail</span></span><br><span class="line">machine <span class="built_in">exec</span> app run --container api -- sh -c <span class="string">&#x27;cd /tmp; timeout 1 tail -f f1 f2 f3 f4 f5 f6 f7 f8&#x27;</span></span><br><span class="line">machine inject app clear</span><br><span class="line"></span><br><span class="line"><span class="comment"># Out of local ports</span></span><br><span class="line">machine inject app add syscall connect EADDRNOTAVAIL --<span class="built_in">times</span> 1 --<span class="keyword">in</span> <span class="built_in">comm</span>=telnet</span><br><span class="line">machine <span class="built_in">exec</span> app run --container api -- sh -c <span class="string">&#x27;sleep 2 | telnet 172.18.0.4 9000&#x27;</span></span><br><span class="line">machine inject app clear</span><br><span class="line"></span><br><span class="line"><span class="comment"># A full disk: the 11th write</span></span><br><span class="line">machine inject app add syscall write ENOSPC --after 10 --<span class="built_in">times</span> 1 --<span class="keyword">in</span> <span class="built_in">comm</span>=<span class="built_in">dd</span></span><br><span class="line">machine <span class="built_in">exec</span> app run --container db -- <span class="built_in">dd</span> <span class="keyword">if</span>=/dev/zero of=/tmp/out bs=4k count=100</span><br><span class="line">machine inject app clear</span><br><span class="line"></span><br><span class="line"><span class="comment"># Out of inodes</span></span><br><span class="line">machine inject app add syscall <span class="built_in">mkdir</span> ENOSPC --<span class="keyword">in</span> <span class="built_in">comm</span>=<span class="built_in">mkdir</span></span><br><span class="line">machine <span class="built_in">exec</span> app run --container db -- <span class="built_in">mkdir</span> /tmp/new</span><br><span class="line">machine inject app clear</span><br></pre></td></tr></table></figure>
+
+<p>Each program reported its error:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">/tmp/worker.sh: line 0: can&#x27;t fork: Resource temporarily unavailable</span><br><span class="line">tail: can&#x27;t open &#x27;f3&#x27;: Too many open files</span><br><span class="line">telnet: can&#x27;t connect to remote host (172.18.0.4): Cannot assign requested address</span><br><span class="line">dd: error writing &#x27;/tmp/out&#x27;: No space left on device</span><br><span class="line">mkdir: can&#x27;t create directory &#x27;/tmp/new&#x27;: No space left on device</span><br></pre></td></tr></table></figure>
+
+<p>The C library’s <code>fork()</code> makes a different system call in each library: glibc
+calls <code>clone</code>, and musl, the C library of Alpine images, calls <code>fork</code> or
+<code>vfork</code>. Name all three and the fault takes either. A script run by its own
+path, <code>/tmp/worker.sh</code>, has its file name as its comm, so the fault takes
+that script and no other shell. Running out of inodes gives ENOSPC from the
+call that creates a file or a directory, as running out of space does.</p>
+<p>A count of calls includes the program’s start. The dynamic loader opens the
+program’s libraries with <code>openat</code> before <code>main</code> runs: 12 calls for <code>tail</code>
+here, of 20 in all for 8 files. <code>--after 9</code> made the loader fail with
+<code>error while loading shared libraries: libm.so.6</code>, and <code>--after 14</code> failed
+the third file. Read MATCHED in <code>machine inject app</code> to
+count a program’s calls, or use <code>--prob 0.01</code> to fail calls at random.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="kernel-faults"><a href="#kernel-faults" class="headerlink" title="Kernel faults"></a>Kernel faults</h2><p>The other subsystems fail work inside the kernel, after a system call has
+started, where a syscall fault never reaches. They take no errors: each fails
+the way the kernel would.</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">machine inject app add disk --<span class="built_in">times</span> 1 --<span class="keyword">in</span> /usr/bin/app        <span class="comment"># one disk request fails with EIO</span></span><br><span class="line">machine inject app add disk --prob 0.01 --<span class="keyword">in</span> all               <span class="comment"># a disk request in a hundred</span></span><br><span class="line">machine inject app add slab --after 50 --<span class="built_in">times</span> 1 --<span class="keyword">in</span> /usr/bin/app   <span class="comment"># its 51st allocation fails</span></span><br><span class="line">machine inject app add usercopy --after 100 --<span class="built_in">times</span> 1 --<span class="keyword">in</span> /usr/bin/app</span><br><span class="line">machine inject app add disk-timeout --<span class="built_in">times</span> 1 --<span class="keyword">in</span> /usr/bin/app <span class="comment"># its next disk request never completes</span></span><br></pre></td></tr></table></figure>
+
+<p>Five things decide whether you see the failure:</p>
+<ul>
+<li><strong>Who sends a disk request.</strong> <code>--in</code> names the task that sends the request,
+not the program the data belongs to. Your program sends its reads, its
+<code>O_DIRECT</code> writes and the writes <code>fsync</code> forces, so <code>--in /usr/bin/app</code> fails
+those. Ordinary writes wait in memory and the kernel’s flusher writes them
+later, so only <code>--in all</code> reaches them. To fail a program’s writes, name its
+files with <code>--file</code> and use <code>--in all</code>, as <a href="#disk-faults">Disk faults</a> does.</li>
+<li><strong>A program’s first moments.</strong> When a program starts, the kernel copies its
+arguments in and allocates for it. A <code>usercopy</code> or allocation fault that fires
+then kills the program before your code runs. Use <code>--after</code>, or add the fault
+once the program is up.</li>
+<li><strong>The kernel copes with some failures.</strong> A failed page allocation is often
+retried, and the program never sees it. <code>MATCHED</code> and <code>FIRED</code> in the list
+still show that the fault fired.</li>
+<li><strong>The kernel reads a page more than once.</strong> A buffered read goes out as
+readahead, and when that fails the kernel reads the pages again before it
+gives up. How many requests it makes depends on how it splits the read: for
+a file of 8KB, <code>cat</code> read the file fine with <code>--times 1</code> and <code>--times 2</code>,
+and got <code>I/O error</code> with <code>--times 3</code>, all 3 of its requests failed. Leave
+out <code>--times</code> for the program to get <code>EIO</code>. An <code>O_DIRECT</code> read fails on its
+first request.</li>
+<li><strong><code>disk-timeout</code> hangs.</strong> The request is lost, and the task waiting for it
+stays stuck until the machine stops. This is a hung device: no timeout fires
+and no reset follows. Use it to see which other parts of the program notice
+the hang. Name your program in <code>--in</code>: with <code>--in all</code>
+the lost request may be the kernel’s own, and whatever waits on that disk
+hangs with it.</li>
+</ul>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="disk-faults"><a href="#disk-faults" class="headerlink" title="Disk faults"></a>Disk faults</h2><p>The faults above are errors: your program is told something failed. Real disks
+also fail silently. A write reports success and the data is wrong, half there,
+or not there at all. <code>disk-corrupt</code>, <code>disk-torn</code> and <code>disk-lost</code> are those
+failures. The request succeeds, and the damage is found later, or never.</p>
+<table>
+<thead>
+<tr>
+<th>You want to know</th>
+<th>Fault</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Does the database notice a bad block when it reads its data files?</td>
+<td><code>disk-corrupt --file &#39;/var/lib/db/*/data.bin&#39; --in all</code></td>
+</tr>
+<tr>
+<td>Does the program trust bytes it read without a checksum?</td>
+<td><code>disk-corrupt --op read --file /srv/app/state.json --in all</code></td>
+</tr>
+<tr>
+<td>Does recovery handle a log record only half written?</td>
+<td><code>disk-torn --file /var/lib/db/wal --times 1 --in all</code></td>
+</tr>
+<tr>
+<td>Does it notice a committed write that never arrived?</td>
+<td><code>disk-lost --file /var/lib/db/wal --after 10 --times 1 --in all</code></td>
+</tr>
+<tr>
+<td>Does the filesystem survive damage to its own metadata?</td>
+<td><code>disk-corrupt --sectors LO:HI --in all</code>, the sectors of its inode table or journal</td>
+</tr>
+</tbody></table>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine inject app add disk-corrupt --file <span class="string">&#x27;/var/lib/db/*/data.bin&#x27;</span> --op write --bytes 8 --<span class="built_in">times</span> 1 --<span class="keyword">in</span> all</span><br><span class="line">machine inject app add disk-torn --file /var/lib/db/wal --<span class="built_in">times</span> 1 --<span class="keyword">in</span> all</span><br><span class="line">machine inject app add disk-lost --file /var/lib/db/wal --after 10 --<span class="built_in">times</span> 1 --<span class="keyword">in</span> all</span><br><span class="line">machine inject app add disk-corrupt --op <span class="built_in">read</span> --prob 0.01 --<span class="keyword">in</span> /usr/bin/app</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong><code>--file</code> is a pattern.</strong> <code>*</code> matches within a directory and <code>**</code> across
+directories. Programs often name their files as they run, and a pattern names
+them before they exist. A file the program already holds open or maps, such
+as a running database’s WAL, matches too. A file inside a container is named
+by its path in the container.</li>
+<li><strong><code>--in all</code> with <code>--file</code>.</strong> Ordinary writes reach the disk from the kernel’s
+flusher, not from your program, so <code>--in all</code> is what reaches them. <code>--file</code>
+keeps the fault on your file.</li>
+<li><strong>The page cache hides a damaged write.</strong> The kernel keeps the bytes your
+program wrote in memory, so the program reads them back clean until they are
+read from the disk again: with <code>O_DIRECT</code>, after
+<code>echo 3 &gt; /proc/sys/vm/drop_caches</code>, or in a branch forked later. A damaged
+read is the other way round: the bad bytes go into the page cache, and every
+reader sees them until the kernel drops the page.</li>
+<li><strong>A tear is whole sectors.</strong> Machine tears a write at sector granularity:
+each 512-byte sector is written whole or not at all, so a write of one sector
+does not tear. A torn write keeps at least one sector of the new data and
+loses at least one. Real disks differ in what they write atomically; this is
+the model Machine applies.</li>
+<li><strong><code>--sectors</code> aims below the files.</strong> It names 512-byte sectors of the whole
+disk, so it reaches what <code>--file</code> cannot: the filesystem’s inodes, bitmaps
+and journal. The filesystem’s own tools say where those are, such as
+<code>dumpe2fs</code> and <code>debugfs</code> for ext4, in blocks of its partition. With 4 KiB
+blocks, block N starts at sector 8 × N plus the partition’s first sector,
+which <code>/sys/class/block/vda1/start</code> holds, or 0 for a filesystem on the
+whole disk. Alternatively, stop at a write with <code>catch add io</code>, described
+below, and read its sectors from the stop message.</li>
+<li><strong><code>disk-lost</code> is one write, not a crash.</strong> The lost write reports success,
+and the writes after it still land. A power cut loses every write since the
+last flush, and the disk faults do not model one. For that, use
+<a href="/docs/machine/container-faults/#a-crash"><code>machine containers crash</code></a>: it loses the
+writes a service’s volumes had not synced.</li>
+</ul>
+<p>A replay damages the same bytes, so a bug you find this way is found again on
+every replay of the run.</p>
+<p><strong>A worked example: ClickHouse.</strong> ClickHouse writes each part of a table into a
+directory it names as it goes, such as <code>all_12_12_0</code>, and checks the part’s
+checksums when it reads it back. Here ClickHouse runs in the service <code>app</code>, as
+a disk built with <code>--from clickhouse/clickhouse-server</code> runs it, and <code>db.t</code> is a
+MergeTree table. <code>clickhouse-client</code> is in the container, so it runs with
+<code>--container app</code>. <code>sync</code> and <code>drop_caches</code> act on the whole machine and run
+without it.</p>
+<p>The file a fault names is the path the program opens. A table of an <code>Atomic</code>
+database, the default, is a link: <code>data/db/t</code> points into
+<code>/var/lib/clickhouse/store</code>, where ClickHouse writes each part. To damage one
+column file of the next part written and see what ClickHouse does:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">machine inject app add disk-corrupt --file <span class="string">&#x27;/var/lib/clickhouse/store/**/data.bin&#x27;</span> \</span><br><span class="line">    --op write --bytes 8 --<span class="built_in">times</span> 1 --<span class="keyword">in</span> all</span><br><span class="line">machine <span class="built_in">exec</span> app run --container app -- clickhouse-client -q <span class="string">&quot;INSERT INTO db.t SELECT number FROM numbers(1000000)&quot;</span></span><br><span class="line">machine <span class="built_in">exec</span> app run -- <span class="built_in">sync</span></span><br><span class="line">machine <span class="built_in">exec</span> app run -- sh -c <span class="string">&#x27;echo 3 &gt; /proc/sys/vm/drop_caches&#x27;</span></span><br><span class="line">machine <span class="built_in">exec</span> app run --container app -- clickhouse-client -q <span class="string">&quot;CHECK TABLE db.t&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p><code>CHECK TABLE</code> prints <code>0</code>: a part failed its checksum. With
+<code>SETTINGS check_query_single_value_result = 0</code> it names the part:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">all_2_2_0	0	Code: 40. DB::Exception: Checksum mismatch for file data.bin in data part all_2_2_0 (ca04d56da06c3776cca5507fb30255db vs 0bfa9b09000d6890888463cf7622b8a7). (CHECKSUM_DOESNT_MATCH) (version 24.8.14.39 (official build))</span><br></pre></td></tr></table></figure>
+
+<p>To damage one part you have already seen, find its name first on a branch, and
+keep your run where it is. In this run the table already holds three parts,
+so the branch’s insert writes the fourth:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine fork app --name peek</span><br><span class="line">machine <span class="built_in">exec</span> app/peek run --container app -- clickhouse-client -q <span class="string">&quot;INSERT INTO db.t SELECT number FROM numbers(1000000)&quot;</span></span><br><span class="line">machine <span class="built_in">exec</span> app/peek run --container app -- sh -c <span class="string">&#x27;readlink -f /var/lib/clickhouse/data/db/t; ls /var/lib/clickhouse/data/db/t&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">/var/lib/clickhouse/store/1a4/1a4d2927-2bb1-4690-a797-0350ac2bc365</span><br><span class="line">all_1_1_0</span><br><span class="line">all_2_2_0</span><br><span class="line">all_3_3_0</span><br><span class="line">all_4_4_0</span><br><span class="line">detached</span><br><span class="line">format_version.txt</span><br></pre></td></tr></table></figure>
+
+<p>ClickHouse writes a new part into a directory named <code>tmp_insert_</code> followed by
+the part’s name, then renames the directory. The fault names the directory
+ClickHouse writes into, in the table’s directory under <code>store</code>:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine inject app add disk-corrupt --op write --bytes 8 --<span class="built_in">times</span> 1 --<span class="keyword">in</span> all \</span><br><span class="line">    --file /var/lib/clickhouse/store/1a4/1a4d2927-2bb1-4690-a797-0350ac2bc365/tmp_insert_all_4_4_0/data.bin</span><br></pre></td></tr></table></figure>
+
+<p>The run is deterministic, so your run writes the same part as the branch did.
+The name of an insert’s part stays the same, but a merge’s part name can
+change, because any fault slightly changes how the machine runs. A pattern
+covers both cases.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="faults-that-cycle"><a href="#faults-that-cycle" class="headerlink" title="Faults that cycle"></a>Faults that cycle</h2><p>Real outages come in bursts: a disk that is flaky for two seconds, a network
+that drops for five. <code>--prob</code> fails calls one at a time and independently,
+which rarely exercises retries, backoff or a circuit breaker. <code>--on</code> and
+<code>--off</code> make a fault active for a stretch of machine time, rest for another,
+and repeat:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine inject app add disk --file /var/lib/db/data --on 2s --off 5s --<span class="keyword">in</span> all</span><br><span class="line">machine inject app add syscall open,openat ENOENT --<span class="keyword">in</span> tgid=63 --on 2s --off 3s --seed 5</span><br></pre></td></tr></table></figure>
+
+<p>The first fails the data file’s disk requests for 2 seconds in every 7. The
+cycle starts when the fault is added, active first, on the machine’s own
+clock, so a slow host changes nothing and a replay crosses every edge at the
+same instruction. The machine’s clock is not the date programs in the machine read, so a
+<code>machine clock</code> change does not move a window. While a fault is off, it
+matches no call and counts none, so <code>--after</code> and <code>--times</code> count only the
+calls in its active windows. A cycling fault needs both <code>--on</code> and <code>--off</code>,
+each a whole number of milliseconds from 1ms to a day.</p>
+<p>The listing says which window each fault is in and how long it has left.
+After the second command it reads:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">#   INJECT                 ERRORS                   DELAY        IN               FIRES                 PROB       SEED  MATCHED   FIRED</span><br><span class="line">1   syscall open           ENOENT                   -            tgid=63          every call               1          5        0       0</span><br><span class="line">    on 2s  off 3s  now on, 2s left</span><br><span class="line">2   syscall openat         ENOENT                   -            tgid=63          every call               1          5        0       0</span><br><span class="line">    on 2s  off 3s  now on, 2s left</span><br></pre></td></tr></table></figure>
+
+<p><a href="/docs/machine/commands/#machine-inject"><code>machine inject app</code></a> later shows the window
+moving: <code>now on, 996ms left</code> one second in, and <code>now off, 2496ms left</code> at two
+and a half seconds.</p>
+<p>A shell loop that opens a file twice a second under the second command sees
+4 failures, then 6 successes, over and over: 2 seconds failing, 3 seconds
+working. Each window has a fixed length. To try outages of other
+lengths, fork branches from one checkpoint and give each its own <code>--on</code> and
+<code>--off</code>.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="stopping-at-a-fault"><a href="#stopping-at-a-fault" class="headerlink" title="Stopping at a fault"></a>Stopping at a fault</h2><p>To look at the program at the moment a fault fires, add a catchpoint for it:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine catch app add fault openat</span><br><span class="line">machine catch app add fault disk</span><br><span class="line">machine catch app add fault disk-corrupt</span><br><span class="line">machine run app --iters 0                      <span class="comment"># until a catchpoint</span></span><br></pre></td></tr></table></figure>
+
+<p>The run stops where the fault fires, before a system call’s wait and error, and
+says which: <code>Stopped at catchpoint 1: fault openat EACCES, in tid 229</code>, or
+<code>fault disk, in tid 77</code>. See <a href="/docs/machine/debugging/#debugging">Debugging</a> for catchpoints.</p>
+<h3 id="stopping-at-a-file’s-i-o"><a href="#stopping-at-a-file’s-i-o" class="headerlink" title="Stopping at a file’s I/O"></a>Stopping at a file’s I/O</h3><p>An <code>io</code> catchpoint stops the run at a disk request, with no fault. <code>--file</code>
+takes the same patterns as a disk fault, and <code>--op</code> takes <code>read</code> or <code>write</code>:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine catch app add io --file <span class="string">&#x27;/var/lib/clickhouse/store/**/data.bin&#x27;</span> --op write</span><br><span class="line">machine run app --iters 0</span><br></pre></td></tr></table></figure>
+
+<p>The run stops as the request is sent, before any disk fault decides on it, and
+names the request: <code>Stopped at catchpoint 1: io write 1058144:1058151, in tid 266</code>. A fault added there decides on that same request. Name it by its file:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine inject app add disk-lost --file <span class="string">&#x27;/var/lib/clickhouse/store/**/data.bin&#x27;</span> --<span class="built_in">times</span> 1 --<span class="keyword">in</span> all</span><br><span class="line">machine catch app delete 4                     <span class="comment"># the io catchpoint, after the three above</span></span><br><span class="line">machine run app --iters 0</span><br></pre></td></tr></table></figure>
+
+<p>Or by its sectors and its task, which name this request and no other:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine inject app add disk-corrupt --sectors 1058144:1058151 --<span class="built_in">times</span> 1 --<span class="keyword">in</span> tid=266</span><br></pre></td></tr></table></figure>
+
+<p>An ordinary write is sent by the kernel’s flusher, so the stop names a kernel
+task such as <code>kworker/u4:1</code>. <code>--in tid=N</code> names that task as well as any
+other.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="changing-faults"><a href="#changing-faults" class="headerlink" title="Changing faults"></a>Changing faults</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine inject app delete 2       <span class="comment"># by its number in the list</span></span><br><span class="line">machine inject app clear</span><br></pre></td></tr></table></figure>
+
+<p>At the <a href="/docs/machine/running-a-machine/#interactive-mode">control prompt</a> the command is
+<code>/inject</code>, with the same words, and <code>/tasks exist</code> checks first:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">/tasks exist /usr/bin/app</span><br><span class="line">/inject add syscall openat ENOENT --in /usr/bin/app</span><br></pre></td></tr></table></figure>
+
+<p>Faults and <a href="/docs/machine/steering-programs/#plans">plans</a> work together. Add the faults, then run the plan:
+the faults apply to every stretch of execution, whatever the plan chooses. To
+change them partway, stop, change them, and run on.</p>
+<p>From Python, <code>run.inject.add(...)</code> takes the same subsystem, errors and
+options, with <code>in_=</code> for <code>--in</code>, and <code>run.inject()</code> lists the faults with
+their counts. <a href="/docs/machine/python-sdk/#faults">The SDK’s Faults</a> has an example.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="what-a-fault-misses"><a href="#what-a-fault-misses" class="headerlink" title="What a fault misses"></a>What a fault misses</h2><ul>
+<li><strong>A C function is not always the system call of its name, and C libraries
+differ.</strong> glibc’s <code>open()</code> calls <code>openat</code>, musl’s calls <code>open</code>, and glibc’s
+<code>stat()</code> calls <code>newfstatat</code>. Name both, <code>open,openat</code>, to cover either.
+<a href="/docs/machine/commands/#machine-syscalls"><code>machine syscalls app</code></a> lists the names the
+kernel uses.</li>
+<li><strong>Give <code>--seed</code> in a script that records again.</strong> Without it each run draws
+its own seed. A replay needs none: the run keeps the fault as it was added.</li>
+<li><strong>64-bit system calls only.</strong> A 32-bit call, made with <code>int 0x80</code>, never fails.</li>
+<li><strong>Calls the vDSO answers never reach the kernel.</strong> <code>clock_gettime</code>,
+<code>gettimeofday</code>, <code>time</code> and <code>getcpu</code> return from the vDSO without a system call, so
+a fault on them matches nothing and MATCHED stays 0.</li>
+<li><strong>16 faults, and 30 errors in one.</strong> Delete a fault to add another, and use
+<code>--pick</code> to take 30 or fewer of <code>all</code>.</li>
+<li><strong>A fault that fired is not a failure the program saw.</strong> The kernel retries
+an allocation, rereads a page and recovers a filesystem, and a program
+retries a call. <code>FIRED</code> says the fault fired, and <code>MATCHED</code> 0 says it never
+met a call, so nothing was tested. Whether the program failed is a question
+for the program: check its output, its exit status or its data after the
+fault, as well as the counts.</li>
+<li><strong>A fault matches the system call, the task that makes it and the count of calls.</strong>
+It does not look at the arguments, so “openat of /etc/passwd” is not a fault.
+Stop at the call and fail that one instead.</li>
+</ul>
+</section>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="/docs/machine/steering-programs/"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Steering programs</span></a><a class="docs-chapter-link docs-chapter-next" href="/docs/machine/container-faults/"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Container faults</span></a></nav><p>ClickHouse is a registered trademark of ClickHouse, Inc. See <a target="_blank" rel="noopener external nofollow noreferrer" href="https://clickhouse.com/">clickhouse.com</a>.</p>
+                <div class="handbook-divider"></div>
+                <div class="handbook-nav">
+                    
+                    
+                </div>
+            </div>
+            <aside class="docs-onpage" aria-label="In this section" hidden>
+                <p class="docs-onpage-title">In this section</p>
+                <ol class="docs-onpage-list"></ol>
+            </aside>
+            <div class="handbook-jump">
+                <button type="button" class="handbook-jump-top" onclick="window.scrollTo({ top: 0, behavior: 'instant' });" aria-label="Back to top">
+                    <span class="fas fa-chevron-up" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/js/docs-search.js" defer></script>
+<script src="/js/docs-parts.js" defer></script>
+<script src="/js/docs-onpage.js" defer></script>
+<script>
+    window.addEventListener("load", function(){
+        var sidebar = document.getElementById("sidebar");
+        var small = window.matchMedia("(max-width: 991.98px)");
+
+        /* Clicking a heading in the text gives the address its #id, so the place can be shared,
+           brings the heading to the top, and shows its entry in the Contents. */
+        document.querySelectorAll(".handbook h1, .handbook h2, .handbook h3, .handbook h4, .handbook h5, .handbook h6").forEach(function(element){
+            element.addEventListener("click", function(event){
+                var element_id = element.getAttribute("id");
+                /* As a link to it would: the heading goes to the top (js/docs-search.js settles a
+                   hash change), where the Contents and "In this section" mark it. */
+                if (element_id) {
+                    history.replaceState(null, "", "#" + encodeURIComponent(element_id));
+                    window.dispatchEvent(new HashChangeEvent("hashchange"));
+                }
+                var toc_element = document.querySelector(".toc .toc-item .toc-link[href=\"#" + encodeURI(element_id) + "\"]");
+                if (!toc_element) {
+                    return;
+                }
+                var section = toc_element.closest(".toc-level-1");
+                if (section) {
+                    section.classList.remove("is-collapsed");
+                    var toggle = section.querySelector(":scope > .toc-toggle");
+                    if (toggle) { toggle.setAttribute("aria-expanded", "true"); }
+                }
+                if (sidebar && small.matches) { sidebar.classList.add("is-open"); }
+                toc_element.scrollIntoView({block: 'center'});
+                toc_element.classList.add("active");
+                setTimeout(function(){
+                    toc_element.classList.remove("active");
+                }, 1000);
+            }, true);
+        });
+    });
+</script>
+
+    </main>
+  </div>
+  
+  <div class="container-footer" id="container-footer">
+    <footer> <div class="container">
+    <a class="footer-mark" href="/" aria-label="TestFlows home"><span class="footer-mark-glyph" aria-hidden="true"></span></a>
+    <div class="site-footer-grid row">
+        <div class="col-6 col-md site-footer-col">
+            <h3>Products</h3>
+            <ul>
+                <li><a href="/framework/">Framework</a></li>
+                <li><a href="/machine/">Machine</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Developers</h3>
+            <ul>
+                <li><a href="/docs/">Docs</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/">PyPI</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://status.testflows.com/">Status</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="/contact.html">Contact</a></li>
+                <li><a href="/legal/">Legal</a></li>
+                <li><a href="/legal/trademark-policy/">Trademark</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Community</h3>
+            <ul>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows">GitHub</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/company/testflows-com-open-source-testing-framework/">LinkedIn</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/TestFlowsOSTF">X</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>AI Agents</h3>
+            <ul>
+                
+                <li><a href="/docs/machine/fault-injection.md" title="This page in Markdown">Markdown</a></li>
+                
+                <li><a href="/llms.txt" title="Index of pages (llms.txt)">Index</a></li>
+                <li><a href="/agents.md" title="Guide for agents (agents.md)">Guide</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="site-footer-bottom">
+        <div>
+            Copyright 2020-2026 Katteli Inc. All rights reserved.
+        </div>
+        <div class="site-footer-social">
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/" aria-label="PyPI"><span class="fab fa-python"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/company/testflows-com-open-source-testing-framework/" aria-label="LinkedIn"><span class="fab fa-linkedin"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/TestFlowsOSTF" aria-label="X"><span class="fab fa-x-twitter"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows" aria-label="GitHub"><span class="fab fa-github"></span></a>
+        </div>
+    </div>
+</div>
+ </footer>
+  </div>
+  
+  <script src="/js/jquery-3.4.1.slim.js"></script>
+<script src="/js/popper.min.js"></script>
+<script src="/js/bootstrap/bootstrap.min.js"></script>
+<script src="/js/machine-hero-type.js?v=1796324793249"></script>
+<script src="/js/download-platforms.js?v=1796324793249"></script>
+<script src="/js/anchor-case.js?v=1796324793249"></script>
+
+
+
+
+
+
+<script defer src="/js/vendor/cloudflare-beacon-2026.10.1.min.js" data-cf-beacon='{"token": "ab95920418b1480e9f8458e94fe40615"}'></script>
+
+<script>
+var isInViewport = function (elem) {
+    var bounding = elem.getBoundingClientRect();
+    return (
+        bounding.top >= 0 &&
+        bounding.left >= 0 &&
+        bounding.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+        bounding.right <= (window.innerWidth || document.documentElement.clientWidth)
+    );
+};
+var banner = document.querySelector('.banner');
+if (banner) {
+	window.addEventListener('scroll', function (event) {
+		if (isInViewport(banner)) {
+			banner.classList.remove("not-in-view");
+		} else {
+			banner.classList.add("not-in-view");
+		}
+	}, false);
+}
+// Code block copy: a click on a code block copies its code. Its button is added the first time
+// the pointer reaches the block and is kept, shown by CSS on hover: one listener for the page,
+// and no element added and removed on every pass of the pointer, which on the docs, hundreds
+// of blocks in one long page, made a scroll under the pointer relayout the page again and again.
+(function () {
+    function figureOf(target) {
+        return target && target.closest ? target.closest("figure.highlight") : null;
+    }
+    document.addEventListener("mouseover", function (event) {
+        var figure = figureOf(event.target);
+        if (!figure || figure.querySelector(":scope > .codeblock-copy")) return;
+        var button = document.createElement("button");
+        button.className = "btn codeblock-copy";
+        button.type = "button";
+        button.setAttribute("aria-label", "Copy the code");
+        button.innerHTML = '<i class="fas fa-clipboard" aria-hidden="true"></i>';
+        figure.appendChild(button);
+    });
+    document.addEventListener("click", function (event) {
+        var figure = figureOf(event.target);
+        if (!figure || !navigator.clipboard) return;
+        var code = figure.querySelector(".code");
+        if (!code) return;
+        navigator.clipboard.writeText(code.innerText.trimEnd()).then(function () {
+            var icon = figure.querySelector(":scope > .codeblock-copy i");
+            if (icon) { icon.classList.remove("fa-clipboard"); icon.classList.add("fa-clipboard-check"); }
+            figure.classList.add("copied");
+            setTimeout(function () { figure.classList.remove("copied"); }, 1600);
+        });
+    });
+})();
+
+// Netcup-style menu (Bootstrap collapse) — mobile overlay helpers
+$(function () {
+    var $menu = $('#navbarNav');
+    var $toggler = $('#main-nav .navbar-toggler');
+    if (!$menu.length || !$toggler.length) {
+        return;
+    }
+
+    function setOpen(open) {
+        $toggler.toggleClass('is-open', open);
+        $toggler.attr('aria-expanded', open ? 'true' : 'false');
+        $toggler.attr('aria-label', open ? 'Close menu' : 'Toggle navigation');
+        document.body.classList.toggle('menu-open', open);
+    }
+
+    $menu.on('show.bs.collapse', function () {
+        setOpen(true);
+    });
+    $menu.on('hide.bs.collapse', function () {
+        setOpen(false);
+    });
+
+    $(document).on('keydown.siteMenu', function (event) {
+        if (event.key === 'Escape' && $menu.hasClass('show')) {
+            $menu.collapse('hide');
+        }
+    });
+
+    $menu.on('click', '.nav-link', function () {
+        if (window.matchMedia('(max-width: 991.98px)').matches) {
+            $menu.collapse('hide');
+        }
+    });
+});
+
+// disabling form submissions if there are invalid fields
+(function() {
+    'use strict';
+    window.addEventListener('load', function() {
+      // Fetch all the forms we want to apply custom Bootstrap validation styles to
+      var forms = document.getElementsByClassName('needs-validation');
+      // Loop over them and prevent submission
+      var validation = Array.prototype.filter.call(forms, function(form) {
+        form.addEventListener('submit', function(event) {
+          if (form.checkValidity() === false) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add('was-validated');
+        }, false);
+      });
+    }, false);
+  })();
+
+(function () {
+    var btn = document.getElementById("theme-toggle");
+    var logo = document.getElementById("navbar-logo");
+
+    function currentTheme() {
+        var t = document.documentElement.getAttribute("data-theme");
+        return t === "light" ? "light" : "dark";
+    }
+
+    function syncLogo(theme) {
+        if (!logo) return;
+        var src = theme === "light"
+            ? logo.getAttribute("data-logo-light")
+            : logo.getAttribute("data-logo-dark");
+        if (src && logo.getAttribute("src") !== src) {
+            logo.setAttribute("src", src);
+        }
+    }
+
+    function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        try {
+            localStorage.setItem("tf-theme", theme);
+        } catch (e) {}
+        syncLogo(theme);
+        if (!btn) return;
+        var next = theme === "light" ? "dark" : "light";
+        btn.setAttribute("aria-label", "Switch to " + next + " theme");
+        btn.setAttribute("title", "Switch to " + next + " theme");
+    }
+
+    applyTheme(currentTheme());
+    if (btn) {
+        btn.addEventListener("click", function () {
+            applyTheme(currentTheme() === "light" ? "dark" : "light");
+        });
+    }
+})();
+</script>
+
+</body>
+</html>
+
+

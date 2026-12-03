@@ -10,10 +10,21 @@
     try {
       var t = localStorage.getItem("tf-theme");
       if (t !== "light" && t !== "dark") t = "dark";
+      /* ?print: the light theme, for the PDF printed from the one-page manual (tools/docs_pdf.py) */
+      if (/[?&]print\b/.test(location.search)) t = "light";
       document.documentElement.setAttribute("data-theme", t);
     } catch (e) {
       document.documentElement.setAttribute("data-theme", "dark");
     }
+    /* Paper is white: a page prints in the light theme, and goes back to the reader's after. */
+    var shown;
+    window.addEventListener("beforeprint", function () {
+      shown = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", "light");
+    });
+    window.addEventListener("afterprint", function () {
+      if (shown) document.documentElement.setAttribute("data-theme", shown);
+    });
   })();
   </script>
   <% if (page.portal_auth_gate) { %>
@@ -104,7 +115,7 @@
   <link rel="icon" href="<%- config.root %>img/favicon-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="<%- config.root %>apple-touch-icon.png">
   <%# Every asset from this site: a file from another host sends it each visitor's address. %>
-  <link rel="stylesheet" href="<%- config.root %>css/fonts.css?v=4" type="text/css">
+  <link rel="stylesheet" href="<%- config.root %>css/fonts.css?v=6" type="text/css">
   <%# The math styles only where a page renders math: hexo-math's injector, off in _config.yml, put them on every page. %>
   <%# A listing renders its posts' excerpts: blog.ejs from site.posts, an archive from page.posts. %>
   <% var listed = page.layout === 'blog' ? site.posts.toArray() : (page.posts && page.posts.toArray ? page.posts.toArray() : []); %>
@@ -113,12 +124,12 @@
   <link rel="stylesheet" href="<%- config.root %>css/math/katex.min.css?v=1" type="text/css">
   <link rel="stylesheet" href="<%- config.root %>css/math/hexo-math.css?v=1" type="text/css">
   <% } %>
-  <link rel="stylesheet" href="<%- config.root %>css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="<%- config.root %>css/highlight.css?v=<%- Date.now() %>" media="screen" type="text/css">
+  <link rel="stylesheet" href="<%- config.root %>css/bootstrap/bootstrap.css" type="text/css">
+  <link rel="stylesheet" href="<%- config.root %>css/highlight.css?v=<%- Date.now() %>" type="text/css">
   <link rel="stylesheet" href="<%- config.root %>css/fontawesome/css/all.css?v=1.0" type="text/css">
   <% /* Theme modules — order: tokens → base → chrome → pages */ %>
   <% var tfCss = ['tokens','base','nav','footer','hero','index','machine','blog','contact','legal','docs','home','portal','content','misc']; %>
   <% tfCss.forEach(function (name) { %>
-  <link rel="stylesheet" href="<%- config.root %>css/tf/<%= name %>.css?v=<%- Date.now() %>" media="screen" type="text/css">
+  <link rel="stylesheet" href="<%- config.root %>css/tf/<%= name %>.css?v=<%- Date.now() %>" type="text/css">
   <% }); %>
 </head>

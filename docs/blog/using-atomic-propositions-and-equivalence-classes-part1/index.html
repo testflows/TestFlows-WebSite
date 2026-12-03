@@ -10,10 +10,21 @@
     try {
       var t = localStorage.getItem("tf-theme");
       if (t !== "light" && t !== "dark") t = "dark";
+      /* ?print: the light theme, for the PDF printed from the one-page manual (tools/docs_pdf.py) */
+      if (/[?&]print\b/.test(location.search)) t = "light";
       document.documentElement.setAttribute("data-theme", t);
     } catch (e) {
       document.documentElement.setAttribute("data-theme", "dark");
     }
+    /* Paper is white: a page prints in the light theme, and goes back to the reader's after. */
+    var shown;
+    window.addEventListener("beforeprint", function () {
+      shown = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", "light");
+    });
+    window.addEventListener("afterprint", function () {
+      if (shown) document.documentElement.setAttribute("data-theme", shown);
+    });
   })();
   </script>
   
@@ -75,7 +86,7 @@
   <link rel="icon" href="/img/favicon-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   
-  <link rel="stylesheet" href="/css/fonts.css?v=4" type="text/css">
+  <link rel="stylesheet" href="/css/fonts.css?v=6" type="text/css">
   
   
   
@@ -84,41 +95,41 @@
   <link rel="stylesheet" href="/css/math/katex.min.css?v=1" type="text/css">
   <link rel="stylesheet" href="/css/math/hexo-math.css?v=1" type="text/css">
   
-  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796318306033" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796324793156" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796318306033" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793156" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796318306033" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793156" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796318306033" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793156" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796318306033" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793156" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796318306033" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793156" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796318306033" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793156" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796318306033" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793156" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796318306033" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793156" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796318306033" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793156" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796318306033" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793156" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796318306033" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793156" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796318306033" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793156" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796318306033" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793156" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796318306033" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793156" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796318306033" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793156" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -590,7 +601,7 @@ we get a simplified expression:</p>
 <p>If you don’t remember how a Cartesian product works, recall that a Cartesian product can be represented using nested for-loops as follows:</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> p1 <span class="keyword">in</span> [<span class="string">&#x27;p1&#x27;</span>,<span class="string">&#x27;¬p1&#x27;</span>]:</span><br><span class="line">  <span class="keyword">for</span> p2 <span class="keyword">in</span> [<span class="string">&#x27;p2&#x27;</span>,<span class="string">&#x27;¬p2&#x27;</span>]:</span><br><span class="line">    <span class="keyword">for</span> p3 <span class="keyword">in</span> [<span class="string">&#x27;p3&#x27;</span>,<span class="string">&#x27;¬p3&#x27;</span>]:</span><br><span class="line">      <span class="keyword">for</span> p4 <span class="keyword">in</span> [<span class="string">&#x27;p4&#x27;</span>,<span class="string">&#x27;¬p4&#x27;</span>]:</span><br><span class="line">        (p1, p2, p3, p4)</span><br></pre></td></tr></table></figure>
 
-<p>In a <a href="https://testflows.com/docs/framework/#using-sketches">TestSketch</a> which supports the <a href="https://testflows.com/docs/framework/#using-either">either()</a> function, the same Cartesian product can be naturally defined as possibilities as follows:</p>
+<p>In a <a href="https://testflows.com/docs/framework/combinatorial-tests/#using-sketches">TestSketch</a> which supports the <a href="https://testflows.com/docs/framework/combinatorial-tests/#using-either">either()</a> function, the same Cartesian product can be naturally defined as possibilities as follows:</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@TestSketch</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">combinatorial_test</span>(<span class="params">self</span>):</span><br><span class="line">    p1 = either(<span class="string">&#x27;p1&#x27;</span>, <span class="string">&#x27;¬p1&#x27;</span>) <span class="comment"># p1 is either &#x27;p1&#x27; or &#x27;¬p1&#x27;</span></span><br><span class="line">    p2 = either(<span class="string">&#x27;p2&#x27;</span>, <span class="string">&#x27;¬p2&#x27;</span>) <span class="comment"># ...</span></span><br><span class="line">    p3 = either(<span class="string">&#x27;p3&#x27;</span>, <span class="string">&#x27;¬p3&#x27;</span>) <span class="comment"># ...</span></span><br><span class="line">    p4 = either(<span class="string">&#x27;p4&#x27;</span>, <span class="string">&#x27;¬p4&#x27;</span>) <span class="comment"># ...</span></span><br><span class="line">    (p1, p2, p3, p4)</span><br></pre></td></tr></table></figure>
 
 <h2 id="defining-the-meaning-of-each-proposition-and-its-negation"><a href="#defining-the-meaning-of-each-proposition-and-its-negation" class="headerlink" title="Defining the meaning of each proposition and its negation"></a>Defining the meaning of each proposition and its negation</h2><p>Having defined the first four high-level propositions and the equivalence classes derived from them, we need to give meaning to what it actually means for a given input to be valid or invalid. For this, we need to look at each input individually, as what it means to be valid or invalid for one input does not apply to another. We’ll define an input to be invalid when the memory function raises an exception; otherwise, we’ll consider any value that does not lead to an exception to be valid. Therefore, now we just need to think if there are any values for each input that would cause the memory function to raise an exception.</p>
@@ -2128,9 +2139,9 @@ In many cases, writing a good te...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796318306035"></script>
-<script src="/js/download-platforms.js?v=1796318306035"></script>
-<script src="/js/anchor-case.js?v=1796318306035"></script>
+<script src="/js/machine-hero-type.js?v=1796324793158"></script>
+<script src="/js/download-platforms.js?v=1796324793158"></script>
+<script src="/js/anchor-case.js?v=1796324793158"></script>
 
 
 

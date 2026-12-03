@@ -46,6 +46,12 @@ function twinKind(page) {
   const at = twinPath(p);
   if (!at) return null;
   const { tp, folder } = at;
+  // A docs chapter's Markdown is its part, served as it is, and the one-page manual's is manual.md,
+  // both published by scripts/docs-chapters.js and skip_render, not here.
+  const docs = p.match(/^docs\/(machine|framework)\/([\w-]+)\/index\.html$/);
+  if (docs && (docs[2] === 'manual' || fs.existsSync(path.join(hexo.source_dir, 'docs', docs[1], `${docs[2]}.md`)))) {
+    return { tp, folder, kind: 'docs' };
+  }
   if (fs.existsSync(path.join(hexo.source_dir, '_md', tp))) return { tp, folder, kind: 'written' };
   if (page.post) return { tp, folder, kind: 'post' };
   if (page.layout === 'legal') return { tp, folder, kind: 'legal' };

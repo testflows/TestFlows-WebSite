@@ -10,10 +10,21 @@
     try {
       var t = localStorage.getItem("tf-theme");
       if (t !== "light" && t !== "dark") t = "dark";
+      /* ?print: the light theme, for the PDF printed from the one-page manual (tools/docs_pdf.py) */
+      if (/[?&]print\b/.test(location.search)) t = "light";
       document.documentElement.setAttribute("data-theme", t);
     } catch (e) {
       document.documentElement.setAttribute("data-theme", "dark");
     }
+    /* Paper is white: a page prints in the light theme, and goes back to the reader's after. */
+    var shown;
+    window.addEventListener("beforeprint", function () {
+      shown = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", "light");
+    });
+    window.addEventListener("afterprint", function () {
+      if (shown) document.documentElement.setAttribute("data-theme", shown);
+    });
   })();
   </script>
   
@@ -75,7 +86,7 @@
   <link rel="icon" href="/img/favicon-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   
-  <link rel="stylesheet" href="/css/fonts.css?v=4" type="text/css">
+  <link rel="stylesheet" href="/css/fonts.css?v=6" type="text/css">
   
   
   
@@ -84,41 +95,41 @@
   <link rel="stylesheet" href="/css/math/katex.min.css?v=1" type="text/css">
   <link rel="stylesheet" href="/css/math/hexo-math.css?v=1" type="text/css">
   
-  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796318306038" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796324793162" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796318306038" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793162" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796318306038" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793162" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796318306038" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793162" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796318306038" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793162" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796318306038" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793162" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796318306038" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793162" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796318306038" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793162" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796318306038" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793162" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796318306038" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793162" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796318306038" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793162" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796318306038" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793162" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796318306038" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793162" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796318306038" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793162" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796318306038" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793162" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796318306038" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793162" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -437,7 +448,7 @@ when the <code>addr</code> is non-hashable.</li>
 <li><code>default</code>: Either <code>0</code> or <code>None</code>.</li>
 </ul>
 <p>Using these representative values, we can write a combinatorial test to explore all possible ways to execute the <code>memory</code> function. Additionally, we will go further and check all possible sequences of such calls, up to a specified <code>number_of_calls</code>.</p>
-<h1 id="sketching-the-test"><a href="#sketching-the-test" class="headerlink" title="Sketching the test"></a>Sketching the test</h1><p>Sketching such combinatorial tests using TestFlows is straightforward. We can use the <a href="https://testflows.com/docs/framework/#sketch">TestSketch</a> decorator along with the <a href="https://testflows.com/docs/framework/#using-either">either()</a> function as shown below:</p>
+<h1 id="sketching-the-test"><a href="#sketching-the-test" class="headerlink" title="Sketching the test"></a>Sketching the test</h1><p>Sketching such combinatorial tests using TestFlows is straightforward. We can use the <a href="https://testflows.com/docs/framework/test-definition-classes/#sketch">TestSketch</a> decorator along with the <a href="https://testflows.com/docs/framework/combinatorial-tests/#using-either">either()</a> function as shown below:</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@TestSketch</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">check_memory</span>(<span class="params">self, number_of_calls</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Check sequence of memory calls.&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">with</span> Given(<span class="string">&quot;memory is erased&quot;</span>):</span><br><span class="line">        memory(addr=<span class="number">0</span>, value=<span class="number">0</span>, mode=<span class="string">&quot;e&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">with</span> Then(<span class="string">f&quot;check sequence of <span class="subst">&#123;number_of_calls&#125;</span> memory calls&quot;</span>):</span><br><span class="line">        <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(number_of_calls):</span><br><span class="line">            addr = either(*[<span class="number">1000</span>, <span class="number">2000</span>], i=<span class="string">f&quot;addr-<span class="subst">&#123;i&#125;</span>&quot;</span>)</span><br><span class="line">            value = either(*[<span class="string">&quot;hello&quot;</span>, <span class="string">&quot;hello2&quot;</span>], i=<span class="string">f&quot;value-<span class="subst">&#123;i&#125;</span>&quot;</span>)</span><br><span class="line">            mode = either(*[mode <span class="keyword">for</span> mode <span class="keyword">in</span> valid_modes()], i=<span class="string">f&quot;mode-<span class="subst">&#123;i&#125;</span>&quot;</span>)</span><br><span class="line">            default = either(*[<span class="number">0</span>, <span class="literal">None</span>], i=<span class="string">f&quot;default-<span class="subst">&#123;i&#125;</span>&quot;</span>)</span><br><span class="line">            r, exc = call_memory(addr=addr, value=value, mode=mode, default=default)</span><br></pre></td></tr></table></figure>
 
 <p>The test code above checks up to <code>number_of_calls</code> sequential memory calls, covering all possible ways to call the memory function each time. In this case, there are <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>∗</mo><mn>2</mn><mo>∗</mo><mn>7</mn><mo>∗</mo><mn>2</mn><mo>=</mo><mn>56</mn></mrow><annotation encoding="application/x-tex">2 * 2 * 7 * 2 = 56</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∗</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∗</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">7</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∗</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">56</span></span></span></span> possible ways to call the memory function based on our chosen values.</p>
@@ -1200,9 +1211,9 @@ In many cases, writing a good te...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796318306039"></script>
-<script src="/js/download-platforms.js?v=1796318306039"></script>
-<script src="/js/anchor-case.js?v=1796318306039"></script>
+<script src="/js/machine-hero-type.js?v=1796324793163"></script>
+<script src="/js/download-platforms.js?v=1796324793163"></script>
+<script src="/js/anchor-case.js?v=1796324793163"></script>
 
 
 

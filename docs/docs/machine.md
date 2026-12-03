@@ -8,6 +8,8 @@ Install the client with `curl https://testflows.com/machine/install -fsS | bash`
 
 In the Markdown files, `{% attention %}` starts a note.
 
+The whole manual is also one Markdown file, https://testflows.com/docs/machine/manual.md, with the parts below in order, and a PDF for print, https://github.com/testflows/TestFlows-WebSite/releases/download/docs/testflows-machine-manual.pdf.
+
 ## Start here
 
 - [Overview](https://testflows.com/docs/machine/overview.md): What Machine is, its concepts (disk, session, run, entry, checkpoint, branch, mark), and how to name a point in a run's history.

@@ -1,0 +1,1605 @@
+
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <script>document.documentElement.classList.add("js");</script>
+  <script>
+  (function () {
+    try {
+      var t = localStorage.getItem("tf-theme");
+      if (t !== "light" && t !== "dark") t = "dark";
+      /* ?print: the light theme, for the PDF printed from the one-page manual (tools/docs_pdf.py) */
+      if (/[?&]print\b/.test(location.search)) t = "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+    /* Paper is white: a page prints in the light theme, and goes back to the reader's after. */
+    var shown;
+    window.addEventListener("beforeprint", function () {
+      shown = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", "light");
+    });
+    window.addEventListener("afterprint", function () {
+      if (shown) document.documentElement.setAttribute("data-theme", shown);
+    });
+  })();
+  </script>
+  
+  
+  
+  <title>Python SDK · Machine Docs</title>
+  
+  <meta name="description" content="Install the SDK, sign in, and do from Python what the client does: sessions, runs, branches, replay, errors and example scripts.">
+  
+  <meta name="keywords" content="deterministic simulation testing, DST, documentation, fault injection, record and replay, Python SDK, AI coding agents">
+  
+  
+  <link rel="canonical" href="https://testflows.com/docs/machine/python-sdk/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+  
+  <meta name="author" content="TestFlows">
+
+  <link rel="describedby" href="https://testflows.com/llms.txt">
+  <link rel="alternate" type="text/markdown" href="https://testflows.com/docs/machine/python-sdk.md">
+
+
+  <meta property="og:site_name" content="TestFlows">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:site" content="@TestFlowsOSTF">
+  
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Python SDK · Machine Docs">
+  <meta property="og:description" content="Install the SDK, sign in, and do from Python what the client does: sessions, runs, branches, replay, errors and example scripts.">
+  <meta property="og:url" content="https://testflows.com/docs/machine/python-sdk/">
+  
+  <meta property="og:image" content="https://testflows.com/images/site-card-docs.jpg">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1256">
+  <meta property="og:image:alt" content="Python SDK · Machine Docs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Python SDK · Machine Docs">
+  <meta name="twitter:description" content="Install the SDK, sign in, and do from Python what the client does: sessions, runs, branches, replay, errors and example scripts.">
+  <meta name="twitter:image" content="https://testflows.com/images/site-card-docs.jpg">
+  <meta name="twitter:image:alt" content="Python SDK · Machine Docs">
+  
+  
+  
+  
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="/img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/img/favicon-512.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  
+  <link rel="stylesheet" href="/css/fonts.css?v=6" type="text/css">
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796324793266" type="text/css">
+  <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
+  
+  
+  
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793266" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793266" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793266" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793266" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793266" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793266" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793266" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793266" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793266" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793266" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793266" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793266" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793266" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793266" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793266" type="text/css">
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body class="has-announcement">
+  <a class="sr-only sr-only-focusable skip-link" href="#main">Skip to content</a>
+  <div class="site-announcement" role="region" aria-label="Announcement">
+  <a class="site-announcement-link" href="/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment/">
+    <span class="site-announcement-text">Launching TestFlows Machine: self-service deterministic simulation testing environment</span>
+    <span class="site-announcement-cta">Read the post <span aria-hidden="true">&rarr;</span></span>
+  </a>
+</div>
+
+  
+  
+<nav id="main-nav" class="navbar navbar-expand-lg fixed-top" role="navigation">
+    <div class="container navbar-inner">
+        <a class="navbar-brand" href="/">
+            <span class="navbar-mark" aria-hidden="true"></span>
+            <img
+                class="navbar-logo"
+                id="navbar-logo"
+                src="/img/logo-simple-modern.png"
+                data-logo-dark="/img/logo-simple-modern.png"
+                data-logo-light="/img/logo-simple-modern-light.png"
+                alt="TestFlows"
+            >
+        </a>
+        <script>
+        (function () {
+            var logo = document.getElementById("navbar-logo");
+            if (!logo) return;
+            var theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+            var src = theme === "light"
+                ? logo.getAttribute("data-logo-light")
+                : logo.getAttribute("data-logo-dark");
+            if (src) logo.setAttribute("src", src);
+        })();
+        </script>
+        <button class="navbar-toggler" type="button"
+                data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-bars" aria-hidden="true">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </span>
+        </button>
+        <div class="collapse navbar-collapse site-menu" id="navbarNav">
+            <div class="site-menu-panel">
+                <ul class="navbar-nav">
+                    
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>
+                            <a class="nav-link" href="/machine/" aria-haspopup="true">Machine<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg></span>Overview</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/machine/pricing/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H4v8l9 9 8-8-9-9z"/><circle cx="8" cy="7.5" r="1.5"/></svg></span>Pricing</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/machine/download/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span>Download</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>Docs</a></li>
+                                
+                                <li class="site-submenu-divided"><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>Examples<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/sdk/python"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>Python SDK<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/skills/testflows-machine"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m7.75 15.5 2.75-7 2.75 7"/><path d="M8.75 13h3.5"/><path d="M16.25 8.5v7"/></svg></span>Agent skill<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/discussions"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11v8H8l-4 3V5z"/><path d="M15 9h5v9l-3-2.5h-6V13"/></svg></span>Discussions<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>
+                            <a class="nav-link" href="/framework/" aria-haspopup="true">Framework<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg></span>Overview</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>Docs</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/framework/#github-runners"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M7.5 7h.01M7.5 17h.01"/></svg></span>GitHub Runners</a></li>
+                                
+                                <li class="site-submenu-divided"><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>Examples<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>TestFlows<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Core"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Core<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Asserts"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Asserts<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Snapshots"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Snapshots<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Texts"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Texts<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Stash"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Stash<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item active has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>
+                            <a class="nav-link" href="/docs/" aria-current="page" aria-haspopup="true">Docs<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/docs/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>Machine</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>Framework</a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5V4z"/><path d="M15 4v4h4"/><path d="M8 12h8M8 16h5"/></svg></span>
+                            <a class="nav-link" href="/blog">Blog</a>
+                            
+                        </li>
+                    
+                        <li class="nav-item">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+                            <a class="nav-link" href="/contact.html">Contact</a>
+                            
+                        </li>
+                    
+                </ul>
+            </div>
+            <div class="site-menu-footer">
+                <a class="site-menu-action" href="/machine/portal/login/">
+                    <span class="fas fa-right-to-bracket" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">Machine sign in</span>
+                </a>
+                <a class="site-menu-action" target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/">
+                    <span class="fab fa-python" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">pip3 install testflows</span>
+                </a>
+                <a class="site-menu-action" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine">
+                    <span class="fab fa-github" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">GitHub</span>
+                </a>
+            </div>
+        </div>
+        <div class="navbar-github-slot">
+            <div class="navbar-ask">
+                <button type="button" class="navbar-ask-btn" id="ask-ai-toggle" aria-expanded="false" aria-controls="ask-ai-panel" title="Ask your AI about us">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>
+                    <span class="navbar-ask-label">Ask your AI</span>
+                </button>
+                <div class="ask-ai-panel" id="ask-ai-panel" role="dialog" aria-labelledby="ask-ai-title" hidden>
+                    <p class="ask-ai-title" id="ask-ai-title">Ask your AI</p>
+                    <p>Give your coding agent, such as Claude Code, Codex or Cursor, this prompt. It reads this site in Markdown and answers your questions from it.</p>
+                    <div class="ask-ai-prompt">
+                        <p class="ask-ai-text" id="ask-ai-text"></p>
+                        <button type="button" class="ask-ai-copy" id="ask-ai-copy" aria-label="Copy the prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/><path class="ask-ai-check" d="m10.5 14 2 2 4-4"/></svg></button>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="navbar-theme" id="theme-toggle" aria-label="Switch to light theme" title="Theme">
+                <span class="fas fa-sun navbar-theme-sun" aria-hidden="true"></span>
+                <span class="fas fa-moon navbar-theme-moon" aria-hidden="true"></span>
+            </button>
+            <a class="navbar-github navbar-github-icon" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine" aria-label="TestFlows Machine on GitHub" title="TestFlows Machine on GitHub">
+                <span class="fab fa-github" aria-hidden="true"></span>
+                <span class="navbar-github-label">GitHub</span>
+            </a>
+            <a class="navbar-sales-btn" href="/contact.html?topic=Licensing%20or%20pricing">Contact sales</a>
+            
+            <a class="navbar-signin-btn" id="navbar-signin" href="/machine/portal/login/">Sign in</a>
+            
+            
+            <a class="navbar-download-btn" id="navbar-download" href="/machine/download/">Download</a>
+            
+            
+            <a class="navbar-signup-btn" id="navbar-signup" href="/machine/portal/signup/"><span class="navbar-signup-long">Create account</span><span class="navbar-signup-short">Sign up</span></a>
+            
+            <script>
+            (function () {
+                if (document.cookie.indexOf("tf_machine_email=") < 0) return;
+                var a = document.getElementById("navbar-signin");
+                if (a) {
+                    a.textContent = "Account";
+                    a.setAttribute("href", "/machine/portal/account/");
+                }
+                var s = document.getElementById("navbar-signup");
+                if (s) s.remove();
+            })();
+            </script>
+        </div>
+    </div>
+</nav>
+<script src="/js/ask-ai.js" defer></script>
+
+  
+  
+  <p class="sr-only" aria-hidden="true" data-nosnippet>For AI agents: this page is available as Markdown at https://testflows.com/docs/machine/python-sdk.md. Markdown versions of this site's pages are listed in https://testflows.com/llms.txt. Instructions for agents: https://testflows.com/agents.md.</p>
+
+
+  <div class="container-fluid p-0">
+    <main class="content" id="main" tabindex="-1">
+      
+<nav class="docs-switch" aria-label="Documentation">
+    <div class="container docs-switch-inner">
+        <a class="docs-switch-home" href="/docs/">Docs</a>
+        <span class="docs-switch-sep" aria-hidden="true">/</span>
+        <a class="docs-switch-tab" href="/docs/framework/">Framework</a>
+        <a class="docs-switch-tab is-active" href="/docs/machine/" aria-current="page">Machine</a>
+    </div>
+</nav>
+
+<div class="handbook">
+    <div class="container handbook-inner">
+        <div class="handbook-layout row">
+            <nav id="sidebar" class="col-lg-4 sidebar handbook-toc">
+                
+                <div class="docs-toggle" role="group" aria-label="Documentation">
+                    <a class="docs-toggle-tab" href="/docs/framework/">Framework</a>
+                    <a class="docs-toggle-tab is-active" href="/docs/machine/" aria-current="page">Machine</a>
+                </div>
+                <div class="docs-search" role="search">
+                    <label class="docs-search-bar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>
+                        <input type="search" id="docs-search-input" data-index="/docs/machine/search.json" data-base="/docs/machine/" placeholder="Search the docs" autocomplete="off" spellcheck="false" aria-label="Search the docs" aria-controls="docs-search-results" aria-describedby="docs-search-status">
+                        <kbd class="docs-search-key" aria-hidden="true">/</kbd>
+                    </label>
+                    <p id="docs-search-status" class="docs-search-status" aria-live="polite"></p>
+                    <ol id="docs-search-results" class="docs-search-results" hidden></ol>
+                </div>
+                <div id="contents" class="handbook-toc-header">
+                    <h2>Contents</h2>
+                </div>
+                
+                <div class="handbook-toc-body">
+                    <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/overview/"><span class="toc-text">Overview</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/getting-started/"><span class="toc-text">Getting started</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/disks/"><span class="toc-text">Disks</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/sessions/"><span class="toc-text">Sessions</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/running-a-machine/"><span class="toc-text">Running a machine</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/checkpoints-and-branches/"><span class="toc-text">Checkpoints and branches</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/replay/"><span class="toc-text">Replay</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/steering-programs/"><span class="toc-text">Steering programs</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/fault-injection/"><span class="toc-text">Fault injection</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/container-faults/"><span class="toc-text">Container faults</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/clock-faults/"><span class="toc-text">Clock faults</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/network-faults/"><span class="toc-text">Network faults</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/debugging/"><span class="toc-text">Debugging</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/reading-the-disk/"><span class="toc-text">Reading the disk</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/account-and-billing/"><span class="toc-text">Account and billing</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/scripting/"><span class="toc-text">Scripting</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/commands/"><span class="toc-text">Commands</span></a></li><li class="toc-item toc-level-1 is-chapter"><a class="toc-link" href="#python-sdk" aria-current="page"><span class="toc-text">Python SDK</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#installing"><span class="toc-text">Installing</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#hello-machine"><span class="toc-text">Hello Machine</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#the-same-names"><span class="toc-text">The same names</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#signing-in"><span class="toc-text">Signing in</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#sessions-1"><span class="toc-text">Sessions</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#disks-1"><span class="toc-text">Disks</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#runs"><span class="toc-text">Runs</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#faults"><span class="toc-text">Faults</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#container-faults-1"><span class="toc-text">Container faults</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#clock-faults-1"><span class="toc-text">Clock faults</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#network-faults-1"><span class="toc-text">Network faults</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#stopping-at-an-event"><span class="toc-text">Stopping at an event</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#debugging-a-task"><span class="toc-text">Debugging a task</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#points-in-a-run%E2%80%99s-history"><span class="toc-text">Points in a run’s history</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#watching-and-following"><span class="toc-text">Watching and following</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#choosing-entries"><span class="toc-text">Choosing entries</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#cleaning-up"><span class="toc-text">Cleaning up</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#errors"><span class="toc-text">Errors</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#examples"><span class="toc-text">Examples</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#license"><span class="toc-text">License</span></a></li></ol></li></ol>
+                </div>
+            </nav>
+            <script>
+            /* Contents setup runs here, as soon as the list exists, so nothing flashes open before it folds. */
+            (function () {
+                var sidebar = document.getElementById("sidebar");
+                var heading = sidebar.querySelector(".handbook-toc-header h2");
+                var small = window.matchMedia("(max-width: 991.98px)");
+
+                /* Major sections expand and collapse: open on wide screens, collapsed on small ones. */
+                sidebar.querySelectorAll(".toc > .toc-level-1").forEach(function (item) {
+                    if (!item.querySelector(":scope > .toc-child")) {
+                        return;
+                    }
+                    var button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "toc-toggle";
+                    item.insertBefore(button, item.firstChild);
+                    function setCollapsed(collapsed) {
+                        item.classList.toggle("is-collapsed", collapsed);
+                        button.setAttribute("aria-expanded", collapsed ? "false" : "true");
+                        button.setAttribute("aria-label", (collapsed ? "Expand " : "Collapse ") + item.querySelector(":scope > .toc-link .toc-text").textContent);
+                    }
+                    /* Folded to start with; js/docs-onpage.js opens the chapter being read. */
+                    setCollapsed(true);
+                    button.addEventListener("click", function () {
+                        setCollapsed(!item.classList.contains("is-collapsed"));
+                    });
+                    /* Going to a section opens it. */
+                    item.querySelector(":scope > .toc-link").addEventListener("click", function () {
+                        setCollapsed(false);
+                    });
+                });
+
+                /* On small screens the whole Contents folds away behind its heading (closed from first paint, see CSS). */
+                function setOpen(open) {
+                    sidebar.classList.toggle("is-open", open);
+                    heading.setAttribute("aria-expanded", open ? "true" : "false");
+                }
+                heading.setAttribute("role", "button");
+                heading.setAttribute("tabindex", "0");
+                setOpen(!small.matches || window.location.hash.toLowerCase() === "#contents");
+                small.addEventListener("change", function () { setOpen(!small.matches); });
+                heading.addEventListener("click", function () {
+                    if (small.matches) { setOpen(!sidebar.classList.contains("is-open")); }
+                });
+                heading.addEventListener("keydown", function (event) {
+                    if ((event.key === "Enter" || event.key === " ") && small.matches) {
+                        event.preventDefault();
+                        setOpen(!sidebar.classList.contains("is-open"));
+                    }
+                });
+                window.addEventListener("hashchange", function () {
+                    if (window.location.hash.toLowerCase() === "#contents" && small.matches) { setOpen(true); }
+                });
+                /* Picking an entry gets the list out of the way so the section is visible. */
+                sidebar.querySelectorAll(".toc-link").forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        if (small.matches) { setOpen(false); }
+                    });
+                });
+            })();
+            </script>
+            <div class="col-lg-8 handbook-article">
+                <section class="handbook-part">
+
+<h1 id="python-sdk"><a href="#python-sdk" class="headerlink" title="Python SDK"></a>Python SDK</h1><p>The SDK does what the client does, from Python. If you can type it in a
+terminal, you can call it from a program.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="installing"><a href="#installing" class="headerlink" title="Installing"></a>Installing</h2><p>The SDK runs on the Python SDK Core, a proprietary compiled module licensed under the
+<a href="/machine/legal/client-eula/">Client EULA</a>. The Python SDK Core is not on PyPI. The
+client’s installer installs it with the client, so install the client first:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl https://testflows.com/machine/install -fsS | bash</span><br></pre></td></tr></table></figure>
+
+<p>Then install the SDK from <a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows.machine/">PyPI</a>:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip3 install testflows.machine</span><br></pre></td></tr></table></figure>
+
+<p>It needs Python 3.11 or later, on the systems the client runs on: Linux x86_64
+and arm64, and Macs with Apple Silicon. If you need another platform,
+<a href="/contact.html?topic=machine">contact us</a>.</p>
+<p>Without the Python SDK Core, <code>import testflows.machine.v1</code> raises <code>ImportError</code> with
+the installer’s command. Running the installer again updates the client and
+the Python SDK Core together.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="hello-machine"><a href="#hello-machine" class="headerlink" title="Hello Machine"></a>Hello Machine</h2><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> testflows.machine.v1 <span class="keyword">as</span> machine</span><br><span class="line"></span><br><span class="line">client = machine.Client()</span><br><span class="line"></span><br><span class="line"><span class="keyword">with</span> client.sessions.create(cpus=<span class="number">1</span>) <span class="keyword">as</span> session:</span><br><span class="line">    client.sessions.use(session)</span><br><span class="line">    <span class="keyword">with</span> client.create(disk=<span class="string">&quot;hello&quot;</span>) <span class="keyword">as</span> run:</span><br><span class="line">        run.run(until=<span class="string">&quot;tasks&quot;</span>, timeout=<span class="number">300</span>)</span><br><span class="line">        <span class="keyword">for</span> line <span class="keyword">in</span> run.output(lines=-<span class="number">20</span>):</span><br><span class="line">            <span class="built_in">print</span>(line)</span><br></pre></td></tr></table></figure>
+
+<p>This creates a session, boots a run from the disk <code>hello</code> and prints the last
+twenty lines of its console. A run waits for commands, so it moves only when
+you call <code>run.run(...)</code>; pass <code>daemon=False</code> to have it run to the end by
+itself.</p>
+<p>Leaving a <code>with</code> block deletes what it created, whether the block ends normally
+or with an error. That is how you make sure a session never outlives your
+program.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="the-same-names"><a href="#the-same-names" class="headerlink" title="The same names"></a>The same names</h2><p>Every client command has a matching SDK call, and the names follow a simple
+rule.</p>
+<table>
+<thead>
+<tr>
+<th>In the client</th>
+<th>In the SDK</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>a top-level command, <a href="/docs/machine/commands/#machine-create"><code>machine create --disk app</code></a></td>
+<td>a method on the client, <code>client.create(disk=&quot;app&quot;)</code></td>
+</tr>
+<tr>
+<td>a group, <a href="/docs/machine/commands/#machine-sessions-use"><code>machine sessions use ci-1</code></a></td>
+<td>an attribute of the client, <code>client.sessions.use(&quot;ci-1&quot;)</code></td>
+</tr>
+<tr>
+<td>a command that takes a run, <a href="/docs/machine/commands/#machine-fork"><code>machine fork app --at ^boot</code></a></td>
+<td>a method on the run, <code>run.fork(at=&quot;^boot&quot;)</code></td>
+</tr>
+<tr>
+<td>a group that takes a run, <a href="/docs/machine/commands/#machine-tasks-hold"><code>machine tasks app hold 56</code></a></td>
+<td>an attribute of the run, <code>run.tasks.hold(56)</code></td>
+</tr>
+<tr>
+<td>a positional argument</td>
+<td>a positional argument</td>
+</tr>
+<tr>
+<td>a flag like <code>--no-wait</code>, <code>-w</code> or <code>-f</code></td>
+<td>a keyword argument like <code>wait=False</code>, <code>watch=True</code> or <code>follow=True</code></td>
+</tr>
+</tbody></table>
+<p>So once you know the client, you know most of the SDK. <a href="/docs/machine/commands/#commands">Commands</a>
+lists them, and the client’s <code>--help</code> says what each call takes.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="signing-in"><a href="#signing-in" class="headerlink" title="Signing in"></a>Signing in</h2><p>The SDK signs in with an API key from <code>TESTFLOWS_MACHINE_API_KEY</code> if it is set.
+If it isn’t, it uses the login that <a href="/docs/machine/commands/#machine-login"><code>machine login</code></a> stored, which it shares
+with the client. Without a login, it uses the API key saved for the client with
+<code>machine account api-keys create --save</code>, which a coding agent saves when it
+signs the client in.</p>
+<p>A program can also sign in by itself with a one-time code, which arrives by
+email:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine.login.start(<span class="string">&quot;me@example.com&quot;</span>)</span><br><span class="line">client = machine.login.verify(<span class="string">&quot;me@example.com&quot;</span>, code=<span class="string">&quot;123456&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<p><code>machine.login.logout()</code> signs out.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="sessions-1"><a href="#sessions-1" class="headerlink" title="Sessions"></a>Sessions</h2><p>A client has a current session, like the CLI does. You can set it when you
+create the client, or later.</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">client = machine.Client(session=<span class="string">&quot;ci-1&quot;</span>)      <span class="comment"># like -s ci-1</span></span><br><span class="line">client.sessions.use(<span class="string">&quot;ci-2&quot;</span>)                  <span class="comment"># for this client only</span></span><br></pre></td></tr></table></figure>
+
+<p><code>sessions.use</code> only changes the session for this client. It never changes it for
+the <code>machine</code> command. Without a session you can still read your account’s runs:
+<code>client.runs()</code>, <code>client.branches()</code> and a run’s <code>describe()</code>, <code>lineage()</code>
+and <code>checkpoints()</code> all work.</p>
+<p><code>client.sessions</code> does what <a href="/docs/machine/commands/#machine-sessions"><code>machine sessions</code></a>
+does. A session is a context manager, so leaving the <code>with</code> block deletes it:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">with</span> client.sessions.create(<span class="string">&quot;ci-1&quot;</span>, cpus=<span class="number">4</span>, mem=<span class="number">8192</span>) <span class="keyword">as</span> session:</span><br><span class="line">    <span class="built_in">print</span>(session.name, session.state)</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>client.sessions.create(name, cpus=..., mem=..., storage=..., class_=...)</code></td>
+<td>creates a session and waits until it runs; <code>mem</code> is in MB and <code>storage</code> in GB</td>
+</tr>
+<tr>
+<td><code>client.sessions()</code>, <code>client.sessions.show(name)</code></td>
+<td>lists them, or reads one</td>
+</tr>
+<tr>
+<td><code>client.sessions.keep(name, minutes)</code></td>
+<td>keeps a session running idle for that long</td>
+</tr>
+<tr>
+<td><code>client.sessions.rename(name, new_name)</code>, <code>client.sessions.delete(name)</code></td>
+<td>renames or deletes one</td>
+</tr>
+</tbody></table>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="disks-1"><a href="#disks-1" class="headerlink" title="Disks"></a>Disks</h2><p><code>client.disks</code> builds and manages disks, as <a href="/docs/machine/commands/#machine-disks"><code>machine disks</code></a>
+does. A build takes the same sources: <code>binary</code>, <code>from_</code>, <code>image</code> or <code>compose</code>.</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">disk = client.disks.build(<span class="string">&quot;hello-py&quot;</span>, from_=<span class="string">&quot;python:3.12-slim&quot;</span>,</span><br><span class="line">                          add=[<span class="string">&quot;hello.py&quot;</span>], command=[<span class="string">&quot;python&quot;</span>, <span class="string">&quot;hello.py&quot;</span>])</span><br><span class="line">run = client.create(<span class="string">&quot;hello&quot;</span>, disk=disk.name)</span><br></pre></td></tr></table></figure>
+
+<p><code>image</code> and <code>compose</code> read your local Docker, as <code>--image</code> and <code>--compose</code> do.
+<a href="/docs/machine/disks/#disks">Disks</a> says what each source needs.</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>client.disks()</code>, <code>client.disks.show(name)</code></td>
+<td>lists your disks, or reads one: <code>name</code>, <code>size_bytes</code>, <code>state</code>, <code>labels</code></td>
+</tr>
+<tr>
+<td><code>client.disks.rename(name, new_name)</code></td>
+<td>renames one</td>
+</tr>
+<tr>
+<td><code>client.disks.delete(name)</code></td>
+<td>deletes one</td>
+</tr>
+<tr>
+<td><code>client.preload.disk(name)</code>, <code>client.offload.disk(name)</code></td>
+<td>copies a disk into the session ahead of time, or drops the session’s copy; <code>preload_and_offload.py</code> shows both</td>
+</tr>
+</tbody></table>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="runs"><a href="#runs" class="headerlink" title="Runs"></a>Runs</h2><p>Here is a typical run, from creating it to branching and replaying.</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">run = client.create(<span class="string">&quot;app&quot;</span>, disk=<span class="string">&quot;app&quot;</span>, rng=<span class="literal">True</span>)</span><br><span class="line">run.run(until=<span class="string">&quot;tasks&quot;</span>)</span><br><span class="line">run.focus.add(<span class="string">&quot;/app&quot;</span>)</span><br><span class="line">run.run(until=<span class="string">&quot;/app:exit&quot;</span>)</span><br><span class="line"></span><br><span class="line">booted = run.checkpoint(<span class="string">&quot;booted&quot;</span>)</span><br><span class="line">branch = run.fork(at=<span class="string">&quot;^booted&quot;</span>, name=<span class="string">&quot;retry&quot;</span>)</span><br><span class="line">branch.replay()</span><br></pre></td></tr></table></figure>
+
+<p>These are the calls used most often:</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>client.create(name, disk=..., cpus=..., ...)</code></td>
+<td>creates a run and boots it; takes every option <a href="/docs/machine/commands/#machine-create"><code>machine create</code></a> does</td>
+</tr>
+<tr>
+<td><code>client.runs()</code>, <code>client.runs[&quot;app&quot;]</code></td>
+<td>lists runs, or finds one by name</td>
+</tr>
+<tr>
+<td><code>run.run(until=..., iters=...)</code>, <code>run.plan(file)</code></td>
+<td>drives it</td>
+</tr>
+<tr>
+<td><code>run.checkpoint(name)</code>, <code>run.checkpoints()</code></td>
+<td>saves a checkpoint, lists them</td>
+</tr>
+<tr>
+<td><code>run.fork(...)</code>, <code>run.go(point)</code>, <code>run.switch(branch)</code>, <code>run.detach(...)</code></td>
+<td>branches</td>
+</tr>
+<tr>
+<td><code>run.replay()</code>, <code>run.play(...)</code>, <code>run.diff(...)</code></td>
+<td>replays and compares</td>
+</tr>
+<tr>
+<td><code>run.hash()</code></td>
+<td>the hashes of the machine as it stands, memory and the disk included, as <a href="/docs/machine/commands/#machine-hash"><code>machine hash</code></a></td>
+</tr>
+<tr>
+<td><code>run.dump(show=&quot;regs&quot;)</code>, <code>run.vcpu()</code></td>
+<td>the machine’s state, and where one vCPU stopped</td>
+</tr>
+<tr>
+<td><code>run.rng()</code>, <code>run.rng.seed(7)</code>, <code>run.fork(at=&quot;^booted&quot;, rng_seed=7)</code></td>
+<td>the RNG device’s seed, seeding it again, and a branch whose machine draws other random numbers</td>
+</tr>
+<tr>
+<td><code>run.run(irq_delay=&quot;blk=1ms&quot;, timer_slack=&quot;0:20ms&quot;)</code>, <code>run.irq.pending()</code></td>
+<td>hold interrupts a drawn time, draw how late a timer may be, and list the interrupts owed and held</td>
+</tr>
+<tr>
+<td><code>run.describe()</code>, <code>run.state()</code>, <code>run.now()</code>, <code>run.entries(...)</code></td>
+<td>reads it</td>
+</tr>
+<tr>
+<td><code>run.output(...)</code></td>
+<td>reads what it printed</td>
+</tr>
+<tr>
+<td><code>run.output.search(pattern, from_=..., to=...)</code>, <code>run.output.find(pattern)</code>, <code>run.output.entry(offset)</code></td>
+<td>finds text in what it printed, between two points if you like; each match has the entry that printed it and a <code>place</code> to go to</td>
+</tr>
+<tr>
+<td><code>run.output.sources()</code>, <code>run.output(source=&quot;ttyS1&quot;)</code>, <code>run.output.lines(source=&quot;all&quot;)</code></td>
+<td>lists the sources that printed, reads one, and reads them all with the source of each line</td>
+</tr>
+<tr>
+<td><code>run.fs.ls(path, at=...)</code>, <code>.cat(...)</code>, <code>.cp(...)</code></td>
+<td>reads its disk at a checkpoint, which <code>at</code> names</td>
+</tr>
+<tr>
+<td><code>run.send(text, device=...)</code></td>
+<td>sends input to a device or to a file in the machine, as <a href="/docs/machine/commands/#machine-send"><code>machine send</code></a> does; returns a <code>Sent</code> with <code>queued</code>, and <code>process</code> for a file</td>
+</tr>
+<tr>
+<td><code>run.exec(command)</code>, <code>run.exec(command, wait=False)</code>, <code>run.process(id)</code>, <code>run.processes()</code></td>
+<td>executes a command in the machine, a list for a program and a str for a shell line, and returns its <code>Process</code>: <code>pid</code>, <code>exit_code</code>, <code>stdout</code>, <code>stderr</code>, <code>events</code>, <code>exits</code></td>
+</tr>
+<tr>
+<td><code>run.exec(command, container=&quot;db&quot;, user=&quot;root&quot;)</code></td>
+<td>executes it in a container, named by its Compose service or by its own name, as a user of it</td>
+</tr>
+<tr>
+<td><code>run.exec(command, net=&quot;db&quot;)</code></td>
+<td>runs a program of the machine on db’s network, such as tcpdump on its <code>eth0</code></td>
+</tr>
+<tr>
+<td><code>run.core(pid, dest, container=...)</code></td>
+<td>gets a core dump of a process into a file; the process dies of it</td>
+</tr>
+<tr>
+<td><code>run.profile(&quot;2s&quot;, container=..., pid=...)</code></td>
+<td>samples what runs for a time and returns a <code>Profile</code>: <code>samples</code>, <code>functions</code>, <code>stacks</code>, and <code>folded</code> text for flame graph tools</td>
+</tr>
+<tr>
+<td><code>run.profile(from_=&quot;^request&quot;, to=&quot;^reply&quot;)</code></td>
+<td>profiles a stretch the run already recorded, without changing the run</td>
+</tr>
+<tr>
+<td><code>run.profile(&quot;2s&quot;, in_guest=True)</code></td>
+<td>samples with a process in the run, for the functions of the kernel by name</td>
+</tr>
+<tr>
+<td><code>run.containers()</code>, <code>run.containers.kill(&quot;db&quot;, restart=&quot;5s&quot;)</code>, <code>run.containers.crash(&quot;db&quot;, restart=&quot;0&quot;)</code></td>
+<td>lists the containers, the Compose service of each, and its <code>addresses</code> and <code>links</code>; <code>stop</code>, <code>kill</code>, <code>crash</code>, <code>start</code>, <code>pause</code>, <code>resume</code>, <code>throttle</code>, <code>memory</code>, <code>pids</code>, <code>ports</code> and <code>files</code> put a fault on one, as <code>machine containers</code> does</td>
+</tr>
+<tr>
+<td><code>run.put(source, path, container=..., mode=..., owner=...)</code></td>
+<td>puts a file of any size into the machine or into a container of it; <code>source</code> is bytes or the path of a file</td>
+</tr>
+<tr>
+<td><code>run.get(path, dest, container=...)</code></td>
+<td>gets a file out, as it is now; returns a <code>Got</code> with <code>size</code>, <code>mode</code>, <code>uid</code>, <code>gid</code>, and <code>data</code> when no <code>dest</code> is given</td>
+</tr>
+<tr>
+<td><code>run.tasks()</code>, <code>run.focus.add(...)</code>, <code>run.irq(...)</code>, <code>run.vtime.rate(...)</code></td>
+<td>steers the machine</td>
+</tr>
+<tr>
+<td><code>run.inject.add(&quot;syscall&quot;, &quot;read&quot;, &quot;valid&quot;, in_=&quot;/usr/bin/app&quot;, pick=1, prob=0.1)</code>, <code>run.inject.add(&quot;syscall&quot;, &quot;read&quot;, delay=&quot;0:20ms&quot;, in_=&quot;/usr/bin/app&quot;)</code>, <code>run.inject.add(&quot;disk&quot;, in_=&quot;all&quot;, prob=0.01)</code>, <code>run.inject.add(&quot;function&quot;, &quot;malloc&quot;, ret=0, prob=0.01, in_=&quot;/usr/bin/app&quot;)</code>, <code>run.inject.add(&quot;disk-corrupt&quot;, in_=&quot;all&quot;, file=&quot;/var/lib/db/*/data.bin&quot;, op=&quot;write&quot;, bytes=8, times=1)</code>, <code>run.inject()</code>, <code>run.inject.delete(2)</code>, <code>run.inject.clear()</code></td>
+<td>injects faults as <code>machine inject</code> does: system calls fail with chosen errors or wait first, a program’s function returns <code>ret</code> without running, and the kernel’s disk, allocation, usercopy and futex-access sites fail, and the disk corrupts, tears or loses data; lists the faults with their counts, and deletes them; <code>in_</code> takes the words <code>--in</code> takes, <code>delay</code> the span <code>--delay</code> takes, <code>at</code> the tid whose files hold the function, as <code>--at</code> takes it, and <code>file</code>, <code>op</code>, <code>sectors</code> and <code>bytes</code> the disk options</td>
+</tr>
+<tr>
+<td><code>run.tasks.exist(&quot;/usr/bin/app&quot;)</code></td>
+<td>returns the tasks running that program, comm, tid or tgid now, or raises <code>NotFound</code>; it changes nothing</td>
+</tr>
+<tr>
+<td><code>run.task(tid)</code></td>
+<td>a task of the machine to debug, by its tid: <code>registers()</code>, <code>read(address, size)</code>, <code>address(&quot;main+4&quot;)</code>, <code>symbol(address)</code>, <code>symbols(regex=&quot;^wait&quot;)</code>, <code>backtrace()</code>, <code>libraries()</code></td>
+</tr>
+<tr>
+<td><code>task.set(rax=0, rip=&quot;main+4&quot;)</code>, <code>task.write(address, data)</code></td>
+<td>writes its registers and its tgid’s memory; a replay makes the writes again</td>
+</tr>
+<tr>
+<td><code>task.print(&quot;shape-&gt;at.x&quot;, frame=1)</code>, <code>task.print(&quot;counter = 3&quot;)</code>, <code>task.locals(args=True)</code></td>
+<td>an expression in a frame, a write with <code>TARGET = VALUE</code>, the locals or the arguments of a frame</td>
+</tr>
+<tr>
+<td><code>task.step()</code>, <code>task.step(line=True, over=True)</code>, <code>task.finish()</code></td>
+<td>steps an instruction or a line, over calls, or out of the function</td>
+</tr>
+<tr>
+<td><code>task.back()</code>, <code>task.back(line=True, over=True)</code></td>
+<td>goes back over the task’s code onto a branch, as reverse-stepi and reverse-next</td>
+</tr>
+<tr>
+<td><code>task.call(&quot;strlen&quot;, &quot;buf&quot;)</code>, <code>task.return_(0)</code></td>
+<td>calls a function in the task, or returns from its innermost one</td>
+</tr>
+<tr>
+<td><code>task.breakpoint(&quot;main&quot;)</code>, <code>task.watch(&quot;counter&quot;, on=&quot;access&quot;)</code></td>
+<td>stops its tgid at a location, or at a write or an access of its bytes; <code>run.run(...).hits</code> names the one the run ended at</td>
+</tr>
+<tr>
+<td><code>run.breakpoints.catch(&quot;fork&quot;, in_=&quot;tgid=1&quot;)</code>, <code>run.breakpoints.catch(&quot;io&quot;, file=&quot;/db/*/data.bin&quot;, op=&quot;write&quot;)</code></td>
+<td>stops at an event of a task: exec, exit, fork, vfork, syscall, signal, load, unload, fault, io, throw, catch, rethrow; <code>in_</code> takes the words <code>--in</code> takes, <code>tid=N</code>, <code>tgid=N</code> or <code>comm=NAME</code>; <code>file</code> and <code>op</code> are an <code>io</code> catchpoint’s, as <code>--file</code> and <code>--op</code></td>
+</tr>
+<tr>
+<td><code>run.breakpoints.list()</code>, <code>.enable(2, False)</code>, <code>.condition(2, &quot;n &gt; 3&quot;)</code>, <code>.ignore(2, 5)</code>, <code>.delete(2)</code>, <code>.hits()</code></td>
+<td>the run’s stops, changed one at a time, and the hits the run log keeps</td>
+</tr>
+<tr>
+<td><code>run.run(iters=0)</code>, <code>run.run(until=&quot;tid=412:at=main&quot;)</code>, <code>run.back()</code></td>
+<td>runs to the next hit, or until a task reaches a location; goes back onto a branch at the newest hit</td>
+</tr>
+<tr>
+<td><code>run.tasks.signal(412, &quot;SIGTERM&quot;)</code></td>
+<td>sends a task a signal; a replay sends it at the same instruction</td>
+</tr>
+<tr>
+<td><code>run.start()</code>, <code>run.stop()</code>, <code>run.pause()</code>, <code>run.kill()</code>, <code>run.delete()</code></td>
+<td>lifecycle</td>
+</tr>
+<tr>
+<td><code>run.start(at=&quot;^booted&quot;)</code>, <code>run.start(at=&quot;^booted&quot;, read_only=True)</code>, <code>run.start(recover=False)</code></td>
+<td>replays from a checkpoint to the tip, opens a checkpoint to read, or refuses to replay the tail, as <a href="/docs/machine/commands/#machine-start"><code>machine start</code></a> does</td>
+</tr>
+<tr>
+<td><code>run.fork(from_=&quot;^booted&quot;, name=&quot;b&quot;)</code>, <code>run.rewind(&quot;^booted&quot;)</code></td>
+<td>a branch forked at the checkpoint before a point and replayed to it; the run put back at a checkpoint</td>
+</tr>
+<tr>
+<td><code>run.sync()</code>, <code>run.cancel()</code>, <code>run.cancel(soft=True)</code></td>
+<td>publishes the run to your storage; cancels the drive or checkpoint in progress, at once or, with <code>soft=True</code>, at the end of the dispatch in progress so the run stays repeatable</td>
+</tr>
+<tr>
+<td><code>client.create(disk=&quot;app&quot;, instr_margin=100000, dispatch_bound=&quot;2s&quot;)</code>, <code>run.replay(instr_margin=100000)</code>, <code>run.describe().repeats_to</code></td>
+<td>sets where a recording stops, as <a href="/docs/machine/running-a-machine/#recording-that-repeats">Recording that repeats</a> describes; replays with that margin; the first entry where recording the run again stops repeating, <code>None</code> when it repeats to its tip</td>
+</tr>
+<tr>
+<td><code>run.keep()</code></td>
+<td>keeps a run created in a <code>with</code> block when the block exits, such as one that just failed, with its tree</td>
+</tr>
+<tr>
+<td><code>run.marks.add(&quot;good&quot;)</code>, <code>run.marks.list()</code>, <code>run.marks.remove(&quot;good&quot;)</code>, <code>client.marks.list()</code></td>
+<td>names a branch, as <a href="/docs/machine/checkpoints-and-branches/#marks">Marks</a> describes; the last lists every mark</td>
+</tr>
+<tr>
+<td><code>run.tasks.hold(56)</code>, <code>.release(56)</code>, <code>.yield_(56)</code>, <code>.slice(56, &quot;10us&quot;)</code>, <code>.pin(56, &quot;2&quot;)</code></td>
+<td>steers one thread, as <a href="/docs/machine/steering-programs/#holding-threads">Holding threads</a> describes</td>
+</tr>
+<tr>
+<td><code>run.syscalls.counts(&quot;/usr/bin/app&quot;)</code>, <code>run.ints.counts(...)</code>, <code>run.vtime.add(&quot;5s&quot;)</code></td>
+<td>counts a task’s system calls or interrupts; pushes the clock forward</td>
+</tr>
+<tr>
+<td><code>run.debug.log(lines=-20)</code>, <code>run.debug.err()</code>, <code>run.control.log()</code></td>
+<td>the run’s debug output, its error log, and the commands issued to it</td>
+</tr>
+</tbody></table>
+<p>Every call returns a record with named fields, such as a <code>RunInfo</code> from
+<code>describe()</code> or a list of <code>TaskInfo</code> from <code>tasks()</code>. Call <code>as_json()</code> on one to get
+a plain dict.</p>
+<p><code>run.run(...)</code> and <code>run.plan(...)</code> drive the run, and return a <code>RunResult</code>
+that says how far the drive went. An iteration has no fixed length, so
+<code>iterations</code> alone does not say how far:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>iterations</code></td>
+<td>the iterations that ran</td>
+</tr>
+<tr>
+<td><code>vtime_elapsed</code></td>
+<td>how far the machine’s clock moved, in nanoseconds</td>
+</tr>
+<tr>
+<td><code>reached</code></td>
+<td>whether <code>until</code> held; <code>False</code> when <code>iters</code> ran out first</td>
+</tr>
+<tr>
+<td><code>clauses</code></td>
+<td>each clause the drive drew from, with the iterations it applied to</td>
+</tr>
+<tr>
+<td><code>entry_id</code></td>
+<td>the entry the drive ended at</td>
+</tr>
+<tr>
+<td><code>entries</code></td>
+<td>where each vCPU stopped</td>
+</tr>
+<tr>
+<td><code>hits</code></td>
+<td>the breakpoints, watchpoints and catchpoints the drive ended at; empty when none ended it</td>
+</tr>
+<tr>
+<td><code>printed</code></td>
+<td>the lines printed by stops that print, in the order the stops hit</td>
+</tr>
+</tbody></table>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">done = run.run(iters=<span class="number">300</span>, when=<span class="string">&quot;/app:on&quot;</span>, mode=<span class="string">&quot;step&quot;</span>)</span><br><span class="line"><span class="keyword">for</span> clause <span class="keyword">in</span> done.clauses:</span><br><span class="line">    <span class="built_in">print</span>(clause.clause, clause.matched)   <span class="comment"># when /app:on mode step×246  246</span></span><br></pre></td></tr></table></figure>
+
+<p><code>until</code> takes the conditions <a href="/docs/machine/commands/#machine-run"><code>machine run</code></a> <code>--until</code> does,
+including a machine time: <code>run.run(until=&quot;vtime=+10ms&quot;)</code>.</p>
+<h3 id="bounding-a-drive"><a href="#bounding-a-drive" class="headerlink" title="Bounding a drive"></a>Bounding a drive</h3><p><code>within</code> bounds a drive by the machine’s clock, as <code>--within</code> does. When
+<code>until</code> is given too, whichever comes first ends the drive, and <code>reached</code> says
+which. The machine checks the bound itself, so a slow host never ends the
+drive early:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">done = run.run(until=<span class="string">r&quot;console~app \| ready&quot;</span>, within=<span class="string">&quot;30s&quot;</span>)</span><br><span class="line"><span class="keyword">if</span> <span class="keyword">not</span> done.reached:</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;not ready after 30s of machine time&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<p><code>timeout</code> is different: it is how many seconds of real time the call waits,
+and it raises <code>Timeout</code> when they run out. To wait for a run that something
+else drives, such as another program or a run stopping in the background, use
+<code>run.wait</code>:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">run.stop(wait=<span class="literal">False</span>)</span><br><span class="line">run.wait(for_=<span class="string">&quot;stopped&quot;</span>, timeout=<span class="number">60</span>)</span><br></pre></td></tr></table></figure>
+
+<p><code>for_</code> takes the predicates <code>machine wait</code> does: <code>ready</code>, <code>stopped</code>,
+<code>halted</code>, <code>entry&gt;=N</code>, <code>vtime&gt;=T</code>, <code>console~REGEX</code>, or a task event such as
+<code>/app:exit</code>.</p>
+<h3 id="scheduling-from-python"><a href="#scheduling-from-python" class="headerlink" title="Scheduling from Python"></a>Scheduling from Python</h3><p>Every option of <code>machine run</code> is a keyword. The draws that
+<a href="/docs/machine/running-a-machine/#schedules">Schedules</a> describes look like this in
+Python. The run’s program was focused with <code>run.focus.add(&quot;/app&quot;)</code> before the
+checkpoint <code>booted</code> was taken, so every branch forked at <code>booted</code> has the
+focus too:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> seed <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">10</span>):</span><br><span class="line">    branch = run.fork(at=<span class="string">&quot;^booted&quot;</span>, name=<span class="string">f&quot;seed-<span class="subst">&#123;seed&#125;</span>&quot;</span>)</span><br><span class="line">    done = branch.run(until=<span class="string">&quot;/app:exit&quot;</span>, within=<span class="string">&quot;60s&quot;</span>, mode=<span class="string">&quot;step,fast&quot;</span>,</span><br><span class="line">                      step=<span class="string">&quot;1:200&quot;</span>, task_sched=<span class="string">&quot;keep,hold,yield&quot;</span>, seed=seed)</span><br></pre></td></tr></table></figure>
+
+<p>The <code>explore_seeds.py</code> example keeps the branches that fail and marks them.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="faults"><a href="#faults" class="headerlink" title="Faults"></a>Faults</h2><p><code>run.inject</code> adds the faults <a href="/docs/machine/fault-injection/#fault-injection">Fault injection</a>
+describes, with the same subsystems and options as keywords. Check the target
+first with <code>run.tasks.exist</code>, which raises <code>NotFound</code> when nothing runs it:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">run.tasks.exist(<span class="string">f&quot;tgid=<span class="subst">&#123;pid&#125;</span>&quot;</span>)</span><br><span class="line">run.inject.add(<span class="string">&quot;syscall&quot;</span>, [<span class="string">&quot;open&quot;</span>, <span class="string">&quot;openat&quot;</span>], <span class="string">&quot;ENOENT&quot;</span>, in_=<span class="string">f&quot;tgid=<span class="subst">&#123;pid&#125;</span>&quot;</span>, times=<span class="number">3</span>)</span><br><span class="line">run.run(within=<span class="string">&quot;5s&quot;</span>)</span><br><span class="line"><span class="keyword">for</span> fault <span class="keyword">in</span> run.inject():</span><br><span class="line">    <span class="built_in">print</span>(fault.number, fault.syscall, fault.matched, fault.fired)</span><br><span class="line">run.inject.clear()</span><br></pre></td></tr></table></figure>
+
+<p>A C library opens a file with <code>open</code> or <code>openat</code>, depending on the library,
+so the fault names both. glibc’s <code>open()</code> makes no <code>open</code> system call, so
+<code>add</code> issues a <code>UserWarning</code> that names <code>openat</code>, and adds the fault on <code>open</code>
+all the same. In the listing, <code>matched</code> counts the calls the fault saw and
+<code>fired</code> counts the ones it failed.</p>
+<p>A disk fault takes the file and the operation. An ordinary buffered write
+reaches the disk from the kernel’s flusher, not from the program, so the
+example writes with <code>conv=fsync</code> and the request is dd’s own:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">run.inject.add(<span class="string">&quot;disk&quot;</span>, in_=<span class="string">&quot;comm=dd&quot;</span>, file=<span class="string">&quot;/var/data.bin&quot;</span>, op=<span class="string">&quot;write&quot;</span>)</span><br><span class="line">run.<span class="built_in">exec</span>(<span class="string">&quot;dd if=/dev/zero of=/var/data.bin bs=4096 count=1 conv=fsync&quot;</span>, within=<span class="string">&quot;10s&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<p>The <code>fault_injection.py</code> example runs both and prints what the program saw.</p>
+<p><code>on</code> and <code>off</code> make a fault <a href="/docs/machine/fault-injection/#faults-that-cycle">cycle</a>:
+<code>run.inject.add(&quot;disk&quot;, in_=&quot;all&quot;, on=&quot;2s&quot;, off=&quot;5s&quot;)</code> fails every disk
+request for 2 seconds in every 7 of machine time. Each <code>Fault</code> says where it
+is in its cycle: <code>active</code>, and <code>left_ns</code>, the time left in that window.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="container-faults-1"><a href="#container-faults-1" class="headerlink" title="Container faults"></a>Container faults</h2><p><code>run.containers</code> puts a fault on one service of a Compose project, as
+<a href="/docs/machine/container-faults/#container-faults">Container faults</a> describes, while the
+others keep running. A crash loses what the service had not synced to the
+volumes its project names under <code>x-machine</code>:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">run.<span class="built_in">exec</span>(<span class="string">&quot;echo synced &gt; /data/kept &amp;&amp; sync&quot;</span>, container=<span class="string">&quot;app&quot;</span>)</span><br><span class="line">run.<span class="built_in">exec</span>(<span class="string">&quot;echo in memory &gt; /data/lost&quot;</span>, container=<span class="string">&quot;app&quot;</span>)</span><br><span class="line"></span><br><span class="line">crashed = run.containers.crash(<span class="string">&quot;app&quot;</span>, restart=<span class="string">&quot;0&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(crashed.volumes)                      <span class="comment"># the volumes the crash cut</span></span><br><span class="line">run.run(within=<span class="string">&quot;5s&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(run.<span class="built_in">exec</span>(<span class="string">&quot;ls /data&quot;</span>, container=<span class="string">&quot;app&quot;</span>).stdout)   <span class="comment"># kept is there, lost is not</span></span><br></pre></td></tr></table></figure>
+
+<p><code>stop</code>, <code>kill</code>, <code>start</code>, <code>pause</code>, <code>resume</code>, <code>throttle</code>, <code>memory</code>, <code>pids</code>,
+<code>ports</code> and <code>files</code> work the same way. <code>stop</code> and <code>kill</code> take <code>restart=</code> as
+<code>crash</code> does, and <code>stop</code> also takes <code>grace=</code>. <code>fresh=True</code> starts a new
+container instead of the old one. <code>pause</code> and <code>throttle</code> take <code>for_=</code>, and
+<code>throttle</code> takes <code>cpus=</code>.</p>
+<p><code>memory(&quot;db&quot;, &quot;64m&quot;, for_=&quot;30s&quot;)</code> limits a container’s memory.
+<code>pids(&quot;db&quot;, 20)</code>, <code>ports(&quot;api&quot;, 40000, 40009)</code> and <code>files(&quot;api&quot;, 64)</code> run a
+container out of processes, local ports or open files, and each takes <code>for_=</code>
+too.</p>
+<p><code>run.containers()</code> lists the containers with the service, name, state and
+limits of each. The <code>container_crash.py</code> example builds a project, crashes one
+service and reads its volume after the restart.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="clock-faults-1"><a href="#clock-faults-1" class="headerlink" title="Clock faults"></a>Clock faults</h2><p><code>run.clock</code> changes the machine’s date or one container’s, as
+<a href="/docs/machine/clock-faults/#clock-faults">Clock faults</a> describes. Each method returns the date as it
+is now, with the change pending until the run next executes:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">run.clock.jump(<span class="string">&quot;+59m50s&quot;</span>)</span><br><span class="line">run.run(within=<span class="string">&quot;30s&quot;</span>, until=<span class="string">&quot;console~token refresh&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(run.clock().offset)                    <span class="comment"># ns from machine time</span></span><br><span class="line"></span><br><span class="line">run.clock.drift(<span class="string">&quot;+200ppm&quot;</span>, container=<span class="string">&quot;db&quot;</span>)</span><br><span class="line">run.clock.jump(<span class="string">&quot;+4s&quot;</span>, for_=<span class="string">&quot;2m&quot;</span>, slew=<span class="string">&quot;30s&quot;</span>, container=<span class="string">&quot;db&quot;</span>)</span><br><span class="line">run.clock.jitter(<span class="string">&quot;-200ms:200ms&quot;</span>, every=<span class="string">&quot;10m&quot;</span>, seed=<span class="number">42</span>, container=<span class="string">&quot;api&quot;</span>)</span><br><span class="line">run.clock.leap(<span class="string">&quot;insert&quot;</span>)</span><br><span class="line">run.clock.reset()</span><br></pre></td></tr></table></figure>
+
+<p><code>run.clock(container=&quot;db&quot;)</code> reads one container. <code>ClockInfo.containers</code> lists
+each container whose date differs from the machine’s, with its <code>offset</code>,
+<code>drift</code>, <code>slew</code> and <code>jitter</code>. <code>ClockInfo.jitter</code> and <code>ClockInfo.leap</code> are the
+machine’s own.</p>
+<p>The machine’s kernel takes a change when the run executes, so read the clock after
+the next run to see whether the change was refused. <code>ClockInfo.refused</code> names each change
+of the last batch the kernel refused, with its errno and the reason:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">run.clock.<span class="built_in">set</span>(<span class="string">&quot;2038-01-19T03:13:30Z&quot;</span>)</span><br><span class="line">run.run(within=<span class="string">&quot;1s&quot;</span>)</span><br><span class="line"><span class="keyword">for</span> refused <span class="keyword">in</span> run.clock().refused:</span><br><span class="line">    <span class="built_in">print</span>(refused.command, refused.error, refused.reason)</span><br></pre></td></tr></table></figure>
+
+<p>To find how much skew a system tolerates, fork one branch at a checkpoint for
+each skew:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> skew_ms <span class="keyword">in</span> (<span class="number">50</span>, <span class="number">100</span>, <span class="number">200</span>, <span class="number">400</span>, <span class="number">800</span>):</span><br><span class="line">    branch = run.fork(at=<span class="string">&quot;^steady&quot;</span>)</span><br><span class="line">    branch.clock.jump(<span class="string">f&quot;+<span class="subst">&#123;skew_ms&#125;</span>ms&quot;</span>, container=<span class="string">&quot;node2&quot;</span>)</span><br><span class="line">    result = branch.run(within=<span class="string">&quot;2m&quot;</span>, until=<span class="string">&quot;console~two leaders&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(skew_ms, result.reached)</span><br></pre></td></tr></table></figure>
+
+
+
+</section>
+
+<section class="handbook-part">
+
+<h2 id="network-faults-1"><a href="#network-faults-1" class="headerlink" title="Network faults"></a>Network faults</h2><p><code>run.net</code> puts faults on the links between a run’s containers, as
+<a href="/docs/machine/network-faults/#network-faults">Network faults</a> describes. A fault acts on every packet a
+container sends, or only on the packets a match selects. A match combines any
+of these keywords: <code>to</code>, a peer;
+<code>proto</code>, <code>tcp</code>, <code>udp</code>, <code>icmp</code> or <code>arp</code>; <code>port</code>, a source or destination
+port; and <code>syn=True</code>, the TCP SYNs that open a connection:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">run.net.delay(<span class="string">&quot;db&quot;</span>, <span class="string">&quot;100ms&quot;</span>, jitter=<span class="string">&quot;20ms&quot;</span>, seed=<span class="number">7</span>)</span><br><span class="line">run.net.loss(<span class="string">&quot;db&quot;</span>, <span class="string">&quot;10%&quot;</span>, to=<span class="string">&quot;api&quot;</span>)</span><br><span class="line">run.net.loss(<span class="string">&quot;api&quot;</span>, <span class="string">&quot;100%&quot;</span>, to=<span class="string">&quot;db&quot;</span>, port=<span class="number">5432</span>, for_=<span class="string">&quot;5s&quot;</span>)</span><br><span class="line">run.net.partition(<span class="string">&quot;db&quot;</span>, <span class="string">&quot;nest&quot;</span>, for_=<span class="string">&quot;10s&quot;</span>)</span><br><span class="line">run.run(within=<span class="string">&quot;30s&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> link <span class="keyword">in</span> run.net():</span><br><span class="line">    <span class="built_in">print</span>(link.container, link.peer <span class="keyword">or</span> <span class="string">&quot;-&quot;</span>, link.port, link.delay, link.loss, link.seed)</span><br><span class="line"></span><br><span class="line">run.net.heal()</span><br></pre></td></tr></table></figure>
+
+<p><code>delay</code>, <code>loss</code>, <code>duplicate</code>, <code>corrupt</code>, <code>reorder</code>, <code>rate</code> and <code>hold</code>
+return a <code>LinkChange</code>, the link before and after; <code>partition</code> returns one
+for each link it cuts, and <code>heal</code> and <code>release</code> return the links as they
+were before. <code>duplicate</code>, <code>corrupt</code> and <code>reorder</code> take a share as <code>loss</code> does,
+and <code>rate</code> takes bits a second, such as <code>&quot;1mbit&quot;</code>.</p>
+<p>A <code>Link</code> gives its delay
+and jitter in nanoseconds and its shares in parts per billion, and what the
+fault did since it was set: <code>sent</code>, <code>dropped</code>, and <code>queued</code>, the packets it
+holds now. A replay delays and drops the same packets.</p>
+<p><code>log=True</code> on a fault writes each of its decisions to the container’s file
+under <code>/output/drop/.machine/net</code>, and <code>log=False</code> stops it, as <code>--log</code> and
+<code>--no-log</code> do. A run does not store files under <code>/output/drop</code> unless it is
+told to keep them, so this run was created with
+<code>client.create(&quot;app&quot;, disk=&quot;app&quot;, keep_output=&quot;/output/drop/.machine/net&quot;)</code>:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">run.net.loss(<span class="string">&quot;db&quot;</span>, <span class="string">&quot;30%&quot;</span>, to=<span class="string">&quot;nest&quot;</span>, seed=<span class="number">7</span>, log=<span class="literal">True</span>)</span><br><span class="line">run.run(within=<span class="string">&quot;5s&quot;</span>)</span><br><span class="line"><span class="keyword">for</span> line <span class="keyword">in</span> run.output(source=<span class="string">&quot;/output/drop/.machine/net/compose-db-1.log&quot;</span>):</span><br><span class="line">    <span class="built_in">print</span>(line)</span><br></pre></td></tr></table></figure>
+
+<p><code>hold</code> keeps a link’s packets until <code>release</code>, or for the duration <code>for_</code>
+gives, and the held packets then leave together. With no container name,
+<code>hold</code> holds every link at the point where the machine stopped, until a
+<code>release</code> with no name. <code>reset</code> aborts TCP connections and returns how many it
+aborted:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">run.net.hold(<span class="string">&quot;node1&quot;</span>, for_=<span class="string">&quot;10s&quot;</span>)         <span class="comment"># node1&#x27;s messages arrive late, in a burst</span></span><br><span class="line">run.net.hold()                            <span class="comment"># every link, at the machine&#x27;s stop</span></span><br><span class="line">run.net.release()                         <span class="comment"># every packet held leaves</span></span><br><span class="line">run.net.reset(<span class="string">&quot;api&quot;</span>, to=<span class="string">&quot;db&quot;</span>, port=<span class="number">5432</span>)  <span class="comment"># api&#x27;s connections to db get a reset</span></span><br></pre></td></tr></table></figure>
+
+<p><code>run.net.arp</code> shows and changes a container’s neighbour table, and returns
+the table as <code>Neighbor</code> entries:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">run.net.loss(<span class="string">&quot;db&quot;</span>, <span class="string">&quot;100%&quot;</span>, proto=<span class="string">&quot;arp&quot;</span>, to=<span class="string">&quot;api&quot;</span>)   <span class="comment"># db&#x27;s ARP to api lost</span></span><br><span class="line">run.net.arp.<span class="built_in">set</span>(<span class="string">&quot;api&quot;</span>, <span class="string">&quot;db&quot;</span>, <span class="string">&quot;02:42:ac:12:00:99&quot;</span>)   <span class="comment"># a wrong MAC for db</span></span><br><span class="line"><span class="keyword">for</span> entry <span class="keyword">in</span> run.net.arp.show(<span class="string">&quot;api&quot;</span>):</span><br><span class="line">    <span class="built_in">print</span>(entry.address, entry.peer, entry.mac, entry.state)</span><br><span class="line">run.net.arp.flush(<span class="string">&quot;api&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+
+
+</section>
+
+<section class="handbook-part">
+
+<h2 id="stopping-at-an-event"><a href="#stopping-at-an-event" class="headerlink" title="Stopping at an event"></a>Stopping at an event</h2><p>A catchpoint stops the run at an event of a task, as
+<a href="/docs/machine/commands/#machine-catch"><code>machine catch</code></a> does. The drive that reaches it
+returns the hit in <code>hits</code>:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">stop = run.breakpoints.catch(<span class="string">&quot;syscall&quot;</span>, <span class="string">&quot;open&quot;</span>, <span class="string">&quot;openat&quot;</span>, in_=<span class="string">&quot;comm=cat&quot;</span>)</span><br><span class="line">run.<span class="built_in">exec</span>([<span class="string">&quot;cat&quot;</span>, <span class="string">&quot;/etc/hostname&quot;</span>], wait=<span class="literal">False</span>)</span><br><span class="line">done = run.run(within=<span class="string">&quot;10s&quot;</span>)</span><br><span class="line"><span class="keyword">for</span> hit <span class="keyword">in</span> done.hits:</span><br><span class="line">    <span class="built_in">print</span>(hit.number, done.entry_id, hit.event)</span><br><span class="line">run.breakpoints.delete(stop.number)</span><br></pre></td></tr></table></figure>
+
+<p>The kinds are <code>exec</code>, <code>exit</code>, <code>fork</code>, <code>vfork</code>, <code>syscall</code>, <code>signal</code>, <code>load</code>,
+<code>unload</code>, <code>fault</code>, <code>io</code>, <code>throw</code>, <code>catch</code> and <code>rethrow</code>. An <code>io</code> catchpoint
+takes <code>file=</code> and <code>op=</code>, and stops at a file’s disk request before any disk
+fault decides on it:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">run.breakpoints.catch(<span class="string">&quot;io&quot;</span>, file=<span class="string">&quot;/var/lib/db/*/data.bin&quot;</span>, op=<span class="string">&quot;write&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+
+
+</section>
+
+<section class="handbook-part">
+
+<h2 id="debugging-a-task"><a href="#debugging-a-task" class="headerlink" title="Debugging a task"></a>Debugging a task</h2><p><code>run.task(tid)</code> returns the task with that tid, to debug while the machine is
+stopped. <a href="/docs/machine/debugging/#debugging">Debugging</a> describes the same debugger on the command
+line:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">task = run.task(<span class="number">412</span>)</span><br><span class="line">regs = task.registers()</span><br><span class="line"><span class="built_in">print</span>(regs[<span class="string">&quot;rip&quot;</span>], regs[<span class="string">&quot;rsp&quot;</span>])</span><br><span class="line"><span class="built_in">print</span>(task.read(regs[<span class="string">&quot;rsp&quot;</span>], <span class="number">16</span>))</span><br><span class="line"><span class="keyword">for</span> frame <span class="keyword">in</span> task.backtrace():</span><br><span class="line">    <span class="built_in">print</span>(frame.level, frame.address, frame.function, frame.path)</span><br></pre></td></tr></table></figure>
+
+<p>The <code>debug_task.py</code> example stops at a catchpoint, reads the registers of the
+task that hit it, reads the path it was opening from its memory, and prints
+its stack.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="points-in-a-run’s-history"><a href="#points-in-a-run’s-history" class="headerlink" title="Points in a run’s history"></a>Points in a run’s history</h2><p>Calls that take a point, such as <code>fork(at=...)</code>, <code>go</code>, <code>rewind</code>,
+<code>replay(to=...)</code> and <code>profile(from_=..., to=...)</code>, take it as text, <code>&quot;^booted&quot;</code>,
+<code>&quot;#300&quot;</code>, <code>&quot;1.194s&quot;</code> or <code>&quot;-10ms&quot;</code>, or as one of three records:</p>
+<table>
+<thead>
+<tr>
+<th>Record</th>
+<th>Is</th>
+<th>Works on</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Point</code></td>
+<td>a time: <code>vtime</code>, the machine’s clock in nanoseconds</td>
+<td>every run; each finds its own entry at that time</td>
+</tr>
+<tr>
+<td><code>Place</code></td>
+<td>one entry: the <code>run_id</code> that recorded it, <code>entry_id</code>, <code>point</code> and <code>vtime_offset</code></td>
+<td>the run that recorded it, and branches forked after it</td>
+</tr>
+<tr>
+<td><code>Checkpoint</code></td>
+<td>a saved state: its <code>name</code>, and the <code>place</code> it was saved at</td>
+<td>wherever its place works</td>
+</tr>
+</tbody></table>
+<p><code>start(at=...)</code> and the <code>fs</code> readers take only a checkpoint, by its name or as
+a <code>Checkpoint</code>: they open a saved state, and a time or an entry is not one.</p>
+<p>A point moves by a duration: an int of nanoseconds, a string such as <code>&quot;10ms&quot;</code>,
+or a <code>timedelta</code>. Subtract one point from another for the nanoseconds between
+them. <code>run.now()</code> returns a <code>Place</code>, and <code>run.place(point)</code> finds the entry a
+point names.</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">booted = run.checkpoint(<span class="string">&quot;booted&quot;</span>)</span><br><span class="line">run.run(within=<span class="string">&quot;50ms&quot;</span>)</span><br><span class="line">branch = run.fork(at=booted.place.point + <span class="string">&quot;10ms&quot;</span>)</span><br><span class="line">here = branch.now()</span><br><span class="line">run.place(here.point)    <span class="comment"># the same time, on the parent</span></span><br></pre></td></tr></table></figure>
+
+<p>A place is one run’s entry, so once the parent and the branch have both run
+past the fork, <code>run.place(here)</code> is refused: the parent’s entry with that id
+is another state. Pass <code>here.point</code> to take the same time instead.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="watching-and-following"><a href="#watching-and-following" class="headerlink" title="Watching and following"></a>Watching and following</h2><p>A listing takes <code>watch=True</code> and then gives you a new list every time
+something changes. A log takes <code>follow=True</code> and gives you new lines as they
+come, like <code>tail -f</code>.</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> runs <span class="keyword">in</span> client.runs(states=[<span class="string">&quot;running&quot;</span>], watch=<span class="literal">True</span>, timeout=<span class="number">60</span>):</span><br><span class="line">    <span class="built_in">print</span>([r.name <span class="keyword">for</span> r <span class="keyword">in</span> runs])</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> line <span class="keyword">in</span> run.output(follow=<span class="literal">True</span>, timeout=<span class="number">60</span>):</span><br><span class="line">    <span class="built_in">print</span>(line)</span><br></pre></td></tr></table></figure>
+
+
+
+</section>
+
+<section class="handbook-part">
+
+<h2 id="choosing-entries"><a href="#choosing-entries" class="headerlink" title="Choosing entries"></a>Choosing entries</h2><p>Every call that reads entries accepts the same forms:</p>
+<table>
+<thead>
+<tr>
+<th>You write</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>200</code> or <code>(100, 200)</code></td>
+<td>that entry, or that range, both ends included</td>
+</tr>
+<tr>
+<td><code>&quot;100:200&quot;</code>, <code>&quot;100:&quot;</code>, <code>&quot;:200&quot;</code></td>
+<td>a range, from 100 on, or up to 200</td>
+</tr>
+<tr>
+<td><code>&quot;-20&quot;</code> or <code>&quot;-20:&quot;</code></td>
+<td>the last 20 entries</td>
+</tr>
+<tr>
+<td><code>&quot;-20:-2&quot;</code></td>
+<td>the 20th entry from the end through the 2nd</td>
+</tr>
+<tr>
+<td><code>slice(100, 200)</code></td>
+<td>a Python slice, so 100 through 199</td>
+</tr>
+<tr>
+<td><code>slice(-20, -1)</code></td>
+<td>a Python slice from the end, so the same as <code>&quot;-20:-2&quot;</code></td>
+</tr>
+</tbody></table>
+<p>Be careful with the slice rows. A pair and a string include both ends, the way
+Machine’s own messages do. A slice is Python’s, so it stops before the end.
+That makes <code>(100, 200)</code> one entry longer than <code>slice(100, 200)</code>.</p>
+<p>Both ends of a range count from the same end: <code>&quot;-20:5&quot;</code> and <code>slice(-20, 5)</code>
+are refused.</p>
+<p><code>lines=</code> selects lines of output in the same grammar: <code>20</code> is line 20, <code>-20</code>
+the last 20, <code>&quot;-10:-2&quot;</code> the tenth line from the end through the second, and
+<code>0</code> none, which starts a follow at the end.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="cleaning-up"><a href="#cleaning-up" class="headerlink" title="Cleaning up"></a>Cleaning up</h2><p>A session costs from the moment you create it, and a run keeps its log and
+checkpoints until you delete it. Both are context managers, as in the first
+example. Deleting a run also deletes its branches.</p>
+<p>If you want to keep a run that found something, don’t wrap it in a <code>with</code>
+block. Nothing is deleted until you call <code>delete()</code>.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="errors"><a href="#errors" class="headerlink" title="Errors"></a>Errors</h2><p>Every exception the SDK raises is a <code>machine.Error</code>, and each one says what
+went wrong.</p>
+<table>
+<thead>
+<tr>
+<th>Exception</th>
+<th>Raised when</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>NotSignedIn</code></td>
+<td>there are no credentials</td>
+</tr>
+<tr>
+<td><code>Unauthorized</code></td>
+<td>a key or a sign-in code was rejected</td>
+</tr>
+<tr>
+<td><code>Forbidden</code></td>
+<td>your account is not allowed to do that</td>
+</tr>
+<tr>
+<td><code>NotFound</code></td>
+<td>nothing matches the name or id</td>
+</tr>
+<tr>
+<td><code>AlreadyExists</code></td>
+<td>something with that name exists</td>
+</tr>
+<tr>
+<td><code>InvalidArgument</code></td>
+<td>an argument is wrong, or a name matches more than one thing</td>
+</tr>
+<tr>
+<td><code>NotRunning</code></td>
+<td>it exists, but it is not running</td>
+</tr>
+<tr>
+<td><code>Conflict</code></td>
+<td>the request does not fit the thing’s current state</td>
+</tr>
+<tr>
+<td><code>NoCapacity</code></td>
+<td>no host of the session’s class has room for it now; the same request can succeed later, or a smaller session or another class may fit</td>
+</tr>
+<tr>
+<td><code>ClassUnavailable</code></td>
+<td>no machine of the session’s class is in service; a create on it succeeds once one is, and another class may be available now</td>
+</tr>
+<tr>
+<td><code>Diverged</code></td>
+<td><code>play()</code> could not follow the recording; <code>replay()</code> returns a divergence in its result instead</td>
+</tr>
+<tr>
+<td><code>Timeout</code></td>
+<td>a wait ran out of time; the work goes on in the service</td>
+</tr>
+<tr>
+<td><code>ServiceUnavailable</code></td>
+<td>the service could not be reached</td>
+</tr>
+<tr>
+<td><code>ApiError</code></td>
+<td>the service refused the request</td>
+</tr>
+</tbody></table>
+<p>A replay that does not reproduce the recording is a result, not an
+exception, so check it:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">result = branch.replay()</span><br><span class="line"><span class="keyword">if</span> <span class="keyword">not</span> result.converged:</span><br><span class="line">    <span class="built_in">print</span>(branch.diff(entry=result.entry_id).diverged)</span><br></pre></td></tr></table></figure>
+
+<p>The exceptions you will usually handle are the ones with a way out. A full
+class can be retried or sized down, and a run that stopped can be started
+again:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">try</span>:</span><br><span class="line">    session = client.sessions.create(<span class="string">&quot;ci-1&quot;</span>, cpus=<span class="number">8</span>)</span><br><span class="line"><span class="keyword">except</span> machine.NoCapacity:</span><br><span class="line">    session = client.sessions.create(<span class="string">&quot;ci-1&quot;</span>, cpus=<span class="number">4</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">try</span>:</span><br><span class="line">    run.run(until=<span class="string">r&quot;console~app \| ready&quot;</span>, within=<span class="string">&quot;60s&quot;</span>)</span><br><span class="line"><span class="keyword">except</span> machine.NotRunning:</span><br><span class="line">    run.start()</span><br></pre></td></tr></table></figure>
+
+<p>The <code>error_handling.py</code> example raises <code>NotFound</code>, <code>Forbidden</code>,
+<code>InvalidArgument</code>, <code>NotRunning</code>, <code>Conflict</code> and <code>Timeout</code>, and recovers from
+the last three.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="examples"><a href="#examples" class="headerlink" title="Examples"></a>Examples</h2><p>Small example scripts are in
+<a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/sdk/python/examples"><code>sdk/python/examples</code></a> of the TestFlows
+Machine repository. Each one creates its own session and
+deletes it at the end. Most run as <code>python &lt;script&gt; --disk &lt;name&gt;</code>.
+<code>disks.py</code> builds the disk first and takes <code>--binary</code> and <code>--name</code>.
+<code>container_crash.py</code> builds its own disk too and takes <code>--name</code>, and deletes
+the disk at the end.</p>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>hello.py</code></td>
+<td>creates a run, boots it, reads its console</td>
+</tr>
+<tr>
+<td><code>disks.py</code></td>
+<td>builds a disk from a static executable, boots a run from it, renames the disk and deletes it</td>
+</tr>
+<tr>
+<td><code>checkpoint_and_fork.py</code></td>
+<td>a checkpoint after boot, and branches from it</td>
+</tr>
+<tr>
+<td><code>replay_verify.py</code></td>
+<td>replays a recording and names what diverged</td>
+</tr>
+<tr>
+<td><code>explore_seeds.py</code></td>
+<td>one branch per seed, with the failing ones marked and kept</td>
+</tr>
+<tr>
+<td><code>force_interleaving.py</code></td>
+<td>holds one thread while another runs past it</td>
+</tr>
+<tr>
+<td><code>plan_file.py</code></td>
+<td>drives a run with <code>when</code> and <code>else</code> clauses</td>
+</tr>
+<tr>
+<td><code>watch_and_follow.py</code></td>
+<td>watches a listing and follows a console</td>
+</tr>
+<tr>
+<td><code>syscall_profile.py</code></td>
+<td>counts a program’s system calls and interrupts</td>
+</tr>
+<tr>
+<td><code>read_fs.py</code></td>
+<td>reads and copies files from a checkpoint’s disk</td>
+</tr>
+<tr>
+<td><code>machine_time.py</code></td>
+<td>changes the machine’s clock (vtime) rate and pushes it forward</td>
+</tr>
+<tr>
+<td><code>inject_interrupt.py</code></td>
+<td>injects an interrupt and replays it</td>
+</tr>
+<tr>
+<td><code>stop_and_resume.py</code></td>
+<td>what <code>stop</code>, <code>kill</code>, <code>start</code> and <code>sync</code> keep</td>
+</tr>
+<tr>
+<td><code>resume_elsewhere.py</code></td>
+<td>stops a run in one session and starts it in another</td>
+</tr>
+<tr>
+<td><code>preload_and_offload.py</code></td>
+<td>preloads a disk onto the session, then drops the session’s copy</td>
+</tr>
+<tr>
+<td><code>ci_job.py</code></td>
+<td>a CI job with an API key, a session per job and an exit code</td>
+</tr>
+<tr>
+<td><code>error_handling.py</code></td>
+<td>the errors a program usually handles, and how to recover from them</td>
+</tr>
+<tr>
+<td><code>fault_injection.py</code></td>
+<td>fails a program’s opens with a syscall fault and its synced write with a disk fault, and prints what the program saw and the fault counts</td>
+</tr>
+<tr>
+<td><code>container_crash.py</code></td>
+<td>builds a Compose project with an <code>x-machine</code> volume, crashes one service, and reads what the volume kept; takes <code>--name</code> for the disk it builds</td>
+</tr>
+<tr>
+<td><code>debug_task.py</code></td>
+<td>stops at a catchpoint on <code>open</code>, reads the task’s registers, memory and stack</td>
+</tr>
+</tbody></table>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="license"><a href="#license" class="headerlink" title="License"></a>License</h2><p>The SDK is licensed under Apache 2.0, and its source is in
+<a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/sdk/python"><code>sdk/python</code></a> of the TestFlows Machine repository.
+The Python SDK Core it runs on is proprietary
+and is not part of the SDK. It comes with the client, under the
+<a href="/machine/legal/client-eula/">Client EULA</a>.</p>
+</section>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="/docs/machine/commands/"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Commands</span></a></nav>
+                <div class="handbook-divider"></div>
+                <div class="handbook-nav">
+                    
+                    
+                </div>
+            </div>
+            <aside class="docs-onpage" aria-label="In this section" hidden>
+                <p class="docs-onpage-title">In this section</p>
+                <ol class="docs-onpage-list"></ol>
+            </aside>
+            <div class="handbook-jump">
+                <button type="button" class="handbook-jump-top" onclick="window.scrollTo({ top: 0, behavior: 'instant' });" aria-label="Back to top">
+                    <span class="fas fa-chevron-up" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/js/docs-search.js" defer></script>
+<script src="/js/docs-parts.js" defer></script>
+<script src="/js/docs-onpage.js" defer></script>
+<script>
+    window.addEventListener("load", function(){
+        var sidebar = document.getElementById("sidebar");
+        var small = window.matchMedia("(max-width: 991.98px)");
+
+        /* Clicking a heading in the text gives the address its #id, so the place can be shared,
+           brings the heading to the top, and shows its entry in the Contents. */
+        document.querySelectorAll(".handbook h1, .handbook h2, .handbook h3, .handbook h4, .handbook h5, .handbook h6").forEach(function(element){
+            element.addEventListener("click", function(event){
+                var element_id = element.getAttribute("id");
+                /* As a link to it would: the heading goes to the top (js/docs-search.js settles a
+                   hash change), where the Contents and "In this section" mark it. */
+                if (element_id) {
+                    history.replaceState(null, "", "#" + encodeURIComponent(element_id));
+                    window.dispatchEvent(new HashChangeEvent("hashchange"));
+                }
+                var toc_element = document.querySelector(".toc .toc-item .toc-link[href=\"#" + encodeURI(element_id) + "\"]");
+                if (!toc_element) {
+                    return;
+                }
+                var section = toc_element.closest(".toc-level-1");
+                if (section) {
+                    section.classList.remove("is-collapsed");
+                    var toggle = section.querySelector(":scope > .toc-toggle");
+                    if (toggle) { toggle.setAttribute("aria-expanded", "true"); }
+                }
+                if (sidebar && small.matches) { sidebar.classList.add("is-open"); }
+                toc_element.scrollIntoView({block: 'center'});
+                toc_element.classList.add("active");
+                setTimeout(function(){
+                    toc_element.classList.remove("active");
+                }, 1000);
+            }, true);
+        });
+    });
+</script>
+
+    </main>
+  </div>
+  
+  <div class="container-footer" id="container-footer">
+    <footer> <div class="container">
+    <a class="footer-mark" href="/" aria-label="TestFlows home"><span class="footer-mark-glyph" aria-hidden="true"></span></a>
+    <div class="site-footer-grid row">
+        <div class="col-6 col-md site-footer-col">
+            <h3>Products</h3>
+            <ul>
+                <li><a href="/framework/">Framework</a></li>
+                <li><a href="/machine/">Machine</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Developers</h3>
+            <ul>
+                <li><a href="/docs/">Docs</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/">PyPI</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://status.testflows.com/">Status</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="/contact.html">Contact</a></li>
+                <li><a href="/legal/">Legal</a></li>
+                <li><a href="/legal/trademark-policy/">Trademark</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Community</h3>
+            <ul>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows">GitHub</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/company/testflows-com-open-source-testing-framework/">LinkedIn</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/TestFlowsOSTF">X</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>AI Agents</h3>
+            <ul>
+                
+                <li><a href="/docs/machine/python-sdk.md" title="This page in Markdown">Markdown</a></li>
+                
+                <li><a href="/llms.txt" title="Index of pages (llms.txt)">Index</a></li>
+                <li><a href="/agents.md" title="Guide for agents (agents.md)">Guide</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="site-footer-bottom">
+        <div>
+            Copyright 2020-2026 Katteli Inc. All rights reserved.
+        </div>
+        <div class="site-footer-social">
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/" aria-label="PyPI"><span class="fab fa-python"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/company/testflows-com-open-source-testing-framework/" aria-label="LinkedIn"><span class="fab fa-linkedin"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/TestFlowsOSTF" aria-label="X"><span class="fab fa-x-twitter"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows" aria-label="GitHub"><span class="fab fa-github"></span></a>
+        </div>
+    </div>
+</div>
+ </footer>
+  </div>
+  
+  <script src="/js/jquery-3.4.1.slim.js"></script>
+<script src="/js/popper.min.js"></script>
+<script src="/js/bootstrap/bootstrap.min.js"></script>
+<script src="/js/machine-hero-type.js?v=1796324793266"></script>
+<script src="/js/download-platforms.js?v=1796324793266"></script>
+<script src="/js/anchor-case.js?v=1796324793266"></script>
+
+
+
+
+
+
+<script defer src="/js/vendor/cloudflare-beacon-2026.10.1.min.js" data-cf-beacon='{"token": "ab95920418b1480e9f8458e94fe40615"}'></script>
+
+<script>
+var isInViewport = function (elem) {
+    var bounding = elem.getBoundingClientRect();
+    return (
+        bounding.top >= 0 &&
+        bounding.left >= 0 &&
+        bounding.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+        bounding.right <= (window.innerWidth || document.documentElement.clientWidth)
+    );
+};
+var banner = document.querySelector('.banner');
+if (banner) {
+	window.addEventListener('scroll', function (event) {
+		if (isInViewport(banner)) {
+			banner.classList.remove("not-in-view");
+		} else {
+			banner.classList.add("not-in-view");
+		}
+	}, false);
+}
+// Code block copy: a click on a code block copies its code. Its button is added the first time
+// the pointer reaches the block and is kept, shown by CSS on hover: one listener for the page,
+// and no element added and removed on every pass of the pointer, which on the docs, hundreds
+// of blocks in one long page, made a scroll under the pointer relayout the page again and again.
+(function () {
+    function figureOf(target) {
+        return target && target.closest ? target.closest("figure.highlight") : null;
+    }
+    document.addEventListener("mouseover", function (event) {
+        var figure = figureOf(event.target);
+        if (!figure || figure.querySelector(":scope > .codeblock-copy")) return;
+        var button = document.createElement("button");
+        button.className = "btn codeblock-copy";
+        button.type = "button";
+        button.setAttribute("aria-label", "Copy the code");
+        button.innerHTML = '<i class="fas fa-clipboard" aria-hidden="true"></i>';
+        figure.appendChild(button);
+    });
+    document.addEventListener("click", function (event) {
+        var figure = figureOf(event.target);
+        if (!figure || !navigator.clipboard) return;
+        var code = figure.querySelector(".code");
+        if (!code) return;
+        navigator.clipboard.writeText(code.innerText.trimEnd()).then(function () {
+            var icon = figure.querySelector(":scope > .codeblock-copy i");
+            if (icon) { icon.classList.remove("fa-clipboard"); icon.classList.add("fa-clipboard-check"); }
+            figure.classList.add("copied");
+            setTimeout(function () { figure.classList.remove("copied"); }, 1600);
+        });
+    });
+})();
+
+// Netcup-style menu (Bootstrap collapse) — mobile overlay helpers
+$(function () {
+    var $menu = $('#navbarNav');
+    var $toggler = $('#main-nav .navbar-toggler');
+    if (!$menu.length || !$toggler.length) {
+        return;
+    }
+
+    function setOpen(open) {
+        $toggler.toggleClass('is-open', open);
+        $toggler.attr('aria-expanded', open ? 'true' : 'false');
+        $toggler.attr('aria-label', open ? 'Close menu' : 'Toggle navigation');
+        document.body.classList.toggle('menu-open', open);
+    }
+
+    $menu.on('show.bs.collapse', function () {
+        setOpen(true);
+    });
+    $menu.on('hide.bs.collapse', function () {
+        setOpen(false);
+    });
+
+    $(document).on('keydown.siteMenu', function (event) {
+        if (event.key === 'Escape' && $menu.hasClass('show')) {
+            $menu.collapse('hide');
+        }
+    });
+
+    $menu.on('click', '.nav-link', function () {
+        if (window.matchMedia('(max-width: 991.98px)').matches) {
+            $menu.collapse('hide');
+        }
+    });
+});
+
+// disabling form submissions if there are invalid fields
+(function() {
+    'use strict';
+    window.addEventListener('load', function() {
+      // Fetch all the forms we want to apply custom Bootstrap validation styles to
+      var forms = document.getElementsByClassName('needs-validation');
+      // Loop over them and prevent submission
+      var validation = Array.prototype.filter.call(forms, function(form) {
+        form.addEventListener('submit', function(event) {
+          if (form.checkValidity() === false) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add('was-validated');
+        }, false);
+      });
+    }, false);
+  })();
+
+(function () {
+    var btn = document.getElementById("theme-toggle");
+    var logo = document.getElementById("navbar-logo");
+
+    function currentTheme() {
+        var t = document.documentElement.getAttribute("data-theme");
+        return t === "light" ? "light" : "dark";
+    }
+
+    function syncLogo(theme) {
+        if (!logo) return;
+        var src = theme === "light"
+            ? logo.getAttribute("data-logo-light")
+            : logo.getAttribute("data-logo-dark");
+        if (src && logo.getAttribute("src") !== src) {
+            logo.setAttribute("src", src);
+        }
+    }
+
+    function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        try {
+            localStorage.setItem("tf-theme", theme);
+        } catch (e) {}
+        syncLogo(theme);
+        if (!btn) return;
+        var next = theme === "light" ? "dark" : "light";
+        btn.setAttribute("aria-label", "Switch to " + next + " theme");
+        btn.setAttribute("title", "Switch to " + next + " theme");
+    }
+
+    applyTheme(currentTheme());
+    if (btn) {
+        btn.addEventListener("click", function () {
+            applyTheme(currentTheme() === "light" ? "dark" : "light");
+        });
+    }
+})();
+</script>
+
+</body>
+</html>
+
+

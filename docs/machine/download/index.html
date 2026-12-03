@@ -10,10 +10,21 @@
     try {
       var t = localStorage.getItem("tf-theme");
       if (t !== "light" && t !== "dark") t = "dark";
+      /* ?print: the light theme, for the PDF printed from the one-page manual (tools/docs_pdf.py) */
+      if (/[?&]print\b/.test(location.search)) t = "light";
       document.documentElement.setAttribute("data-theme", t);
     } catch (e) {
       document.documentElement.setAttribute("data-theme", "dark");
     }
+    /* Paper is white: a page prints in the light theme, and goes back to the reader's after. */
+    var shown;
+    window.addEventListener("beforeprint", function () {
+      shown = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", "light");
+    });
+    window.addEventListener("afterprint", function () {
+      if (shown) document.documentElement.setAttribute("data-theme", shown);
+    });
   })();
   </script>
   
@@ -66,47 +77,47 @@
   <link rel="icon" href="/img/favicon-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   
-  <link rel="stylesheet" href="/css/fonts.css?v=4" type="text/css">
+  <link rel="stylesheet" href="/css/fonts.css?v=6" type="text/css">
   
   
   
   
   
-  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796318305965" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796324793090" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796318305965" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793090" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796318305965" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793090" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796318305965" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793090" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796318305965" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793090" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796318305965" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793090" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796318305965" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793090" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796318305965" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793090" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796318305965" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793090" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796318305965" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793090" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796318305965" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793090" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796318305965" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793090" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796318305965" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793090" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796318305965" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793090" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796318305965" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793090" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796318305965" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793090" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -356,11 +367,13 @@
 <p>The client needs the OpenSSH client, <code>ssh</code>, which most Linux systems have. If yours does not, run <code>sudo apt install openssh-client</code> on Debian and Ubuntu.</p>
 </div>
 
+<!-- docs-chapter: _download-automated -->
+
 <section class="handbook-part">
 
 <div class="download-section download-automated">
 <h2>Automated install</h2>
-<p>For automated installations, use your <a href="/docs/machine/#machine-account-api-keys">API key</a>:</p>
+<p>For automated installations, use your <a href="/docs/machine/commands/#machine-account-api-keys">API key</a>:</p>
 
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl https://testflows.com/machine/install -fsS | TESTFLOWS_MACHINE_API_KEY=&lt;key&gt; bash</span><br></pre></td></tr></table></figure>
 
@@ -373,6 +386,10 @@
 
 </section>
 
+<!-- docs-chapter-end -->
+
+<!-- docs-chapter: _download-next -->
+
 <section class="handbook-part">
 
 <div class="download-section download-next">
@@ -380,12 +397,14 @@
 <p>The installer signs out when it is done. Sign the client in with <code>machine login</code>. The docs walk through your first run.</p>
 <div class="download-actions">
 <a class="section-cta" href="/machine/portal/signup/">Create account</a>
-<a class="section-cta section-cta-ghost" href="/docs/machine/#your-first-run">Your first run</a>
+<a class="section-cta section-cta-ghost" href="/docs/machine/getting-started/#your-first-run">Your first run</a>
 </div>
 </div>
 
 
 </section>
+
+<!-- docs-chapter-end -->
 
 <div class="download-section download-note">
 <h2>machine-env</h2>
@@ -455,11 +474,13 @@
 <p>The client needs the OpenSSH client, <code>ssh</code>, which most Linux systems have. If yours does not, run <code>sudo apt install openssh-client</code> on Debian and Ubuntu.</p>
 </div>
 
+<!-- docs-chapter: _download-automated -->
+
 <section class="handbook-part">
 
 <div class="download-section download-automated">
 <h2>Automated install</h2>
-<p>For automated installations, use your <a href="/docs/machine/#machine-account-api-keys">API key</a>:</p>
+<p>For automated installations, use your <a href="/docs/machine/commands/#machine-account-api-keys">API key</a>:</p>
 
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl https://testflows.com/machine/install -fsS | TESTFLOWS_MACHINE_API_KEY=&lt;key&gt; bash</span><br></pre></td></tr></table></figure>
 
@@ -472,6 +493,10 @@
 
 </section>
 
+<!-- docs-chapter-end -->
+
+<!-- docs-chapter: _download-next -->
+
 <section class="handbook-part">
 
 <div class="download-section download-next">
@@ -479,12 +504,14 @@
 <p>The installer signs out when it is done. Sign the client in with <code>machine login</code>. The docs walk through your first run.</p>
 <div class="download-actions">
 <a class="section-cta" href="/machine/portal/signup/">Create account</a>
-<a class="section-cta section-cta-ghost" href="/docs/machine/#your-first-run">Your first run</a>
+<a class="section-cta section-cta-ghost" href="/docs/machine/getting-started/#your-first-run">Your first run</a>
 </div>
 </div>
 
 
 </section>
+
+<!-- docs-chapter-end -->
 
 <div class="download-section download-note">
 <h2>machine-env</h2>
@@ -512,7 +539,7 @@
 
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">docker build --platform linux/amd64 -t myapp:latest .</span><br><span class="line">docker pull --platform linux/amd64 myapp:latest</span><br></pre></td></tr></table></figure>
 
-<p>The <a href="/docs/machine/#building-disks-on-an-arm-machine">docs</a> cover Compose projects and binaries.</p>
+<p>The <a href="/docs/machine/disks/#building-disks-on-an-arm-machine">docs</a> cover Compose projects and binaries.</p>
 </div>
 
 <div class="download-section">
@@ -564,11 +591,13 @@
 <p><strong>macOS already has a <code>machine</code> command.</strong> The installer keeps this client off your PATH so it does not hide that one. Use <code>machine-env</code>, below, to run this one.</p>
 </div>
 
+<!-- docs-chapter: _download-automated -->
+
 <section class="handbook-part">
 
 <div class="download-section download-automated">
 <h2>Automated install</h2>
-<p>For automated installations, use your <a href="/docs/machine/#machine-account-api-keys">API key</a>:</p>
+<p>For automated installations, use your <a href="/docs/machine/commands/#machine-account-api-keys">API key</a>:</p>
 
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl https://testflows.com/machine/install -fsS | TESTFLOWS_MACHINE_API_KEY=&lt;key&gt; bash</span><br></pre></td></tr></table></figure>
 
@@ -581,6 +610,10 @@
 
 </section>
 
+<!-- docs-chapter-end -->
+
+<!-- docs-chapter: _download-next -->
+
 <section class="handbook-part">
 
 <div class="download-section download-next">
@@ -588,12 +621,14 @@
 <p>The installer signs out when it is done. Sign the client in with <code>machine login</code>. The docs walk through your first run.</p>
 <div class="download-actions">
 <a class="section-cta" href="/machine/portal/signup/">Create account</a>
-<a class="section-cta section-cta-ghost" href="/docs/machine/#your-first-run">Your first run</a>
+<a class="section-cta section-cta-ghost" href="/docs/machine/getting-started/#your-first-run">Your first run</a>
 </div>
 </div>
 
 
 </section>
+
+<!-- docs-chapter-end -->
 
 <div class="download-section download-note">
 <h2>macOS has its own machine command</h2>
@@ -623,7 +658,7 @@
 
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">docker build --platform linux/amd64 -t myapp:latest .</span><br><span class="line">docker pull --platform linux/amd64 myapp:latest</span><br></pre></td></tr></table></figure>
 
-<p>The <a href="/docs/machine/#building-disks-on-an-arm-machine">docs</a> cover Compose projects and binaries.</p>
+<p>The <a href="/docs/machine/disks/#building-disks-on-an-arm-machine">docs</a> cover Compose projects and binaries.</p>
 </div>
 
 <div class="download-section">
@@ -673,11 +708,13 @@
 <p>Open your Linux distribution and follow the steps for <a href="#linux-x86_64">Linux (x64)</a>, or <a href="#linux-arm64">Linux (ARM64)</a> on Windows on ARM. Not sure which? <code>uname -m</code> prints <code>x86_64</code> or <code>aarch64</code>.</p>
 </div>
 
+<!-- docs-chapter: _download-automated -->
+
 <section class="handbook-part">
 
 <div class="download-section download-automated">
 <h2>Automated install</h2>
-<p>For automated installations, use your <a href="/docs/machine/#machine-account-api-keys">API key</a>:</p>
+<p>For automated installations, use your <a href="/docs/machine/commands/#machine-account-api-keys">API key</a>:</p>
 
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl https://testflows.com/machine/install -fsS | TESTFLOWS_MACHINE_API_KEY=&lt;key&gt; bash</span><br></pre></td></tr></table></figure>
 
@@ -690,6 +727,10 @@
 
 </section>
 
+<!-- docs-chapter-end -->
+
+<!-- docs-chapter: _download-next -->
+
 <section class="handbook-part">
 
 <div class="download-section download-next">
@@ -697,12 +738,14 @@
 <p>The installer signs out when it is done. Sign the client in with <code>machine login</code>. The docs walk through your first run.</p>
 <div class="download-actions">
 <a class="section-cta" href="/machine/portal/signup/">Create account</a>
-<a class="section-cta section-cta-ghost" href="/docs/machine/#your-first-run">Your first run</a>
+<a class="section-cta section-cta-ghost" href="/docs/machine/getting-started/#your-first-run">Your first run</a>
 </div>
 </div>
 
 
 </section>
+
+<!-- docs-chapter-end -->
 </div>
 
 <div class="tab-pane fade" role="tabpanel" id="platform-others" aria-labelledby="tab-others">
@@ -813,9 +856,9 @@
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796318305966"></script>
-<script src="/js/download-platforms.js?v=1796318305966"></script>
-<script src="/js/anchor-case.js?v=1796318305966"></script>
+<script src="/js/machine-hero-type.js?v=1796324793090"></script>
+<script src="/js/download-platforms.js?v=1796324793090"></script>
+<script src="/js/anchor-case.js?v=1796324793090"></script>
 
 
 

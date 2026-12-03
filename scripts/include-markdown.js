@@ -3,9 +3,10 @@
  *   <!-- include: overview.md -->
  *
  * on a line of its own in a page. The line is replaced by the text of that file, which
- * is looked up in the page's folder. The docs pages are written this way: each section
- * is a Markdown file of its own, so agents can fetch one section, and the page for
- * people is those files put together in the order of the includes.
+ * is looked up in the page's folder. The docs are written this way: each section is a
+ * Markdown file of its own, so agents can fetch one section, and the manual is those files
+ * put together in the order of the includes. scripts/docs-chapters.js makes a page of each
+ * from the rendered manual.
  *
  * Two small changes are made to an included file so that it works in both places:
  *   - A first line like  <!-- agents: ... -->  is dropped. It is a note for an agent
@@ -148,23 +149,12 @@ hexo.extend.filter.register('before_post_render', function (data) {
       return !fence && index > 0 && /^##\s/.test(line) ? `${PART_CLOSE}\n\n${PART_OPEN}${line}` : line;
     }).join('\n');
   };
-  // Each file ends with links to the one before it and the one after, by their first headings,
-  // so the one page reads in chapters, as a manual does.
-  const names = [...files.keys()];
-  const escapeHtml = (text) => text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const chapterLink = (name, label, side) => {
-    const heading = name && findHeading(name);
-    if (!heading) return '';
-    return `<a class="docs-chapter-link docs-chapter-${side}" href="#${hexoId(heading.text)}">`
-      + `<span class="docs-chapter-label">${label}</span><span class="docs-chapter-title">${escapeHtml(heading.text)}</span></a>`;
-  };
-  const chapterNav = (name) => {
-    const at = names.indexOf(name);
-    const links = chapterLink(names[at - 1], 'Previous', 'prev') + chapterLink(names[at + 1], 'Next', 'next');
-    return links ? `\n\n<nav class="docs-chapter-nav" aria-label="Chapters">${links}</nav>` : '';
-  };
+  // Each file is marked where it starts and ends, so scripts/docs-chapters.js can make a page of
+  // each from the rendered manual. The marks are HTML comments, which the page shows nothing of.
   data.content = data.content.replace(INCLUDE, (match, name) =>
-    `${PART_OPEN}${splitParts(rewrite(name, files.get(name)))}${chapterNav(name)}${PART_CLOSE}`);
+    `<!-- docs-chapter: ${name.slice(0, -'.md'.length)} -->\n\n`
+    + `${PART_OPEN}${splitParts(rewrite(name, files.get(name)))}${PART_CLOSE}`
+    + '\n\n<!-- docs-chapter-end -->');
   return data;
 }, 1);  // priority 1: before Hexo's own filters, which turn fenced code into highlighted blocks
 

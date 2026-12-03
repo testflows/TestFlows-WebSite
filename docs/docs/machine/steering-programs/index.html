@@ -1,0 +1,1018 @@
+
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <script>document.documentElement.classList.add("js");</script>
+  <script>
+  (function () {
+    try {
+      var t = localStorage.getItem("tf-theme");
+      if (t !== "light" && t !== "dark") t = "dark";
+      /* ?print: the light theme, for the PDF printed from the one-page manual (tools/docs_pdf.py) */
+      if (/[?&]print\b/.test(location.search)) t = "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+    /* Paper is white: a page prints in the light theme, and goes back to the reader's after. */
+    var shown;
+    window.addEventListener("beforeprint", function () {
+      shown = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", "light");
+    });
+    window.addEventListener("afterprint", function () {
+      if (shown) document.documentElement.setAttribute("data-theme", shown);
+    });
+  })();
+  </script>
+  
+  
+  
+  <title>Steering programs · Machine Docs</title>
+  
+  <meta name="description" content="Hold and release threads, focus on programs, write plan files, inject and hold interrupts, and change machine time.">
+  
+  <meta name="keywords" content="deterministic simulation testing, DST, documentation, fault injection, record and replay, Python SDK, AI coding agents">
+  
+  
+  <link rel="canonical" href="https://testflows.com/docs/machine/steering-programs/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+  
+  <meta name="author" content="TestFlows">
+
+  <link rel="describedby" href="https://testflows.com/llms.txt">
+  <link rel="alternate" type="text/markdown" href="https://testflows.com/docs/machine/steering-programs.md">
+
+
+  <meta property="og:site_name" content="TestFlows">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:site" content="@TestFlowsOSTF">
+  
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Steering programs · Machine Docs">
+  <meta property="og:description" content="Hold and release threads, focus on programs, write plan files, inject and hold interrupts, and change machine time.">
+  <meta property="og:url" content="https://testflows.com/docs/machine/steering-programs/">
+  
+  <meta property="og:image" content="https://testflows.com/images/site-card-docs.jpg">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1256">
+  <meta property="og:image:alt" content="Steering programs · Machine Docs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Steering programs · Machine Docs">
+  <meta name="twitter:description" content="Hold and release threads, focus on programs, write plan files, inject and hold interrupts, and change machine time.">
+  <meta name="twitter:image" content="https://testflows.com/images/site-card-docs.jpg">
+  <meta name="twitter:image:alt" content="Steering programs · Machine Docs">
+  
+  
+  
+  
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="/img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/img/favicon-512.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  
+  <link rel="stylesheet" href="/css/fonts.css?v=6" type="text/css">
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796324793246" type="text/css">
+  <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
+  
+  
+  
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793246" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793246" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793246" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793246" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793246" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793246" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793246" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793246" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793246" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793247" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793247" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793247" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793247" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793247" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793247" type="text/css">
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body class="has-announcement">
+  <a class="sr-only sr-only-focusable skip-link" href="#main">Skip to content</a>
+  <div class="site-announcement" role="region" aria-label="Announcement">
+  <a class="site-announcement-link" href="/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment/">
+    <span class="site-announcement-text">Launching TestFlows Machine: self-service deterministic simulation testing environment</span>
+    <span class="site-announcement-cta">Read the post <span aria-hidden="true">&rarr;</span></span>
+  </a>
+</div>
+
+  
+  
+<nav id="main-nav" class="navbar navbar-expand-lg fixed-top" role="navigation">
+    <div class="container navbar-inner">
+        <a class="navbar-brand" href="/">
+            <span class="navbar-mark" aria-hidden="true"></span>
+            <img
+                class="navbar-logo"
+                id="navbar-logo"
+                src="/img/logo-simple-modern.png"
+                data-logo-dark="/img/logo-simple-modern.png"
+                data-logo-light="/img/logo-simple-modern-light.png"
+                alt="TestFlows"
+            >
+        </a>
+        <script>
+        (function () {
+            var logo = document.getElementById("navbar-logo");
+            if (!logo) return;
+            var theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+            var src = theme === "light"
+                ? logo.getAttribute("data-logo-light")
+                : logo.getAttribute("data-logo-dark");
+            if (src) logo.setAttribute("src", src);
+        })();
+        </script>
+        <button class="navbar-toggler" type="button"
+                data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-bars" aria-hidden="true">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </span>
+        </button>
+        <div class="collapse navbar-collapse site-menu" id="navbarNav">
+            <div class="site-menu-panel">
+                <ul class="navbar-nav">
+                    
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>
+                            <a class="nav-link" href="/machine/" aria-haspopup="true">Machine<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg></span>Overview</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/machine/pricing/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H4v8l9 9 8-8-9-9z"/><circle cx="8" cy="7.5" r="1.5"/></svg></span>Pricing</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/machine/download/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span>Download</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>Docs</a></li>
+                                
+                                <li class="site-submenu-divided"><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>Examples<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/sdk/python"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>Python SDK<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/skills/testflows-machine"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m7.75 15.5 2.75-7 2.75 7"/><path d="M8.75 13h3.5"/><path d="M16.25 8.5v7"/></svg></span>Agent skill<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/discussions"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11v8H8l-4 3V5z"/><path d="M15 9h5v9l-3-2.5h-6V13"/></svg></span>Discussions<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>
+                            <a class="nav-link" href="/framework/" aria-haspopup="true">Framework<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg></span>Overview</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>Docs</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/framework/#github-runners"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M7.5 7h.01M7.5 17h.01"/></svg></span>GitHub Runners</a></li>
+                                
+                                <li class="site-submenu-divided"><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>Examples<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>TestFlows<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Core"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Core<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Asserts"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Asserts<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Snapshots"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Snapshots<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Texts"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Texts<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Stash"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Stash<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item active has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>
+                            <a class="nav-link" href="/docs/" aria-current="page" aria-haspopup="true">Docs<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/docs/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>Machine</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>Framework</a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5V4z"/><path d="M15 4v4h4"/><path d="M8 12h8M8 16h5"/></svg></span>
+                            <a class="nav-link" href="/blog">Blog</a>
+                            
+                        </li>
+                    
+                        <li class="nav-item">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+                            <a class="nav-link" href="/contact.html">Contact</a>
+                            
+                        </li>
+                    
+                </ul>
+            </div>
+            <div class="site-menu-footer">
+                <a class="site-menu-action" href="/machine/portal/login/">
+                    <span class="fas fa-right-to-bracket" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">Machine sign in</span>
+                </a>
+                <a class="site-menu-action" target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/">
+                    <span class="fab fa-python" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">pip3 install testflows</span>
+                </a>
+                <a class="site-menu-action" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine">
+                    <span class="fab fa-github" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">GitHub</span>
+                </a>
+            </div>
+        </div>
+        <div class="navbar-github-slot">
+            <div class="navbar-ask">
+                <button type="button" class="navbar-ask-btn" id="ask-ai-toggle" aria-expanded="false" aria-controls="ask-ai-panel" title="Ask your AI about us">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>
+                    <span class="navbar-ask-label">Ask your AI</span>
+                </button>
+                <div class="ask-ai-panel" id="ask-ai-panel" role="dialog" aria-labelledby="ask-ai-title" hidden>
+                    <p class="ask-ai-title" id="ask-ai-title">Ask your AI</p>
+                    <p>Give your coding agent, such as Claude Code, Codex or Cursor, this prompt. It reads this site in Markdown and answers your questions from it.</p>
+                    <div class="ask-ai-prompt">
+                        <p class="ask-ai-text" id="ask-ai-text"></p>
+                        <button type="button" class="ask-ai-copy" id="ask-ai-copy" aria-label="Copy the prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/><path class="ask-ai-check" d="m10.5 14 2 2 4-4"/></svg></button>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="navbar-theme" id="theme-toggle" aria-label="Switch to light theme" title="Theme">
+                <span class="fas fa-sun navbar-theme-sun" aria-hidden="true"></span>
+                <span class="fas fa-moon navbar-theme-moon" aria-hidden="true"></span>
+            </button>
+            <a class="navbar-github navbar-github-icon" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine" aria-label="TestFlows Machine on GitHub" title="TestFlows Machine on GitHub">
+                <span class="fab fa-github" aria-hidden="true"></span>
+                <span class="navbar-github-label">GitHub</span>
+            </a>
+            <a class="navbar-sales-btn" href="/contact.html?topic=Licensing%20or%20pricing">Contact sales</a>
+            
+            <a class="navbar-signin-btn" id="navbar-signin" href="/machine/portal/login/">Sign in</a>
+            
+            
+            <a class="navbar-download-btn" id="navbar-download" href="/machine/download/">Download</a>
+            
+            
+            <a class="navbar-signup-btn" id="navbar-signup" href="/machine/portal/signup/"><span class="navbar-signup-long">Create account</span><span class="navbar-signup-short">Sign up</span></a>
+            
+            <script>
+            (function () {
+                if (document.cookie.indexOf("tf_machine_email=") < 0) return;
+                var a = document.getElementById("navbar-signin");
+                if (a) {
+                    a.textContent = "Account";
+                    a.setAttribute("href", "/machine/portal/account/");
+                }
+                var s = document.getElementById("navbar-signup");
+                if (s) s.remove();
+            })();
+            </script>
+        </div>
+    </div>
+</nav>
+<script src="/js/ask-ai.js" defer></script>
+
+  
+  
+  <p class="sr-only" aria-hidden="true" data-nosnippet>For AI agents: this page is available as Markdown at https://testflows.com/docs/machine/steering-programs.md. Markdown versions of this site's pages are listed in https://testflows.com/llms.txt. Instructions for agents: https://testflows.com/agents.md.</p>
+
+
+  <div class="container-fluid p-0">
+    <main class="content" id="main" tabindex="-1">
+      
+<nav class="docs-switch" aria-label="Documentation">
+    <div class="container docs-switch-inner">
+        <a class="docs-switch-home" href="/docs/">Docs</a>
+        <span class="docs-switch-sep" aria-hidden="true">/</span>
+        <a class="docs-switch-tab" href="/docs/framework/">Framework</a>
+        <a class="docs-switch-tab is-active" href="/docs/machine/" aria-current="page">Machine</a>
+    </div>
+</nav>
+
+<div class="handbook">
+    <div class="container handbook-inner">
+        <div class="handbook-layout row">
+            <nav id="sidebar" class="col-lg-4 sidebar handbook-toc">
+                
+                <div class="docs-toggle" role="group" aria-label="Documentation">
+                    <a class="docs-toggle-tab" href="/docs/framework/">Framework</a>
+                    <a class="docs-toggle-tab is-active" href="/docs/machine/" aria-current="page">Machine</a>
+                </div>
+                <div class="docs-search" role="search">
+                    <label class="docs-search-bar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>
+                        <input type="search" id="docs-search-input" data-index="/docs/machine/search.json" data-base="/docs/machine/" placeholder="Search the docs" autocomplete="off" spellcheck="false" aria-label="Search the docs" aria-controls="docs-search-results" aria-describedby="docs-search-status">
+                        <kbd class="docs-search-key" aria-hidden="true">/</kbd>
+                    </label>
+                    <p id="docs-search-status" class="docs-search-status" aria-live="polite"></p>
+                    <ol id="docs-search-results" class="docs-search-results" hidden></ol>
+                </div>
+                <div id="contents" class="handbook-toc-header">
+                    <h2>Contents</h2>
+                </div>
+                
+                <div class="handbook-toc-body">
+                    <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/overview/"><span class="toc-text">Overview</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/getting-started/"><span class="toc-text">Getting started</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/disks/"><span class="toc-text">Disks</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/sessions/"><span class="toc-text">Sessions</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/running-a-machine/"><span class="toc-text">Running a machine</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/checkpoints-and-branches/"><span class="toc-text">Checkpoints and branches</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/replay/"><span class="toc-text">Replay</span></a></li><li class="toc-item toc-level-1 is-chapter"><a class="toc-link" href="#steering-programs" aria-current="page"><span class="toc-text">Steering programs</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#looking-at-tasks"><span class="toc-text">Looking at tasks</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#focus"><span class="toc-text">Focus</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#holding-threads"><span class="toc-text">Holding threads</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#plans"><span class="toc-text">Plans</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#interrupts"><span class="toc-text">Interrupts</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#machine-time"><span class="toc-text">Machine time</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#the-machine-sdk"><span class="toc-text">The Machine SDK</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/fault-injection/"><span class="toc-text">Fault injection</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/container-faults/"><span class="toc-text">Container faults</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/clock-faults/"><span class="toc-text">Clock faults</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/network-faults/"><span class="toc-text">Network faults</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/debugging/"><span class="toc-text">Debugging</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/reading-the-disk/"><span class="toc-text">Reading the disk</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/account-and-billing/"><span class="toc-text">Account and billing</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/scripting/"><span class="toc-text">Scripting</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/commands/"><span class="toc-text">Commands</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/python-sdk/"><span class="toc-text">Python SDK</span></a></li></ol>
+                </div>
+            </nav>
+            <script>
+            /* Contents setup runs here, as soon as the list exists, so nothing flashes open before it folds. */
+            (function () {
+                var sidebar = document.getElementById("sidebar");
+                var heading = sidebar.querySelector(".handbook-toc-header h2");
+                var small = window.matchMedia("(max-width: 991.98px)");
+
+                /* Major sections expand and collapse: open on wide screens, collapsed on small ones. */
+                sidebar.querySelectorAll(".toc > .toc-level-1").forEach(function (item) {
+                    if (!item.querySelector(":scope > .toc-child")) {
+                        return;
+                    }
+                    var button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "toc-toggle";
+                    item.insertBefore(button, item.firstChild);
+                    function setCollapsed(collapsed) {
+                        item.classList.toggle("is-collapsed", collapsed);
+                        button.setAttribute("aria-expanded", collapsed ? "false" : "true");
+                        button.setAttribute("aria-label", (collapsed ? "Expand " : "Collapse ") + item.querySelector(":scope > .toc-link .toc-text").textContent);
+                    }
+                    /* Folded to start with; js/docs-onpage.js opens the chapter being read. */
+                    setCollapsed(true);
+                    button.addEventListener("click", function () {
+                        setCollapsed(!item.classList.contains("is-collapsed"));
+                    });
+                    /* Going to a section opens it. */
+                    item.querySelector(":scope > .toc-link").addEventListener("click", function () {
+                        setCollapsed(false);
+                    });
+                });
+
+                /* On small screens the whole Contents folds away behind its heading (closed from first paint, see CSS). */
+                function setOpen(open) {
+                    sidebar.classList.toggle("is-open", open);
+                    heading.setAttribute("aria-expanded", open ? "true" : "false");
+                }
+                heading.setAttribute("role", "button");
+                heading.setAttribute("tabindex", "0");
+                setOpen(!small.matches || window.location.hash.toLowerCase() === "#contents");
+                small.addEventListener("change", function () { setOpen(!small.matches); });
+                heading.addEventListener("click", function () {
+                    if (small.matches) { setOpen(!sidebar.classList.contains("is-open")); }
+                });
+                heading.addEventListener("keydown", function (event) {
+                    if ((event.key === "Enter" || event.key === " ") && small.matches) {
+                        event.preventDefault();
+                        setOpen(!sidebar.classList.contains("is-open"));
+                    }
+                });
+                window.addEventListener("hashchange", function () {
+                    if (window.location.hash.toLowerCase() === "#contents" && small.matches) { setOpen(true); }
+                });
+                /* Picking an entry gets the list out of the way so the section is visible. */
+                sidebar.querySelectorAll(".toc-link").forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        if (small.matches) { setOpen(false); }
+                    });
+                });
+            })();
+            </script>
+            <div class="col-lg-8 handbook-article">
+                <section class="handbook-part">
+
+<h1 id="steering-programs"><a href="#steering-programs" class="headerlink" title="Steering programs"></a>Steering programs</h1><p>By default the scheduler of the machine’s kernel decides which thread runs when. A bug
+that needs one thread to run past another will not show up if the scheduler
+never picks that order, so Machine lets you pick it.</p>
+<p>Every command on this page is recorded in the run, so a replay repeats it
+exactly.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="looking-at-tasks"><a href="#looking-at-tasks" class="headerlink" title="Looking at tasks"></a>Looking at tasks</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine tasks app</span><br></pre></td></tr></table></figure>
+
+<p>That lists the tasks in the machine, one row per task by its tid, with the
+tgid each one belongs to. You will want a tid, or a program’s path, in the
+commands below. <a href="/docs/machine/commands/#machine-syscalls"><code>machine syscalls app</code></a> and <a href="/docs/machine/commands/#machine-ints"><code>machine ints app</code></a> list the kernel’s
+system calls and interrupt vectors.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="focus"><a href="#focus" class="headerlink" title="Focus"></a>Focus</h2><p><a href="/docs/machine/commands/#machine-focus-add"><code>machine focus</code></a> tells Machine which programs
+to watch and steer. It matches a program by its absolute path in the machine:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine focus app add /app</span><br><span class="line">machine run app --<span class="keyword">until</span> /app:<span class="built_in">exit</span></span><br></pre></td></tr></table></figure>
+
+<p>Focus also takes a cgroup (<code>cgroup=/path</code>), a single process (<code>tgid=12</code>), or
+the processes with a task of a given name (<code>comm=cat</code>). A name picks out one
+tool of a multi-call binary such as busybox, or a script, which a path cannot.
+<a href="/docs/machine/fault-injection/#which-calls-fail"><code>machine tasks app exist comm=cat</code></a> lists the tasks with
+that name; focus takes every thread of their processes.</p>
+<p>A program that renames itself after it starts, with <code>prctl(PR_SET_NAME)</code> or
+<code>/proc/self/comm</code>, is focused by its new name at its next fork, exec or exit,
+not at the rename, and until then <code>--until comm=worker:on</code> keeps waiting. To
+steer such a program from the start, focus it by its path.</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine focus app add <span class="built_in">comm</span>=<span class="built_in">cat</span></span><br><span class="line">machine run app --<span class="keyword">until</span> <span class="built_in">comm</span>=<span class="built_in">cat</span>:<span class="built_in">exit</span></span><br></pre></td></tr></table></figure>
+
+<p><code>focus remove</code> stops steering one program, named as it was added, and
+<code>focus clear</code> stops steering them all.</p>
+<p>Whatever you focus by, the conditions below and a plan’s <code>when</code> name it the
+same way: <code>/app:exit</code>, <code>cgroup=/path:on</code>, <code>comm=cat:kernel</code>.</p>
+<p>Once a program is focused you can wait for things that happen to it. The task
+conditions take the form <code>program:what</code>, where <code>what</code> is one of:</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>exec</code></td>
+<td>the program started</td>
+</tr>
+<tr>
+<td><code>exit</code></td>
+<td>the program exited</td>
+</tr>
+<tr>
+<td><code>sched</code></td>
+<td>one of its threads was given a CPU</td>
+</tr>
+<tr>
+<td><code>desched</code></td>
+<td>one of its threads gave its CPU up</td>
+</tr>
+<tr>
+<td><code>on</code></td>
+<td>a thread is running its own code</td>
+</tr>
+<tr>
+<td><code>kernel</code></td>
+<td>a thread is running in the kernel</td>
+</tr>
+<tr>
+<td><code>off</code></td>
+<td>the thread is not on a CPU at all</td>
+</tr>
+</tbody></table>
+<p>A run can also stop where a thread reaches a location, or after it writes or
+touches bytes. These conditions need no focus, because they name a tid or a
+tgid:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine run app --<span class="keyword">until</span> <span class="string">&#x27;tid=56:at=parse&#x27;</span>          <span class="comment"># until tid 56 reaches parse</span></span><br><span class="line">machine run app --<span class="keyword">until</span> <span class="string">&#x27;tid=56:write=counter&#x27;</span>     <span class="comment"># until tid 56 writes counter</span></span><br><span class="line">machine run app --<span class="keyword">until</span> <span class="string">&#x27;tgid=12:access=buf[0]&#x27;</span>    <span class="comment"># until any task of tgid 12 reads or writes buf[0]</span></span><br></pre></td></tr></table></figure>
+
+<p>Each condition takes one of the run’s 3 hardware breakpoints and watchpoints,
+for that <code>machine run</code> alone. <a href="/docs/machine/debugging/#running-to-a-place">Debugging</a> says what they take and
+what the run says when it stops.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="holding-threads"><a href="#holding-threads" class="headerlink" title="Holding threads"></a>Holding threads</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine tasks app hold 56         <span class="comment"># take tid 56 off the run queue</span></span><br><span class="line">machine tasks app release 56      <span class="comment"># put it back</span></span><br><span class="line">machine tasks app yield 56        <span class="comment"># let its peers go first</span></span><br><span class="line">machine tasks app slice 56 10us   <span class="comment"># how long it runs between decisions</span></span><br></pre></td></tr></table></figure>
+
+<p>Each of these takes effect at the next scheduling decision. If you hold the
+last task that could run, the machine has nothing to run. Release it, then
+force a decision with <a href="/docs/machine/commands/#machine-irq"><code>machine irq app preempt --vcpu all</code></a>.</p>
+<p>There is also <code>pin</code>, which places a thread on the vCPUs you choose the next
+time it wakes:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine tasks app pin 56 2      <span class="comment"># on vCPU 2</span></span><br><span class="line">machine tasks app pin 56 0-1    <span class="comment"># on vCPU 0 or 1</span></span><br><span class="line">machine tasks app pin 56 none   <span class="comment"># on no vCPU, so it does not run</span></span><br><span class="line">machine tasks app pin 56 free   <span class="comment"># on any vCPU again</span></span><br></pre></td></tr></table></figure>
+
+<p>A set is one vCPU or a range, both ends included. A pin decides where the
+thread goes when it wakes, so a thread already queued on another vCPU stays
+there until then. <code>none</code> keeps a thread from running at all, until you pin it
+somewhere again.</p>
+<p><code>tasks</code> has two more lists. <a href="/docs/machine/commands/#machine-tasks-exits"><code>machine tasks app exits</code></a> lists the
+tasks that have left and how each one ended, and <a href="/docs/machine/commands/#machine-tasks-cgroups"><code>machine tasks app cgroups</code></a>
+groups them by cgroup. <code>machine tasks app --focused</code> shows only the tasks you
+are steering.</p>
+<p>From Python, the same verbs are <code>run.tasks.hold(56)</code>, <code>run.tasks.release(56)</code>,
+<code>run.tasks.yield_(56)</code>, <code>run.tasks.slice(56, &quot;10us&quot;)</code> and
+<code>run.tasks.pin(56, &quot;2&quot;)</code>. <code>run.tasks.exits()</code> and <code>run.tasks.cgroups()</code> read
+the other two lists.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="plans"><a href="#plans" class="headerlink" title="Plans"></a>Plans</h2><p>When one rule isn’t enough, write a plan file. A plan is a list of clauses,
+and each one says when it applies and what to do.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">when /test:on       mode step,fast   fast=1:100k step=1:200</span><br><span class="line">when /test:kernel   task-sched hold</span><br><span class="line">else                mode fast</span><br></pre></td></tr></table></figure>
+
+<p>Machine tries the clauses in order and the last match wins, so a later
+clause overrides an earlier one. <code>else</code> covers whatever nothing matched.</p>
+<p>Each <code>when</code> names a state of a program (<code>/test:on</code> is the program running its
+own code, and <code>/test:kernel</code> is the program running in the kernel). After the
+condition come the choices the clause makes for each dispatch it covers, such
+as the mode, how many conditional branches to run, or what to do with the
+scheduler. <a href="/docs/machine/commands/#machine-plan"><code>machine plan</code></a>
+<code>--help</code> lists all of them.</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine plan app plan.txt</span><br><span class="line">machine run app</span><br></pre></td></tr></table></figure>
+
+<p>A clause draws any of these, once per dispatch, and <code>irq-delay</code> once per
+interrupt:</p>
+<table>
+<thead>
+<tr>
+<th>Axis</th>
+<th>Draws</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mode</code></td>
+<td>how the machine runs: <code>fast</code>, <code>step</code>, <code>step-into</code>, <code>free</code>, <code>fence</code> or <code>keep</code>, with the length of a stretch as <code>fast=1:100k</code></td>
+</tr>
+<tr>
+<td><code>task-sched</code></td>
+<td>what the task on the vCPU does: <code>keep</code>, <code>hold</code>, <code>yield</code>, <code>drain</code>, <code>drain-all</code></td>
+</tr>
+<tr>
+<td><code>task-int</code></td>
+<td>whether to preempt that task: <code>none</code> or <code>preempt</code></td>
+</tr>
+<tr>
+<td><code>task-slice</code></td>
+<td>how long that task runs between decisions: <code>keep,default,10us:600us</code></td>
+</tr>
+<tr>
+<td><code>task-pin</code></td>
+<td>where a task goes when it next wakes: a vCPU set, <code>free</code> or <code>none</code></td>
+</tr>
+<tr>
+<td><code>vtime-rate</code></td>
+<td>how fast the machine’s clock passes, as in <a href="#clock-rate">Clock rate</a></td>
+</tr>
+<tr>
+<td><code>vtime-add</code></td>
+<td>time added to the clock before the dispatch, such as <code>10us:2ms</code></td>
+</tr>
+<tr>
+<td><code>timer-slack</code></td>
+<td>how late a timer may be, such as <code>0:20ms</code></td>
+</tr>
+<tr>
+<td><code>irq-delay</code></td>
+<td>how long each interrupt is held, as in <a href="#holding-interrupts">Holding interrupts</a></td>
+</tr>
+</tbody></table>
+<p>Every axis is a comma list of choices, and <code>[N]</code> makes a
+choice N times as likely: <code>mode step[3],fast[1]</code> draws step three times as
+often as fast. <code>keep</code> draws nothing and leaves the axis as it was, so a clause
+can leave an axis alone part of the time. A range such as <code>1:200</code> draws one
+value from it, and the plan’s <code>--seed</code> makes every draw repeatable.</p>
+<p>A <code>when</code> names what a task is doing: <code>/path:on</code> for a program running its own
+code, <code>/path:kernel</code> in the kernel, <code>/path:syscall=openat</code> in one system call. The
+subject can also be <code>tid=N</code>, <code>tgid=N</code>, <code>comm=NAME</code> or <code>cgroup=PATH</code>, and
+<code>vcpu=1</code> narrows it to one vCPU. Braces may group a clause, <code>#</code> starts a
+comment, and a file named <code>-</code> is read from standard input.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"># Find the race: interrupt the writer, and move it between vCPUs.</span><br><span class="line">when /usr/bin/app:on            mode step[3],fast[1] step=1:200 fast=1:50k</span><br><span class="line">when tid=56:on                  task-int none[4],preempt[1]</span><br><span class="line">else                            mode fast  task-pin 56=golden:2[3],3[1]</span><br></pre></td></tr></table></figure>
+
+<p>The plan applies only to that <code>machine plan</code>. A later <code>machine run</code> does not
+use it.</p>
+<p>From Python, <code>run.plan(&quot;plan.txt&quot;, seed=3)</code> runs a plan from a file, and the
+<code>RunResult</code> it returns lists each clause with the iterations it applied to. The
+<code>plan_file.py</code> example shows one.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="interrupts"><a href="#interrupts" class="headerlink" title="Interrupts"></a>Interrupts</h2><p>Inject an interrupt by name or number.</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine irq app preempt --vcpu 1</span><br></pre></td></tr></table></figure>
+
+<p>The interrupt is queued, then delivered at the next boundary and recorded
+there, so a replay delivers it at the same place.</p>
+<p><code>--nmi</code> delivers a non-maskable interrupt instead, which reaches a vCPU even
+while it has interrupts turned off, so you can test how a program or
+the kernel handles one:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine irq app --nmi --vcpu 0</span><br></pre></td></tr></table></figure>
+
+<h3 id="holding-interrupts"><a href="#holding-interrupts" class="headerlink" title="Holding interrupts"></a>Holding interrupts</h3><p><a href="/docs/machine/commands/#machine-run"><code>machine run</code></a> can hold each interrupt a drawn time
+before it is delivered, at most one second:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine run app --irq-delay 0:2ms</span><br><span class="line">machine run app --irq-delay timer=0:2ms,blk=1ms</span><br></pre></td></tr></table></figure>
+
+<p>A bare span holds every interrupt. Name a target to hold one kind: <code>timer</code>,
+<code>ipi</code>, <code>init</code>, <code>blk</code>, <code>rng</code>, <code>console</code>, <code>serial</code>, <code>keyboard</code>, <code>device</code> or
+<code>all</code>. The most specific target wins. An interrupt is never delivered before
+one held earlier on its line, its MSI vector, or its vCPU’s timer, IPI
+vector, or INIT and SIPI.</p>
+<p><a href="/docs/machine/commands/#machine-irqs"><code>machine irqs</code></a> lists every interrupt the machine
+owes or holds, then the vectors <a href="/docs/machine/commands/#machine-irq"><code>machine irq</code></a>
+injects. An owed interrupt was raised by a device or a timer and is injected
+at the next dispatch. A held one waits for the time the draw gave it. The
+state hash <code>irq_pending</code> covers the held interrupts, and
+<a href="/docs/machine/commands/#machine-state"><code>machine state</code></a> shows how many are held.</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine irqs app</span><br></pre></td></tr></table></figure>
+
+<p>The run log keeps each hold, and a checkpoint keeps what is held. At the
+<a href="/docs/machine/running-a-machine/#interactive-mode">control prompt</a> the same option is
+<code>irq-delay</code> on <code>/run</code>. From Python it is <code>run.run(irq_delay=&quot;0:2ms&quot;)</code>, and
+<code>run.irq.pending()</code> lists them.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="machine-time"><a href="#machine-time" class="headerlink" title="Machine time"></a>Machine time</h2><p>Machine time is not the host’s. <a href="/docs/machine/commands/#machine-vtime-rate"><code>machine vtime app rate</code></a>
+changes how fast it passes, and <a href="/docs/machine/commands/#machine-vtime-add"><code>machine vtime app add</code></a> pushes it forward
+without running anything.</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine vtime app add 5s</span><br></pre></td></tr></table></figure>
+
+<p>Neither command moves the clock back, because the machine’s clock only goes
+forward. To return to an earlier time, branch there with <a href="/docs/machine/commands/#machine-go"><code>machine go app 1.5s</code></a>.</p>
+<h3 id="starting-date"><a href="#starting-date" class="headerlink" title="Starting date"></a>Starting date</h3><p>Every machine’s clock starts at 2026-03-01 00:00 UTC, whatever the date is on
+your computer, so a program that reads the date reads the same one in every
+run. To test code that depends on the date, such as a certificate that
+expires or a job that runs at the end of a month, give the start as a Unix
+timestamp when you create the run:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine create app --disk app --vtime-base 1893456000   <span class="comment"># 2030-01-01 00:00 UTC</span></span><br><span class="line">machine create app --disk app --vtime-base <span class="string">&quot;<span class="subst">$(date -d 2030-01-01T00:00:00Z +%s)</span>&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>The run keeps its starting date, and every branch of it has the same one.</p>
+<h3 id="clock-rate"><a href="#clock-rate" class="headerlink" title="Clock rate"></a>Clock rate</h3><p>The machine’s clock moves with the work its vCPUs do: 10 nanoseconds for
+each conditional branch a vCPU retires, unless the run was created with
+<code>--vtime-rate</code>. A higher rate makes the same work take more machine time,
+which brings timeouts closer, and a lower one makes it take less. The rate
+is a number or a fraction:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine vtime app rate 20      <span class="comment"># the same work takes twice as long</span></span><br><span class="line">machine vtime app rate 1/2     <span class="comment"># 0.5 ns a branch</span></span><br></pre></td></tr></table></figure>
+
+<p>The change is recorded, so a replay changes the rate at the same point. Idle
+time is a separate matter: <a href="/docs/machine/running-a-machine/#time-compression">Time compression</a>
+skips it whatever the rate.</p>
+<p>From Python, <code>client.create(&quot;app&quot;, disk=&quot;app&quot;, vtime_base=1893456000)</code> sets
+the starting date, <code>run.vtime.rate(&quot;20&quot;)</code> the rate, and <code>run.vtime.add(&quot;5s&quot;)</code>
+pushes the clock forward.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="the-machine-sdk"><a href="#the-machine-sdk" class="headerlink" title="The Machine SDK"></a>The Machine SDK</h2><p>A program in the machine can also take part in its own test. The Machine SDK
+is the interface a program calls from inside the machine for three things: a
+random value or a choice when the program makes a decision, an event when it
+checks an assertion or finishes its setup, and coverage of the code it
+reaches. The run records the answers, so a replay gives the program the same
+values.</p>
+<p>The Machine SDK is compatible with the Antithesis SDK. A program built with an
+Antithesis SDK, in Go, Rust, Python, C++, Java or another language, runs in
+the machine unchanged, and the Machine SDK serves its calls. A Go program needs
+cgo for that. Built without cgo, the Antithesis SDK answers its decisions
+itself and writes its events to <code>sdk.jsonl</code>, which <code>machine events</code> reads too.</p>
+<p>Three commands read what the Machine SDK records:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="/docs/machine/commands/#machine-decisions"><code>machine decisions</code></a></td>
+<td>the program’s decisions, the seed of their default answers, and the rules that answer them with values you choose</td>
+</tr>
+<tr>
+<td><a href="/docs/machine/commands/#machine-events"><code>machine events</code></a></td>
+<td>the events the program reported: assertions that passed or failed, its setup, and events of its own</td>
+</tr>
+<tr>
+<td><a href="/docs/machine/commands/#machine-coverage"><code>machine coverage</code></a></td>
+<td>the modules of an instrumented program and the code edges it reached</td>
+</tr>
+</tbody></table>
+<p>A decision no rule answers takes the next value of a default stream, seeded
+by <code>machine create --rng-seed</code>. To see what the program does with another
+answer, fork the run before the decision and add a rule on the branch with
+<a href="/docs/machine/commands/#machine-decisions-add"><code>machine decisions add</code></a>.</p>
+<p><a href="/docs/machine/fault-injection/#fault-injection">Fault injection</a> makes things fail: system calls, the
+kernel and the disk, a service’s container, and the date the machine and its
+containers read.</p>
+</section>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="/docs/machine/replay/"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Replay</span></a><a class="docs-chapter-link docs-chapter-next" href="/docs/machine/fault-injection/"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Fault injection</span></a></nav>
+                <div class="handbook-divider"></div>
+                <div class="handbook-nav">
+                    
+                    
+                </div>
+            </div>
+            <aside class="docs-onpage" aria-label="In this section" hidden>
+                <p class="docs-onpage-title">In this section</p>
+                <ol class="docs-onpage-list"></ol>
+            </aside>
+            <div class="handbook-jump">
+                <button type="button" class="handbook-jump-top" onclick="window.scrollTo({ top: 0, behavior: 'instant' });" aria-label="Back to top">
+                    <span class="fas fa-chevron-up" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/js/docs-search.js" defer></script>
+<script src="/js/docs-parts.js" defer></script>
+<script src="/js/docs-onpage.js" defer></script>
+<script>
+    window.addEventListener("load", function(){
+        var sidebar = document.getElementById("sidebar");
+        var small = window.matchMedia("(max-width: 991.98px)");
+
+        /* Clicking a heading in the text gives the address its #id, so the place can be shared,
+           brings the heading to the top, and shows its entry in the Contents. */
+        document.querySelectorAll(".handbook h1, .handbook h2, .handbook h3, .handbook h4, .handbook h5, .handbook h6").forEach(function(element){
+            element.addEventListener("click", function(event){
+                var element_id = element.getAttribute("id");
+                /* As a link to it would: the heading goes to the top (js/docs-search.js settles a
+                   hash change), where the Contents and "In this section" mark it. */
+                if (element_id) {
+                    history.replaceState(null, "", "#" + encodeURIComponent(element_id));
+                    window.dispatchEvent(new HashChangeEvent("hashchange"));
+                }
+                var toc_element = document.querySelector(".toc .toc-item .toc-link[href=\"#" + encodeURI(element_id) + "\"]");
+                if (!toc_element) {
+                    return;
+                }
+                var section = toc_element.closest(".toc-level-1");
+                if (section) {
+                    section.classList.remove("is-collapsed");
+                    var toggle = section.querySelector(":scope > .toc-toggle");
+                    if (toggle) { toggle.setAttribute("aria-expanded", "true"); }
+                }
+                if (sidebar && small.matches) { sidebar.classList.add("is-open"); }
+                toc_element.scrollIntoView({block: 'center'});
+                toc_element.classList.add("active");
+                setTimeout(function(){
+                    toc_element.classList.remove("active");
+                }, 1000);
+            }, true);
+        });
+    });
+</script>
+
+    </main>
+  </div>
+  
+  <div class="container-footer" id="container-footer">
+    <footer> <div class="container">
+    <a class="footer-mark" href="/" aria-label="TestFlows home"><span class="footer-mark-glyph" aria-hidden="true"></span></a>
+    <div class="site-footer-grid row">
+        <div class="col-6 col-md site-footer-col">
+            <h3>Products</h3>
+            <ul>
+                <li><a href="/framework/">Framework</a></li>
+                <li><a href="/machine/">Machine</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Developers</h3>
+            <ul>
+                <li><a href="/docs/">Docs</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/">PyPI</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://status.testflows.com/">Status</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="/contact.html">Contact</a></li>
+                <li><a href="/legal/">Legal</a></li>
+                <li><a href="/legal/trademark-policy/">Trademark</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Community</h3>
+            <ul>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows">GitHub</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/company/testflows-com-open-source-testing-framework/">LinkedIn</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/TestFlowsOSTF">X</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>AI Agents</h3>
+            <ul>
+                
+                <li><a href="/docs/machine/steering-programs.md" title="This page in Markdown">Markdown</a></li>
+                
+                <li><a href="/llms.txt" title="Index of pages (llms.txt)">Index</a></li>
+                <li><a href="/agents.md" title="Guide for agents (agents.md)">Guide</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="site-footer-bottom">
+        <div>
+            Copyright 2020-2026 Katteli Inc. All rights reserved.
+        </div>
+        <div class="site-footer-social">
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/" aria-label="PyPI"><span class="fab fa-python"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/company/testflows-com-open-source-testing-framework/" aria-label="LinkedIn"><span class="fab fa-linkedin"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/TestFlowsOSTF" aria-label="X"><span class="fab fa-x-twitter"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows" aria-label="GitHub"><span class="fab fa-github"></span></a>
+        </div>
+    </div>
+</div>
+ </footer>
+  </div>
+  
+  <script src="/js/jquery-3.4.1.slim.js"></script>
+<script src="/js/popper.min.js"></script>
+<script src="/js/bootstrap/bootstrap.min.js"></script>
+<script src="/js/machine-hero-type.js?v=1796324793247"></script>
+<script src="/js/download-platforms.js?v=1796324793247"></script>
+<script src="/js/anchor-case.js?v=1796324793247"></script>
+
+
+
+
+
+
+<script defer src="/js/vendor/cloudflare-beacon-2026.10.1.min.js" data-cf-beacon='{"token": "ab95920418b1480e9f8458e94fe40615"}'></script>
+
+<script>
+var isInViewport = function (elem) {
+    var bounding = elem.getBoundingClientRect();
+    return (
+        bounding.top >= 0 &&
+        bounding.left >= 0 &&
+        bounding.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+        bounding.right <= (window.innerWidth || document.documentElement.clientWidth)
+    );
+};
+var banner = document.querySelector('.banner');
+if (banner) {
+	window.addEventListener('scroll', function (event) {
+		if (isInViewport(banner)) {
+			banner.classList.remove("not-in-view");
+		} else {
+			banner.classList.add("not-in-view");
+		}
+	}, false);
+}
+// Code block copy: a click on a code block copies its code. Its button is added the first time
+// the pointer reaches the block and is kept, shown by CSS on hover: one listener for the page,
+// and no element added and removed on every pass of the pointer, which on the docs, hundreds
+// of blocks in one long page, made a scroll under the pointer relayout the page again and again.
+(function () {
+    function figureOf(target) {
+        return target && target.closest ? target.closest("figure.highlight") : null;
+    }
+    document.addEventListener("mouseover", function (event) {
+        var figure = figureOf(event.target);
+        if (!figure || figure.querySelector(":scope > .codeblock-copy")) return;
+        var button = document.createElement("button");
+        button.className = "btn codeblock-copy";
+        button.type = "button";
+        button.setAttribute("aria-label", "Copy the code");
+        button.innerHTML = '<i class="fas fa-clipboard" aria-hidden="true"></i>';
+        figure.appendChild(button);
+    });
+    document.addEventListener("click", function (event) {
+        var figure = figureOf(event.target);
+        if (!figure || !navigator.clipboard) return;
+        var code = figure.querySelector(".code");
+        if (!code) return;
+        navigator.clipboard.writeText(code.innerText.trimEnd()).then(function () {
+            var icon = figure.querySelector(":scope > .codeblock-copy i");
+            if (icon) { icon.classList.remove("fa-clipboard"); icon.classList.add("fa-clipboard-check"); }
+            figure.classList.add("copied");
+            setTimeout(function () { figure.classList.remove("copied"); }, 1600);
+        });
+    });
+})();
+
+// Netcup-style menu (Bootstrap collapse) — mobile overlay helpers
+$(function () {
+    var $menu = $('#navbarNav');
+    var $toggler = $('#main-nav .navbar-toggler');
+    if (!$menu.length || !$toggler.length) {
+        return;
+    }
+
+    function setOpen(open) {
+        $toggler.toggleClass('is-open', open);
+        $toggler.attr('aria-expanded', open ? 'true' : 'false');
+        $toggler.attr('aria-label', open ? 'Close menu' : 'Toggle navigation');
+        document.body.classList.toggle('menu-open', open);
+    }
+
+    $menu.on('show.bs.collapse', function () {
+        setOpen(true);
+    });
+    $menu.on('hide.bs.collapse', function () {
+        setOpen(false);
+    });
+
+    $(document).on('keydown.siteMenu', function (event) {
+        if (event.key === 'Escape' && $menu.hasClass('show')) {
+            $menu.collapse('hide');
+        }
+    });
+
+    $menu.on('click', '.nav-link', function () {
+        if (window.matchMedia('(max-width: 991.98px)').matches) {
+            $menu.collapse('hide');
+        }
+    });
+});
+
+// disabling form submissions if there are invalid fields
+(function() {
+    'use strict';
+    window.addEventListener('load', function() {
+      // Fetch all the forms we want to apply custom Bootstrap validation styles to
+      var forms = document.getElementsByClassName('needs-validation');
+      // Loop over them and prevent submission
+      var validation = Array.prototype.filter.call(forms, function(form) {
+        form.addEventListener('submit', function(event) {
+          if (form.checkValidity() === false) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add('was-validated');
+        }, false);
+      });
+    }, false);
+  })();
+
+(function () {
+    var btn = document.getElementById("theme-toggle");
+    var logo = document.getElementById("navbar-logo");
+
+    function currentTheme() {
+        var t = document.documentElement.getAttribute("data-theme");
+        return t === "light" ? "light" : "dark";
+    }
+
+    function syncLogo(theme) {
+        if (!logo) return;
+        var src = theme === "light"
+            ? logo.getAttribute("data-logo-light")
+            : logo.getAttribute("data-logo-dark");
+        if (src && logo.getAttribute("src") !== src) {
+            logo.setAttribute("src", src);
+        }
+    }
+
+    function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        try {
+            localStorage.setItem("tf-theme", theme);
+        } catch (e) {}
+        syncLogo(theme);
+        if (!btn) return;
+        var next = theme === "light" ? "dark" : "light";
+        btn.setAttribute("aria-label", "Switch to " + next + " theme");
+        btn.setAttribute("title", "Switch to " + next + " theme");
+    }
+
+    applyTheme(currentTheme());
+    if (btn) {
+        btn.addEventListener("click", function () {
+            applyTheme(currentTheme() === "light" ? "dark" : "light");
+        });
+    }
+})();
+</script>
+
+</body>
+</html>
+
+

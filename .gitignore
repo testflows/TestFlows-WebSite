@@ -8,3 +8,5 @@ public/
 __pycache__/
 claude-session
 .claude/settings.local.json
+# The PDF manuals, printed by tools/docs_pdf.py and published as release files
+pdf/

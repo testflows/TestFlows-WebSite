@@ -158,29 +158,20 @@ as when test runners are decoupled from tests or the usage of behavior driven
 while providing some benefit, in most cases lead to more problems than
 solutions when applied to real-world projects.
 
-# Using Handbook
+# Using the Docs
 
-This handbook is a one-page document that you can search using standard
-browser search (`Ctrl-F`).
+The docs are a chapter per page. **Contents** on the left lists the chapters, and **In this section**
+on the right lists the sections of the chapter you are reading, marking the one on screen.
+Click a heading to give the address its place, so you can share a link to it.
 
-For ease of navigation, you can always click any heading to go back to the table of contents.
+Use the search box above the contents to search every chapter. Press `/` to start typing,
+the arrow keys to move through the results and `Enter` to open one.
 
-> **{% attention %}** Try clicking `Using Handbook` heading and you will see that the page
-> will scroll up and the corresponding entry in the table of contents
-> will be highlighted in red. This handy feature will make sure you are never lost!
+The whole manual is also a [PDF](https://github.com/testflows/TestFlows-WebSite/releases/download/docs/testflows-framework-manual.pdf) for offline
+reading and print, and one [Markdown](/docs/framework/manual.md) file for agents.
 
-There is also <span><a class="fas fa-chevron-up" style="color: orange" href="#contents"></a><span>
-icon on the bottom right of the page to allow you to quickly scroll to the top.
-
-Also, feel free to click on any internal or external references, as you can
-use your browser's &#8678; back button to return to where you were.
-
->  **{% attention %}** Try clicking [Using Handbook](#using-handbook) link and then
-> use your browser's &#8678; back button to return to the same scroll position in the handbook.
-
-If you find any errors or would like to add documentation for something that is
-still not documented, then submit a pull request
-with your changes to [handbook source file](https://github.com/testflows/TestFlows-WebSite/blob/master/source/handbook/index.md).
+If you find an error, or something that is not documented yet, submit a pull request with your
+changes to the [docs' source files](https://github.com/testflows/TestFlows-WebSite/tree/master/source/docs/framework).
 
 # Supported Environment
 

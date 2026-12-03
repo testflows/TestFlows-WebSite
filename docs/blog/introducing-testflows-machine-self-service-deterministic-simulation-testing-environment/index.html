@@ -10,10 +10,21 @@
     try {
       var t = localStorage.getItem("tf-theme");
       if (t !== "light" && t !== "dark") t = "dark";
+      /* ?print: the light theme, for the PDF printed from the one-page manual (tools/docs_pdf.py) */
+      if (/[?&]print\b/.test(location.search)) t = "light";
       document.documentElement.setAttribute("data-theme", t);
     } catch (e) {
       document.documentElement.setAttribute("data-theme", "dark");
     }
+    /* Paper is white: a page prints in the light theme, and goes back to the reader's after. */
+    var shown;
+    window.addEventListener("beforeprint", function () {
+      shown = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", "light");
+    });
+    window.addEventListener("afterprint", function () {
+      if (shown) document.documentElement.setAttribute("data-theme", shown);
+    });
   })();
   </script>
   
@@ -75,47 +86,47 @@
   <link rel="icon" href="/img/favicon-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   
-  <link rel="stylesheet" href="/css/fonts.css?v=4" type="text/css">
+  <link rel="stylesheet" href="/css/fonts.css?v=6" type="text/css">
   
   
   
   
   
-  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796318306009" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796324793131" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796318306009" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793131" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796318306009" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793131" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796318306009" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793131" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796318306009" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793131" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796318306009" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793131" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796318306009" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793131" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796318306009" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793131" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796318306009" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793131" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796318306009" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793131" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796318306009" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793131" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796318306009" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793131" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796318306009" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793131" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796318306009" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793131" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796318306009" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793131" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796318306009" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793131" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -359,7 +370,7 @@
 <p>With TestFlows Machine, you can start doing that today.</p>
 <h2 id="agent-first-but-for-the-human-in-the-loop"><a href="#agent-first-but-for-the-human-in-the-loop" class="headerlink" title="Agent first, but for the human in the loop"></a>Agent first, but for the human in the loop</h2><p>DST gives you an enormous amount of control over execution, including which vCPU and thread runs and when (yes, we do support multiple vCPUs, as the example at the end will show), which system call fails, what time the machine sees, and where a run branches. That control is the whole point, but it is also what makes the technique hard to adopt, as few developers have the time to learn a new execution model, its vocabulary, and a long list of commands before they see their first result. Many engineers struggle to even remember all the GDB commands, and that is without adding time travel, branches, and support for more debugging commands that you can run from the outside without disturbing the system state.</p>
 <p>AI coding agents don’t have that problem. They can read the code, the docs, and the command reference in seconds and drive Machine with precision, which is why we built Machine to be AI agent first. You install the Machine skill, ask your agent what Machine can do for your project, and it sets things up with you, signs in with a code from your email, and gets to work.</p>
-<p>But agent first doesn’t mean we want to deliver an AI-driven black box. We want agents to do the heavy lifting, while developers stay in the loop and can see every step they take, repeat it, and take over at any point. That’s why the agent drives Machine through the same <code>machine</code> CLI client that a developer uses, and full programmatic control is available to both you and your agent through the <a href="/docs/machine/#python-sdk">Python SDK</a>, which also lets you write your own custom fuzzers.</p>
+<p>But agent first doesn’t mean we want to deliver an AI-driven black box. We want agents to do the heavy lifting, while developers stay in the loop and can see every step they take, repeat it, and take over at any point. That’s why the agent drives Machine through the same <code>machine</code> CLI client that a developer uses, and full programmatic control is available to both you and your agent through the <a href="/docs/machine/python-sdk/#python-sdk">Python SDK</a>, which also lets you write your own custom fuzzers.</p>
 <figure class="post-figure">
 <svg viewBox="30 0 760 290" role="img" aria-labelledby="ms-title ms-desc" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;font-family:inherit">
 <title id="ms-title">Exploring the state space together</title>
@@ -413,7 +424,7 @@
 <figcaption>The deterministic hypervisor, with the Linux it runs on and the Linux it runs, is only the foundation. Machine provides the whole system around it and runs it for you.</figcaption>
 </figure>
 
-<h2 id="get-started"><a href="#get-started" class="headerlink" title="Get started"></a>Get started</h2><p>We hope you are as excited about the future as we are. You can <a href="/machine/portal/signup/">create a free account</a> and have your first run in <a href="/docs/machine/#getting-started">about five minutes</a>, either on your own or together with your AI coding agent. Then head over to our public <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine">testflows/Machine</a> repository on GitHub, where you’ll find the examples, the Python SDK, and the Machine skill for coding agents, and when you need more than the free plan gives you, take a look at our <a href="/machine/pricing/">pricing</a>. Sessions run in our Europe region today, and North America and Asia-Pacific are coming soon.</p>
+<h2 id="get-started"><a href="#get-started" class="headerlink" title="Get started"></a>Get started</h2><p>We hope you are as excited about the future as we are. You can <a href="/machine/portal/signup/">create a free account</a> and have your first run in <a href="/docs/machine/getting-started/#getting-started">about five minutes</a>, either on your own or together with your AI coding agent. Then head over to our public <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine">testflows/Machine</a> repository on GitHub, where you’ll find the examples, the Python SDK, and the Machine skill for coding agents, and when you need more than the free plan gives you, take a look at our <a href="/machine/pricing/">pricing</a>. Sessions run in our Europe region today, and North America and Asia-Pacific are coming soon.</p>
 <p>We’d love to hear what you find, so come and share it with us in the repository’s <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/discussions">Discussions</a>.</p>
 <h2 id="what-this-looks-like"><a href="#what-this-looks-like" class="headerlink" title="What this looks like"></a>What this looks like</h2><p>To show what this looks like, take <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/blob/main/examples/starvation/missed-wakeup.c">missed-wakeup.c</a>, one of the examples in our public repository. Here are the waiter and the signaler of this simple C program, with their line numbers:</p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"> <span class="number">67</span>	pthread_mutex_lock(&amp;mutex);</span><br><span class="line"> <span class="number">68</span>	waiter_ready = <span class="number">1</span>;</span><br><span class="line"> <span class="number">69</span>	<span class="keyword">if</span> (!done) &#123;</span><br><span class="line"> <span class="number">75</span>		pthread_mutex_unlock(&amp;mutex);</span><br><span class="line"> <span class="number">76</span>		pthread_mutex_lock(&amp;mutex);</span><br><span class="line"> 	...</span><br><span class="line"> <span class="number">86</span>		rc = pthread_cond_timedwait(&amp;cond, &amp;mutex, &amp;ts);</span><br><span class="line"> <span class="number">87</span>		<span class="keyword">if</span> (rc == ETIMEDOUT &amp;&amp; done) &#123;        <span class="comment">/* the missed wakeup */</span></span><br><span class="line"></span><br><span class="line"><span class="number">106</span>	pthread_mutex_lock(&amp;mutex);               <span class="comment">/* signaler */</span></span><br><span class="line"><span class="number">107</span>	done = <span class="number">1</span>;</span><br><span class="line"><span class="number">108</span>	pthread_cond_signal(&amp;cond);</span><br><span class="line"><span class="number">109</span>	pthread_mutex_unlock(&amp;mutex);</span><br></pre></td></tr></table></figure>
@@ -1129,9 +1140,9 @@ In many cases, writing a good te...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796318306010"></script>
-<script src="/js/download-platforms.js?v=1796318306010"></script>
-<script src="/js/anchor-case.js?v=1796318306010"></script>
+<script src="/js/machine-hero-type.js?v=1796324793132"></script>
+<script src="/js/download-platforms.js?v=1796324793132"></script>
+<script src="/js/anchor-case.js?v=1796324793132"></script>
 
 
 

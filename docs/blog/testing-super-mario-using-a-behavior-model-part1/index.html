@@ -10,10 +10,21 @@
     try {
       var t = localStorage.getItem("tf-theme");
       if (t !== "light" && t !== "dark") t = "dark";
+      /* ?print: the light theme, for the PDF printed from the one-page manual (tools/docs_pdf.py) */
+      if (/[?&]print\b/.test(location.search)) t = "light";
       document.documentElement.setAttribute("data-theme", t);
     } catch (e) {
       document.documentElement.setAttribute("data-theme", "dark");
     }
+    /* Paper is white: a page prints in the light theme, and goes back to the reader's after. */
+    var shown;
+    window.addEventListener("beforeprint", function () {
+      shown = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", "light");
+    });
+    window.addEventListener("afterprint", function () {
+      if (shown) document.documentElement.setAttribute("data-theme", shown);
+    });
   })();
   </script>
   
@@ -75,47 +86,47 @@
   <link rel="icon" href="/img/favicon-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   
-  <link rel="stylesheet" href="/css/fonts.css?v=4" type="text/css">
+  <link rel="stylesheet" href="/css/fonts.css?v=6" type="text/css">
   
   
   
   
   
-  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796318306015" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796324793137" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796318306015" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793137" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796318306015" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793137" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796318306015" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793137" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796318306015" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793137" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796318306015" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793137" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796318306015" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793137" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796318306015" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793137" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796318306015" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793137" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796318306015" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793137" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796318306015" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793137" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796318306015" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793137" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796318306015" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793137" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796318306015" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793137" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796318306015" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793137" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796318306015" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793137" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -530,7 +541,7 @@ When we start the game, we also want to be able to wait for the game
 to be ready to play which means that we want to pass the <code>MAIN_MENU</code> states and
 enter the first <code>LEVEL</code> state. It also makes sense to always cleanly
 stop the game using <code>pygame.quit()</code> call, so we’ll define this action as
-a <a href="https://testflows.com/docs/framework/#given-with-yield">Given with yield</a> step that supports combining setup and clean up in one step.  </p>
+a <a href="https://testflows.com/docs/framework/contexts-and-setups/#given-with-yield">Given with yield</a> step that supports combining setup and clean up in one step.  </p>
 <p>Most of the code to implement this action will be similar to the game’s <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples/blob/v1.0/SuperMario/source/main.py#L8">main()</a> function. We’ll just add a <code>yield</code> of the game’s object, a clean up using a <code>pygame.quit()</code> call, and a call to <code>wait_ready(game)</code> to enter playable state with the default Mario player selected. The stubs for the <code>start()</code> and <code>wait_ready()</code> actions will be the following: </p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@TestStep(<span class="params">When</span>)</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">wait_ready</span>(<span class="params">self, game, seconds=<span class="number">3</span></span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Wait for game to be loaded and ready.&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">pass</span></span><br><span class="line"></span><br><span class="line"><span class="meta">@TestStep(<span class="params">Given</span>)</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">start</span>(<span class="params">self, ready=<span class="literal">True</span></span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Start the game and wait for it to be ready.&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">pass</span></span><br></pre></td></tr></table></figure>
 
@@ -1307,9 +1318,9 @@ In many cases, writing a good te...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796318306016"></script>
-<script src="/js/download-platforms.js?v=1796318306016"></script>
-<script src="/js/anchor-case.js?v=1796318306016"></script>
+<script src="/js/machine-hero-type.js?v=1796324793138"></script>
+<script src="/js/download-platforms.js?v=1796324793138"></script>
+<script src="/js/anchor-case.js?v=1796324793138"></script>
 
 
 

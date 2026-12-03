@@ -5,6 +5,7 @@ title: Framework
 seo_title: "Framework Docs"
 description: "Docs for TestFlows Framework, the open source Python library for writing test programs: steps, parallel tests, combinatorial tests and behavior models."
 heading: Your handbook for using the framework
+lead: "Write test programs in Python: tests and steps, parallel and combinatorial tests, requirements, logs and reports."
 icon: fas fa-book pt-5 pb-5
 ---
 

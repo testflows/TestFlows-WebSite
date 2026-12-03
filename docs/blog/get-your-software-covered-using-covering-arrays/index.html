@@ -10,10 +10,21 @@
     try {
       var t = localStorage.getItem("tf-theme");
       if (t !== "light" && t !== "dark") t = "dark";
+      /* ?print: the light theme, for the PDF printed from the one-page manual (tools/docs_pdf.py) */
+      if (/[?&]print\b/.test(location.search)) t = "light";
       document.documentElement.setAttribute("data-theme", t);
     } catch (e) {
       document.documentElement.setAttribute("data-theme", "dark");
     }
+    /* Paper is white: a page prints in the light theme, and goes back to the reader's after. */
+    var shown;
+    window.addEventListener("beforeprint", function () {
+      shown = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", "light");
+    });
+    window.addEventListener("afterprint", function () {
+      if (shown) document.documentElement.setAttribute("data-theme", shown);
+    });
   })();
   </script>
   
@@ -75,7 +86,7 @@
   <link rel="icon" href="/img/favicon-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   
-  <link rel="stylesheet" href="/css/fonts.css?v=4" type="text/css">
+  <link rel="stylesheet" href="/css/fonts.css?v=6" type="text/css">
   
   
   
@@ -84,41 +95,41 @@
   <link rel="stylesheet" href="/css/math/katex.min.css?v=1" type="text/css">
   <link rel="stylesheet" href="/css/math/hexo-math.css?v=1" type="text/css">
   
-  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796318306044" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796324793169" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796318306044" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796318306044" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796318306044" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796318306044" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796318306044" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796318306044" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796318306044" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796318306044" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796318306044" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796318306044" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796318306044" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796318306044" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796318306044" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796318306044" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796318306044" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793169" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -420,13 +431,13 @@ a string representation similar to the format used in the <a target="_blank" rel
 <p>Dumping covering arrays is useful for debugging and to get a general understanding, and the NIST-like format allows you to share it easily with your colleagues.</p>
 <h1 id="wrapping-up"><a href="#wrapping-up" class="headerlink" title="Wrapping Up"></a>Wrapping Up</h1><p>Combinatorial testing is an exciting topic, and in this article, I
 have introduced you to covering arrays and shown you
-how the new <a href="https://testflows.com/docs/framework/#covering-arrays-pairwise-n-wise-testing">CoveringArray class</a> allows you to
+how the new <a href="https://testflows.com/docs/framework/combinatorial-tests/#covering-arrays-pairwise-n-wise-testing">CoveringArray class</a> allows you to
 calculate covering arrays for your tests. We have looked at how you can
 generate, check, and dump covering arrays. Covering arrays
 are critical for combinatorial testing, and TestFlows now brings
 them to your test programs without using any third-party libraries.</p>
 <p>If you are interested in seeing how you can implement your combinatorial tests
-with the TestFlows.com open-source testing framework, check out the <a href="https://testflows.com/docs/framework/#combinatorial-tests">Combinatorial Tests</a>
+with the TestFlows.com open-source testing framework, check out the <a href="https://testflows.com/docs/framework/combinatorial-tests/#combinatorial-tests">Combinatorial Tests</a>
 section in the <a href="https://testflows.com/docs/framework/">Handbook</a>. Until next time,
 happy combinatorial testing using covering arrays!</p>
 
@@ -1008,9 +1019,9 @@ In many cases, writing a good te...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796318306045"></script>
-<script src="/js/download-platforms.js?v=1796318306045"></script>
-<script src="/js/anchor-case.js?v=1796318306045"></script>
+<script src="/js/machine-hero-type.js?v=1796324793170"></script>
+<script src="/js/download-platforms.js?v=1796324793170"></script>
+<script src="/js/anchor-case.js?v=1796324793170"></script>
 
 
 

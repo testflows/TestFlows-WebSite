@@ -5,6 +5,7 @@ title: Machine
 seo_title: "Machine Docs"
 description: Docs for TestFlows Machine, the deterministic simulation testing environment for developers and AI coding agents. Install, first run, replay, faults.
 permalink: docs/machine/index.html
+lead: "Install the client, run your program in a machine, then replay it exactly, branch from any point and inject faults."
 keywords: deterministic simulation testing, DST, documentation, fault injection, record and replay, Python SDK, AI coding agents
 ---
 

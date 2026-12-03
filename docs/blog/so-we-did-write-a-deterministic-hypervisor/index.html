@@ -10,10 +10,21 @@
     try {
       var t = localStorage.getItem("tf-theme");
       if (t !== "light" && t !== "dark") t = "dark";
+      /* ?print: the light theme, for the PDF printed from the one-page manual (tools/docs_pdf.py) */
+      if (/[?&]print\b/.test(location.search)) t = "light";
       document.documentElement.setAttribute("data-theme", t);
     } catch (e) {
       document.documentElement.setAttribute("data-theme", "dark");
     }
+    /* Paper is white: a page prints in the light theme, and goes back to the reader's after. */
+    var shown;
+    window.addEventListener("beforeprint", function () {
+      shown = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", "light");
+    });
+    window.addEventListener("afterprint", function () {
+      if (shown) document.documentElement.setAttribute("data-theme", shown);
+    });
   })();
   </script>
   
@@ -75,47 +86,47 @@
   <link rel="icon" href="/img/favicon-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   
-  <link rel="stylesheet" href="/css/fonts.css?v=4" type="text/css">
+  <link rel="stylesheet" href="/css/fonts.css?v=6" type="text/css">
   
   
   
   
   
-  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796318306000" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796324793117" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796318306000" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793117" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796318306000" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793117" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796318306000" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793117" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796318306000" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793117" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796318306000" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793117" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796318306000" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793117" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796318306000" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793117" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796318306000" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793117" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796318306000" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793117" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796318306000" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793117" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796318306000" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793117" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796318306000" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793117" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796318306000" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793117" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796318306000" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793117" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796318306000" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793117" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -395,16 +406,16 @@
 <p>Of course, there are limits. A deterministic system is still just an approximation of the real-world non-deterministic systems where programs run, but using a deterministic hypervisor is as close as we know how to get to that approximation.</p>
 <h2 id="ai-is-the-new-kid-on-the-block"><a href="#ai-is-the-new-kid-on-the-block" class="headerlink" title="AI is the new kid on the block"></a>AI is the new kid on the block</h2><p>AI coding agents now write production code, and they write and execute the tests for it too. In effect, that is another testing and fuzzing technique.</p>
 <p>But we don’t see the agent as just another fuzzer. An agent can read the code, suspect a bug, and reason about which state it needs to reach, which is exactly the known type of bug from above. What it needs first and most importantly is an environment where it has precise control over execution. For example, hold a thread at the exact line, inject a fault at the exact moment, fork from any point, and replay any run as many times as it needs. With that, the same agent can test, verify a bug and its fix, and, once the bugs it can name are fixed, go looking for the unknown unknowns by guiding the walk itself, because fuzzing is just another way to walk the state space. And because every step is recorded, you can see what your agent did, replay it, and take over at any point.</p>
-<p>And we believe this capability must be accessible to every developer and to every coding agent. That is why we provide Machine as a self-service product, with a free plan, and you can have your first run in <a href="/machine/">about five minutes</a>. The free plan gives a session up to 2 vCPUs and 4G of memory. When you want to run the bigger examples, such as Jepsen, just ping us at <a href="mailto:contact@testflows.com">contact@testflows.com</a>. To get running, you <a href="/docs/machine/#with-a-coding-agent">install the Machine skill</a> for Claude Code, Codex or Cursor, and your agent drives the very same <code>machine</code> CLI that you can use, so there is no separate tool for the agent and no black box between you. And while smarter ways to guide the state space walk are what we keep working on, you can give the deterministic execution environment to your agent today.</p>
+<p>And we believe this capability must be accessible to every developer and to every coding agent. That is why we provide Machine as a self-service product, with a free plan, and you can have your first run in <a href="/machine/">about five minutes</a>. The free plan gives a session up to 2 vCPUs and 4G of memory. When you want to run the bigger examples, such as Jepsen, just ping us at <a href="mailto:contact@testflows.com">contact@testflows.com</a>. To get running, you <a href="/docs/machine/getting-started/#with-a-coding-agent">install the Machine skill</a> for Claude Code, Codex or Cursor, and your agent drives the very same <code>machine</code> CLI that you can use, so there is no separate tool for the agent and no black box between you. And while smarter ways to guide the state space walk are what we keep working on, you can give the deterministic execution environment to your agent today.</p>
 <p>However, there are limits to know about. A machine runs x86_64 Linux programs, Docker images and Docker Compose projects, in cloud sessions, and sessions run in our Europe region today. A recording replays on a CPU compatible with the one it was recorded on, as we explain in <a href="/blog/a-deterministic-hypervisor-is-execution-really-deterministic/">Is Execution Really Deterministic?</a> And because a machine runs its vCPUs one at a time, the more vCPUs it has, the longer a run takes in real time, as we measured in <a href="/blog/a-deterministic-hypervisor-how-many-vcpus-can-you-run/">How Many vCPUs Can You Run?</a></p>
 <p>So when we say “you” in the examples below, we mean you and your agent. None of this has to be manual work: the agent can type every command, and you can read and repeat each one of them.</p>
 <p>Now let’s quickly review what you can do today.</p>
 <h2 id="a-bug-you-can-see-in-the-code"><a href="#a-bug-you-can-see-in-the-code" class="headerlink" title="A bug you can see in the code"></a>A bug you can see in the code</h2><p>If the bug can be seen in the source, an agent is very good at seeing it. A good toy example is <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/blob/main/examples/starvation/missed-wakeup.c">missed-wakeup.c</a>, where the waiter unlocks a mutex, and the signaler can deliver its signal before the waiter starts waiting. On ordinary hardware, that window rarely lines up with the moment you are looking, so the failure shows up only once in a while, and almost never when you need it. Instead, the agent reads the code and quickly names that window as the suspect race. Then it confirms it: in a machine, it holds the waiter in the window, lets the signaler run through the signal, and the waiter times out on the very first try. Then it applies its fix, builds the fixed program into a new run, forces the same interleaving again, and it passes. Identify, confirm, verify, all with the same <code>machine</code> CLI. In <a href="/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment/">Introducing TestFlows Machine</a>, we walk through these steps command by command, the way an agent runs them.</p>
-<h2 id="a-bug-a-test-found"><a href="#a-bug-a-test-found" class="headerlink" title="A bug a test found"></a>A bug a test found</h2><p>If, while running inside the machine, a test finds a bug, you keep the run that found it. For example, we ran an unmodified Jepsen test of etcd in a machine, with one option added to its command to turn on serializable reads, and Jepsen reported a stale read: a write of 0 completed, and the very next read, invoked 10 ms later, came back with 1. Serializable reads are allowed to return stale values, so this is a failure we asked for, not a defect in etcd, but it is a real failure that Jepsen caught. We forked that run at checkpoint 1 and replayed it, and all 460,379 entries converged. The output of the replay matched the original line for line, timestamps included. You can read the whole story in <a href="/blog/running-jepsen-in-a-deterministic-hypervisor-a-stale-read-that-replays-exactly/">Running Jepsen in a Deterministic Hypervisor</a>. For an agent, that kept run is something to investigate rather than a line in a CI log: it can replay the failing history as many times as it needs, stop at the moment the stale read is served, or fork just before the partition and try something else by <a href="/docs/machine/#commands-in-the-machine">running custom commands</a> inside the machine, including using the machine’s own <a href="/docs/machine/#debugging">debugger from the outside</a> or <a href="/docs/machine/#gdb-inside-the-machine">GDB on the inside</a>.</p>
-<h2 id="a-bug-you-haven’t-found-yet"><a href="#a-bug-you-haven’t-found-yet" class="headerlink" title="A bug you haven’t found yet"></a>A bug you haven’t found yet</h2><p>And if you don’t know yet which path fails, you are looking for the unknown unknowns, and this is where fuzzing starts. A program with threads can behave differently depending on how its threads interleave, and we call one such interleaving a schedule. A machine already has support to draw the <a href="/docs/machine/#schedules">schedules</a> for you. For example, you can give a range for how long each stretch of execution lasts, and each draw picks a length from it, so every draw results in a different interleaving. Each draw takes a seed, and the same seed always draws the same values. Note that the same values do not mean the same run: drawing a seed again records a new run, which repeats the old one only when the run is repeatable. What reproduces a run is replaying its recording.</p>
+<h2 id="a-bug-a-test-found"><a href="#a-bug-a-test-found" class="headerlink" title="A bug a test found"></a>A bug a test found</h2><p>If, while running inside the machine, a test finds a bug, you keep the run that found it. For example, we ran an unmodified Jepsen test of etcd in a machine, with one option added to its command to turn on serializable reads, and Jepsen reported a stale read: a write of 0 completed, and the very next read, invoked 10 ms later, came back with 1. Serializable reads are allowed to return stale values, so this is a failure we asked for, not a defect in etcd, but it is a real failure that Jepsen caught. We forked that run at checkpoint 1 and replayed it, and all 460,379 entries converged. The output of the replay matched the original line for line, timestamps included. You can read the whole story in <a href="/blog/running-jepsen-in-a-deterministic-hypervisor-a-stale-read-that-replays-exactly/">Running Jepsen in a Deterministic Hypervisor</a>. For an agent, that kept run is something to investigate rather than a line in a CI log: it can replay the failing history as many times as it needs, stop at the moment the stale read is served, or fork just before the partition and try something else by <a href="/docs/machine/running-a-machine/#commands-in-the-machine">running custom commands</a> inside the machine, including using the machine’s own <a href="/docs/machine/debugging/#debugging">debugger from the outside</a> or <a href="/docs/machine/debugging/#gdb-inside-the-machine">GDB on the inside</a>.</p>
+<h2 id="a-bug-you-haven’t-found-yet"><a href="#a-bug-you-haven’t-found-yet" class="headerlink" title="A bug you haven’t found yet"></a>A bug you haven’t found yet</h2><p>And if you don’t know yet which path fails, you are looking for the unknown unknowns, and this is where fuzzing starts. A program with threads can behave differently depending on how its threads interleave, and we call one such interleaving a schedule. A machine already has support to draw the <a href="/docs/machine/running-a-machine/#schedules">schedules</a> for you. For example, you can give a range for how long each stretch of execution lasts, and each draw picks a length from it, so every draw results in a different interleaving. Each draw takes a seed, and the same seed always draws the same values. Note that the same values do not mean the same run: drawing a seed again records a new run, which repeats the old one only when the run is repeatable. What reproduces a run is replaying its recording.</p>
 <p>The <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/blob/main/sdk/python/examples/explore_seeds.py">explore_seeds.py</a> example shows how: for each seed, it forks a branch from the booted checkpoint and runs it with a schedule drawn from that seed. A branch whose program is killed by a signal is kept and marked <code>%bug-N</code>, since its recording is the finding, and the branches where nothing was killed are deleted, since there is nothing in them worth keeping. Replaying a kept branch fails the same way.</p>
-<p>This is also where the agent guiding the walk can come in. The agent can decide where to start the walk, how many seeds to draw, and what each draw varies. A schedule varies only the length of each stretch, and a <a href="/docs/machine/#plans">plan</a> can go further. It can define rules that say, for each state of the program, what to draw, such as whether a thread is held, preempted or moved to another vCPU, how fast the machine’s clock runs, or how long an interrupt waits. Again, every branch that fails can be kept for investigation the same way as we did in the Jepsen run.</p>
-<p>So when the agent needs a technique of its own, the <a href="/docs/machine/#python-sdk">Python SDK</a> is the answer, which gives it the same operations to write its own fuzzers with. A random walk, a guided one, or a walk the agent designs after reading the code are all the same thing to the machine. All these are paths through the state space, each one recorded, replayed and branched off.</p>
+<p>This is also where the agent guiding the walk can come in. The agent can decide where to start the walk, how many seeds to draw, and what each draw varies. A schedule varies only the length of each stretch, and a <a href="/docs/machine/steering-programs/#plans">plan</a> can go further. It can define rules that say, for each state of the program, what to draw, such as whether a thread is held, preempted or moved to another vCPU, how fast the machine’s clock runs, or how long an interrupt waits. Again, every branch that fails can be kept for investigation the same way as we did in the Jepsen run.</p>
+<p>So when the agent needs a technique of its own, the <a href="/docs/machine/python-sdk/#python-sdk">Python SDK</a> is the answer, which gives it the same operations to write its own fuzzers with. A random walk, a guided one, or a walk the agent designs after reading the code are all the same thing to the machine. All these are paths through the state space, each one recorded, replayed and branched off.</p>
 <h2 id="recapitulation"><a href="#recapitulation" class="headerlink" title="Recapitulation"></a>Recapitulation</h2><p>Writing the deterministic hypervisor was just the first step. Deterministic simulation testing is what the hypervisor now enables as part of the overall deterministic execution environment. Every run there is nothing but a path through the state space of your software, and now you just get to keep it. Combining this with an AI coding agent gives the agent what it needs to find and fix bugs, the known ones and the unknown unknowns alike.</p>
 <p>If you are new, <a href="/machine/portal/signup/">create a free account</a> and start with the <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine">examples</a>. We’d love to hear what you find, so come and share it with us in the repository’s <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/discussions">Discussions</a>. As always, happy testing.</p>
 
@@ -986,9 +997,9 @@ In many cases, writing a good te...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796318306001"></script>
-<script src="/js/download-platforms.js?v=1796318306001"></script>
-<script src="/js/anchor-case.js?v=1796318306001"></script>
+<script src="/js/machine-hero-type.js?v=1796324793118"></script>
+<script src="/js/download-platforms.js?v=1796324793118"></script>
+<script src="/js/anchor-case.js?v=1796324793118"></script>
 
 
 

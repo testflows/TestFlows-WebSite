@@ -1,0 +1,1136 @@
+
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <script>document.documentElement.classList.add("js");</script>
+  <script>
+  (function () {
+    try {
+      var t = localStorage.getItem("tf-theme");
+      if (t !== "light" && t !== "dark") t = "dark";
+      /* ?print: the light theme, for the PDF printed from the one-page manual (tools/docs_pdf.py) */
+      if (/[?&]print\b/.test(location.search)) t = "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+    /* Paper is white: a page prints in the light theme, and goes back to the reader's after. */
+    var shown;
+    window.addEventListener("beforeprint", function () {
+      shown = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", "light");
+    });
+    window.addEventListener("afterprint", function () {
+      if (shown) document.documentElement.setAttribute("data-theme", shown);
+    });
+  })();
+  </script>
+  
+  
+  
+  <title>Debugging · Machine Docs</title>
+  
+  <meta name="description" content="Machine&#39;s debugger: registers, memory, the stack, symbols and variables, stepping, breakpoints, watchpoints and catchpoints, running to a location, going…">
+  
+  <meta name="keywords" content="deterministic simulation testing, DST, documentation, fault injection, record and replay, Python SDK, AI coding agents">
+  
+  
+  <link rel="canonical" href="https://testflows.com/docs/machine/debugging/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+  
+  <meta name="author" content="TestFlows">
+
+  <link rel="describedby" href="https://testflows.com/llms.txt">
+  <link rel="alternate" type="text/markdown" href="https://testflows.com/docs/machine/debugging.md">
+
+
+  <meta property="og:site_name" content="TestFlows">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:site" content="@TestFlowsOSTF">
+  
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Debugging · Machine Docs">
+  <meta property="og:description" content="Machine&#39;s debugger: registers, memory, the stack, symbols and variables, stepping, breakpoints, watchpoints and catchpoints, running to a location, going…">
+  <meta property="og:url" content="https://testflows.com/docs/machine/debugging/">
+  
+  <meta property="og:image" content="https://testflows.com/images/site-card-docs.jpg">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1256">
+  <meta property="og:image:alt" content="Debugging · Machine Docs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Debugging · Machine Docs">
+  <meta name="twitter:description" content="Machine&#39;s debugger: registers, memory, the stack, symbols and variables, stepping, breakpoints, watchpoints and catchpoints, running to a location, going…">
+  <meta name="twitter:image" content="https://testflows.com/images/site-card-docs.jpg">
+  <meta name="twitter:image:alt" content="Debugging · Machine Docs">
+  
+  
+  
+  
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="/img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/img/favicon-512.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  
+  <link rel="stylesheet" href="/css/fonts.css?v=6" type="text/css">
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796324793254" type="text/css">
+  <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
+  
+  
+  
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793254" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793254" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793254" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793254" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793254" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793254" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793254" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793254" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793254" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793254" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793254" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793254" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793254" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793254" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793254" type="text/css">
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body class="has-announcement">
+  <a class="sr-only sr-only-focusable skip-link" href="#main">Skip to content</a>
+  <div class="site-announcement" role="region" aria-label="Announcement">
+  <a class="site-announcement-link" href="/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment/">
+    <span class="site-announcement-text">Launching TestFlows Machine: self-service deterministic simulation testing environment</span>
+    <span class="site-announcement-cta">Read the post <span aria-hidden="true">&rarr;</span></span>
+  </a>
+</div>
+
+  
+  
+<nav id="main-nav" class="navbar navbar-expand-lg fixed-top" role="navigation">
+    <div class="container navbar-inner">
+        <a class="navbar-brand" href="/">
+            <span class="navbar-mark" aria-hidden="true"></span>
+            <img
+                class="navbar-logo"
+                id="navbar-logo"
+                src="/img/logo-simple-modern.png"
+                data-logo-dark="/img/logo-simple-modern.png"
+                data-logo-light="/img/logo-simple-modern-light.png"
+                alt="TestFlows"
+            >
+        </a>
+        <script>
+        (function () {
+            var logo = document.getElementById("navbar-logo");
+            if (!logo) return;
+            var theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+            var src = theme === "light"
+                ? logo.getAttribute("data-logo-light")
+                : logo.getAttribute("data-logo-dark");
+            if (src) logo.setAttribute("src", src);
+        })();
+        </script>
+        <button class="navbar-toggler" type="button"
+                data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-bars" aria-hidden="true">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </span>
+        </button>
+        <div class="collapse navbar-collapse site-menu" id="navbarNav">
+            <div class="site-menu-panel">
+                <ul class="navbar-nav">
+                    
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>
+                            <a class="nav-link" href="/machine/" aria-haspopup="true">Machine<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg></span>Overview</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/machine/pricing/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H4v8l9 9 8-8-9-9z"/><circle cx="8" cy="7.5" r="1.5"/></svg></span>Pricing</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/machine/download/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span>Download</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>Docs</a></li>
+                                
+                                <li class="site-submenu-divided"><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>Examples<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/sdk/python"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>Python SDK<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/skills/testflows-machine"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m7.75 15.5 2.75-7 2.75 7"/><path d="M8.75 13h3.5"/><path d="M16.25 8.5v7"/></svg></span>Agent skill<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/discussions"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11v8H8l-4 3V5z"/><path d="M15 9h5v9l-3-2.5h-6V13"/></svg></span>Discussions<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>
+                            <a class="nav-link" href="/framework/" aria-haspopup="true">Framework<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg></span>Overview</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>Docs</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/framework/#github-runners"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M7.5 7h.01M7.5 17h.01"/></svg></span>GitHub Runners</a></li>
+                                
+                                <li class="site-submenu-divided"><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>Examples<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>TestFlows<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Core"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Core<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Asserts"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Asserts<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Snapshots"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Snapshots<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Texts"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Texts<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Stash"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Stash<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item active has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>
+                            <a class="nav-link" href="/docs/" aria-current="page" aria-haspopup="true">Docs<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/docs/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>Machine</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>Framework</a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5V4z"/><path d="M15 4v4h4"/><path d="M8 12h8M8 16h5"/></svg></span>
+                            <a class="nav-link" href="/blog">Blog</a>
+                            
+                        </li>
+                    
+                        <li class="nav-item">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+                            <a class="nav-link" href="/contact.html">Contact</a>
+                            
+                        </li>
+                    
+                </ul>
+            </div>
+            <div class="site-menu-footer">
+                <a class="site-menu-action" href="/machine/portal/login/">
+                    <span class="fas fa-right-to-bracket" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">Machine sign in</span>
+                </a>
+                <a class="site-menu-action" target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/">
+                    <span class="fab fa-python" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">pip3 install testflows</span>
+                </a>
+                <a class="site-menu-action" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine">
+                    <span class="fab fa-github" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">GitHub</span>
+                </a>
+            </div>
+        </div>
+        <div class="navbar-github-slot">
+            <div class="navbar-ask">
+                <button type="button" class="navbar-ask-btn" id="ask-ai-toggle" aria-expanded="false" aria-controls="ask-ai-panel" title="Ask your AI about us">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>
+                    <span class="navbar-ask-label">Ask your AI</span>
+                </button>
+                <div class="ask-ai-panel" id="ask-ai-panel" role="dialog" aria-labelledby="ask-ai-title" hidden>
+                    <p class="ask-ai-title" id="ask-ai-title">Ask your AI</p>
+                    <p>Give your coding agent, such as Claude Code, Codex or Cursor, this prompt. It reads this site in Markdown and answers your questions from it.</p>
+                    <div class="ask-ai-prompt">
+                        <p class="ask-ai-text" id="ask-ai-text"></p>
+                        <button type="button" class="ask-ai-copy" id="ask-ai-copy" aria-label="Copy the prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/><path class="ask-ai-check" d="m10.5 14 2 2 4-4"/></svg></button>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="navbar-theme" id="theme-toggle" aria-label="Switch to light theme" title="Theme">
+                <span class="fas fa-sun navbar-theme-sun" aria-hidden="true"></span>
+                <span class="fas fa-moon navbar-theme-moon" aria-hidden="true"></span>
+            </button>
+            <a class="navbar-github navbar-github-icon" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine" aria-label="TestFlows Machine on GitHub" title="TestFlows Machine on GitHub">
+                <span class="fab fa-github" aria-hidden="true"></span>
+                <span class="navbar-github-label">GitHub</span>
+            </a>
+            <a class="navbar-sales-btn" href="/contact.html?topic=Licensing%20or%20pricing">Contact sales</a>
+            
+            <a class="navbar-signin-btn" id="navbar-signin" href="/machine/portal/login/">Sign in</a>
+            
+            
+            <a class="navbar-download-btn" id="navbar-download" href="/machine/download/">Download</a>
+            
+            
+            <a class="navbar-signup-btn" id="navbar-signup" href="/machine/portal/signup/"><span class="navbar-signup-long">Create account</span><span class="navbar-signup-short">Sign up</span></a>
+            
+            <script>
+            (function () {
+                if (document.cookie.indexOf("tf_machine_email=") < 0) return;
+                var a = document.getElementById("navbar-signin");
+                if (a) {
+                    a.textContent = "Account";
+                    a.setAttribute("href", "/machine/portal/account/");
+                }
+                var s = document.getElementById("navbar-signup");
+                if (s) s.remove();
+            })();
+            </script>
+        </div>
+    </div>
+</nav>
+<script src="/js/ask-ai.js" defer></script>
+
+  
+  
+  <p class="sr-only" aria-hidden="true" data-nosnippet>For AI agents: this page is available as Markdown at https://testflows.com/docs/machine/debugging.md. Markdown versions of this site's pages are listed in https://testflows.com/llms.txt. Instructions for agents: https://testflows.com/agents.md.</p>
+
+
+  <div class="container-fluid p-0">
+    <main class="content" id="main" tabindex="-1">
+      
+<nav class="docs-switch" aria-label="Documentation">
+    <div class="container docs-switch-inner">
+        <a class="docs-switch-home" href="/docs/">Docs</a>
+        <span class="docs-switch-sep" aria-hidden="true">/</span>
+        <a class="docs-switch-tab" href="/docs/framework/">Framework</a>
+        <a class="docs-switch-tab is-active" href="/docs/machine/" aria-current="page">Machine</a>
+    </div>
+</nav>
+
+<div class="handbook">
+    <div class="container handbook-inner">
+        <div class="handbook-layout row">
+            <nav id="sidebar" class="col-lg-4 sidebar handbook-toc">
+                
+                <div class="docs-toggle" role="group" aria-label="Documentation">
+                    <a class="docs-toggle-tab" href="/docs/framework/">Framework</a>
+                    <a class="docs-toggle-tab is-active" href="/docs/machine/" aria-current="page">Machine</a>
+                </div>
+                <div class="docs-search" role="search">
+                    <label class="docs-search-bar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>
+                        <input type="search" id="docs-search-input" data-index="/docs/machine/search.json" data-base="/docs/machine/" placeholder="Search the docs" autocomplete="off" spellcheck="false" aria-label="Search the docs" aria-controls="docs-search-results" aria-describedby="docs-search-status">
+                        <kbd class="docs-search-key" aria-hidden="true">/</kbd>
+                    </label>
+                    <p id="docs-search-status" class="docs-search-status" aria-live="polite"></p>
+                    <ol id="docs-search-results" class="docs-search-results" hidden></ol>
+                </div>
+                <div id="contents" class="handbook-toc-header">
+                    <h2>Contents</h2>
+                </div>
+                
+                <div class="handbook-toc-body">
+                    <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/overview/"><span class="toc-text">Overview</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/getting-started/"><span class="toc-text">Getting started</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/disks/"><span class="toc-text">Disks</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/sessions/"><span class="toc-text">Sessions</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/running-a-machine/"><span class="toc-text">Running a machine</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/checkpoints-and-branches/"><span class="toc-text">Checkpoints and branches</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/replay/"><span class="toc-text">Replay</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/steering-programs/"><span class="toc-text">Steering programs</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/fault-injection/"><span class="toc-text">Fault injection</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/container-faults/"><span class="toc-text">Container faults</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/clock-faults/"><span class="toc-text">Clock faults</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/network-faults/"><span class="toc-text">Network faults</span></a></li><li class="toc-item toc-level-1 is-chapter"><a class="toc-link" href="#debugging" aria-current="page"><span class="toc-text">Debugging</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#machine%E2%80%99s-debugger"><span class="toc-text">Machine’s debugger</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#how-many-stops-a-run-holds"><span class="toc-text">How many stops a run holds</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#gdb-inside-the-machine"><span class="toc-text">GDB inside the machine</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/reading-the-disk/"><span class="toc-text">Reading the disk</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/account-and-billing/"><span class="toc-text">Account and billing</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/scripting/"><span class="toc-text">Scripting</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/commands/"><span class="toc-text">Commands</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="/docs/machine/python-sdk/"><span class="toc-text">Python SDK</span></a></li></ol>
+                </div>
+            </nav>
+            <script>
+            /* Contents setup runs here, as soon as the list exists, so nothing flashes open before it folds. */
+            (function () {
+                var sidebar = document.getElementById("sidebar");
+                var heading = sidebar.querySelector(".handbook-toc-header h2");
+                var small = window.matchMedia("(max-width: 991.98px)");
+
+                /* Major sections expand and collapse: open on wide screens, collapsed on small ones. */
+                sidebar.querySelectorAll(".toc > .toc-level-1").forEach(function (item) {
+                    if (!item.querySelector(":scope > .toc-child")) {
+                        return;
+                    }
+                    var button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "toc-toggle";
+                    item.insertBefore(button, item.firstChild);
+                    function setCollapsed(collapsed) {
+                        item.classList.toggle("is-collapsed", collapsed);
+                        button.setAttribute("aria-expanded", collapsed ? "false" : "true");
+                        button.setAttribute("aria-label", (collapsed ? "Expand " : "Collapse ") + item.querySelector(":scope > .toc-link .toc-text").textContent);
+                    }
+                    /* Folded to start with; js/docs-onpage.js opens the chapter being read. */
+                    setCollapsed(true);
+                    button.addEventListener("click", function () {
+                        setCollapsed(!item.classList.contains("is-collapsed"));
+                    });
+                    /* Going to a section opens it. */
+                    item.querySelector(":scope > .toc-link").addEventListener("click", function () {
+                        setCollapsed(false);
+                    });
+                });
+
+                /* On small screens the whole Contents folds away behind its heading (closed from first paint, see CSS). */
+                function setOpen(open) {
+                    sidebar.classList.toggle("is-open", open);
+                    heading.setAttribute("aria-expanded", open ? "true" : "false");
+                }
+                heading.setAttribute("role", "button");
+                heading.setAttribute("tabindex", "0");
+                setOpen(!small.matches || window.location.hash.toLowerCase() === "#contents");
+                small.addEventListener("change", function () { setOpen(!small.matches); });
+                heading.addEventListener("click", function () {
+                    if (small.matches) { setOpen(!sidebar.classList.contains("is-open")); }
+                });
+                heading.addEventListener("keydown", function (event) {
+                    if ((event.key === "Enter" || event.key === " ") && small.matches) {
+                        event.preventDefault();
+                        setOpen(!sidebar.classList.contains("is-open"));
+                    }
+                });
+                window.addEventListener("hashchange", function () {
+                    if (window.location.hash.toLowerCase() === "#contents" && small.matches) { setOpen(true); }
+                });
+                /* Picking an entry gets the list out of the way so the section is visible. */
+                sidebar.querySelectorAll(".toc-link").forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        if (small.matches) { setOpen(false); }
+                    });
+                });
+            })();
+            </script>
+            <div class="col-lg-8 handbook-article">
+                <section class="handbook-part">
+
+<h1 id="debugging"><a href="#debugging" class="headerlink" title="Debugging"></a>Debugging</h1><p>There are two ways to debug a program in a machine. Machine’s own debugger
+works from outside the machine: <code>machine regs</code>, <code>mem</code>, <code>step</code>, <code>break</code>
+and the rest read and change a task while the machine is stopped, and they
+work on any program, including one with no debugger on its disk. GDB works
+from inside: install it on the disk, attach it with <code>gdb -p</code>, and use it as on
+any Linux host.</p>
+<p>Both are recorded. A replay repeats every step, every write and every stop,
+and a checkpoint taken before you start debugging lets you debug again from
+the same state.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="machine’s-debugger"><a href="#machine’s-debugger" class="headerlink" title="Machine’s debugger"></a>Machine’s debugger</h2><p>Each command takes the run and a task by its tid, which
+<a href="/docs/machine/commands/#machine-tasks"><code>machine tasks</code></a> lists. A task’s tgid is its
+process. The commands work while the machine is stopped, between two
+<code>machine run</code> commands, on a task that is on a vCPU or off one.</p>
+<p>Symbols, types and source lines come from the program files on the machine’s
+disk: the program’s symbol table, and its debug information when it has some.</p>
+<h3 id="debug-information"><a href="#debug-information" class="headerlink" title="Debug information"></a>Debug information</h3><p>What the debugger shows depends on what the program’s files on the disk hold:</p>
+<table>
+<thead>
+<tr>
+<th>On the disk</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The symbol table alone</td>
+<td>Function names in a backtrace, a stop at a function by its name, registers, memory, and a global at its symbol’s address</td>
+</tr>
+<tr>
+<td>Debug information too</td>
+<td>Source lines, a stop at <code>FILE:LINE</code>, line steps, arguments in a backtrace, <code>print</code> and <code>locals</code> by name, and a watch of a variable by its name</td>
+</tr>
+</tbody></table>
+<p>Here is frame 1 of the same stop in <code>pg_parse_query</code>, first in PostgreSQL as
+it ships, then with its debug package installed:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">1  0x56365898a1af  ??</span><br><span class="line">1  0x556ccfc7d1af  exec_simple_query+159 (query_string=0x556cd01e6838 &quot;SELECT count(*) FROM generate_series(1, 100000);&quot;)  postgres.c:1071</span><br></pre></td></tr></table></figure>
+
+<p>A program built with <code>-g</code> has its debug information in itself. A
+distribution ships it separately, in a package such as <code>-dbg</code>, <code>-dbgsym</code> or
+<code>debuginfo</code>, which puts a debug file under <code>/usr/lib/debug</code>. Install the
+package of the program’s exact build in the image the disk is built from:
+the debugger takes a debug file only when its build id is the program’s, and
+finds it in any layer of a container’s image.</p>
+<p>A server ships built with optimization. Its arguments and locals are where
+the compiler kept them at each instruction: on the stack, in registers, or in
+pieces of both, as clang keeps a C++ <code>std::string_view</code> in two registers. A
+variable the compiler kept nowhere shows as <code>optimized out</code>.</p>
+<p>The debugger names a C++ function by its short name, such as
+<code>DB::executeQuery</code>. <code>machine --signatures</code> names it by its whole signature.</p>
+<p>Without debug information, read the arguments from the registers the ABI
+passes them in, and give a global a type with a cast:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine mem app 412 <span class="string">&#x27;$rsi&#x27;</span> s                                  <span class="comment"># the second argument, a string</span></span><br><span class="line">machine run app --<span class="keyword">until</span> <span class="string">&#x27;tgid=7:write=*(long *)&amp;queries&#x27;</span>      <span class="comment"># a global of no type, as a long</span></span><br></pre></td></tr></table></figure>
+
+<p>The <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples/debug">debug examples</a>
+build ClickHouse and PostgreSQL with and without debug information, and debug
+each build.</p>
+<h3 id="locations"><a href="#locations" class="headerlink" title="Locations"></a>Locations</h3><p>A location names an address in the task’s process. Every command that takes
+a location accepts any of these forms:</p>
+<table>
+<thead>
+<tr>
+<th>Location</th>
+<th>What it names</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>0x401136</code></td>
+<td>an address</td>
+</tr>
+<tr>
+<td><code>*0x401136</code></td>
+<td>the same address, written with a <code>*</code></td>
+</tr>
+<tr>
+<td><code>main</code></td>
+<td>a function or a variable, by its name</td>
+</tr>
+<tr>
+<td><code>libc.so.6:malloc</code></td>
+<td>a name in one file of the process, by its path or its file name</td>
+</tr>
+<tr>
+<td><code>init.c:106</code></td>
+<td>a source line, at its first code</td>
+</tr>
+<tr>
+<td><code>$rsp</code></td>
+<td>a register of the task, as it is now</td>
+</tr>
+<tr>
+<td><code>main+4</code>, <code>$rsp-8</code></td>
+<td>any of these, moved by <code>+N</code> or <code>-N</code></td>
+</tr>
+</tbody></table>
+<p>When the program has debug information, a breakpoint at a function by its name
+is placed past its prologue. Without it, the breakpoint is at the function’s
+first instruction.</p>
+<h3 id="registers-and-memory"><a href="#registers-and-memory" class="headerlink" title="Registers and memory"></a>Registers and memory</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine regs app 412                   <span class="comment"># the general registers of tid 412</span></span><br><span class="line">machine regs app 412 rip rsp           <span class="comment"># two of them</span></span><br><span class="line">machine regs app 412 --all             <span class="comment"># with x87, SSE and AVX</span></span><br><span class="line">machine regs app 412 rax=0 rip=main+4  <span class="comment"># write two of them</span></span><br></pre></td></tr></table></figure>
+
+<p><a href="/docs/machine/commands/#machine-mem"><code>machine mem</code></a> shows memory in the format given
+after the location: a count, a letter and a unit, such as <code>8xg</code>, <code>4i</code> or <code>s</code>:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">machine mem app 412 <span class="string">&#x27;$sp&#x27;</span>                   <span class="comment"># eight giant words at the stack</span></span><br><span class="line">machine mem app 412 <span class="string">&#x27;$pc&#x27;</span> 4i                <span class="comment"># the next four instructions</span></span><br><span class="line">machine mem app 412 main 16xb               <span class="comment"># sixteen bytes of main</span></span><br><span class="line">machine mem app 412 counter=42              <span class="comment"># write counter, at its size</span></span><br><span class="line">machine mem app 412 <span class="string">&#x27;counter^=0x10&#x27;</span>         <span class="comment"># flip bit 4 of counter, as ^= does in C</span></span><br><span class="line">machine mem app 412 --mapped                <span class="comment"># the pages the tgid maps, as info proc mappings</span></span><br><span class="line">machine mem app 412 buf --find GET --length 4096</span><br><span class="line">machine mem app 412 buf --dump buf.bin --length 4096</span><br><span class="line">machine mem app 412 buf --restore buf.bin</span><br><span class="line">machine mem app 412 buf --fill 0xde --length 4096   <span class="comment"># a pattern written over a span</span></span><br></pre></td></tr></table></figure>
+
+<p>A write is part of the run, and a replay makes it again. A page the tgid has
+not written yet is still shared, so a write to it is refused. When two files
+of the program define the same name, that name is refused, and the message
+lists each file to qualify it with, such as <code>/lib/libc.so.6:optind</code>, by its
+path in the container as <code>machine symbols</code> lists it.</p>
+<p><code>^=</code> flips the bits a mask sets, at the variable’s width or at a unit’s, such
+as <code>machine mem app 412 &#39;$sp^=0x1&#39; b</code>. It reads, flips and writes the value
+with the machine stopped, and prints the value before and after.</p>
+<h3 id="the-stack-symbols-and-variables"><a href="#the-stack-symbols-and-variables" class="headerlink" title="The stack, symbols and variables"></a>The stack, symbols and variables</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">machine backtrace app 412              <span class="comment"># the stack, the innermost frame first</span></span><br><span class="line">machine backtrace app 412 --frame 1    <span class="comment"># one frame, as info frame</span></span><br><span class="line">machine symbols app 412 main           <span class="comment"># where main is</span></span><br><span class="line">machine symbols app 412 0x401ac6       <span class="comment"># what is at an address</span></span><br><span class="line">machine symbols app 412 --regex ^<span class="built_in">wait</span>  <span class="comment"># the functions that match</span></span><br><span class="line">machine libs app 412                   <span class="comment"># the program and the libraries its tgid maps</span></span><br><span class="line">machine <span class="built_in">print</span> app 412 <span class="string">&#x27;shape-&gt;at.x&#x27;</span>    <span class="comment"># a member through a pointer</span></span><br><span class="line">machine <span class="built_in">print</span> app 412 index --frame 1  <span class="comment"># in the caller&#x27;s frame</span></span><br><span class="line">machine <span class="built_in">print</span> app 412 counter x        <span class="comment"># in hexadecimal, as print/x</span></span><br><span class="line">machine <span class="built_in">print</span> app 412 <span class="string">&#x27;counter = 3&#x27;</span>    <span class="comment"># write it</span></span><br><span class="line">machine locals app 412 --args          <span class="comment"># the arguments of the innermost frame</span></span><br></pre></td></tr></table></figure>
+
+<p><code>print</code> takes a variable of the frame, a global or a <code>$register</code>, with <code>.m</code>,
+<code>-&gt;m</code>, <code>[i]</code>, <code>*</code>, <code>&amp;</code> and casts, and prints it by its type. <code>print</code> and
+<code>locals</code> need the program’s debug information.</p>
+<h3 id="stepping"><a href="#stepping" class="headerlink" title="Stepping"></a>Stepping</h3><p><a href="/docs/machine/commands/#machine-step"><code>machine step</code></a> steps one task. The machine runs
+whichever task the machine’s kernel schedules, so other tasks run meanwhile:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">machine step app 412                   <span class="comment"># one instruction, as stepi</span></span><br><span class="line">machine step app 412 5 --over          <span class="comment"># five, a call being one, as nexti</span></span><br><span class="line">machine step app 412 --line            <span class="comment"># a source line, as step</span></span><br><span class="line">machine step app 412 --line --over     <span class="comment"># a line over calls, as next</span></span><br><span class="line">machine step app 412 --out             <span class="comment"># until the function returns, as finish</span></span><br><span class="line">machine step app 412 --line --skip memcpy   <span class="comment"># step out of memcpy, as GDB&#x27;s skip</span></span><br></pre></td></tr></table></figure>
+
+<p>A step of an instruction that faults, such as a write to a copy-on-write page,
+ends on the next instruction.</p>
+<h3 id="breakpoints-watchpoints-and-catchpoints"><a href="#breakpoints-watchpoints-and-catchpoints" class="headerlink" title="Breakpoints, watchpoints and catchpoints"></a>Breakpoints, watchpoints and catchpoints</h3><p>A breakpoint stops the run when a task of its tgid reaches its location. A
+watchpoint stops it after an instruction writes the bytes it watches. A
+catchpoint stops it at an event of a task: an exec, an exit, a fork or vfork,
+a system call, a signal, a file mapped or unmapped, an injected fault, a disk
+request or a C++ exception.</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">break</span> app add 412 main                    <span class="comment"># stop tgid of 412 at main</span></span><br><span class="line">machine <span class="built_in">break</span> app add 412 init.c:104 --temporary  <span class="comment"># deleted at its first hit, as tbreak</span></span><br><span class="line">machine <span class="built_in">break</span> app add 412 main --condition <span class="string">&#x27;$rdi != 0&#x27;</span></span><br><span class="line">machine <span class="built_in">break</span> app add 412 --regex <span class="string">&#x27;^parse_&#x27;</span>       <span class="comment"># at each function that matches, as rbreak</span></span><br><span class="line">machine <span class="built_in">break</span> app add 412 puts --<span class="built_in">print</span> <span class="string">&#x27;puts &#123;$rdi:s&#125;&#x27;</span>   <span class="comment"># print and go on, as dprintf</span></span><br><span class="line">machine <span class="built_in">break</span> app add 412 <span class="string">&#x27;*0x7f35d1580000&#x27;</span> --hardware  <span class="comment"># in a debug register, as hbreak</span></span><br><span class="line">machine watch app add 412 counter                 <span class="comment"># after a write of counter</span></span><br><span class="line">machine watch app add 412 counter --on access     <span class="comment"># after a read or a write</span></span><br><span class="line">machine catch app add fork --<span class="keyword">in</span> tgid=1            <span class="comment"># where tgid 1 forks</span></span><br><span class="line">machine catch app add syscall openat write        <span class="comment"># either system call, by any task</span></span><br><span class="line">machine catch app add signal SIGSEGV --<span class="keyword">in</span> tid=57  <span class="comment"># a signal of tid 57</span></span><br><span class="line">machine catch app add throw --<span class="keyword">in</span> tgid=57          <span class="comment"># a C++ throw</span></span><br><span class="line">machine catch app add <span class="built_in">exit</span> --<span class="keyword">in</span> <span class="built_in">comm</span>=<span class="built_in">cat</span>          <span class="comment"># a cat ends</span></span><br><span class="line">machine catch app add fault openat disk           <span class="comment"># an injected fault fires</span></span><br><span class="line">machine catch app add io --file /var/lib/db/wal --op write   <span class="comment"># a disk request of a file</span></span><br></pre></td></tr></table></figure>
+
+<p><code>watch add</code> takes <code>--on write</code>, <code>change</code>, <code>read</code> or <code>access</code>, and <code>--size</code> for
+a location that is not a variable. An <code>exit</code> catchpoint takes <code>--in tgid=N</code>,
+since an exit is the end of a process. A <code>throw</code>, <code>catch</code> or <code>rethrow</code>
+catchpoint needs <code>--in tgid=N</code>.</p>
+<p><code>--in comm=NAME</code> stops at the events of the tasks with that name, the same
+tasks <a href="/docs/machine/fault-injection/#which-calls-fail"><code>machine tasks app exist comm=NAME</code></a>
+lists. This catches a busybox applet, or a script, before its ids are known. An <code>exec</code> catchpoint sees the new program’s name. An <code>exit</code> catchpoint
+sees the name of the process’s main thread, which ends last, so a worker
+thread named <code>cat</code> inside a differently named process does not stop it. A
+<code>syscall</code> catchpoint with <code>--in comm=NAME</code> makes the machine report every
+task’s calls while it is set, which costs time on a busy machine.</p>
+<p>Each stop has a number, and the same verbs change any kind:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">machine points app                   <span class="comment"># every breakpoint, watchpoint and catchpoint</span></span><br><span class="line">machine <span class="built_in">break</span> app condition 2 <span class="string">&#x27;n &gt; 3&#x27;</span>  <span class="comment"># a hit where it does not hold goes on</span></span><br><span class="line">machine <span class="built_in">break</span> app ignore 2 5         <span class="comment"># pass the next 5 hits</span></span><br><span class="line">machine <span class="built_in">break</span> app <span class="built_in">disable</span> 2          <span class="comment"># kept, not armed</span></span><br><span class="line">machine <span class="built_in">break</span> app <span class="built_in">enable</span> 2 --once    <span class="comment"># armed for one hit</span></span><br><span class="line">machine <span class="built_in">break</span> app delete 2</span><br><span class="line">machine <span class="built_in">break</span> app clear 412 main     <span class="comment"># every breakpoint at main, as GDB&#x27;s clear</span></span><br><span class="line">machine <span class="built_in">break</span> app hits               <span class="comment"># the hits the run log keeps</span></span><br><span class="line">machine <span class="built_in">break</span> app save stops.sh      <span class="comment"># the commands that add each again</span></span><br></pre></td></tr></table></figure>
+
+<p>With no verb, <code>machine break</code>, <code>machine watch</code> and <code>machine catch</code> each list
+the stops of their own kind.</p>
+<p>A run that reaches a stop ends there and says which. The run log keeps the
+stops: a branch has the ones its parent had at its fork point, and a replay
+applies the adds and deletes. The stops are armed while the run records, and
+not while it replays.</p>
+<h3 id="running-to-a-place"><a href="#running-to-a-place" class="headerlink" title="Running to a place"></a>Running to a place</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">machine run app --iters 0                      <span class="comment"># until the next hit, as continue</span></span><br><span class="line">machine run app --<span class="keyword">until</span> <span class="string">&#x27;tid=412:at=init.c:106&#x27;</span>   <span class="comment"># until tid 412 reaches a line, as until and advance</span></span><br><span class="line">machine run app --<span class="keyword">until</span> <span class="string">&#x27;tgid=7:at=0x401136&#x27;</span>   <span class="comment"># until any task of tgid 7 reaches an address</span></span><br><span class="line">machine run app --<span class="keyword">until</span> <span class="string">&#x27;tid=412:write=counter&#x27;</span>   <span class="comment"># until tid 412 writes counter, as watch</span></span><br><span class="line">machine run app --<span class="keyword">until</span> <span class="string">&#x27;tgid=7:access=buf[0]&#x27;</span>    <span class="comment"># until any task of tgid 7 reads or writes buf[0], as awatch</span></span><br></pre></td></tr></table></figure>
+
+<p><code>tid=N:at=LOC</code> and <code>tgid=N:at=LOC</code> take any location. <code>write=LOC</code> and
+<code>access=LOC</code> take a variable or an expression, watched at its size of 1, 2, 4
+or 8 bytes. A write the kernel makes into the program’s memory counts too,
+such as the data the <code>read</code> system call copies into its buffer. The address is resolved when the run starts, and the stop
+lasts for that run alone.</p>
+<p>The run says the tid it stopped in and that task’s location. A watch also
+says the value the access left in the bytes:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">✔ Written counter at main+116, watched.c:63, in tid 191</span><br><span class="line">Value = 4, 0x4</span><br></pre></td></tr></table></figure>
+
+<h3 id="going-back"><a href="#going-back" class="headerlink" title="Going back"></a>Going back</h3><p>Going back puts you on a new branch, at an earlier point of the run, and
+leaves the run as it was:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine run app --back                 <span class="comment"># onto a branch at the newest hit, as reverse-continue</span></span><br><span class="line">machine step app 412 --back 3          <span class="comment"># three executions back, as reverse-stepi</span></span><br><span class="line">machine step app 412 --back --line     <span class="comment"># back a line, as reverse-step</span></span><br><span class="line">machine step app 412 --back --out      <span class="comment"># back to the call, as reverse-finish</span></span><br></pre></td></tr></table></figure>
+
+<p>The branch keeps the run’s stops as they are now.</p>
+<h3 id="calling-returning-and-signals"><a href="#calling-returning-and-signals" class="headerlink" title="Calling, returning and signals"></a>Calling, returning and signals</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine call app 412 square 3          <span class="comment"># call a function in the task, as call</span></span><br><span class="line">machine <span class="built_in">return</span> app 412 0               <span class="comment"># leave the innermost function, returning 0</span></span><br><span class="line">machine tasks app signal 412 SIGTERM   <span class="comment"># the machine&#x27;s kernel sends it, the run log keeps it</span></span><br></pre></td></tr></table></figure>
+
+<p><code>call</code> puts the task’s registers back after the call. Each of these is part of
+the run, and a replay makes it again.</p>
+<h3 id="at-the-control-prompt-1"><a href="#at-the-control-prompt-1" class="headerlink" title="At the control prompt"></a>At the control prompt</h3><p>Every command here has a slash command at the
+<a href="/docs/machine/running-a-machine/#interactive-mode">control prompt</a>, with the run left
+out: <code>/regs 412</code>, <code>/mem 412 &#39;$pc&#39; 4i</code>, <code>/step 412 --line</code>, <code>/break add 412 main</code>, <code>/run until &#39;tid=412:at=main&#39;</code>. The prompt also has <code>/display</code>, which
+prints an expression after each run and step, and <code>/skip</code>, which names a
+function or file that every line step at the prompt steps out of:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">/display 412 counter          # printed after every /step and /run</span><br><span class="line">/skip function memcpy         # /step --line steps out of memcpy</span><br><span class="line">/step 412 --line</span><br><span class="line">/undisplay 1</span><br></pre></td></tr></table></figure>
+
+<p><code>/help</code> lists them all.</p>
+<h3 id="from-python-1"><a href="#from-python-1" class="headerlink" title="From Python"></a>From Python</h3><p>The <a href="/docs/machine/python-sdk/#python-sdk">Python SDK</a> has the same debugger: <code>run.task(tid)</code> gives a
+task with <code>registers()</code>, <code>read()</code>, <code>backtrace()</code>, <code>print()</code>, <code>step()</code>,
+<code>breakpoint()</code> and <code>watch()</code>, and <code>run.breakpoints</code> lists and changes the
+stops.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="how-many-stops-a-run-holds"><a href="#how-many-stops-a-run-holds" class="headerlink" title="How many stops a run holds"></a>How many stops a run holds</h2><p>A run holds 64 breakpoints. The machine puts each one into the tgid’s own copy
+of its code as an <code>int3</code> instruction. Every thread of the tgid stops at it,
+but another process that maps the same library does not. A read of the task’s memory, with
+<code>mem</code> or the instruction a step shows, shows the program’s byte, not the
+<code>int3</code>. A write over that byte is refused while the breakpoint is there.</p>
+<p>The <code>throw</code>, <code>catch</code> and <code>rethrow</code> catchpoints are breakpoints too. The other
+catchpoints are events the machine reports, and a run holds 8 of them.</p>
+<p>A run has 3 debug registers. These take one each:</p>
+<ul>
+<li>a watchpoint of <code>machine watch add</code></li>
+<li>a breakpoint added with <code>--hardware</code></li>
+<li>the stop of <code>run --until tid=N:at=LOC</code>, <code>write=LOC</code> or <code>access=LOC</code>, for that run</li>
+<li>the stop of a step: <code>step --over</code> and <code>step --out</code> take one, and two in a
+C++ program, where the second stops at a catch the exception reaches</li>
+<li>a hardware breakpoint or watchpoint of GDB inside the machine, <code>hbreak</code> or
+<code>watch</code></li>
+</ul>
+<p>When the 3 are taken, the next is refused. A <code>machine watch add</code> refused while
+GDB holds some says how many:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">✗ No room: a run holds 3 hardware breakpoints and watchpoints. The debugger in the guest holds 2.</span><br><span class="line">  Delete watchpoint 1 machine watch app delete 1</span><br><span class="line">  Or list them machine watch app</span><br></pre></td></tr></table></figure>
+
+<p>A step of one instruction takes no debug register, even a step from a
+breakpoint’s hit. The one exception is a task that returns into a signal
+handler: the step stops where the handler returns, and takes a debug register
+for that stop.</p>
+<h3 id="a-breakpoint-in-a-library-every-process-maps"><a href="#a-breakpoint-in-a-library-every-process-maps" class="headerlink" title="A breakpoint in a library every process maps"></a>A breakpoint in a library every process maps</h3><p>A breakpoint at <code>malloc</code> stops one process, though every process of the
+machine calls libc’s <code>malloc</code>. The other processes keep running, and the
+breakpoint does not slow them:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">$ machine break app add 218 malloc</span><br><span class="line">✔ Breakpoint 2 at malloc, in tgid 218</span><br><span class="line">$ machine run app</span><br><span class="line">✔ Stopped at breakpoint 2: malloc, in tid 218</span><br><span class="line">$ machine backtrace app 218</span><br><span class="line">#  ADDRESS         FUNCTION                     SOURCE           FILE</span><br><span class="line">0  0x7f998847d930  malloc                                        /usr/lib/x86_64-linux-gnu/libc.so.6</span><br><span class="line">1  0x5654d1e931b4  __cxa_allocate_exception+20                   /usr/bin/cxxprobe</span><br><span class="line">2  0x5654d1e92d51  work+24 (round=20)           cxxprobe.cpp:12  /usr/bin/cxxprobe</span><br></pre></td></tr></table></figure>
+
+<p>A breakpoint in a library the program loads later is placed when it loads,
+and again each time it is loaded after being unloaded.</p>
+<h3 id="many-breakpoints-at-once"><a href="#many-breakpoints-at-once" class="headerlink" title="Many breakpoints at once"></a>Many breakpoints at once</h3><p>A pattern adds a breakpoint at each function that matches. For example, 38 of libc’s string functions:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">break</span> app add 251 --regex <span class="string">&#x27;^str[a-n]&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<p>A pattern that matches more functions than the run has room for adds none, and
+says how many it matched and how many the run holds:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">✗ 79 functions match: strcasecmp, strcasecmp_l, strcasestr, strcat, strchr and 74 more. The run holds 64 more breakpoints.</span><br><span class="line">  List the matches machine symbols app 251 --regex ^str</span><br><span class="line">  See the breakpoints to delete machine break app</span><br></pre></td></tr></table></figure>
+
+<h3 id="threads"><a href="#threads" class="headerlink" title="Threads"></a>Threads</h3><p>Every thread of the tgid stops at a breakpoint, each with its own tid. For
+example, two worker threads that run the same function:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">$ machine break app add 251 worker_tick</span><br><span class="line">✔ Breakpoint 1 at worker_tick+7, bpprobe.c:20, in tgid 251</span><br><span class="line">$ machine run app</span><br><span class="line">✔ Stopped at breakpoint 1: worker_tick+7, bpprobe.c:20, in tid 303</span><br><span class="line">$ machine run app</span><br><span class="line">✔ Stopped at breakpoint 1: worker_tick+7, bpprobe.c:20, in tid 302</span><br></pre></td></tr></table></figure>
+
+<p>A child process that the process forks or vforks is another tgid and does
+not stop, though it shares the parent’s copy of the code until it writes.</p>
+<h3 id="when-to-use-–hardware"><a href="#when-to-use-–hardware" class="headerlink" title="When to use --hardware"></a>When to use --hardware</h3><p>A software breakpoint is the right one almost always. <code>--hardware</code> is for the
+cases an <code>int3</code> in the program cannot cover:</p>
+<ul>
+<li><p>Code in memory the program allocated, as a JIT writes. The listing says the
+breakpoint is not placed, with the command that puts it in a register:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">$ machine break app</span><br><span class="line">#  KIND        ADDRESS         SIZE  WHERE            TGID                  HITS  WHEN</span><br><span class="line">1  breakpoint  0x7f35d1580000     1  *0x7f35d1580000  251 /usr/bin/bpprobe     0  not placed: the address maps no file</span><br><span class="line">  Put it in a debug register machine break app add 251 &#x27;*0x7f35d1580000&#x27; --hardware</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>Code the program reads as data. The program sees the <code>int3</code>, so a checksum
+of its own code changes, for example. A hardware breakpoint changes no byte.</p>
+</li>
+<li><p>An instruction the kernel does not let a breakpoint sit on, such as
+<code>syscall</code>. The listing says <code>not placed: the kernel refused the instruction</code>.</p>
+</li>
+</ul>
+<p>A hardware breakpoint lists as <code>hw breakpoint</code> and takes one of the 3 debug
+registers.</p>
+<p>When the 3 debug registers are taken, a GDB <code>hbreak</code> or <code>watch</code> is refused
+too, and GDB says <code>Couldn&#39;t write debug register: No space left on device</code> at
+the <code>continue</code> that inserts it. An x86 processor has 4 debug registers, so a
+GDB session that uses all 4 on a host gets only 3 in the machine.</p>
+</section>
+
+<section class="handbook-part">
+
+<h2 id="gdb-inside-the-machine"><a href="#gdb-inside-the-machine" class="headerlink" title="GDB inside the machine"></a>GDB inside the machine</h2><p>GDB runs in the machine as it does on any Linux host: breakpoints, <code>stepi</code>,
+<code>next</code>, <code>finish</code>, <code>hbreak</code>, <code>watch</code> and <code>detach</code>.</p>
+<h3 id="getting-gdb-onto-the-disk"><a href="#getting-gdb-onto-the-disk" class="headerlink" title="Getting GDB onto the disk"></a>Getting GDB onto the disk</h3><p>Put GDB in the image the disk is built from. For a server in a container, put
+it in the server’s image, so GDB sees the server’s files:</p>
+<figure class="highlight dockerfile"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">FROM</span> clickhouse/clickhouse-server:<span class="number">26.8</span>.<span class="number">31.2</span></span><br><span class="line"><span class="keyword">RUN</span><span class="language-bash"> apt-get update &amp;&amp; apt-get install -y --no-install-recommends gdb procps</span></span><br></pre></td></tr></table></figure>
+
+<p>GDB reads the program’s symbol table for function names. For arguments,
+locals and source lines it needs the program’s debug information too, in a
+format it reads. ClickHouse’s debug information is DWARF 5, which GDB 12 and
+later read. An older image’s GDB may not: GDB 9.2, Ubuntu 20.04’s, does not.</p>
+<p>GDB holds what it reads in memory, and the machine needs room for it beside the
+program. ClickHouse’s 1.7GB of debug information grows to about 3.8GB in GDB,
+so that machine needs <code>--mem 12288</code>; with 4GB its out-of-memory killer ends
+GDB.</p>
+<p>The <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples/debug/clickhouse">ClickHouse example</a>
+builds both kinds of image for ClickHouse 26.8: one with the symbol table
+alone, and one with the debug information. Its server prints the commit it was
+built from as it starts, with a link to that source on GitHub, and the
+example shows how to put a source file where GDB finds it.</p>
+<h3 id="a-batch-of-commands"><a href="#a-batch-of-commands" class="headerlink" title="A batch of commands"></a>A batch of commands</h3><p>The <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples/debug/clickhouse">example’s README</a>
+builds the example’s <code>server</code> image. Build a disk from that image, and create
+a run on the disk:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine disks build --image clickhouse-server:26.8.31.2 clickhouse-server</span><br><span class="line">machine create ch --disk clickhouse-server --mem 4096 --cpus 2</span><br></pre></td></tr></table></figure>
+
+<p>Run the machine to the point you want to debug, and take a checkpoint there.
+Then run GDB with <a href="/docs/machine/commands/#machine-exec"><code>machine exec</code></a>. Here the
+example’s server prints <code>clickhouse: ready</code> once it answers queries:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine run ch --<span class="keyword">until</span> <span class="string">&#x27;console~clickhouse: ready&#x27;</span></span><br><span class="line">machine checkpoint ch ready</span><br><span class="line">machine <span class="built_in">exec</span> ch run --container app --user clickhouse \</span><br><span class="line">    -c <span class="string">&#x27;gdb -batch -ex &quot;handle SIGUSR1 SIGUSR2 nostop noprint&quot; -ex &quot;break DB::executeQuery&quot; -ex continue -ex &quot;bt 3&quot; -p $(pidof clickhouse-server)&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">[New LWP 78]</span><br><span class="line">...</span><br><span class="line">Breakpoint 1 at 0x1d386340 (3 locations)</span><br><span class="line">[Switching to Thread 0x7f844cbde640 (LWP 89)]</span><br><span class="line"></span><br><span class="line">Thread 9 &quot;TCPHandler&quot; hit Breakpoint 1, 0x000000001d386340 in DB::executeQuery(std::__1::basic_string_view&lt;char, std::__1::char_traits&lt;char&gt; &gt;, std::__1::shared_ptr&lt;DB::Context&gt;, DB::QueryFlags, DB::QueryProcessingStage::Enum) ()</span><br><span class="line">#0  0x000000001d386340 in DB::executeQuery(std::__1::basic_string_view&lt;char, std::__1::char_traits&lt;char&gt; &gt;, std::__1::shared_ptr&lt;DB::Context&gt;, DB::QueryFlags, DB::QueryProcessingStage::Enum) ()</span><br><span class="line">#1  0x000000001ed12ec3 in DB::TCPHandler::runImpl() ()</span><br><span class="line">#2  0x000000001ed37d64 in DB::TCPHandler::run() ()</span><br><span class="line">[Inferior 1 (process 7) detached]</span><br></pre></td></tr></table></figure>
+
+<p><code>exec run</code> runs the machine until GDB exits, and prints what GDB printed.
+<code>-batch</code> makes GDB exit after its commands, and an attached process is
+detached as GDB exits. A file of commands works the same way, with <code>-x FILE</code>.
+<code>-c</code> gives the line to the container’s shell, which expands
+<code>$(pidof clickhouse-server)</code> to the server’s process id.</p>
+<p>ClickHouse signals its own threads with <code>SIGUSR1</code> and <code>SIGUSR2</code>. Without the
+<code>handle</code> line, <code>continue</code> stops at the first of those signals instead of at
+the breakpoint, and <code>bt</code> shows whichever thread got it.</p>
+<p>At the control prompt the line after <code>-c</code> needs no outer quotes:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">/run until &#x27;console~clickhouse: ready&#x27;</span><br><span class="line">/checkpoint ready</span><br><span class="line">/exec run --container app --user clickhouse -c gdb -batch -ex &quot;handle SIGUSR1 SIGUSR2 nostop noprint&quot; -ex &quot;break DB::executeQuery&quot; -ex continue -ex &quot;bt 3&quot; -p $(pidof clickhouse-server)</span><br></pre></td></tr></table></figure>
+
+<p>Use <code>--user</code> to run GDB as the user of the process it attaches to. A
+container has no <code>CAP_SYS_PTRACE</code> by default, so root in it cannot attach to
+another user’s process.</p>
+<h3 id="keeping-gdb-attached"><a href="#keeping-gdb-attached" class="headerlink" title="Keeping GDB attached"></a>Keeping GDB attached</h3><p><code>-batch</code> runs a list of commands chosen in advance. To decide the next
+command from what GDB just printed, keep GDB attached and give it its
+commands through a named pipe in the container.</p>
+<p>This works on the server’s own image with GDB added, the example’s <code>server</code>
+image: ClickHouse 26.8 with no debug information. GDB finds functions by
+name in the program’s symbol table, and attaches in about 16 seconds. With
+the debug information of the <code>debug</code> image it takes minutes instead.</p>
+<p>Make the pipe, keep it open, and start GDB with its input on it.
+<code>exec start</code> returns at once and prints the id of the process it started:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">exec</span> ch run   --container app --user clickhouse -- <span class="built_in">mkfifo</span> /tmp/gdb.in</span><br><span class="line">machine <span class="built_in">exec</span> ch start --container app --user clickhouse -c <span class="string">&#x27;sleep infinity &gt; /tmp/gdb.in&#x27;</span></span><br><span class="line">machine <span class="built_in">exec</span> ch start --container app --user clickhouse -c <span class="string">&#x27;gdb -q -p $(pidof clickhouse-server) &lt; /tmp/gdb.in&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">✔ Sent 95916p2 to ch (whvR8O5Y1otCgBTbNi3rc)</span><br><span class="line">  Read the process machine exec ch proc 95916p2</span><br></pre></td></tr></table></figure>
+
+<p>The <code>sleep</code> holds the pipe open. Without it, GDB reads the end of its input
+after the first command and exits.</p>
+<p>Every step below is the same three commands. <code>exec start</code> queues a <code>printf</code>
+that writes the step’s GDB commands to the pipe, the last of them an <code>echo</code>
+of a marker. <code>run --until</code> runs the machine until GDB prints that marker,
+which is when GDB has done every command before it. <code>proc</code> reads what GDB
+printed, by the id <code>exec start</code> gave:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">exec</span> ch start --container app --user clickhouse -c <span class="string">&#x27;printf &quot;%s\n&quot; &quot;handle SIGUSR1 SIGUSR2 nostop noprint&quot; &quot;echo step-1\n&quot; &gt; /tmp/gdb.in&#x27;</span></span><br><span class="line">machine run ch --<span class="keyword">until</span> <span class="string">&#x27;/output/exec/95916p2/stdout~step-1&#x27;</span> --within 60s</span><br><span class="line">machine <span class="built_in">exec</span> ch proc 95916p2 stdout</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">Attaching to process 7</span><br><span class="line">[New LWP 78]</span><br><span class="line">...</span><br><span class="line">[Thread debugging using libthread_db enabled]</span><br><span class="line">Using host libthread_db library &quot;/lib/x86_64-linux-gnu/libthread_db.so.1&quot;.</span><br><span class="line">0x00007f84884760d7 in ?? () from /lib/x86_64-linux-gnu/libc.so.6</span><br><span class="line">(gdb) Signal        Stop	Print	Pass to program	Description</span><br><span class="line">SIGUSR1       No	No	Yes		User defined signal 1</span><br><span class="line">SIGUSR2       No	No	Yes		User defined signal 2</span><br><span class="line">(gdb) step-1</span><br><span class="line">(gdb)</span><br></pre></td></tr></table></figure>
+
+<p>The <code>handle</code> line keeps <code>continue</code> from stopping at ClickHouse’s own signals,
+as in the batch session. This first step waits for GDB to read the program’s
+symbols, 10 seconds here. The others take a second or two.</p>
+<p>Four rules keep the steps reliable:</p>
+<ul>
+<li>Each step has a marker of its own. <code>run --until</code> matches only text printed
+after that command starts, so the <code>step-1</code> printed earlier never ends a
+later run.</li>
+<li>Use <code>exec start</code>, not <code>exec run</code>, to write to the pipe. <code>exec run</code> runs the
+machine until the <code>printf</code> exits, and GDB may print the marker during it.
+The <code>run --until</code> after it then waits for a marker that is already there.</li>
+<li><code>printf &quot;%s\n&quot;</code> writes each argument as a line and leaves <code>\n</code> in it as it
+is, so GDB’s <code>echo</code> ends the marker’s line. A <code>$</code> in a GDB command is
+written <code>\$</code> inside the double quotes, as <code>&quot;x/s \$rsi&quot;</code> below.</li>
+<li><code>--within 60s</code> bounds a step whose marker never comes. Without it a
+mistyped marker runs the machine until it is cancelled.</li>
+</ul>
+<p>Each read shows the whole session so far. The output below is what each step
+added.</p>
+<p><strong>A breakpoint.</strong> GDB writes an <code>int3</code> into the program, as on any host, and
+uses no debug register:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">exec</span> ch start --container app --user clickhouse -c <span class="string">&#x27;printf &quot;%s\n&quot; &quot;break DB::executeQuery&quot; &quot;info breakpoints&quot; &quot;echo step-2\n&quot; &gt; /tmp/gdb.in&#x27;</span></span><br><span class="line">machine run ch --<span class="keyword">until</span> <span class="string">&#x27;/output/exec/95916p2/stdout~step-2&#x27;</span> --within 60s</span><br><span class="line">machine <span class="built_in">exec</span> ch proc 95916p2 stdout</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">(gdb) Breakpoint 1 at 0x1d386340 (3 locations)</span><br><span class="line">(gdb) Num     Type           Disp Enb Address            What</span><br><span class="line">1       breakpoint     keep y   &lt;MULTIPLE&gt;</span><br><span class="line">1.1                         y   0x000000001d386340 &lt;DB::executeQuery(std::__1::basic_string_view&lt;char, ...&gt;, std::__1::shared_ptr&lt;DB::Context&gt;, DB::QueryFlags, DB::QueryProcessingStage::Enum)&gt;</span><br><span class="line">1.2                         y   0x000000001d394300 &lt;DB::executeQuery(DB::ReadBuffer&amp;, DB::WriteBuffer&amp;, ...)&gt;</span><br><span class="line">1.3                         y   0x000000001d394640 &lt;DB::executeQuery(std::__1::unique_ptr&lt;DB::ReadBuffer, ...&gt;, DB::WriteBuffer&amp;, ...)&gt;</span><br><span class="line">(gdb) step-2</span><br></pre></td></tr></table></figure>
+
+<p><strong>Continue to it.</strong> The example’s server sends itself a query every second,
+and a thread that handles it stops. GDB reads the marker after <code>c</code> stops, so
+the marker follows the hit:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">exec</span> ch start --container app --user clickhouse -c <span class="string">&#x27;printf &quot;%s\n&quot; c &quot;echo step-3\n&quot; &gt; /tmp/gdb.in&#x27;</span></span><br><span class="line">machine run ch --<span class="keyword">until</span> <span class="string">&#x27;/output/exec/95916p2/stdout~step-3&#x27;</span> --within 60s</span><br><span class="line">machine <span class="built_in">exec</span> ch proc 95916p2 stdout</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">(gdb) Continuing.</span><br><span class="line">[Switching to Thread 0x7f844cbde640 (LWP 89)]</span><br><span class="line"></span><br><span class="line">Thread 9 &quot;TCPHandler&quot; hit Breakpoint 1, 0x000000001d386340 in DB::executeQuery(std::__1::basic_string_view&lt;char, std::__1::char_traits&lt;char&gt; &gt;, std::__1::shared_ptr&lt;DB::Context&gt;, DB::QueryFlags, DB::QueryProcessingStage::Enum) ()</span><br><span class="line">(gdb) step-3</span><br></pre></td></tr></table></figure>
+
+<p>Every later <code>continue</code> works the same way. Each hit prints a new
+<code>hit Breakpoint</code> line, so <code>--until &#39;/output/exec/95916p2/stdout~hit Breakpoint&#39;</code>
+stops at the next hit too.</p>
+<p><strong>Read the query.</strong> <code>executeQuery</code> returns its result by value, so <code>rdi</code>
+holds where to put it, and the query follows in <code>rsi</code> and <code>rdx</code>, a pointer
+and a length:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">exec</span> ch start --container app --user clickhouse -c <span class="string">&#x27;printf &quot;%s\n&quot; &quot;info registers rsi rdx&quot; &quot;x/s \$rsi&quot; &quot;echo step-4\n&quot; &gt; /tmp/gdb.in&#x27;</span></span><br><span class="line">machine run ch --<span class="keyword">until</span> <span class="string">&#x27;/output/exec/95916p2/stdout~step-4&#x27;</span> --within 60s</span><br><span class="line">machine <span class="built_in">exec</span> ch proc 95916p2 stdout</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">(gdb) rsi            0x7f8482a32cc0      140207104142528</span><br><span class="line">rdx            0x28                40</span><br><span class="line">(gdb) 0x7f8482a32cc0:	&quot;SELECT sum(number) FROM numbers(1000000)&quot;</span><br><span class="line">(gdb) step-4</span><br></pre></td></tr></table></figure>
+
+<p><strong>Instructions and single steps:</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">exec</span> ch start --container app --user clickhouse -c <span class="string">&#x27;printf &quot;%s\n&quot; &quot;x/4i \$pc&quot; stepi &quot;nexti 3&quot; &quot;echo step-5\n&quot; &gt; /tmp/gdb.in&#x27;</span></span><br><span class="line">machine run ch --<span class="keyword">until</span> <span class="string">&#x27;/output/exec/95916p2/stdout~step-5&#x27;</span> --within 60s</span><br><span class="line">machine <span class="built_in">exec</span> ch proc 95916p2 stdout</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">(gdb) =&gt; 0x1d386340 &lt;_ZN2DB12executeQuery...&gt;:	jmp    0x1d38634b &lt;_ZN2DB12executeQuery...+11&gt;</span><br><span class="line">   0x1d386342 &lt;_ZN2DB12executeQuery...+2&gt;:	nopw   0x200(%rax,%rax,1)</span><br><span class="line">   0x1d38634b &lt;_ZN2DB12executeQuery...+11&gt;:	push   %rbp</span><br><span class="line">   0x1d38634c &lt;_ZN2DB12executeQuery...+12&gt;:	push   %r15</span><br><span class="line">(gdb) 0x000000001d38634b in DB::executeQuery(...) ()</span><br><span class="line">(gdb) 0x000000001d386350 in DB::executeQuery(...) ()</span><br><span class="line">(gdb) step-5</span><br></pre></td></tr></table></figure>
+
+<p><strong>The stack, and running to the return:</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">exec</span> ch start --container app --user clickhouse -c <span class="string">&#x27;printf &quot;%s\n&quot; &quot;bt 3&quot; finish &quot;echo step-6\n&quot; &gt; /tmp/gdb.in&#x27;</span></span><br><span class="line">machine run ch --<span class="keyword">until</span> <span class="string">&#x27;/output/exec/95916p2/stdout~step-6&#x27;</span> --within 60s</span><br><span class="line">machine <span class="built_in">exec</span> ch proc 95916p2 stdout</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">(gdb) #0  0x000000001d386350 in DB::executeQuery(...) ()</span><br><span class="line">#1  0x000000001ed12ec3 in DB::TCPHandler::runImpl() ()</span><br><span class="line">#2  0x000000001ed37d64 in DB::TCPHandler::run() ()</span><br><span class="line">(More stack frames follow...)</span><br><span class="line">(gdb) Run till exit from #0  0x000000001d386350 in DB::executeQuery(...) ()</span><br><span class="line">0x000000001ed12ec3 in DB::TCPHandler::runImpl() ()</span><br><span class="line">(gdb) step-6</span><br></pre></td></tr></table></figure>
+
+<p><strong>A hardware breakpoint.</strong> Delete the first breakpoint, and put one at the
+address <code>finish</code> returned to. It takes one of the run’s 3 debug registers,
+and stops where the next query returns:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">exec</span> ch start --container app --user clickhouse -c <span class="string">&#x27;printf &quot;%s\n&quot; &quot;delete 1&quot; &quot;hbreak *0x1ed12ec3&quot; c &quot;echo step-7\n&quot; &gt; /tmp/gdb.in&#x27;</span></span><br><span class="line">machine run ch --<span class="keyword">until</span> <span class="string">&#x27;/output/exec/95916p2/stdout~step-7&#x27;</span> --within 60s</span><br><span class="line">machine <span class="built_in">exec</span> ch proc 95916p2 stdout</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">(gdb) (gdb) Hardware assisted breakpoint 2 at 0x1ed12ec3</span><br><span class="line">(gdb) Continuing.</span><br><span class="line"></span><br><span class="line">Thread 9 &quot;TCPHandler&quot; hit Breakpoint 2, 0x000000001ed12ec3 in DB::TCPHandler::runImpl() ()</span><br><span class="line">(gdb) step-7</span><br></pre></td></tr></table></figure>
+
+<p><code>delete</code> prints nothing, so the output starts with two prompts.</p>
+<p><strong>A hardware watchpoint.</strong> It takes another debug register, and stops after
+the next call writes its return address below the stack pointer:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">exec</span> ch start --container app --user clickhouse -c <span class="string">&#x27;printf &quot;%s\n&quot; &quot;watch -l *(long *)(\$rsp - 8)&quot; c &quot;echo step-8\n&quot; &gt; /tmp/gdb.in&#x27;</span></span><br><span class="line">machine run ch --<span class="keyword">until</span> <span class="string">&#x27;/output/exec/95916p2/stdout~step-8&#x27;</span> --within 60s</span><br><span class="line">machine <span class="built_in">exec</span> ch proc 95916p2 stdout</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">(gdb) Hardware watchpoint 3: -location *(long *)($rsp - 8)</span><br><span class="line">(gdb) Continuing.</span><br><span class="line"></span><br><span class="line">Thread 9 &quot;TCPHandler&quot; hit Hardware watchpoint 3: -location *(long *)($rsp - 8)</span><br><span class="line"></span><br><span class="line">Old value = 517025475</span><br><span class="line">New value = 517025550</span><br><span class="line">0x000000001b389000 in DB::BlockIO::operator=(DB::BlockIO&amp;&amp;) ()</span><br><span class="line">(gdb) step-8</span><br></pre></td></tr></table></figure>
+
+<p><strong>A system call.</strong> Delete every breakpoint and watchpoint, stop at the next
+<code>sendto</code>, and read its socket, its length and the first bytes it sends.
+GDB asks before it deletes them all, and answers itself, since its input is
+not a terminal:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">exec</span> ch start --container app --user clickhouse -c <span class="string">&#x27;printf &quot;%s\n&quot; delete &quot;catch syscall sendto&quot; c &quot;info registers rdi rdx&quot; &quot;x/16xb \$rsi&quot; &quot;echo step-9\n&quot; &gt; /tmp/gdb.in&#x27;</span></span><br><span class="line">machine run ch --<span class="keyword">until</span> <span class="string">&#x27;/output/exec/95916p2/stdout~step-9&#x27;</span> --within 60s</span><br><span class="line">machine <span class="built_in">exec</span> ch proc 95916p2 stdout</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">(gdb) Delete all breakpoints? (y or n) [answered Y; input not from terminal]</span><br><span class="line">(gdb) Catchpoint 4 (syscall &#x27;sendto&#x27; [44])</span><br><span class="line">(gdb) Continuing.</span><br><span class="line"></span><br><span class="line">Thread 9 &quot;TCPHandler&quot; hit Catchpoint 4 (call to syscall sendto), 0x00007f848850c98e in send () from /lib/x86_64-linux-gnu/libc.so.6</span><br><span class="line">(gdb) rdi            0x3a                58</span><br><span class="line">rdx            0x22                34</span><br><span class="line">(gdb) 0x7f8400e3c280:	0x01	0x00	0x01	0x00	0x02	0xff	0xff	0xff</span><br><span class="line">0x7f8400e3c288:	0xff	0x03	0x00	0x00	0x01	0x00	0x0b	0x73</span><br><span class="line">(gdb) step-9</span><br></pre></td></tr></table></figure>
+
+<p>That is the query’s result going back to the client, 34 bytes on socket 58.</p>
+<p><strong>Leave.</strong> Delete the catchpoint, detach and quit. GDB prints no marker after
+<code>quit</code>, so the run waits for the process’s status file to say it exited:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine <span class="built_in">exec</span> ch start --container app --user clickhouse -c <span class="string">&#x27;printf &quot;%s\n&quot; delete detach quit &gt; /tmp/gdb.in&#x27;</span></span><br><span class="line">machine run ch --<span class="keyword">until</span> <span class="string">&#x27;/output/exec/95916p2/status~^exited&#x27;</span> --within 60s</span><br><span class="line">machine <span class="built_in">exec</span> ch proc 95916p2 stdout</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">(gdb) Delete all breakpoints? (y or n) [answered Y; input not from terminal]</span><br><span class="line">(gdb) Detaching from program: /usr/bin/clickhouse, process 7</span><br><span class="line">[Inferior 1 (process 7) detached]</span><br><span class="line">(gdb)</span><br></pre></td></tr></table></figure>
+
+<p>GDB has exited, and the server carries on.</p>
+<p>The session is recorded with the run. Rewind to the checkpoint taken before
+it, and the same commands give the same answers.</p>
+<h3 id="from-the-checkpoint"><a href="#from-the-checkpoint" class="headerlink" title="From the checkpoint"></a>From the checkpoint</h3><p>The checkpoint holds the machine as it was before GDB attached. Rewind to it,
+and the next session starts from the same instruction:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine rewind ch to ^ready</span><br></pre></td></tr></table></figure>
+
+<p>Or fork a branch at it and keep both:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine fork ch --at ^ready --name again</span><br></pre></td></tr></table></figure>
+
+
+</section>
+<nav class="docs-chapter-nav" aria-label="Chapters"><a class="docs-chapter-link docs-chapter-prev" href="/docs/machine/network-faults/"><span class="docs-chapter-label">Previous</span><span class="docs-chapter-title">Network faults</span></a><a class="docs-chapter-link docs-chapter-next" href="/docs/machine/reading-the-disk/"><span class="docs-chapter-label">Next</span><span class="docs-chapter-title">Reading the disk</span></a></nav><p>ClickHouse is a registered trademark of ClickHouse, Inc. See <a target="_blank" rel="noopener external nofollow noreferrer" href="https://clickhouse.com/">clickhouse.com</a>.</p>
+                <div class="handbook-divider"></div>
+                <div class="handbook-nav">
+                    
+                    
+                </div>
+            </div>
+            <aside class="docs-onpage" aria-label="In this section" hidden>
+                <p class="docs-onpage-title">In this section</p>
+                <ol class="docs-onpage-list"></ol>
+            </aside>
+            <div class="handbook-jump">
+                <button type="button" class="handbook-jump-top" onclick="window.scrollTo({ top: 0, behavior: 'instant' });" aria-label="Back to top">
+                    <span class="fas fa-chevron-up" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/js/docs-search.js" defer></script>
+<script src="/js/docs-parts.js" defer></script>
+<script src="/js/docs-onpage.js" defer></script>
+<script>
+    window.addEventListener("load", function(){
+        var sidebar = document.getElementById("sidebar");
+        var small = window.matchMedia("(max-width: 991.98px)");
+
+        /* Clicking a heading in the text gives the address its #id, so the place can be shared,
+           brings the heading to the top, and shows its entry in the Contents. */
+        document.querySelectorAll(".handbook h1, .handbook h2, .handbook h3, .handbook h4, .handbook h5, .handbook h6").forEach(function(element){
+            element.addEventListener("click", function(event){
+                var element_id = element.getAttribute("id");
+                /* As a link to it would: the heading goes to the top (js/docs-search.js settles a
+                   hash change), where the Contents and "In this section" mark it. */
+                if (element_id) {
+                    history.replaceState(null, "", "#" + encodeURIComponent(element_id));
+                    window.dispatchEvent(new HashChangeEvent("hashchange"));
+                }
+                var toc_element = document.querySelector(".toc .toc-item .toc-link[href=\"#" + encodeURI(element_id) + "\"]");
+                if (!toc_element) {
+                    return;
+                }
+                var section = toc_element.closest(".toc-level-1");
+                if (section) {
+                    section.classList.remove("is-collapsed");
+                    var toggle = section.querySelector(":scope > .toc-toggle");
+                    if (toggle) { toggle.setAttribute("aria-expanded", "true"); }
+                }
+                if (sidebar && small.matches) { sidebar.classList.add("is-open"); }
+                toc_element.scrollIntoView({block: 'center'});
+                toc_element.classList.add("active");
+                setTimeout(function(){
+                    toc_element.classList.remove("active");
+                }, 1000);
+            }, true);
+        });
+    });
+</script>
+
+    </main>
+  </div>
+  
+  <div class="container-footer" id="container-footer">
+    <footer> <div class="container">
+    <a class="footer-mark" href="/" aria-label="TestFlows home"><span class="footer-mark-glyph" aria-hidden="true"></span></a>
+    <div class="site-footer-grid row">
+        <div class="col-6 col-md site-footer-col">
+            <h3>Products</h3>
+            <ul>
+                <li><a href="/framework/">Framework</a></li>
+                <li><a href="/machine/">Machine</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Developers</h3>
+            <ul>
+                <li><a href="/docs/">Docs</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/">PyPI</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://status.testflows.com/">Status</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="/contact.html">Contact</a></li>
+                <li><a href="/legal/">Legal</a></li>
+                <li><a href="/legal/trademark-policy/">Trademark</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Community</h3>
+            <ul>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows">GitHub</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/company/testflows-com-open-source-testing-framework/">LinkedIn</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/TestFlowsOSTF">X</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>AI Agents</h3>
+            <ul>
+                
+                <li><a href="/docs/machine/debugging.md" title="This page in Markdown">Markdown</a></li>
+                
+                <li><a href="/llms.txt" title="Index of pages (llms.txt)">Index</a></li>
+                <li><a href="/agents.md" title="Guide for agents (agents.md)">Guide</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="site-footer-bottom">
+        <div>
+            Copyright 2020-2026 Katteli Inc. All rights reserved.
+        </div>
+        <div class="site-footer-social">
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/" aria-label="PyPI"><span class="fab fa-python"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/company/testflows-com-open-source-testing-framework/" aria-label="LinkedIn"><span class="fab fa-linkedin"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/TestFlowsOSTF" aria-label="X"><span class="fab fa-x-twitter"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows" aria-label="GitHub"><span class="fab fa-github"></span></a>
+        </div>
+    </div>
+</div>
+ </footer>
+  </div>
+  
+  <script src="/js/jquery-3.4.1.slim.js"></script>
+<script src="/js/popper.min.js"></script>
+<script src="/js/bootstrap/bootstrap.min.js"></script>
+<script src="/js/machine-hero-type.js?v=1796324793255"></script>
+<script src="/js/download-platforms.js?v=1796324793255"></script>
+<script src="/js/anchor-case.js?v=1796324793255"></script>
+
+
+
+
+
+
+<script defer src="/js/vendor/cloudflare-beacon-2026.10.1.min.js" data-cf-beacon='{"token": "ab95920418b1480e9f8458e94fe40615"}'></script>
+
+<script>
+var isInViewport = function (elem) {
+    var bounding = elem.getBoundingClientRect();
+    return (
+        bounding.top >= 0 &&
+        bounding.left >= 0 &&
+        bounding.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+        bounding.right <= (window.innerWidth || document.documentElement.clientWidth)
+    );
+};
+var banner = document.querySelector('.banner');
+if (banner) {
+	window.addEventListener('scroll', function (event) {
+		if (isInViewport(banner)) {
+			banner.classList.remove("not-in-view");
+		} else {
+			banner.classList.add("not-in-view");
+		}
+	}, false);
+}
+// Code block copy: a click on a code block copies its code. Its button is added the first time
+// the pointer reaches the block and is kept, shown by CSS on hover: one listener for the page,
+// and no element added and removed on every pass of the pointer, which on the docs, hundreds
+// of blocks in one long page, made a scroll under the pointer relayout the page again and again.
+(function () {
+    function figureOf(target) {
+        return target && target.closest ? target.closest("figure.highlight") : null;
+    }
+    document.addEventListener("mouseover", function (event) {
+        var figure = figureOf(event.target);
+        if (!figure || figure.querySelector(":scope > .codeblock-copy")) return;
+        var button = document.createElement("button");
+        button.className = "btn codeblock-copy";
+        button.type = "button";
+        button.setAttribute("aria-label", "Copy the code");
+        button.innerHTML = '<i class="fas fa-clipboard" aria-hidden="true"></i>';
+        figure.appendChild(button);
+    });
+    document.addEventListener("click", function (event) {
+        var figure = figureOf(event.target);
+        if (!figure || !navigator.clipboard) return;
+        var code = figure.querySelector(".code");
+        if (!code) return;
+        navigator.clipboard.writeText(code.innerText.trimEnd()).then(function () {
+            var icon = figure.querySelector(":scope > .codeblock-copy i");
+            if (icon) { icon.classList.remove("fa-clipboard"); icon.classList.add("fa-clipboard-check"); }
+            figure.classList.add("copied");
+            setTimeout(function () { figure.classList.remove("copied"); }, 1600);
+        });
+    });
+})();
+
+// Netcup-style menu (Bootstrap collapse) — mobile overlay helpers
+$(function () {
+    var $menu = $('#navbarNav');
+    var $toggler = $('#main-nav .navbar-toggler');
+    if (!$menu.length || !$toggler.length) {
+        return;
+    }
+
+    function setOpen(open) {
+        $toggler.toggleClass('is-open', open);
+        $toggler.attr('aria-expanded', open ? 'true' : 'false');
+        $toggler.attr('aria-label', open ? 'Close menu' : 'Toggle navigation');
+        document.body.classList.toggle('menu-open', open);
+    }
+
+    $menu.on('show.bs.collapse', function () {
+        setOpen(true);
+    });
+    $menu.on('hide.bs.collapse', function () {
+        setOpen(false);
+    });
+
+    $(document).on('keydown.siteMenu', function (event) {
+        if (event.key === 'Escape' && $menu.hasClass('show')) {
+            $menu.collapse('hide');
+        }
+    });
+
+    $menu.on('click', '.nav-link', function () {
+        if (window.matchMedia('(max-width: 991.98px)').matches) {
+            $menu.collapse('hide');
+        }
+    });
+});
+
+// disabling form submissions if there are invalid fields
+(function() {
+    'use strict';
+    window.addEventListener('load', function() {
+      // Fetch all the forms we want to apply custom Bootstrap validation styles to
+      var forms = document.getElementsByClassName('needs-validation');
+      // Loop over them and prevent submission
+      var validation = Array.prototype.filter.call(forms, function(form) {
+        form.addEventListener('submit', function(event) {
+          if (form.checkValidity() === false) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add('was-validated');
+        }, false);
+      });
+    }, false);
+  })();
+
+(function () {
+    var btn = document.getElementById("theme-toggle");
+    var logo = document.getElementById("navbar-logo");
+
+    function currentTheme() {
+        var t = document.documentElement.getAttribute("data-theme");
+        return t === "light" ? "light" : "dark";
+    }
+
+    function syncLogo(theme) {
+        if (!logo) return;
+        var src = theme === "light"
+            ? logo.getAttribute("data-logo-light")
+            : logo.getAttribute("data-logo-dark");
+        if (src && logo.getAttribute("src") !== src) {
+            logo.setAttribute("src", src);
+        }
+    }
+
+    function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        try {
+            localStorage.setItem("tf-theme", theme);
+        } catch (e) {}
+        syncLogo(theme);
+        if (!btn) return;
+        var next = theme === "light" ? "dark" : "light";
+        btn.setAttribute("aria-label", "Switch to " + next + " theme");
+        btn.setAttribute("title", "Switch to " + next + " theme");
+    }
+
+    applyTheme(currentTheme());
+    if (btn) {
+        btn.addEventListener("click", function () {
+            applyTheme(currentTheme() === "light" ? "dark" : "light");
+        });
+    }
+})();
+</script>
+
+</body>
+</html>
+
+

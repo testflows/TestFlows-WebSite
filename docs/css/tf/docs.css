@@ -318,6 +318,16 @@
     font-size: 0.9rem;
 }
 
+/* The chapter a section is in, over its title */
+.docs-search-chapter {
+    display: block;
+    color: var(--tf-text-muted);
+    font-weight: 600;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
 .docs-search-snippet {
     display: block;
     margin-top: 0.15rem;
@@ -485,7 +495,10 @@
     border-top: 1px solid var(--tf-card-border);
 }
 
-.handbook .handbook-article .handbook-part:first-child > h1:first-child { border-top: 0; }
+/* No rule over a page's title: the first heading of the page, of its first part, or of the landing page */
+.handbook .handbook-article > h1:first-child,
+.handbook .handbook-article .handbook-part:first-child > h1:first-child,
+.handbook .handbook-article .docs-landing > h1:first-child { border-top: 0; }
 
 .handbook .handbook-article h2,
 .handbook .handbook-article .heading-h2,
@@ -506,7 +519,7 @@
     font-size: 1.05em;
 }
 
-/* Previous and Next at the end of each chapter (scripts/include-markdown.js) */
+/* Previous and Next at the end of each chapter (scripts/docs-chapters.js) */
 .docs-chapter-nav {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -542,6 +555,102 @@
 }
 
 .docs-chapter-title { font-weight: 600; }
+
+/* The landing page of a product's docs (scripts/docs-chapters.js): the lead, a button to start
+   with and one to get going, each group of chapters with a line on each, and the other formats. */
+.docs-landing-version {
+    margin: -0.5rem 0 1rem;
+    color: var(--tf-text-muted);
+    font-family: var(--tf-code-font);
+    font-size: 0.85rem;
+}
+
+.docs-landing-version span { margin-left: 0.618rem; font-family: var(--tf-font); }
+
+.docs-landing-lead {
+    font-size: 1.2em;
+    color: var(--tf-text);
+    max-width: 38rem;
+}
+
+.docs-landing-start {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.618rem;
+    margin: 1.618rem 0 2.618rem;
+}
+
+.handbook .docs-landing-btn {
+    display: inline-block;
+    padding: 0.5rem 1.1rem;
+    border: 1px solid var(--tf-card-border-hover);
+    border-radius: var(--tf-radius);
+    color: var(--tf-text-strong);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.handbook .docs-landing-btn.is-primary { border-color: var(--tf-cta); color: var(--tf-cta); }
+
+.handbook .docs-landing-btn:hover,
+.handbook .docs-landing-btn:focus {
+    border-color: var(--tf-accent);
+    color: var(--tf-text-strong);
+    text-decoration: none;
+}
+
+.docs-landing-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 0.618rem;
+    margin: 1rem 0 2.618rem;
+    padding: 0;
+    list-style: none;
+}
+
+.docs-landing-list li {
+    position: relative;
+    margin: 0;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--tf-card-border);
+    border-radius: var(--tf-radius);
+    transition: border-color 0.15s ease;
+}
+
+.docs-landing-list li:hover { border-color: var(--tf-card-border-hover); }
+
+.handbook .docs-landing-list a {
+    color: var(--tf-text-strong);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.handbook .docs-landing-list a:hover { color: var(--tf-accent); }
+
+/* The whole card is the link */
+.docs-landing-list a::after { content: ""; position: absolute; inset: 0; }
+
+.docs-landing-list p {
+    margin: 0.3rem 0 0;
+    color: var(--tf-text-muted);
+    font-size: 0.92em;
+    line-height: 1.5;
+}
+
+.docs-formats {
+    margin: -1rem 0 2.618rem;
+    color: var(--tf-text-muted);
+}
+
+.docs-formats-label {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--tf-text-strong);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
 
 /* Framework or Machine: on a desktop a small toggle at the top of the Contents, where the bar
    above the page took a whole row; a phone, with no side panel, keeps the bar. */
@@ -622,8 +731,8 @@
 /* ==========================================================================
    Code blocks in the docs, as a manual sets them: a frame on a muted ground,
    a header with what the block is and Copy, the code at a reading size with
-   room between lines, even padding, no line numbers, and quiet highlighting:
-   keywords bold, strings one colour, comments grey.
+   room between lines, even padding, no line numbers, and the site's
+   highlighting colours (highlight.css), as the blog has.
    ========================================================================== */
 .handbook figure.highlight {
     --docs-code-head: 2.1rem;
@@ -701,8 +810,192 @@
 .handbook figure.highlight.c::before { content: "c"; }
 .handbook figure.highlight.diff::before { content: "diff"; }
 
-/* Quiet highlighting */
-.handbook figure.highlight pre span:not(.line):not(.term-mark) { color: inherit; font-style: normal; font-weight: inherit; }
-.handbook figure.highlight pre .keyword { font-weight: 500; }
-.handbook figure.highlight pre .string { color: var(--hl-string); }
-.handbook figure.highlight pre .comment { color: var(--hl-comment); font-style: italic; }
+
+/* The one-page manual (scripts/docs-chapters.js): a note on screen, a cover in print */
+.docs-manual-note {
+    margin: 1rem 0 0;
+    padding: 0.618rem 1rem;
+    border: 1px solid var(--tf-card-border);
+    border-radius: var(--tf-radius);
+    color: var(--tf-text-muted);
+}
+
+.docs-print-cover, .docs-print-toc { display: none; }
+
+/* ==========================================================================
+   Print, and the PDF printed from the one-page manual (tools/docs_pdf.py), set as a
+   plain manual: a cover with the title, the Contents with page numbers, a running
+   header with the manual's name and the chapter's, the page number at the foot, and
+   each chapter on a new page. Text in Archivo, headings in its narrower cut, code in DM Mono, on white.
+   The manual's own <style> names the header's text (scripts/docs-chapters.js).
+   ========================================================================== */
+@media print {
+    /* US Letter with 1in sides, as Bombadil's manual: Bootstrap's print rules set A3, on which
+       the text printed at two thirds of its size */
+    @page {
+        size: letter;
+        margin: 1.15in 1in 0.85in;
+        @top-left {
+            vertical-align: bottom;
+            padding-bottom: 2mm;
+            margin-bottom: 0.25in;
+            border-bottom: 0.6pt solid #1d2125;
+            font-family: "Archivo", sans-serif;
+            font-size: 10pt;
+            color: #1d2125;
+        }
+        @top-center { content: ""; border-bottom: 0.6pt solid #1d2125; margin-bottom: 0.25in; }
+        @top-right {
+            vertical-align: bottom;
+            padding-bottom: 2mm;
+            margin-bottom: 0.25in;
+            border-bottom: 0.6pt solid #1d2125;
+            font-family: "Archivo", sans-serif;
+            font-size: 10pt;
+            text-transform: uppercase;
+            color: #1d2125;
+        }
+        @bottom-center {
+            content: counter(page);
+            font-family: "Archivo", sans-serif;
+            font-size: 10pt;
+            color: #1d2125;
+        }
+    }
+
+    .site-announcement, #main-nav, .docs-switch, .skip-link, #sidebar, .docs-onpage,
+    .handbook-jump, .container-footer, .docs-manual-note, .docs-chapter-nav,
+    .handbook-divider, .handbook-nav, .handbook-article .headerlink { display: none !important; }
+
+    html, body, .container-fluid, .content, .handbook, .handbook-inner, .handbook-article { background: #fff !important; }
+    /* Bootstrap prints at least 992px wide, which shrinks the text to fit the page */
+    body, .container, .container-fluid { min-width: 0 !important; }
+    body { padding: 0 !important; margin: 0 !important; }
+    .content, .handbook, .handbook-inner, .handbook-layout, .handbook-article {
+        display: block !important;
+        max-width: none !important;
+        width: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .handbook-part { content-visibility: visible !important; contain: none !important; }
+
+    .handbook .handbook-article {
+        font-family: "Archivo", sans-serif;
+        font-size: 11.5pt;
+        line-height: 1.5;
+        color: #1d2125;
+        text-wrap: pretty;
+    }
+    .handbook .handbook-article :is(p, li, td, th, dd, dt, blockquote) { color: #1d2125; }
+    .handbook .handbook-article a { color: #0b6b4c; text-decoration: none !important; }
+
+    /* The cover prints alone, as a page of its own without margins (?print&cover, tools/docs_pdf.py),
+       and the manual prints without it. On a page with margins Chromium clips to the text area, so
+       a painting could not reach the paper's edge; and a first page without margins lays the whole
+       manual out at its width, 2in too wide for the pages after. The two are joined after. */
+    html:not(.docs-print-cover-mode) .docs-print-cover { display: none !important; }
+    .docs-print-cover-mode .handbook-article > :not(.docs-print-cover) { display: none !important; }
+    .docs-print-cover {
+        page: cover;
+        display: block;
+        position: relative;
+        height: 11in;
+        padding: 3.2in 1in 0;
+        text-align: center;
+    }
+    .docs-print-title { font-family: "Archivo Heading", sans-serif; font-size: 32pt; font-weight: 600; color: #111 !important; margin: 0; }
+    .docs-print-by { font-size: 13pt; color: #444a50 !important; margin: 4pt 0 26pt; }
+    .docs-print-meta { font-size: 11pt; font-weight: 700; margin: 0; }
+    .docs-print-date { font-size: 10pt; margin: 2pt 0 0; }
+    .docs-print-url { font-size: 9pt; color: #6b7075 !important; margin: 3pt 0 0; }
+    /* A line drawing sits over the title; a painting runs down the left edge of the paper, 15% of
+       its width, top to bottom, with the title beside it */
+    .docs-print-cover:not(.has-image) { padding-top: 1.9in; }
+    .docs-print-cover.has-image { padding: 3.4in 1in 0 calc(15% + 0.8in); text-align: left; }
+    .docs-print-cover-image { position: absolute; left: 0; top: 0; width: 15%; height: 100%; object-fit: cover; object-position: 74% center; }
+    .docs-print-art { display: block; width: 3.6in; height: auto; margin: 0 auto 34pt; }
+
+    /* The Contents: chapters in bold, their sections under them, dotted leaders to the page */
+    .docs-print-toc { page: contents; display: block; break-after: page; padding-top: 18pt; }
+    .docs-print-toc-title { font-family: "Archivo Heading", sans-serif; font-size: 26pt; font-weight: 600; color: #111 !important; margin: 0 0 16pt; }
+    .docs-print-toc ol { list-style: none; margin: 0; padding: 0; }
+    .docs-print-toc ol ol { padding-left: 1.6em; margin-bottom: 2pt; }
+    /* A leader as a typeset manual sets one: the title, spaced dots, the number at the right edge,
+       in that order, so the text copies in order too. The dots have no width of their own. */
+    .docs-print-toc a { display: flex; align-items: baseline; color: #1d2125 !important; }
+    .docs-toc-chapter { margin-top: 11pt; }
+    .docs-toc-chapter > a { font-weight: 700; font-size: 11.5pt; break-after: avoid; }
+    .docs-toc-section > a { font-size: 11pt; line-height: 1.55; }
+    .docs-toc-text { flex: 0 1 auto; }
+    .docs-toc-dots { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; margin: 0 1.2em 0 0.5em; color: #6b7075; }
+    .docs-toc-dots::before { content: ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."; letter-spacing: 0.25em; }
+    .docs-toc-chapter > a > .docs-toc-dots { visibility: hidden; }
+    .docs-toc-page { flex: none; min-width: 1.6em; text-align: right; font-variant-numeric: tabular-nums; }
+    .docs-toc-chapter > a > .docs-toc-page { font-weight: 700; }
+
+    /* Each chapter on a new page, under its title */
+    .docs-print-chapter { break-before: page; padding-top: 18pt; }
+    .handbook .handbook-article :is(h1, h2, h3, h4, h5, h6) {
+        font-family: "Archivo Heading", sans-serif;
+        font-weight: 600 !important;
+        color: #111 !important;
+        letter-spacing: 0;
+        border: 0 !important;
+        padding: 0 !important;
+        break-after: avoid;
+    }
+    .handbook .handbook-article h1 { font-size: 26pt; margin: 0 0 10pt !important; }
+    .handbook .handbook-article h2 { font-size: 16.5pt; margin: 16pt 0 5pt !important; }
+    .handbook .handbook-article h3 { font-size: 13.5pt; margin: 12pt 0 4pt !important; }
+    .handbook .handbook-article :is(h4, h5, h6) { font-size: 12pt; margin: 10pt 0 3pt !important; }
+    .handbook .handbook-article p { margin: 0 0 6pt; }
+    .handbook .handbook-article :is(ul, ol) { margin: 0 0 6pt; }
+
+    /* Code in the text: DM Mono in green, and never broken across lines */
+    .handbook .handbook-article :not(pre) > code {
+        font-size: 0.88em;
+        color: #0b6b4c;
+        background: none !important;
+        border: 0 !important;
+        padding: 0 !important;
+        white-space: nowrap;
+    }
+
+    /* Code blocks: a plain box, no header */
+    .handbook figure.highlight {
+        margin: 6pt 0 9pt !important;
+        padding: 6pt 9pt !important;
+        border: 0.5pt solid #c9ccce !important;
+        border-radius: 3px;
+        background: #fafaf8 !important;
+        /* 8.8pt fits a line of 82 characters, most of the examples, in the 6.5in measure */
+        font-size: 8.8pt;
+        line-height: 1.5;
+        cursor: auto;
+        break-inside: avoid;
+    }
+    .handbook figure.highlight::before, .handbook figure.highlight::after { content: none !important; }
+    /* Bootstrap's print rules box every pre: the block is boxed already */
+    .handbook figure.highlight pre { white-space: pre-wrap; overflow-wrap: anywhere; border: 0 !important; padding: 0 !important; margin: 0; }
+    .handbook figure.highlight table, .handbook figure.highlight td.code { width: 100%; }
+
+    /* Tables: room between the columns, a rule under the heads */
+    /* Not a code block's: the highlighter draws one as a table too */
+    .handbook-article table:not(figure.highlight table) { font-size: 10.5pt; margin: 4pt 0 9pt; border-collapse: collapse; }
+    .handbook-article :is(td, th):not(figure.highlight td) { padding: 2.5pt 12pt 2.5pt 0 !important; vertical-align: top; text-align: left; }
+    .handbook-article th { border-bottom: 0.5pt solid #c9ccce; }
+    tr, blockquote, img, svg { break-inside: avoid; }
+
+    /* The first print: a marker at each heading the Contents lists, white and out of the flow,
+       which pdftotext reads to learn the heading's page (tools/docs_pdf.py) */
+    .docs-print-marks .docs-print-chapter :is(h1, h2)[id] { position: relative; }
+    .docs-print-marks .docs-print-chapter :is(h1, h2)[id]::before {
+        content: "@@" attr(id) "@@";
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-size: 2pt;
+        color: #fff;
+    }
+}

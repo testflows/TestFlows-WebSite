@@ -11,7 +11,7 @@
                 <div class="docs-search" role="search">
                     <label class="docs-search-bar">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>
-                        <input type="search" id="docs-search-input" placeholder="Search the docs" autocomplete="off" spellcheck="false" aria-label="Search the docs" aria-controls="docs-search-results" aria-describedby="docs-search-status">
+                        <input type="search" id="docs-search-input" data-index="<%- url_for(tdMachine ? '/docs/machine/search.json' : '/docs/framework/search.json') %>" data-base="<%- url_for(tdMachine ? '/docs/machine/' : '/docs/framework/') %>" placeholder="Search the docs" autocomplete="off" spellcheck="false" aria-label="Search the docs" aria-controls="docs-search-results" aria-describedby="docs-search-status">
                         <kbd class="docs-search-key" aria-hidden="true">/</kbd>
                     </label>
                     <p id="docs-search-status" class="docs-search-status" aria-live="polite"></p>
@@ -20,16 +20,10 @@
                 <div id="contents" class="handbook-toc-header">
                     <h2>Contents</h2>
                 </div>
+                <%# The chapters, and the sections of the one being read (scripts/docs-chapters.js); the
+                    one-page manual lists its own headings. %>
                 <div class="handbook-toc-body">
-                    <% site.pages.each(function(chapter) { %>
-                        <% if (chapter.path.startsWith(page.path)) { %>
-                            <% if (page.title == chapter.title) { %>
-                                <%- toc(page.content) %>
-                            <% } else { %>
-                                <div><a class="toc-link" href="/<%- chapter.path %>#contents"><%- chapter.title %></a></div>
-                            <% } %>
-                        <% } %>
-                    <% }); %>
+                    <%- docs_contents(page) || toc(page.content) %>
                 </div>
             </nav>
             <script>

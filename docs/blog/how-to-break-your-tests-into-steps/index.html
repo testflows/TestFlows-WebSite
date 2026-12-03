@@ -10,10 +10,21 @@
     try {
       var t = localStorage.getItem("tf-theme");
       if (t !== "light" && t !== "dark") t = "dark";
+      /* ?print: the light theme, for the PDF printed from the one-page manual (tools/docs_pdf.py) */
+      if (/[?&]print\b/.test(location.search)) t = "light";
       document.documentElement.setAttribute("data-theme", t);
     } catch (e) {
       document.documentElement.setAttribute("data-theme", "dark");
     }
+    /* Paper is white: a page prints in the light theme, and goes back to the reader's after. */
+    var shown;
+    window.addEventListener("beforeprint", function () {
+      shown = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", "light");
+    });
+    window.addEventListener("afterprint", function () {
+      if (shown) document.documentElement.setAttribute("data-theme", shown);
+    });
   })();
   </script>
   
@@ -75,47 +86,47 @@
   <link rel="icon" href="/img/favicon-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   
-  <link rel="stylesheet" href="/css/fonts.css?v=4" type="text/css">
+  <link rel="stylesheet" href="/css/fonts.css?v=6" type="text/css">
   
   
   
   
   
-  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796318306048" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796324793173" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796318306048" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793173" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796318306048" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793173" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796318306048" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793173" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796318306048" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793173" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796318306048" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793173" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796318306048" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793173" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796318306048" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793173" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796318306048" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793173" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796318306048" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793173" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796318306048" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793173" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796318306048" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793173" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796318306048" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793173" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796318306048" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793173" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796318306048" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793173" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796318306048" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793173" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -1027,9 +1038,9 @@ is literally a step in the right direction.</p>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796318306048"></script>
-<script src="/js/download-platforms.js?v=1796318306048"></script>
-<script src="/js/anchor-case.js?v=1796318306048"></script>
+<script src="/js/machine-hero-type.js?v=1796324793174"></script>
+<script src="/js/download-platforms.js?v=1796324793174"></script>
+<script src="/js/anchor-case.js?v=1796324793174"></script>
 
 
 

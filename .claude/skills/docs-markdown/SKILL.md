@@ -96,12 +96,24 @@ both come from the same files, so there is nothing to keep in step.
 | Instructions for agents | on the product page: `source/_md/machine.md` | on the product page: `source/_md/framework.md` |
 
 - **Each `<part>.md` is the text. Edit the docs there.** It starts with a note for agents,
-  `<!-- agents: ... <parts page URL> -->`, then its `# Heading`. A file may hold several top-level headings,
-  because the page shows each as its own entry in the Contents: `overview.md` holds "What is it?" and
-  "Concepts", `introduction.md` holds six.
-- **`index.md`** is the page for people: the front matter and one line per part, in page order,
-  `<!-- include: overview.md -->`. Touch it only to add, remove or reorder parts.
-- **`scripts/include-markdown.js`** puts the page together before Hexo renders it. It replaces each include
+  `<!-- agents: ... <parts page URL> -->`, then its `# Heading`. A file may hold several top-level headings:
+  on its chapter page they are its sections, under the title from the parts page. `introduction.md` holds six.
+- **`index.md`** is the manual: the front matter and one line per part, in page order,
+  `<!-- include: overview.md -->`. Touch it only to add, remove or reorder parts, or to change the landing
+  page's `lead`.
+- **`scripts/docs-chapters.js`** makes the pages people read from the rendered manual: a page for each part at
+  `/docs/<product>/<part>/`, titled and described by its entry in `source/_md/docs/<product>.md`; the landing page
+  at `/docs/<product>/`, with the chapters by group and the other formats; the whole manual on one page at
+  `/docs/<product>/manual/`, kept out of search engines; the whole manual as one Markdown file,
+  `/docs/<product>/manual.md`; and the search index, `/docs/<product>/search.json`. A chapter page has one `h1`:
+  a part that starts with `##` is moved up a level, and a part with several `#` headings is moved down under its
+  title. Ids do not change. A link to a heading in another part goes to that part's page, and so does a link
+  anywhere on the site to `/docs/<product>/#Id`; an address with such an id is sent on to the chapter by the
+  search script.
+- **The PDF**, `source/docs/<product>/testflows-<product>-manual.pdf`, is printed from the one-page manual by
+  `python3 tools/docs_pdf.py` after a build. Run it again after the docs change, and commit it with them.
+- **`scripts/include-markdown.js`** puts the manual together before Hexo renders it, marking where each part
+  starts and ends for `docs-chapters.js`. It replaces each include
   line with the file's text, drops the agent note, and turns links to sibling files into links to the heading on
   the page (not inside fenced code). Hexo tags in the files work as usual. It also makes the page rebuild when an
   included file changes, which Hexo would not do alone, including while `hexo server` runs. Included files must be
@@ -186,12 +198,12 @@ It does not check facts such as an exit code, a Python version or a supported sy
 those against the docs when either changes.
 
 Commit the part files, `index.md`, the `source/_md/` pages, `source/llms.txt`, `source/agents.md` and
-`source/install.md` you changed, and the rebuilt `docs/` together.
+`source/install.md` you changed, the PDFs printed again, and the rebuilt `docs/` together.
 
 ## If you change how the page is assembled
 
-If you change `scripts/include-markdown.js`, or split or regroup a product, prove the page did not change. Keep
-the page built before your change, rebuild with `npx hexo clean && npx hexo generate`, and compare
-`docs/docs/<product>/index.html` with it. Apart from the `?v=` cache stamps, blank lines and the discovery link and
+If you change `scripts/include-markdown.js`, or split or regroup a product, prove the manual did not change. Keep
+the one-page manual built before your change, rebuild with `npx hexo clean && npx hexo generate`, and compare
+`docs/docs/<product>/manual/index.html` with it. Apart from the `?v=` cache stamps, blank lines and the discovery link and
 hidden line for agents, the two must be identical. The Machine and Framework pages were split this way and matched
 line for line.

@@ -10,10 +10,21 @@
     try {
       var t = localStorage.getItem("tf-theme");
       if (t !== "light" && t !== "dark") t = "dark";
+      /* ?print: the light theme, for the PDF printed from the one-page manual (tools/docs_pdf.py) */
+      if (/[?&]print\b/.test(location.search)) t = "light";
       document.documentElement.setAttribute("data-theme", t);
     } catch (e) {
       document.documentElement.setAttribute("data-theme", "dark");
     }
+    /* Paper is white: a page prints in the light theme, and goes back to the reader's after. */
+    var shown;
+    window.addEventListener("beforeprint", function () {
+      shown = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", "light");
+    });
+    window.addEventListener("afterprint", function () {
+      if (shown) document.documentElement.setAttribute("data-theme", shown);
+    });
   })();
   </script>
   
@@ -66,7 +77,7 @@
   <link rel="icon" href="/img/favicon-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   
-  <link rel="stylesheet" href="/css/fonts.css?v=4" type="text/css">
+  <link rel="stylesheet" href="/css/fonts.css?v=6" type="text/css">
   
   
   
@@ -75,41 +86,41 @@
   <link rel="stylesheet" href="/css/math/katex.min.css?v=1" type="text/css">
   <link rel="stylesheet" href="/css/math/hexo-math.css?v=1" type="text/css">
   
-  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796318305946" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796324793069" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796318305946" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793069" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796318305946" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793069" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796318305946" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793069" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796318305946" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793069" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796318305946" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793069" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796318305946" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793069" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796318305946" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793069" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796318305946" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793069" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796318305946" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793069" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796318305946" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793069" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796318305946" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793069" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796318305946" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793069" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796318305946" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793069" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796318305946" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793069" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796318305946" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793069" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -908,7 +919,7 @@ To understand these terms, we will first define what a state is, what a sequence
 This requires that all the combination variables and their values are identified and combined with the code
 that creates possible combinations and loops through each one of them. However, it would be nice to simplify the process and
 enable testers to write combinatorial tests in a manner that is as close as possible to a test that checks
-just one combination. This is where combinatorial <a href="/docs/framework/#using-sketches">Sketch</a>es come in. A combinatorial
+just one combination. This is where combinatorial <a href="/docs/framework/combinatorial-tests/#using-sketches">Sketch</a>es come in. A combinatorial
 sketch allows a tester to write combinatorial tests in an intuitive way without worrying about
 variable identification, calculation of combinations, and any explicit loops.</p>
 <div class="codeblock-image dark"><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@TestSketch(<span class="params">Scenario</span>)</span></span><br><span class="line"><span class="meta">@Flags(<span class="params">TE</span>)</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">test_add</span>(<span class="params">self</span>):</span><br><span class="line">    values = &#123;<span class="number">0</span>, <span class="number">1</span>, math.inf, math.nan, <span class="number">1</span> / <span class="number">3</span>, <span class="number">2</span>**-<span class="number">200</span>, <span class="number">2</span>**<span class="number">200</span>&#125;</span><br><span class="line">    sign = &#123;<span class="number">1</span>, -<span class="number">1</span>&#125;</span><br><span class="line">    check_add(</span><br><span class="line">        a=either(*values, i=<span class="string">&quot;a&quot;</span>) * either(*sign, i=<span class="string">&quot;sign_of_a&quot;</span>),</span><br><span class="line">        b=either(*values, i=<span class="string">&quot;b&quot;</span>) * either(*sign, i=<span class="string">&quot;sign_of_b&quot;</span>)</span><br><span class="line">    )</span><br></pre></td></tr></table></figure></div>
@@ -1414,9 +1425,9 @@ For tests, on the other hand, readability and maintainability are a must.
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796318305948"></script>
-<script src="/js/download-platforms.js?v=1796318305948"></script>
-<script src="/js/anchor-case.js?v=1796318305948"></script>
+<script src="/js/machine-hero-type.js?v=1796324793071"></script>
+<script src="/js/download-platforms.js?v=1796324793071"></script>
+<script src="/js/anchor-case.js?v=1796324793071"></script>
 
 
 

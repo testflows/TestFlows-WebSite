@@ -8,6 +8,8 @@ Install it with `pip3 install testflows`. It needs Python 3.8 or later on Linux,
 
 In the Markdown files, `{% attention %}` starts a note, `{% katex %}` and `{% endkatex %}` wrap math, and `{% html %}` and `{% endhtml %}` wrap HTML.
 
+The whole manual is also one Markdown file, https://testflows.com/docs/framework/manual.md, with the parts below in order, and a PDF for print, https://github.com/testflows/TestFlows-WebSite/releases/download/docs/testflows-framework-manual.pdf.
+
 ## Start here
 
 - [Introduction](https://testflows.com/docs/framework/introduction.md): What Framework is and what sets it apart, how to use the docs, the supported environment, installation and a Hello World test.

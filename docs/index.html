@@ -10,10 +10,21 @@
     try {
       var t = localStorage.getItem("tf-theme");
       if (t !== "light" && t !== "dark") t = "dark";
+      /* ?print: the light theme, for the PDF printed from the one-page manual (tools/docs_pdf.py) */
+      if (/[?&]print\b/.test(location.search)) t = "light";
       document.documentElement.setAttribute("data-theme", t);
     } catch (e) {
       document.documentElement.setAttribute("data-theme", "dark");
     }
+    /* Paper is white: a page prints in the light theme, and goes back to the reader's after. */
+    var shown;
+    window.addEventListener("beforeprint", function () {
+      shown = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", "light");
+    });
+    window.addEventListener("afterprint", function () {
+      if (shown) document.documentElement.setAttribute("data-theme", shown);
+    });
   })();
   </script>
   
@@ -73,47 +84,47 @@
   <link rel="icon" href="/img/favicon-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   
-  <link rel="stylesheet" href="/css/fonts.css?v=4" type="text/css">
+  <link rel="stylesheet" href="/css/fonts.css?v=6" type="text/css">
   
   
   
   
   
-  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796318305913" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796324793036" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796318305913" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796324793036" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796318305913" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796324793036" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796318305913" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796324793036" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796318305913" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796324793036" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796318305913" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796324793036" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796318305913" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796324793036" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796318305913" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796324793036" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796318305913" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796324793036" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796318305913" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796324793036" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796318305913" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796324793036" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796318305913" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796324793036" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796318305913" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796324793036" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796318305913" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796324793036" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796318305913" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796324793036" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796318305913" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796324793036" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -468,25 +479,25 @@
 <div class="home-step-head"><p class="home-step-num">01</p><span class="home-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/></svg></span></div>
 <h3>Record every run</h3>
 <p>Every run is recorded as it executes. A replay repeats it exactly, to the instruction, as often as you like.</p>
-<a class="home-step-more" href="/docs/machine/#replay">Replay <span aria-hidden="true">&rarr;</span></a>
+<a class="home-step-more" href="/docs/machine/replay/#replay">Replay <span aria-hidden="true">&rarr;</span></a>
 </article>
 <article class="home-step">
 <div class="home-step-head"><p class="home-step-num">02</p><span class="home-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="7" r="2"/><path d="M6 7v10"/><path d="M18 9c0 4.5-6 3.5-11.2 8.6"/></svg></span></div>
 <h3>Branch from any point</h3>
 <p>Checkpoint the whole machine and fork a branch from any point. Each branch goes its own way while the original stays as it was.</p>
-<a class="home-step-more" href="/docs/machine/#checkpoints-and-branches">Checkpoints and branches <span aria-hidden="true">&rarr;</span></a>
+<a class="home-step-more" href="/docs/machine/checkpoints-and-branches/#checkpoints-and-branches">Checkpoints and branches <span aria-hidden="true">&rarr;</span></a>
 </article>
 <article class="home-step">
 <div class="home-step-head"><p class="home-step-num">03</p><span class="home-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg></span></div>
 <h3>Force the bug</h3>
 <p>Hold a thread in a race window, fail the exact system call, or delay a packet, and make the machine produce the failure the code points at.</p>
-<a class="home-step-more" href="/docs/machine/#steering-programs">Steering programs <span aria-hidden="true">&rarr;</span></a>
+<a class="home-step-more" href="/docs/machine/steering-programs/#steering-programs">Steering programs <span aria-hidden="true">&rarr;</span></a>
 </article>
 <article class="home-step">
 <div class="home-step-head"><p class="home-step-num">04</p><span class="home-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.5" y="8" width="9" height="12" rx="4.5"/><path d="M9.5 8a2.5 2.5 0 0 1 5 0"/><path d="M12 12v8"/><path d="M7.5 12H4M16.5 12H20M7.5 16.5l-3 1.5M16.5 16.5l3 1.5M8 9.5 5.5 7.5M16 9.5l2.5-2"/></svg></span></div>
 <h3>Debug at any point</h3>
 <p>Read registers, memory and the stack, set breakpoints and watchpoints, or run GDB inside the machine, at any point of any run.</p>
-<a class="home-step-more" href="/docs/machine/#debugging">Debugging <span aria-hidden="true">&rarr;</span></a>
+<a class="home-step-more" href="/docs/machine/debugging/#debugging">Debugging <span aria-hidden="true">&rarr;</span></a>
 </article>
 <article class="home-step">
 <div class="home-step-head"><p class="home-step-num">05</p><span class="home-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.6 5-5.4"/></svg></span></div>
@@ -571,7 +582,7 @@
 <p class="home-section-lead home-section-lead-left">Drive Machine from your terminal with the <code>machine</code> client, from your programs with the Python SDK, or let your coding agent drive it with the Machine skill. The same commands, either way.</p>
 <div class="home-start-actions">
 <a class="section-cta cta-free" href="/machine/portal/signup/">Start for free</a>
-<a class="section-cta section-cta-ghost" href="/docs/machine/#getting-started">Getting started</a>
+<a class="section-cta section-cta-ghost" href="/docs/machine/getting-started/#getting-started">Getting started</a>
 </div>
 </div>
 <div class="home-tabs" data-home-tabs>
@@ -769,9 +780,9 @@
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796318305945"></script>
-<script src="/js/download-platforms.js?v=1796318305945"></script>
-<script src="/js/anchor-case.js?v=1796318305945"></script>
+<script src="/js/machine-hero-type.js?v=1796324793069"></script>
+<script src="/js/download-platforms.js?v=1796324793069"></script>
+<script src="/js/anchor-case.js?v=1796324793069"></script>
 
 
 
