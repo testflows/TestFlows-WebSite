@@ -549,6 +549,6 @@ When a complete list of atomic propositions is known for a given implementation,
 
 {% html div class="classic-quote" %}
 
-> 🛸 Continue to **[Testing Simple Train Control System Using Its Formal Description](/blog/testing-simple-train-control-system-using-formal-description.md)**
+> 🛸 Continue to **[Testing a Simple Train Control System Using Its Formal Description](/blog/testing-simple-train-control-system-using-formal-description.md)**
 
 {% endhtml %}

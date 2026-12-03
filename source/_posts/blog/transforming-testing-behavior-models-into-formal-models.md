@@ -1,7 +1,7 @@
 ---
 post: true
 title: "Transforming Testing Behavior Models into Formal Models"
-description: "Most systems have no formal model. Derive one from the behavior model written while testing, as predicates and a transition relation, ready for tools such as TLA+."
+description: "Most systems have no formal model. Derive one from the behavior model written while testing, as predicates and a transition relation, ready for TLA+."
 date: 2025-01-27
 author: Vitaliy Zakaznikov
 tags: [Formal methods, Behavior models]
@@ -14,7 +14,7 @@ icon: fas fa-glasses pt-5 pb-5
 
 Most software systems do not come with formal models. However, formal models are invaluable for constructing comprehensive test suites based on atomic propositions and for verifying the correctness of a system's behavior using tools like [TLA+](https://en.wikipedia.org/wiki/TLA%2B).
 
-In the previous article, [Testing Simple Train Control System Using Its Formal Description](/blog/testing-simple-train-control-system-using-formal-description/), we explored how a formal model can be used to create a behavior model, which, in turn, was used to calculate expected results for tests. However, in real-world applications, the inverse process—deriving a formal model from a behavior model developed during testing—is even more powerful.
+In the previous article, [Testing a Simple Train Control System Using Its Formal Description](/blog/testing-simple-train-control-system-using-formal-description/), we explored how a formal model can be used to create a behavior model, which, in turn, was used to calculate expected results for tests. However, in real-world applications, the inverse process—deriving a formal model from a behavior model developed during testing—is even more powerful.
 
 In this article, we'll explore exactly that process: how a testing behavior model can be transformed into a formal model. This approach opens up another dimension in understanding and testing software systems.<!-- more -->
 
@@ -125,7 +125,7 @@ Since both models represent the same system, there is naturally significant over
 
 ## Demonstrating transformation using an example
 
-As an example of transforming a testing behavior model into a formal model, we'll revisit the Ceiling Speed Monitoring Controller (CSMC) introduced in the previous articles: [Decoding Formal Description of a Simple Train Control System](/blog/decoding-formal-description-simple-train-control-system/) and [Testing Simple Train Control System Using Its Formal Description](/blog/testing-simple-train-control-system-using-formal-description/).
+As an example of transforming a testing behavior model into a formal model, we'll revisit the Ceiling Speed Monitoring Controller (CSMC) introduced in the previous articles: [Decoding Formal Description of a Simple Train Control System](/blog/decoding-formal-description-simple-train-control-system/) and [Testing a Simple Train Control System Using Its Formal Description](/blog/testing-simple-train-control-system-using-formal-description/).
 
 While this is a contrived example, given that we already know the formal model for the controller, it serves as a clear and practical demonstration of the procedure, highlighting the relationship between the two models.
 

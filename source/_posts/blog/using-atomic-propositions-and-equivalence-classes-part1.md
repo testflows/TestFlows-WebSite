@@ -1,7 +1,7 @@
 ---
 post: true
 title: "Using Atomic Propositions and Equivalence Classes (Part 1)"
-description: "Atomic propositions and equivalence classes turn a large input space into a few representative values. Their formal definitions, applied to testing a memory function."
+description: "Atomic propositions and equivalence classes turn a large input space into a few representative values: their formal definitions, applied to a memory function."
 date: 2024-10-17
 author: Vitaliy Zakaznikov
 tags: [Formal methods, Combinatorial testing]

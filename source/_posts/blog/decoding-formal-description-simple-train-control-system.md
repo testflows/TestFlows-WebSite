@@ -1,7 +1,7 @@
 ---
 post: true
 title: "Decoding Formal Description of a Simple Train Control System"
-description: "Kripke structures, states, the transition relation and the labeling function: read the formal description of a simple train control system, a ceiling speed monitoring controller, step by step."
+description: "Kripke structures, states, the transition relation and the labeling function: read the formal description of a ceiling speed monitoring controller step by step."
 date: 2024-10-30
 author: Vitaliy Zakaznikov
 tags: [Formal methods]
@@ -557,6 +557,6 @@ When a complete list of atomic propositions is known for a given implementation,
 
 {% html div class="classic-quote" %}
 
-> 🛸 Continue to **[Testing Simple Train Control System Using Its Formal Description](/blog/testing-simple-train-control-system-using-formal-description/)**
+> 🛸 Continue to **[Testing a Simple Train Control System Using Its Formal Description](/blog/testing-simple-train-control-system-using-formal-description/)**
 
 {% endhtml %}

@@ -2,7 +2,7 @@
 post: true
 title: "Testing Super Mario Using a Behavior Model Autonomously (Part 1)"
 seo_title: "Autonomous Testing of Super Mario, Part 1"
-description: "Implement Antithesis's approach to autonomous testing: explore Super Mario's state space with a mutation-based genetic algorithm until it finds paths that beat every level."
+description: "Implement Antithesis's approach to autonomous testing: explore Super Mario's state space with a genetic algorithm until it finds paths that beat every level."
 date: 2025-10-10
 author: Vitaliy Zakaznikov
 tags: [Behavior models]

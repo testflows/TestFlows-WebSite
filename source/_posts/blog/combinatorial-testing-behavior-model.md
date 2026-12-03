@@ -1,7 +1,7 @@
 ---
 post: true
 title: "Combinatorial Testing: Writing Behavior Model"
-description: "Combinatorial tests cover every combination but raise the oracle problem: what should each one return? Write a behavior model of a memory function that computes the expected result."
+description: "Combinatorial tests raise the oracle problem: what should each combination return? Write a behavior model of a memory function that computes the answer."
 date: 2024-10-07
 author: Vitaliy Zakaznikov
 tags: [Combinatorial testing, Behavior models]

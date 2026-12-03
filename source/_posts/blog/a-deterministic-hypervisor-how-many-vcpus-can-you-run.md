@@ -2,7 +2,7 @@
 post: true
 title: "A Deterministic Hypervisor: How Many vCPUs Can You Run?"
 seo_title: "A Deterministic Hypervisor: How Many vCPUs Can You Run?"
-description: TestFlows Machine runs machines with up to 64 vCPUs, so the software under test can see a multi-CPU server and still replay exactly. Here is how and what it costs.
+description: "TestFlows Machine runs machines with up to 64 vCPUs, so software under test sees a multi-CPU server and still replays exactly. How it works and what it costs."
 date: 2026-11-27
 author: Vitaliy Zakaznikov
 tags: [Deterministic hypervisor, Deterministic simulation]

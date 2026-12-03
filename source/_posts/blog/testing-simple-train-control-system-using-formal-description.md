@@ -1,8 +1,8 @@
 ---
 post: true
-title: "Testing Simple Train Control System Using Its Formal Description"
+title: "Testing a Simple Train Control System Using Its Formal Description"
 seo_title: "Testing a Train Control System From Its Formal Description"
-description: "Build a test suite from the formal model of a ceiling speed monitoring controller, run it against an AI-generated Python implementation, and see the bugs it finds."
+description: "Build a test suite from the formal model of a ceiling speed monitoring controller, run it against an AI-generated Python implementation, and see what it finds."
 date: 2024-11-03
 author: Vitaliy Zakaznikov
 tags: [Formal methods]

@@ -2,7 +2,7 @@
 post: true
 title: "Testing Super Mario Using a Behavior Model Autonomously (Part 2)"
 seo_title: "Autonomous Testing of Super Mario, Part 2"
-description: "Plug the behavior model into the autonomous exploration of Super Mario, so every explored state is checked, and decide whether a failure is a bug in the game or in the model."
+description: "Plug the behavior model into the autonomous exploration of Super Mario to check every explored state, and tell a bug in the game from a bug in the model."
 date: 2025-10-10
 author: Vitaliy Zakaznikov
 tags: [Behavior models]

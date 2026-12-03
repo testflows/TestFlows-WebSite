@@ -1,7 +1,7 @@
 ---
 post: true
 title: "Testing Super Mario Using a Behavior Model (Part 1)"
-description: "Super Mario as a test target: set up the game, wire up test actions with custom controls and vision, and write classic tests that show why stateful systems are hard to test."
+description: "Super Mario as a test target: set up the game, wire up test actions with custom controls and vision, and see in classic tests why stateful systems are hard."
 date: 2025-09-17
 author: Vitaliy Zakaznikov
 tags: [Behavior models]

@@ -1,7 +1,7 @@
 ---
 post: true
 title: "Writing Test Programs — Not Just Tests"
-description: Exploring how writing test programs with TestFlows puts testers back in control — an alternative to runner-centric frameworks.
+description: "Write test programs with TestFlows, not just tests, and put testers back in control. An alternative to frameworks built around a test runner."
 date: 2025-09-12
 author: Vitaliy Zakaznikov
 tags: [Test design]
@@ -321,7 +321,7 @@ def check_pressure_switch(self):
 
 This same approach unlocks truly advanced strategies like property-based testing and model-based testing,
 as introduced in [Combinatorial Testing: Writing Behavior Model](/blog/combinatorial-testing-behavior-model/).
-It can also extend to working with formal system descriptions, as in [Testing Simple Train Control System Using Its Formal Description](/blog/testing-simple-train-control-system-using-formal-description/), and even fuzzing—all using test programs.
+It can also extend to working with formal system descriptions, as in [Testing a Simple Train Control System Using Its Formal Description](/blog/testing-simple-train-control-system-using-formal-description/), and even fuzzing—all using test programs.
 
 >  In the end, it’s just code.
 

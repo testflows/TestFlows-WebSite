@@ -1,7 +1,7 @@
 ---
 post: true
 title: "Using Atomic Propositions and Equivalence Classes (Part 2)"
-description: "Atomic propositions and equivalence classes in practice: account for a memory function's internal states, pick concrete input values, and cover every class with a combinatorial sketch."
+description: "Atomic propositions and equivalence classes in practice: a memory function's internal states, concrete input values, and every class in a combinatorial sketch."
 date: 2024-10-17
 author: Vitaliy Zakaznikov
 tags: [Formal methods, Combinatorial testing]

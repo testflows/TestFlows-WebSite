@@ -315,7 +315,7 @@ def check_pressure_switch(self):
 
 This same approach unlocks truly advanced strategies like property-based testing and model-based testing,
 as introduced in [Combinatorial Testing: Writing Behavior Model](/blog/combinatorial-testing-behavior-model.md).
-It can also extend to working with formal system descriptions, as in [Testing Simple Train Control System Using Its Formal Description](/blog/testing-simple-train-control-system-using-formal-description.md), and even fuzzing—all using test programs.
+It can also extend to working with formal system descriptions, as in [Testing a Simple Train Control System Using Its Formal Description](/blog/testing-simple-train-control-system-using-formal-description.md), and even fuzzing—all using test programs.
 
 >  In the end, it’s just code.
 

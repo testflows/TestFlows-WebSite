@@ -21,7 +21,7 @@
   
   <title>Testing a Train Control System From Its Formal Description</title>
   
-  <meta name="description" content="Build a test suite from the formal model of a ceiling speed monitoring controller, run it against an AI-generated Python implementation, and see the bugs it finds.">
+  <meta name="description" content="Build a test suite from the formal model of a ceiling speed monitoring controller, run it against an AI-generated Python implementation, and see what it finds.">
   
   <meta name="keywords" content="deterministic simulation testing, DST, AI coding agents, fault injection, fuzzing, record and replay, test framework">
   
@@ -44,26 +44,26 @@
 <meta name="publish_date" property="og:publish_date" content="2024-11-03T00:00:00-0000">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2024-11-03T00:00:00-0000" />
-<meta property="og:title" content="Testing Simple Train Control System Using Its Formal Description">
-<meta property="og:description" content="Build a test suite from the formal model of a ceiling speed monitoring controller, run it against an AI-generated Python implementation, and see the bugs it finds.">
+<meta property="og:title" content="Testing a Simple Train Control System Using Its Formal Description">
+<meta property="og:description" content="Build a test suite from the formal model of a ceiling speed monitoring controller, run it against an AI-generated Python implementation, and see what it finds.">
 <meta property="og:url" content="https://testflows.com/blog/testing-simple-train-control-system-using-formal-description/">
 <meta property="og:image" content="https://testflows.com/images/testing-simple-train-control-system-using-formal-description-card.jpg">
 
 
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1256">
-<meta property="og:image:alt" content="Testing Simple Train Control System Using Its Formal Description">
+<meta property="og:image:alt" content="Testing a Simple Train Control System Using Its Formal Description">
 
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Testing Simple Train Control System Using Its Formal Description">
-<meta name="twitter:description" content="Build a test suite from the formal model of a ceiling speed monitoring controller, run it against an AI-generated Python implementation, and see the bugs it finds.">
+<meta name="twitter:title" content="Testing a Simple Train Control System Using Its Formal Description">
+<meta name="twitter:description" content="Build a test suite from the formal model of a ceiling speed monitoring controller, run it against an AI-generated Python implementation, and see what it finds.">
 <meta name="twitter:image" content="https://testflows.com/images/testing-simple-train-control-system-using-formal-description-card.jpg">
-<meta name="twitter:image:alt" content="Testing Simple Train Control System Using Its Formal Description">
+<meta name="twitter:image:alt" content="Testing a Simple Train Control System Using Its Formal Description">
 <meta property="article:author" content="Vitaliy Zakaznikov">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Testing Simple Train Control System Using Its Formal Description","description":"Build a test suite from the formal model of a ceiling speed monitoring controller, run it against an AI-generated Python implementation, and see the bugs it finds.","image":"https://testflows.com/images/testing-simple-train-control-system-using-formal-description-card.jpg","datePublished":"2024-11-03T00:00:00-04:00","dateModified":"2026-12-01T14:28:06-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/testing-simple-train-control-system-using-formal-description/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Testing a Simple Train Control System Using Its Formal Description","description":"Build a test suite from the formal model of a ceiling speed monitoring controller, run it against an AI-generated Python implementation, and see what it finds.","image":"https://testflows.com/images/testing-simple-train-control-system-using-formal-description-card.jpg","datePublished":"2024-11-03T00:00:00-04:00","dateModified":"2026-12-03T12:17:58-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/testing-simple-train-control-system-using-formal-description/"}</script>
 
   
   
@@ -85,40 +85,40 @@
   <link rel="stylesheet" href="/css/math/hexo-math.css?v=1" type="text/css">
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796312163499" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796318306027" media="screen" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796312163499" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796318306027" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796312163499" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796318306027" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796312163499" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796318306027" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796312163499" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796318306027" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796312163499" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796318306027" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796312163499" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796318306027" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796312163499" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796318306027" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796312163499" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796318306027" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796312163499" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796318306027" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796312163499" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796318306027" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796312163499" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796318306027" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796312163499" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796318306027" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796312163499" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796318306027" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796312163499" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796318306027" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796312163499" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796318306027" media="screen" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -332,15 +332,15 @@
     
     
     <header class="post-head has-card">
-        <img loading="lazy" decoding="async" class="post-head-card" src="/images/testing-simple-train-control-system-using-formal-description-card-1200.jpg" alt="Testing Simple Train Control System Using Its Formal Description">
+        <img loading="lazy" decoding="async" class="post-head-card" src="/images/testing-simple-train-control-system-using-formal-description-card-1200.jpg" alt="Testing a Simple Train Control System Using Its Formal Description">
         <p class="post-eyebrow">Formal methods</p>
-        <h1>Testing Simple Train Control System Using Its Formal Description</h1>
+        <h1>Testing a Simple Train Control System Using Its Formal Description</h1>
         <div class="post-byline">
             <span class="post-byline-meta"><span class="author-name">Vitaliy Zakaznikov</span><span class="post-byline-sep" aria-hidden="true">·</span><time datetime="2024-11-03T00:00:00-0000">Nov 3, 2024</time><span class="post-byline-sep" aria-hidden="true">·</span><span>10 min read</span></span>
             
             
             <span class="post-byline-share" aria-label="Share">
-                <a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/intent/post?url=https%3A%2F%2Ftestflows.com%2Fblog%2Ftesting-simple-train-control-system-using-formal-description%2F&amp;text=Testing%20Simple%20Train%20Control%20System%20Using%20Its%20Formal%20Description" aria-label="Share on X"><i class="fab fa-x-twitter"></i></a>
+                <a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/intent/post?url=https%3A%2F%2Ftestflows.com%2Fblog%2Ftesting-simple-train-control-system-using-formal-description%2F&amp;text=Testing%20a%20Simple%20Train%20Control%20System%20Using%20Its%20Formal%20Description" aria-label="Share on X"><i class="fab fa-x-twitter"></i></a>
                 <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftestflows.com%2Fblog%2Ftesting-simple-train-control-system-using-formal-description%2F" aria-label="Share on LinkedIn"><i class="fab fa-linkedin"></i></a>
                 <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftestflows.com%2Fblog%2Ftesting-simple-train-control-system-using-formal-description%2F" aria-label="Share on Facebook"><i class="fab fa-facebook"></i></a>
             </span>
@@ -1253,9 +1253,9 @@ In many cases, writing a good te...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796312163502"></script>
-<script src="/js/download-platforms.js?v=1796312163502"></script>
-<script src="/js/anchor-case.js?v=1796312163502"></script>
+<script src="/js/machine-hero-type.js?v=1796318306029"></script>
+<script src="/js/download-platforms.js?v=1796318306029"></script>
+<script src="/js/anchor-case.js?v=1796318306029"></script>
 
 
 

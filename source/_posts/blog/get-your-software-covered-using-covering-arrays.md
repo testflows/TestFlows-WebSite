@@ -1,7 +1,7 @@
 ---
 post: true
 title: Get Your Software Covered Using Covering Arrays
-description: "Ten parameters with ten values each make ten billion tests. A covering array checks every interaction of a few parameters in far fewer, and TestFlows builds and checks one for you."
+description: "Ten parameters with ten values each make ten billion tests. A covering array checks every interaction of a few parameters in far fewer. TestFlows builds one."
 date: 2023-10-02
 author: Vitaliy Zakaznikov
 tags: [Combinatorial testing]

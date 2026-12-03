@@ -19,7 +19,7 @@
   
   
   
-  <title>Blog on Deterministic Simulation Testing, Test Design and Formal Methods</title>
+  <title>Blog on Deterministic Simulation Testing and Test Design</title>
   
   <meta name="description" content="The TestFlows blog. Deep dives into deterministic hypervisors, simulation testing, test design, combinatorial coverage, behavior models, and formal methods.">
   
@@ -43,19 +43,19 @@
   
   
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Blog on Deterministic Simulation Testing, Test Design and Formal Methods">
+  <meta property="og:title" content="Blog on Deterministic Simulation Testing and Test Design">
   <meta property="og:description" content="The TestFlows blog. Deep dives into deterministic hypervisors, simulation testing, test design, combinatorial coverage, behavior models, and formal methods.">
   <meta property="og:url" content="https://testflows.com/blog/">
   
   <meta property="og:image" content="https://testflows.com/images/site-card-blog.jpg">
   <meta property="og:image:width" content="2400">
   <meta property="og:image:height" content="1256">
-  <meta property="og:image:alt" content="Blog on Deterministic Simulation Testing, Test Design and Formal Methods">
+  <meta property="og:image:alt" content="Blog on Deterministic Simulation Testing and Test Design">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Blog on Deterministic Simulation Testing, Test Design and Formal Methods">
+  <meta name="twitter:title" content="Blog on Deterministic Simulation Testing and Test Design">
   <meta name="twitter:description" content="The TestFlows blog. Deep dives into deterministic hypervisors, simulation testing, test design, combinatorial coverage, behavior models, and formal methods.">
   <meta name="twitter:image" content="https://testflows.com/images/site-card-blog.jpg">
-  <meta name="twitter:image:alt" content="Blog on Deterministic Simulation Testing, Test Design and Formal Methods">
+  <meta name="twitter:image:alt" content="Blog on Deterministic Simulation Testing and Test Design">
   
   
   
@@ -76,40 +76,40 @@
   <link rel="stylesheet" href="/css/math/hexo-math.css?v=1" type="text/css">
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796312163375" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796318305946" media="screen" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796312163375" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796318305946" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796312163375" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796318305946" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796312163375" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796318305946" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796312163375" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796318305946" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796312163375" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796318305946" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796312163375" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796318305946" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796312163375" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796318305946" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796312163375" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796318305946" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796312163375" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796318305946" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796312163375" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796318305946" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796312163375" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796318305946" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796312163375" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796318305946" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796312163375" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796318305946" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796312163375" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796318305946" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796312163375" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796318305946" media="screen" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -748,7 +748,7 @@ To understand these terms, we will first define what a state is, what a sequence
                     </h2>
                     <div class="blog-card-excerpt">
                         <p>Most software systems do not come with formal models. However, formal models are invaluable for constructing comprehensive test suites based on atomic propositions and for verifying the correctness of a system’s behavior using tools like <a target="_blank" rel="noopener external nofollow noreferrer" href="https://en.wikipedia.org/wiki/TLA%2B">TLA+</a>.</p>
-<p>In the previous article, <a href="/blog/testing-simple-train-control-system-using-formal-description/">Testing Simple Train Control System Using Its Formal Description</a>, we explored how a formal model can be used to create a behavior model, which, in turn, was used to calculate expected results for tests. However, in real-world applications, the inverse process—deriving a formal model from a behavior model developed during testing—is even more powerful.</p>
+<p>In the previous article, <a href="/blog/testing-simple-train-control-system-using-formal-description/">Testing a Simple Train Control System Using Its Formal Description</a>, we explored how a formal model can be used to create a behavior model, which, in turn, was used to calculate expected results for tests. However, in real-world applications, the inverse process—deriving a formal model from a behavior model developed during testing—is even more powerful.</p>
 <p>In this article, we’ll explore exactly that process: how a testing behavior model can be transformed into a formal model. This approach opens up another dimension in understanding and testing software systems.
                     </div>
                     <div class="blog-card-meta">
@@ -771,7 +771,7 @@ To understand these terms, we will first define what a state is, what a sequence
                 <div class="blog-card-copy">
                     <p class="post-eyebrow">Formal methods</p>
                     <h2 class="blog-card-title">
-                        <a href="/blog/testing-simple-train-control-system-using-formal-description/">Testing Simple Train Control System Using Its Formal Description</a>
+                        <a href="/blog/testing-simple-train-control-system-using-formal-description/">Testing a Simple Train Control System Using Its Formal Description</a>
                     </h2>
                     <div class="blog-card-excerpt">
                         <p>In our previous post, <a href="https://testflows.com/blog/decoding-formal-description-simple-train-control-system/">Decoding Formal Description of a Simple Train Control System</a>, we examined how to interpret a formal model defined through a <a href="https://testflows.com/blog/decoding-formal-description-simple-train-control-system/#what-is-a-kripke-structure">Kripke structure</a> for a simple train control system—the Ceiling Speed Monitoring Controller (CSMC). Now, we’re taking the next step by using this model to build a powerful test suite to verify an AI-generated Python implementation of the controller.</p>
@@ -1219,7 +1219,7 @@ For tests, on the other hand, readability and maintainability are a must.
             <li>
                 <a class="blog-table-row" href="/blog/testing-simple-train-control-system-using-formal-description/">
                     <span class="blog-table-when"><time datetime="2024-11-03">Nov 3, 2024</time> · Formal methods</span>
-                    <span class="blog-table-title">Testing Simple Train Control System Using Its Formal Description</span>
+                    <span class="blog-table-title">Testing a Simple Train Control System Using Its Formal Description</span>
                     <span class="blog-table-author">Vitaliy Zakaznikov</span>
                     <span class="blog-table-read">10m</span>
                 </a>
@@ -1414,9 +1414,9 @@ For tests, on the other hand, readability and maintainability are a must.
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796312163378"></script>
-<script src="/js/download-platforms.js?v=1796312163378"></script>
-<script src="/js/anchor-case.js?v=1796312163378"></script>
+<script src="/js/machine-hero-type.js?v=1796318305948"></script>
+<script src="/js/download-platforms.js?v=1796318305948"></script>
+<script src="/js/anchor-case.js?v=1796318305948"></script>
 
 
 

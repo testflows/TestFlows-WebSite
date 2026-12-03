@@ -3,7 +3,7 @@ layout: handbook
 p: /docs/framework
 title: Framework
 seo_title: "Framework Docs"
-description: TestFlows handbook that provides documentation for its features and functionality
+description: "Docs for TestFlows Framework, the open source Python library for writing test programs: steps, parallel tests, combinatorial tests and behavior models."
 heading: Your handbook for using the framework
 icon: fas fa-book pt-5 pb-5
 ---

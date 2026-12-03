@@ -1,6 +1,6 @@
 ---
 title: Machine
-seo_title: "Deterministic Hypervisor and Simulation Testing"
+seo_title: "Machine Deterministic Hypervisor"
 description: A deterministic simulation testing environment for developers and AI coding agents. Record, replay, branch and inject faults into your programs. Start free.
 date: 2026-08-03 00:00:00
 layout: index

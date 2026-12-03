@@ -1,6 +1,6 @@
 <!-- agents: TestFlows, a blog post. Index: https://testflows.com/llms.txt -->
 
-# Testing Simple Train Control System Using Its Formal Description
+# Testing a Simple Train Control System Using Its Formal Description
 
 Published 2024-11-03 by Vitaliy Zakaznikov.
 

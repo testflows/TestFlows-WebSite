@@ -21,7 +21,7 @@
   
   <title>Writing Test Programs — Not Just Tests</title>
   
-  <meta name="description" content="Exploring how writing test programs with TestFlows puts testers back in control — an alternative to runner-centric frameworks.">
+  <meta name="description" content="Write test programs with TestFlows, not just tests, and put testers back in control. An alternative to frameworks built around a test runner.">
   
   <meta name="keywords" content="deterministic simulation testing, DST, AI coding agents, fault injection, fuzzing, record and replay, test framework">
   
@@ -45,7 +45,7 @@
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2025-09-12T00:00:00-0000" />
 <meta property="og:title" content="Writing Test Programs — Not Just Tests">
-<meta property="og:description" content="Exploring how writing test programs with TestFlows puts testers back in control — an alternative to runner-centric frameworks.">
+<meta property="og:description" content="Write test programs with TestFlows, not just tests, and put testers back in control. An alternative to frameworks built around a test runner.">
 <meta property="og:url" content="https://testflows.com/blog/writing-test-programs-not-just-tests/">
 <meta property="og:image" content="https://testflows.com/images/writing-test-programs-not-just-tests-card.jpg">
 
@@ -57,13 +57,13 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Writing Test Programs — Not Just Tests">
-<meta name="twitter:description" content="Exploring how writing test programs with TestFlows puts testers back in control — an alternative to runner-centric frameworks.">
+<meta name="twitter:description" content="Write test programs with TestFlows, not just tests, and put testers back in control. An alternative to frameworks built around a test runner.">
 <meta name="twitter:image" content="https://testflows.com/images/writing-test-programs-not-just-tests-card.jpg">
 <meta name="twitter:image:alt" content="Writing Test Programs — Not Just Tests">
 <meta property="article:author" content="Vitaliy Zakaznikov">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Writing Test Programs — Not Just Tests","description":"Exploring how writing test programs with TestFlows puts testers back in control — an alternative to runner-centric frameworks.","image":"https://testflows.com/images/writing-test-programs-not-just-tests-card.jpg","datePublished":"2025-09-12T00:00:00-04:00","dateModified":"2026-12-01T13:54:30-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/writing-test-programs-not-just-tests/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Writing Test Programs — Not Just Tests","description":"Write test programs with TestFlows, not just tests, and put testers back in control. An alternative to frameworks built around a test runner.","image":"https://testflows.com/images/writing-test-programs-not-just-tests-card.jpg","datePublished":"2025-09-12T00:00:00-04:00","dateModified":"2026-12-03T12:17:58-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/writing-test-programs-not-just-tests/"}</script>
 
   
   
@@ -82,40 +82,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796312163483" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796318306019" media="screen" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796312163483" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796318306019" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796312163483" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796318306019" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796312163483" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796318306019" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796312163483" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796318306019" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796312163483" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796318306019" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796312163483" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796318306019" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796312163483" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796318306019" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796312163483" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796318306019" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796312163483" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796318306019" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796312163483" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796318306019" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796312163483" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796318306019" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796312163483" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796318306019" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796312163483" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796318306019" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796312163483" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796318306019" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796312163483" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796318306019" media="screen" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -453,7 +453,7 @@ Dynamic test generation—often a nightmare elsewhere—becomes as simple as wri
 
 <p>This same approach unlocks truly advanced strategies like property-based testing and model-based testing,
 as introduced in <a href="/blog/combinatorial-testing-behavior-model/">Combinatorial Testing: Writing Behavior Model</a>.
-It can also extend to working with formal system descriptions, as in <a href="/blog/testing-simple-train-control-system-using-formal-description/">Testing Simple Train Control System Using Its Formal Description</a>, and even fuzzing—all using test programs.</p>
+It can also extend to working with formal system descriptions, as in <a href="/blog/testing-simple-train-control-system-using-formal-description/">Testing a Simple Train Control System Using Its Formal Description</a>, and even fuzzing—all using test programs.</p>
 <blockquote>
 <p> In the end, it’s just code.</p>
 </blockquote>
@@ -771,9 +771,9 @@ And remember: no runner required—it’s just Python.</p>
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/testing-simple-train-control-system-using-formal-description/" class="card read-next-card d-flex flex-column">
-                                        <img loading="lazy" decoding="async" src="/images/testing-simple-train-control-system-using-formal-description-card-1200.jpg" class="card-img-top" alt="Testing Simple Train Control System Using Its Formal Description">
+                                        <img loading="lazy" decoding="async" src="/images/testing-simple-train-control-system-using-formal-description-card-1200.jpg" class="card-img-top" alt="Testing a Simple Train Control System Using Its Formal Description">
                                         <div class="card-body d-flex flex-column">
-                                            <h3 class="card-title">Testing Simple Train Control System Using Its Formal Description</h3>
+                                            <h3 class="card-title">Testing a Simple Train Control System Using Its Formal Description</h3>
                                             <p class="card-text flex-grow-1">
                                                 In our previous post, Decoding Formal Description of a Simple Train Control System, we examined how ...
                                             </p>
@@ -1059,9 +1059,9 @@ In many cases, writing a good te...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796312163485"></script>
-<script src="/js/download-platforms.js?v=1796312163485"></script>
-<script src="/js/anchor-case.js?v=1796312163485"></script>
+<script src="/js/machine-hero-type.js?v=1796318306020"></script>
+<script src="/js/download-platforms.js?v=1796318306020"></script>
+<script src="/js/anchor-case.js?v=1796318306020"></script>
 
 
 

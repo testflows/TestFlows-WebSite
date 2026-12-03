@@ -2,7 +2,7 @@
 post: true
 title: "Making Bombadil Exclaim: libvoidstar dlopen successful!"
 seo_title: "Making Bombadil Exclaim: libvoidstar dlopen successful!"
-description: "Bombadil talks to the Antithesis fuzzer through /usr/lib/libvoidstar.so. We made TestFlows Machine serve that library in every container, and Bombadil found it, unmodified, as it does in Antithesis."
+description: "Bombadil talks to the Antithesis fuzzer through libvoidstar.so. TestFlows Machine serves that library in every container, and Bombadil finds it, unmodified."
 date: 2026-12-03
 author: Vitaliy Zakaznikov
 tags: [Case studies, Deterministic simulation]
