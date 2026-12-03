@@ -1,8 +1,8 @@
 ---
 layout: index
 fullwidth: true
-seo_title: "Self-Service Deterministic Hypervisor and Simulation Environment"
-description: Run real Linux software deterministically with precise fault injection, time travel, and advanced debugging. Start for free in 5 minutes.
+seo_title: "Deterministic Hypervisor and Simulation Testing Environment"
+description: "Run real Linux software deterministically with precise fault injection, time travel, and advanced debugging. Self-service: start for free in 5 minutes."
 keywords: deterministic simulation testing, DST, deterministic testing, AI coding agents, fault injection, fuzzing, data races, record and replay, time travel debugging, test framework
 ---
 
