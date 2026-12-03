@@ -8,7 +8,7 @@ permalink: machine/legal/privacy-policy/index.html
 
 # Privacy Policy
 
-<p class="legal-updated">Last updated: 26 November 2026</p>
+<p class="legal-updated">Last updated: 3 December 2026</p>
 <p class="legal-updated">Agreement version: 2026-12-01.1</p>
 
 Katteli Inc. (“**Katteli**,” “**we**,” “**us**,” or “**our**”)
@@ -62,7 +62,7 @@ based on legitimate interests where that right applies.
 We share personal information with:
 
 - **Service providers** that help us run the Services (payments, email delivery,
-  hosting, observability, website analytics), under confidentiality and data-protection terms;
+  hosting, observability, website analytics, bot protection), under confidentiality and data-protection terms;
 - **Stripe / Link** for checkout, tax, receipts, disputes, and Managed Payments;
 - **Authorities or others** when we believe disclosure is reasonably necessary
   to comply with law, enforce our Agreement, or protect rights and safety;
@@ -117,6 +117,13 @@ manage your account, and we do not use analytics to identify you or for
 advertising. Where analytics uses cookies or similar technologies that are not
 essential, we ask for your consent first where required, and you can withdraw
 it at any time.
+
+Our signup page uses Cloudflare Turnstile to tell people from automated
+signups. Turnstile runs in your browser, and Cloudflare processes information
+about your browser and connection, including your IP address, to make that
+check. We use the result only to decide whether to send the signup email.
+Cloudflare describes its handling of this information in its
+[Turnstile Privacy Addendum](https://www.cloudflare.com/turnstile-privacy-policy/).
 
 ## 7. Security
 
