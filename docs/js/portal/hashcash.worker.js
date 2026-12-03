@@ -4,7 +4,7 @@
  * parent (hashcash.js `solve`) fans out disjoint subsequences and takes the first
  * stamp, terminating the rest.
  */
-import { solveRange } from "./hashcash.js?v=dea44fb87756";
+import { solveRange } from "./hashcash.js?v=3558f089ef06";
 
 self.onmessage = (e) => {
   const { value, bits, bucket, rand, start, stride } = e.data;

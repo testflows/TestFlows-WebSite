@@ -29,7 +29,6 @@ permalink: machine/portal/signup/index.html
                     <input type="checkbox" id="portal-signup-terms" required>
                     <label for="portal-signup-terms">I have read and accept the <a href="/machine/legal/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a> and the <a href="/machine/legal/client-eula/" target="_blank" rel="noopener">Client EULA</a>, which licenses the Machine client and the SDK Core.</label>
                 </div>
-                <div id="portal-signup-turnstile" data-sitekey="0x4AAAAAAGdmIaVxjAKtCvee"></div>
                 <div class="portal-actions">
                     <button type="submit" class="btn btn-primary" id="portal-signup-submit">Send link</button>
                 </div>
@@ -54,4 +53,22 @@ permalink: machine/portal/signup/index.html
         </div>
     </div>
 </section>
+<div class="portal-modal" id="portal-signup-modal" role="dialog" aria-modal="true" aria-labelledby="portal-signup-modal-title" hidden>
+    <div class="portal-modal-backdrop"></div>
+    <div class="portal-modal-card portal-signup-progress">
+        <h2 id="portal-signup-modal-title">Sending your signup link</h2>
+        <p class="portal-hint" id="portal-signup-modal-to"></p>
+        <ol class="portal-steps" aria-live="polite">
+            <li class="portal-step" data-step="check"><span class="portal-step-mark" aria-hidden="true"></span><span>Checking your browser</span></li>
+            <li class="portal-step" data-step="work"><span class="portal-step-mark" aria-hidden="true"></span><span>Solving the anti-spam puzzle</span></li>
+            <li class="portal-step" data-step="send"><span class="portal-step-mark" aria-hidden="true"></span><span>Sending the link</span></li>
+        </ol>
+        <div id="portal-signup-turnstile" class="portal-signup-turnstile" data-sitekey="0x4AAAAAAGdmIaVxjAKtCvee"></div>
+        <p class="portal-hint" id="portal-signup-modal-note" hidden></p>
+        <p class="portal-step-elapsed" id="portal-signup-modal-elapsed" aria-hidden="true"></p>
+        <div class="portal-actions" id="portal-signup-modal-actions" hidden>
+            <button type="button" class="btn btn-primary" id="portal-signup-modal-close">Close</button>
+        </div>
+    </div>
+</div>
 <script type="module" src="/js/portal/signup.js"></script>

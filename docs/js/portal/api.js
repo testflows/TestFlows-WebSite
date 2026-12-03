@@ -13,9 +13,9 @@
  * fail() → friendlyApiError so the portal never shows raw API codes.
  */
 
-import { solve, currentBucket } from "./hashcash.js?v=dea44fb87756";
-import { friendlyApiError, friendlyNetworkError } from "./errors.js?v=dea44fb87756";
-import { setSession, clearSession } from "./session.js?v=dea44fb87756";
+import { solve, currentBucket } from "./hashcash.js?v=3558f089ef06";
+import { friendlyApiError, friendlyNetworkError } from "./errors.js?v=3558f089ef06";
+import { setSession, clearSession } from "./session.js?v=3558f089ef06";
 
 const MAX_POW_ROUNDS = 5;
 
@@ -180,7 +180,7 @@ async function request(method, path, body, headers = {}) {
  * @param {string} method
  * @param {string} path
  * @param {object|null} body
- * @param {{ onPow?: () => void, headers?: Record<string, string|undefined|null> }} [opts]
+ * @param {{ onPow?: () => void, onSolved?: () => void, headers?: Record<string, string|undefined|null> }} [opts]
  */
 async function requestPow(method, path, body, opts = {}) {
   const base = { ...(opts.headers || {}) };
@@ -199,6 +199,9 @@ async function requestPow(method, path, body, opts = {}) {
       opts.onPow();
     }
     const stamp = await solve(subject, difficulty, currentBucket(bucketSeconds));
+    if (opts.onSolved) {
+      opts.onSolved();
+    }
     resp = await request(method, path, body, { ...base, "X-Tf-Pow": stamp });
   }
   return resp;
@@ -243,16 +246,18 @@ export async function acceptTerms(version) {
 /**
  * Request a signup link, accepting the Agreement of `termsVersion`.
  * `turnstileToken` is the signup page's Cloudflare Turnstile token, without
- * which the service sends no email.
+ * which the service sends no email. `onPow` is called when the proof of
+ * work starts, `onSolved` when it is solved and the request is sent.
  * @param {string} email @param {string} termsVersion
- * @param {string} turnstileToken @param {() => void} [onPow]
+ * @param {string} turnstileToken
+ * @param {{ onPow?: () => void, onSolved?: () => void }} [progress]
  */
-export async function signupStart(email, termsVersion, turnstileToken, onPow) {
+export async function signupStart(email, termsVersion, turnstileToken, progress = {}) {
   const resp = await requestPow(
     "POST",
     "/signup/start",
     { email, terms_version: termsVersion },
-    { onPow, headers: { "X-Tf-Turnstile": turnstileToken } },
+    { ...progress, headers: { "X-Tf-Turnstile": turnstileToken } },
   );
   if (resp.status === 204) {
     return;

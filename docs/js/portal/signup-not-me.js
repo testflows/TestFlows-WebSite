@@ -6,8 +6,8 @@
  * The link's token rides the URL fragment, `#m=...`, which no server is sent.
  */
 
-import { signupNotMe, ApiError } from "./api.js?v=dea44fb87756";
-import { setStatus, showSpinner } from "./ui.js?v=dea44fb87756";
+import { signupNotMe, ApiError } from "./api.js?v=3558f089ef06";
+import { setStatus, showSpinner } from "./ui.js?v=3558f089ef06";
 
 function $(id) {
   return document.getElementById(id);
