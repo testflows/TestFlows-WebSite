@@ -72,7 +72,7 @@ The client runs on `Linux x86_64`, `Linux aarch64` and `Darwin arm64`, which is 
 
 It needs the OpenSSH client, `ssh`, which macOS and most Linux systems have. If `ssh` is missing, install it first, for example `sudo apt install openssh-client` on Debian and Ubuntu.
 
-The installer signs in before it downloads: the client is given to an account. Ask your person: "Do you have a TestFlows Machine account? What is your email address?" Signing up is free. If they have none, give them the signup page, https://testflows.com/machine/portal/signup/, and wait until they have signed up and confirmed the emailed link. An account is made only there, by a person in a browser. No command waits for your person: each one that sends an email returns at once, and the next one takes the code.
+The installer signs in before it downloads: the client is given to an account. Ask your person: "Do you have a TestFlows Machine account? What is your email address?" Signing up is free. If they have none, give them the signup page, https://testflows.com/machine/portal/signup/, and wait until they have created the account from the emailed link. An account is made only there, by a person in a browser. No command waits for your person: each one that sends an email returns at once, and the next one takes the code.
 
 ```bash
 # Emails a sign-in code
