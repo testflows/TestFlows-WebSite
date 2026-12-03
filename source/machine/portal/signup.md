@@ -29,6 +29,7 @@ permalink: machine/portal/signup/index.html
                     <input type="checkbox" id="portal-signup-terms" required>
                     <label for="portal-signup-terms">I have read and accept the <a href="/machine/legal/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a> and the <a href="/machine/legal/client-eula/" target="_blank" rel="noopener">Client EULA</a>, which licenses the Machine client and the SDK Core.</label>
                 </div>
+                <div id="portal-signup-turnstile" data-sitekey="0x4AAAAAAGdmIaVxjAKtCvee"></div>
                 <div class="portal-actions">
                     <button type="submit" class="btn btn-primary" id="portal-signup-submit">Send link</button>
                 </div>

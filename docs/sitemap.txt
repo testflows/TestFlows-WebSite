@@ -1,7 +1,8 @@
-https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part2/
-https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part2.md
+https://testflows.com/machine/portal/signup/
 https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part1/
 https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part1.md
+https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part2/
+https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part2.md
 https://testflows.com/blog/testing-super-mario-using-a-behavior-model-part2/
 https://testflows.com/blog/testing-super-mario-using-a-behavior-model-part2.md
 https://testflows.com/blog/testing-super-mario-using-a-behavior-model-part1/
@@ -76,7 +77,6 @@ https://testflows.com/blog/why-run-bombadil-in-a-deterministic-hypervisor/
 https://testflows.com/blog/why-run-bombadil-in-a-deterministic-hypervisor.md
 https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful/
 https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful.md
-https://testflows.com/machine/portal/signup/
 https://testflows.com/machine/portal/login/
 https://testflows.com/contact.html
 https://testflows.com/contact.md

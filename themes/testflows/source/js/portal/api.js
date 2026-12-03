@@ -242,14 +242,17 @@ export async function acceptTerms(version) {
 
 /**
  * Request a signup link, accepting the Agreement of `termsVersion`.
- * @param {string} email @param {string} termsVersion @param {() => void} [onPow]
+ * `turnstileToken` is the signup page's Cloudflare Turnstile token, without
+ * which the service sends no email.
+ * @param {string} email @param {string} termsVersion
+ * @param {string} turnstileToken @param {() => void} [onPow]
  */
-export async function signupStart(email, termsVersion, onPow) {
+export async function signupStart(email, termsVersion, turnstileToken, onPow) {
   const resp = await requestPow(
     "POST",
     "/signup/start",
     { email, terms_version: termsVersion },
-    { onPow },
+    { onPow, headers: { "X-Tf-Turnstile": turnstileToken } },
   );
   if (resp.status === 204) {
     return;

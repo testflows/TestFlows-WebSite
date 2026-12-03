@@ -1,8 +1,8 @@
 /** The return from Stripe Checkout: wait for the order the developer just paid,
  * then say what it bought. */
 
-import { getBillingOrders, getBillingProducts } from "../api.js?v=4f89a0975601";
-import { credits, titleCase } from "./format.js?v=4f89a0975601";
+import { getBillingOrders, getBillingProducts } from "../api.js?v=436e17727397";
+import { credits, titleCase } from "./format.js?v=436e17727397";
 
 /** How often, and for how long, to read the order while its webhook lands. */
 const POLL_MS = 1500;

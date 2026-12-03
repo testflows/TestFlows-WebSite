@@ -1,6 +1,7 @@
 import { signupStart, termsCurrent, ApiError } from "./api.js";
 import { looksLikeEmail } from "./errors.js";
 import { isSignedIn } from "./session.js";
+import { token as turnstileToken } from "./turnstile.js";
 import { setStatus, showSpinner } from "./ui.js";
 
 const ACCOUNT_HREF = "/machine/portal/account/";
@@ -36,7 +37,8 @@ async function onSubmit(event) {
     // The version the page was read under is the one accepted: a newer one is
     // refused by the service, and the page says so.
     const version = await termsCurrent();
-    await signupStart(email, version, () => showSpinner(status, "Working"));
+    const check = await turnstileToken($("portal-signup-turnstile"));
+    await signupStart(email, version, check, () => showSpinner(status, "Working"));
     setStatus(status, `Check ${email} for a link.`, "ok");
     const done = $("portal-signup-done");
     if (done) done.hidden = false;

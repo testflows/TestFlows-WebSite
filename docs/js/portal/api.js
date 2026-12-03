@@ -13,9 +13,9 @@
  * fail() → friendlyApiError so the portal never shows raw API codes.
  */
 
-import { solve, currentBucket } from "./hashcash.js?v=4f89a0975601";
-import { friendlyApiError, friendlyNetworkError } from "./errors.js?v=4f89a0975601";
-import { setSession, clearSession } from "./session.js?v=4f89a0975601";
+import { solve, currentBucket } from "./hashcash.js?v=436e17727397";
+import { friendlyApiError, friendlyNetworkError } from "./errors.js?v=436e17727397";
+import { setSession, clearSession } from "./session.js?v=436e17727397";
 
 const MAX_POW_ROUNDS = 5;
 
@@ -242,14 +242,17 @@ export async function acceptTerms(version) {
 
 /**
  * Request a signup link, accepting the Agreement of `termsVersion`.
- * @param {string} email @param {string} termsVersion @param {() => void} [onPow]
+ * `turnstileToken` is the signup page's Cloudflare Turnstile token, without
+ * which the service sends no email.
+ * @param {string} email @param {string} termsVersion
+ * @param {string} turnstileToken @param {() => void} [onPow]
  */
-export async function signupStart(email, termsVersion, onPow) {
+export async function signupStart(email, termsVersion, turnstileToken, onPow) {
   const resp = await requestPow(
     "POST",
     "/signup/start",
     { email, terms_version: termsVersion },
-    { onPow },
+    { onPow, headers: { "X-Tf-Turnstile": turnstileToken } },
   );
   if (resp.status === 204) {
     return;
