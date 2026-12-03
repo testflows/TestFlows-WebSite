@@ -1,7 +1,7 @@
 /** Shared emailed-code step-up modal (PoW + code) for keys / email / close. */
 
-import { ApiError } from "../api.js?v=3558f089ef06";
-import { setStatus, showSpinner } from "../ui.js?v=3558f089ef06";
+import { ApiError } from "../api.js?v=7bee27897828";
+import { POW_LABEL, setStatus, showBusy, updateBusy } from "../ui.js?v=7bee27897828";
 
 /**
  * @typedef {{
@@ -66,12 +66,12 @@ export function runStepUp(opts) {
       resolve(ok);
     };
 
-    const onPow = () => showSpinner(status, "Working");
+    const onPow = () => updateBusy(POW_LABEL);
 
     const onSend = async () => {
       sendBtn.disabled = true;
       confirmBtn.disabled = true;
-      showSpinner(status, "Sending a code");
+      showBusy("Sending a code");
       try {
         await opts.sendCode(onPow);
         setStatus(status, "Check your email for a code.", "ok");
@@ -98,7 +98,7 @@ export function runStepUp(opts) {
       }
       sendBtn.disabled = true;
       confirmBtn.disabled = true;
-      showSpinner(status, "Confirming");
+      showBusy("Confirming");
       try {
         await opts.confirm(code, onPow);
         finish(true);

@@ -4,7 +4,7 @@ import {
   getBillingOrders,
   resumeBillingOrder,
 } from "../api.js";
-import { setStatus, showSpinner } from "../ui.js";
+import { setStatus, showBusy, showSpinner } from "../ui.js";
 import { compactDatetime, credits, titleCase } from "./format.js";
 import { runConfirm } from "./modal.js";
 import { makePager } from "./pager.js";
@@ -148,17 +148,16 @@ export function renderOrders(panel, ctx) {
    */
   const onResume = async (orderId, btn) => {
     btn.disabled = true;
-    showSpinner(ctx.statusEl, "Resuming checkout");
+    showBusy("Resuming checkout");
     try {
       const data = await resumeBillingOrder(orderId);
       const url = data.url ? String(data.url) : "";
       if (url) {
         window.open(url, "_blank", "noopener,noreferrer");
-        setStatus(ctx.statusEl, "Continue in Stripe.", "ok");
-      } else {
-        setStatus(ctx.statusEl, "Order resumed.", "ok");
       }
+      // After the list reloads, which clears the status it shows meanwhile.
       await load();
+      setStatus(ctx.statusEl, url ? "Continue in Stripe." : "Order resumed.", "ok");
     } catch (err) {
       setStatus(
         ctx.statusEl,
@@ -184,11 +183,12 @@ export function renderOrders(panel, ctx) {
     });
     if (!proceed) return;
     btn.disabled = true;
-    showSpinner(ctx.statusEl, "Canceling order");
+    showBusy("Canceling order");
     try {
       await cancelBillingOrder(orderId);
-      setStatus(ctx.statusEl, "Order canceled.", "ok");
+      // After the list reloads, which clears the status it shows meanwhile.
       await load();
+      setStatus(ctx.statusEl, "Order canceled.", "ok");
     } catch (err) {
       setStatus(
         ctx.statusEl,

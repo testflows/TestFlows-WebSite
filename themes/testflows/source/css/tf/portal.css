@@ -2407,10 +2407,38 @@
     font-size: 0.9rem;
 }
 
-.portal-step-note--err {
-    color: #e07070;
+/* The busy dialog: one operation the person started, a spinner, what is
+   happening and the seconds since it began. It closes when the operation
+   ends; the page's status field then says how it ended. */
+.portal-busy-card {
+    width: min(28rem, 100%);
+    padding: 1.6rem 1.5rem 1.3rem;
 }
 
-[data-theme="light"] .portal-step-note--err {
-    color: #b33;
+.portal-busy-row {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.portal-busy-row h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.portal-busy-spinner {
+    flex: 0 0 auto;
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 3px solid var(--tf-text-muted);
+    border-top-color: var(--tf-accent);
+    border-radius: 50%;
+    animation: portal-spin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portal-busy-spinner,
+    .portal-step[data-state="active"] .portal-step-mark {
+        animation: none;
+    }
 }

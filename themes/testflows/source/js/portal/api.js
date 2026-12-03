@@ -18,6 +18,8 @@ import { friendlyApiError, friendlyNetworkError } from "./errors.js";
 import { setSession, clearSession } from "./session.js";
 
 const MAX_POW_ROUNDS = 5;
+/** How long one request may wait for the service's answer. */
+const REQUEST_MS = 30000;
 
 /** Identifies the browser portal: selects the HttpOnly-cookie credential path and
  * carries the CSRF defense (sent on every request). */
@@ -116,14 +118,22 @@ async function rawRequest(method, path, body, headers = {}) {
     opts.headers["Content-Type"] = "application/json";
     opts.body = JSON.stringify(body);
   }
+  // A request that never answers ends as a network error: the operation's
+  // busy dialog then closes, and the page says the service was not reached.
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), REQUEST_MS);
+  opts.signal = abort.signal;
   let resp;
+  let text;
   try {
     resp = await fetch(`${API_BASE}${path}`, opts);
+    text = await resp.text();
   } catch {
     throw new ApiError(friendlyNetworkError());
+  } finally {
+    clearTimeout(timer);
   }
   let data = null;
-  const text = await resp.text();
   if (text) {
     try {
       data = JSON.parse(text);
@@ -313,9 +323,13 @@ export async function contactSend(fields, onPow) {
   fail(resp, "The message was not sent. Try again shortly.");
 }
 
-/** @param {string} email @param {() => void} [onPow] */
-export async function loginStart(email, onPow) {
-  const resp = await requestPow("POST", "/login/start", { email }, { onPow });
+/**
+ * @param {string} email
+ * @param {() => void} [onPow] the proof of work starts
+ * @param {() => void} [onSolved] it is solved, and the request is sent
+ */
+export async function loginStart(email, onPow, onSolved) {
+  const resp = await requestPow("POST", "/login/start", { email }, { onPow, onSolved });
   if (resp.status === 204) {
     return;
   }
@@ -327,15 +341,16 @@ export async function loginStart(email, onPow) {
  * returns only the expiry (the token never touches JS).
  * @param {string} email
  * @param {string} code
- * @param {() => void} [onPow]
+ * @param {() => void} [onPow] the proof of work starts
+ * @param {() => void} [onSolved] it is solved, and the request is sent
  * @returns {Promise<{ expires_at: string }>}
  */
-export async function loginVerify(email, code, onPow) {
+export async function loginVerify(email, code, onPow, onSolved) {
   const resp = await requestPow(
     "POST",
     "/login/verify",
     { email, code },
-    { onPow }
+    { onPow, onSolved }
   );
   if (resp.status === 200 && resp.data && resp.data.expires_at) {
     return { expires_at: String(resp.data.expires_at) };

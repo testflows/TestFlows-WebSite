@@ -7,6 +7,8 @@ import { setStatus } from "./ui.js";
 const ACCOUNT_HREF = "/machine/portal/account/";
 const LOGIN_HREF = "/machine/portal/login/";
 const TICK_MS = 1000;
+// How long the dialog shows its last state before it closes.
+const FINISH_MS = 1200;
 // The service's code for a signup whose Turnstile token it did not pass.
 const VERIFICATION_REQUIRED = "signup_verification_required";
 
@@ -33,7 +35,6 @@ class Progress {
     $("portal-signup-modal-title").textContent = "Sending your signup link";
     $("portal-signup-modal-to").textContent = `To ${email}`;
     this.note("");
-    $("portal-signup-modal-actions").hidden = true;
     formLocked(true);
     this.root.hidden = false;
     // Focus moves into the dialog, so a keyboard and a screen reader follow it.
@@ -61,28 +62,20 @@ class Progress {
     return li ? li.dataset.step : null;
   }
 
-  note(text, kind) {
+  note(text) {
     const el = $("portal-signup-modal-note");
     el.textContent = text;
     el.hidden = !text;
-    el.classList.toggle("portal-step-note--err", kind === "err");
   }
 
-  /** Stop the clock and offer Close, with `title` and `text` as the outcome. */
-  finish(title, text, kind) {
+  /** Stop the clock, show `title` for a moment, so the last step is seen
+   *  to finish, and close: the page then shows the outcome. */
+  async finish(title) {
     clearInterval(this.timer);
     $("portal-signup-modal-title").textContent = title;
-    this.note(text, kind);
-    $("portal-signup-modal-actions").hidden = false;
-    $("portal-signup-modal-close").focus();
-  }
-
-  close() {
-    clearInterval(this.timer);
+    await new Promise((resolve) => setTimeout(resolve, FINISH_MS));
     this.root.hidden = true;
     formLocked(false);
-    const button = $("portal-signup-submit");
-    if (button && !$("portal-signup-form").hidden) button.focus();
   }
 }
 
@@ -106,6 +99,9 @@ function showSent(email) {
   if (form) form.hidden = true;
   const foot = $("portal-signup-foot");
   if (foot) foot.hidden = true;
+  // The form and the dialog are gone: focus goes to what comes next.
+  const next = done && done.querySelector(".btn");
+  if (next) next.focus();
 }
 
 /** The form's own check, before anything is asked of the service. */
@@ -148,15 +144,15 @@ async function onSubmit(event) {
     });
     progress.step("work", "done");
     progress.step("send", "done");
-    progress.finish(
-      "Check your email",
-      `We sent a link to ${email}. Open it to create your account.`,
-    );
+    await progress.finish("Link sent");
     showSent(email);
   } catch (err) {
     const failed = progress.active();
     if (failed) progress.step(failed, "failed");
-    progress.finish("No link was sent", failureText(err), "err");
+    await progress.finish("No link was sent");
+    setStatus(status, `No link was sent. ${failureText(err)}`, "err");
+    const button = $("portal-signup-submit");
+    if (button) button.focus();
   }
 }
 
@@ -186,7 +182,6 @@ function init() {
   }
   const form = $("portal-signup-form");
   if (form) form.addEventListener("submit", onSubmit);
-  $("portal-signup-modal-close").addEventListener("click", () => progress.close());
   const loginLink = $("portal-signup-login-link");
   if (loginLink) loginLink.href = LOGIN_HREF;
   // machine account signup --email opens this page with the address given.

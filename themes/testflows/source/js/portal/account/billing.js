@@ -1,5 +1,5 @@
 import { ApiError, billingPortal, getBillingProducts } from "../api.js";
-import { setStatus, showSpinner } from "../ui.js";
+import { setStatus, showBusy } from "../ui.js";
 import { renews, since, titleCase, until } from "./format.js";
 import { runConfirm, runPlanPick } from "./modal.js";
 import { TIER_RANK, tierRank } from "./plans.js";
@@ -131,7 +131,7 @@ export function renderBilling(panel, account, ctx) {
    * @param {{ plan?: string }} [opts]
    */
   const openPortal = async (flow, opts = {}) => {
-    showSpinner(ctx.statusEl, "Opening Stripe");
+    showBusy("Opening Stripe");
     try {
       const data = await billingPortal(flow, opts);
       const url = String(data.url || "");
@@ -244,7 +244,7 @@ export function renderBilling(panel, account, ctx) {
   const onUpgrade = async () => {
     if (busy) return;
     setBusy(true);
-    showSpinner(ctx.statusEl, "Loading plans");
+    showBusy("Loading plans");
     try {
       const options = await planOptions("upgrade");
       setStatus(ctx.statusEl, "", "");
@@ -280,7 +280,7 @@ export function renderBilling(panel, account, ctx) {
   const onDowngrade = async () => {
     if (busy) return;
     setBusy(true);
-    showSpinner(ctx.statusEl, "Loading plans");
+    showBusy("Loading plans");
     try {
       const options = await planOptions("downgrade");
       setStatus(ctx.statusEl, "", "");

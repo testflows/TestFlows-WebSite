@@ -8,11 +8,11 @@ import {
   emailChallenge,
   emailStart,
   getAccount,
-} from "../api.js?v=3558f089ef06";
-import { clearSession } from "../session.js?v=3558f089ef06";
-import { setStatus, showSpinner } from "../ui.js?v=3558f089ef06";
-import { runConfirm } from "./modal.js?v=3558f089ef06";
-import { runStepUp } from "./stepup.js?v=3558f089ef06";
+} from "../api.js?v=7bee27897828";
+import { clearSession } from "../session.js?v=7bee27897828";
+import { setStatus, showBusy } from "../ui.js?v=7bee27897828";
+import { runConfirm } from "./modal.js?v=7bee27897828";
+import { runStepUp } from "./stepup.js?v=7bee27897828";
 
 /** How often the closing panel resumes teardown while waiting for `ready`. */
 const CLOSE_POLL_MS = 5000;
@@ -364,10 +364,21 @@ export function renderSettings(panel, account, ctx) {
       },
     });
     if (ok) {
-      setStatus(ctx.statusEl, "Closing started.", "ok");
-      const acct = await getAccount();
-      if (ctx.onAccount) ctx.onAccount(acct);
-      account = acct;
+      showBusy("Starting to close the account");
+      try {
+        const acct = await getAccount();
+        if (ctx.onAccount) ctx.onAccount(acct);
+        account = acct;
+        setStatus(ctx.statusEl, "Closing started.", "ok");
+      } catch (err) {
+        setStatus(
+          ctx.statusEl,
+          err instanceof ApiError
+            ? err.message
+            : "Closing started. Refresh to see its progress.",
+          "err"
+        );
+      }
       await refreshClose();
     }
   };
@@ -407,7 +418,7 @@ export function renderSettings(panel, account, ctx) {
       window.clearTimeout(pollTimer);
       pollTimer = 0;
     }
-    showSpinner(ctx.statusEl, "Canceling close");
+    showBusy("Canceling close");
     try {
       const result = await closeCancel();
       const acct = await getAccount();

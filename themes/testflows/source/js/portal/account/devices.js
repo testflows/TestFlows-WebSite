@@ -1,6 +1,6 @@
 import { ApiError, getDevices, logout, revokeDevice } from "../api.js";
 import { clearSession } from "../session.js";
-import { setStatus, showSpinner } from "../ui.js";
+import { setStatus, showBusy, showSpinner } from "../ui.js";
 import { ago } from "./format.js";
 import { runConfirm } from "./modal.js";
 
@@ -218,7 +218,7 @@ export function renderDevices(panel, ctx) {
     });
     if (!ok) return;
     btn.disabled = true;
-    showSpinner(ctx.statusEl, "Revoking token");
+    showBusy("Revoking token");
     try {
       await revokeDevice(sessionId);
       if (current) {
@@ -227,8 +227,9 @@ export function renderDevices(panel, ctx) {
         window.location.href = LOGIN_HREF;
         return;
       }
-      setStatus(ctx.statusEl, "Token revoked.", "ok");
+      // After the list reloads, which clears the status it shows meanwhile.
       await load();
+      setStatus(ctx.statusEl, "Token revoked.", "ok");
     } catch (err) {
       btn.disabled = false;
       setStatus(
@@ -250,7 +251,7 @@ export function renderDevices(panel, ctx) {
     if (!ok) return;
     btn.disabled = true;
     everywhereBtn.disabled = true;
-    showSpinner(ctx.statusEl, "Revoking all tokens");
+    showBusy("Revoking all tokens");
     try {
       await logout(true);
     } catch (err) {

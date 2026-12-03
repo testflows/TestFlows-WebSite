@@ -1,5 +1,5 @@
 import { ApiError, downloadBillingInvoice, getBillingInvoices } from "../api.js";
-import { setStatus, showSpinner } from "../ui.js";
+import { setStatus, showBusy, showSpinner } from "../ui.js";
 import { compactDatetime, eur, titleCase } from "./format.js";
 import { makePager } from "./pager.js";
 import { paintEmpty } from "./table.js";
@@ -150,7 +150,7 @@ export function renderInvoices(panel, ctx) {
    */
   const openInvoice = async (invoiceId, btn) => {
     btn.disabled = true;
-    showSpinner(ctx.statusEl, "Opening invoice");
+    showBusy("Opening invoice");
     try {
       const data = await downloadBillingInvoice(invoiceId);
       const url = String(data.url || "");

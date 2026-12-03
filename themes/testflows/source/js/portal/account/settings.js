@@ -10,7 +10,7 @@ import {
   getAccount,
 } from "../api.js";
 import { clearSession } from "../session.js";
-import { setStatus, showSpinner } from "../ui.js";
+import { setStatus, showBusy } from "../ui.js";
 import { runConfirm } from "./modal.js";
 import { runStepUp } from "./stepup.js";
 
@@ -364,10 +364,21 @@ export function renderSettings(panel, account, ctx) {
       },
     });
     if (ok) {
-      setStatus(ctx.statusEl, "Closing started.", "ok");
-      const acct = await getAccount();
-      if (ctx.onAccount) ctx.onAccount(acct);
-      account = acct;
+      showBusy("Starting to close the account");
+      try {
+        const acct = await getAccount();
+        if (ctx.onAccount) ctx.onAccount(acct);
+        account = acct;
+        setStatus(ctx.statusEl, "Closing started.", "ok");
+      } catch (err) {
+        setStatus(
+          ctx.statusEl,
+          err instanceof ApiError
+            ? err.message
+            : "Closing started. Refresh to see its progress.",
+          "err"
+        );
+      }
       await refreshClose();
     }
   };
@@ -407,7 +418,7 @@ export function renderSettings(panel, account, ctx) {
       window.clearTimeout(pollTimer);
       pollTimer = 0;
     }
-    showSpinner(ctx.statusEl, "Canceling close");
+    showBusy("Canceling close");
     try {
       const result = await closeCancel();
       const acct = await getAccount();

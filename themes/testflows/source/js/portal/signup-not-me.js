@@ -7,7 +7,7 @@
  */
 
 import { signupNotMe, ApiError } from "./api.js";
-import { setStatus, showSpinner } from "./ui.js";
+import { setStatus, showBusy } from "./ui.js";
 
 function $(id) {
   return document.getElementById(id);
@@ -28,7 +28,7 @@ async function onClick(magic, allow) {
   const status = $("portal-not-me-status");
   const buttons = [$("portal-not-me-submit"), $("portal-not-me-allow")];
   buttons.forEach((b) => b && (b.disabled = true));
-  showSpinner(status, allow ? "Allowing signup emails" : "Stopping signup emails");
+  showBusy(allow ? "Allowing signup emails" : "Stopping signup emails");
   try {
     const done = await signupNotMe(magic, allow);
     showSuppressed(done.suppressed);

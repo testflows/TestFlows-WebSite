@@ -7,7 +7,7 @@
  */
 
 import { signupAccept, ApiError } from "./api.js";
-import { setStatus, showSpinner } from "./ui.js";
+import { setStatus, showBusy } from "./ui.js";
 
 const LOGIN_HREF = "/machine/portal/login/";
 
@@ -47,7 +47,7 @@ async function onClick(magic) {
   const status = $("portal-accept-status");
   const button = $("portal-accept-submit");
   if (button) button.disabled = true;
-  showSpinner(status, "Creating your account");
+  showBusy("Creating your account");
   try {
     const done = await signupAccept(magic);
     // The link is spent: a reload or a back must not post it again.

@@ -66,9 +66,6 @@ permalink: machine/portal/signup/index.html
         <div id="portal-signup-turnstile" class="portal-signup-turnstile" data-sitekey="0x4AAAAAAGdmIaVxjAKtCvee"></div>
         <p class="portal-hint" id="portal-signup-modal-note" hidden></p>
         <p class="portal-step-elapsed" id="portal-signup-modal-elapsed" aria-hidden="true"></p>
-        <div class="portal-actions" id="portal-signup-modal-actions" hidden>
-            <button type="button" class="btn btn-primary" id="portal-signup-modal-close">Close</button>
-        </div>
     </div>
 </div>
 <script type="module" src="/js/portal/signup.js"></script>

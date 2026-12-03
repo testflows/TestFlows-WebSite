@@ -7,7 +7,7 @@
  * to be: the work is what a request costs.
  */
 
-import { contactSend } from "./api.js?v=3558f089ef06";
+import { contactSend } from "./api.js?v=7bee27897828";
 
 const MACHINE_TOPICS = ["Machine product question", "Machine feedback"];
 

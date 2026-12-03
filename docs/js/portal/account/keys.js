@@ -5,11 +5,11 @@ import {
   tokenCreate,
   tokenRevoke,
   tokenUpdate,
-} from "../api.js?v=3558f089ef06";
-import { setStatus, showSpinner } from "../ui.js?v=3558f089ef06";
-import { compactDatetime, expiresWithDays } from "./format.js?v=3558f089ef06";
-import { runConfirm, runPrompt } from "./modal.js?v=3558f089ef06";
-import { runStepUp } from "./stepup.js?v=3558f089ef06";
+} from "../api.js?v=7bee27897828";
+import { setStatus, showSpinner } from "../ui.js?v=7bee27897828";
+import { compactDatetime, expiresWithDays } from "./format.js?v=7bee27897828";
+import { runConfirm, runPrompt } from "./modal.js?v=7bee27897828";
+import { runStepUp } from "./stepup.js?v=7bee27897828";
 
 /**
  * CLI-parity expiry: positive day count → ISO UTC, or null if invalid.
@@ -214,13 +214,14 @@ export function renderKeys(panel, ctx) {
       },
     });
     if (ok) {
+      /** @type {HTMLFormElement} */ (createBox).reset();
+      // After the list reloads, which clears the status it shows meanwhile.
+      await load();
       setStatus(
         ctx.statusEl,
         "API key created. Copy it now - it won't be shown again.",
         "ok"
       );
-      /** @type {HTMLFormElement} */ (createBox).reset();
-      await load();
     }
   });
 
@@ -287,8 +288,8 @@ export function renderKeys(panel, ctx) {
         tokenUpdate(tokenId, code, { expiresAt, onPow }),
     });
     if (ok) {
-      setStatus(ctx.statusEl, "Expiry updated.", "ok");
       await load();
+      setStatus(ctx.statusEl, "Expiry updated.", "ok");
     }
   };
 
@@ -305,8 +306,8 @@ export function renderKeys(panel, ctx) {
         tokenUpdate(tokenId, code, { clearExpiry: true, onPow }),
     });
     if (ok) {
-      setStatus(ctx.statusEl, "Expiry cleared.", "ok");
       await load();
+      setStatus(ctx.statusEl, "Expiry cleared.", "ok");
     }
   };
 
@@ -330,8 +331,8 @@ export function renderKeys(panel, ctx) {
       confirm: (code, onPow) => tokenRevoke(tokenId, code, { onPow }),
     });
     if (ok) {
-      setStatus(ctx.statusEl, "API key deleted.", "ok");
       await load();
+      setStatus(ctx.statusEl, "API key deleted.", "ok");
     }
   };
 

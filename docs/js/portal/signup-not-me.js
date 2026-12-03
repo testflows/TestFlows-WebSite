@@ -6,8 +6,8 @@
  * The link's token rides the URL fragment, `#m=...`, which no server is sent.
  */
 
-import { signupNotMe, ApiError } from "./api.js?v=3558f089ef06";
-import { setStatus, showSpinner } from "./ui.js?v=3558f089ef06";
+import { signupNotMe, ApiError } from "./api.js?v=7bee27897828";
+import { setStatus, showBusy } from "./ui.js?v=7bee27897828";
 
 function $(id) {
   return document.getElementById(id);
@@ -28,7 +28,7 @@ async function onClick(magic, allow) {
   const status = $("portal-not-me-status");
   const buttons = [$("portal-not-me-submit"), $("portal-not-me-allow")];
   buttons.forEach((b) => b && (b.disabled = true));
-  showSpinner(status, allow ? "Allowing signup emails" : "Stopping signup emails");
+  showBusy(allow ? "Allowing signup emails" : "Stopping signup emails");
   try {
     const done = await signupNotMe(magic, allow);
     showSuppressed(done.suppressed);

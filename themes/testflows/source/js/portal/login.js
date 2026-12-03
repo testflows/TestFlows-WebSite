@@ -1,7 +1,7 @@
 import { loginStart, loginVerify, ApiError } from "./api.js";
 import { looksLikeEmail } from "./errors.js";
 import { getEmail, isSignedIn, setSession } from "./session.js";
-import { setStatus, showSpinner } from "./ui.js";
+import { POW_LABEL, resumeBusy, setStatus, showBusy, updateBusy } from "./ui.js";
 
 const ACCOUNT_HREF = "/machine/portal/account/";
 const SIGNUP_HREF = "/machine/portal/signup/";
@@ -37,8 +37,9 @@ function showCodeStep() {
   }
 }
 
-function makePow(status, label) {
-  return () => showSpinner(status, label);
+/** The busy dialog says so when a request's proof of work starts. */
+function onPow() {
+  updateBusy(POW_LABEL);
 }
 
 /**
@@ -57,9 +58,9 @@ async function sendCode(resend = false) {
     return;
   }
   setBusy(true);
-  showSpinner(status, resend ? "Resending code" : "Sending a code");
+  showBusy(resend ? "Resending code" : "Sending a code");
   try {
-    await loginStart(email, makePow(status, "Working"));
+    await loginStart(email, onPow, resumeBusy);
     setStatus(
       status,
       resend
@@ -67,6 +68,8 @@ async function sendCode(resend = false) {
         : `Check ${email} for a sign-in code.`,
       "ok"
     );
+    // Enabled first: a disabled code field cannot take focus.
+    setBusy(false);
     showCodeStep();
   } catch (err) {
     const msg =
@@ -100,9 +103,9 @@ async function onCodeSubmit(event) {
     return;
   }
   setBusy(true);
-  showSpinner(status, "Verifying code");
+  showBusy("Verifying code");
   try {
-    const auth = await loginVerify(email, code, makePow(status, "Working"));
+    const auth = await loginVerify(email, code, onPow, resumeBusy);
     // The API set the HttpOnly session cookie; store only the local UI hint.
     setSession(email, auth.expires_at);
     window.location.href = ACCOUNT_HREF;

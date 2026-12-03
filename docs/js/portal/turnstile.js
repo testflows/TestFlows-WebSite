@@ -25,25 +25,30 @@ let rendered = null;
 function load() {
   if (!loading) {
     loading = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      // A failed load removes its script and forgets it, so a late answer
+      // from it neither settles the next load nor leaves two scripts.
+      let settled = false;
+      const settle = (fn, value) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        fn(value);
+      };
       const fail = (message) => {
         loading = null;
-        reject(new Error(message));
+        script.remove();
+        settle(reject, new Error(message));
       };
       const timer = setTimeout(
         () => fail("The signup check did not load. Check your connection and try again."),
         LOAD_MS,
       );
-      window[ONLOAD] = () => {
-        clearTimeout(timer);
-        resolve(window.turnstile);
-      };
-      const script = document.createElement("script");
+      window[ONLOAD] = () => settle(resolve, window.turnstile);
       script.src = SCRIPT_URL;
       script.async = true;
-      script.onerror = () => {
-        clearTimeout(timer);
+      script.onerror = () =>
         fail("The signup check could not load. A blocker may stop challenges.cloudflare.com.");
-      };
       document.head.appendChild(script);
     });
   }
@@ -79,6 +84,8 @@ export async function token(container, onInteractive) {
       sitekey: container.dataset.sitekey,
       action: ACTION,
       appearance: "interaction-only",
+      // The checkbox fills the dialog's width: a fixed 300px overflows a phone.
+      size: "flexible",
       callback: (value) => done(resolve, value),
       "before-interactive-callback": () => {
         clearTimeout(timer);

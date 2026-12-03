@@ -6,8 +6,8 @@
  * The link's magic rides the URL fragment, `#m=...`, which no server is sent.
  */
 
-import { signupAccept, ApiError } from "./api.js?v=3558f089ef06";
-import { setStatus, showSpinner } from "./ui.js?v=3558f089ef06";
+import { signupAccept, ApiError } from "./api.js?v=7bee27897828";
+import { setStatus, showBusy } from "./ui.js?v=7bee27897828";
 
 const LOGIN_HREF = "/machine/portal/login/";
 
@@ -47,7 +47,7 @@ async function onClick(magic) {
   const status = $("portal-accept-status");
   const button = $("portal-accept-submit");
   if (button) button.disabled = true;
-  showSpinner(status, "Creating your account");
+  showBusy("Creating your account");
   try {
     const done = await signupAccept(magic);
     // The link is spent: a reload or a back must not post it again.

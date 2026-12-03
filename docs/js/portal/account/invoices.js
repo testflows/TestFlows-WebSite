@@ -1,8 +1,8 @@
-import { ApiError, downloadBillingInvoice, getBillingInvoices } from "../api.js?v=3558f089ef06";
-import { setStatus, showSpinner } from "../ui.js?v=3558f089ef06";
-import { compactDatetime, eur, titleCase } from "./format.js?v=3558f089ef06";
-import { makePager } from "./pager.js?v=3558f089ef06";
-import { paintEmpty } from "./table.js?v=3558f089ef06";
+import { ApiError, downloadBillingInvoice, getBillingInvoices } from "../api.js?v=7bee27897828";
+import { setStatus, showBusy, showSpinner } from "../ui.js?v=7bee27897828";
+import { compactDatetime, eur, titleCase } from "./format.js?v=7bee27897828";
+import { makePager } from "./pager.js?v=7bee27897828";
+import { paintEmpty } from "./table.js?v=7bee27897828";
 
 /**
  * @param {HTMLElement} panel
@@ -150,7 +150,7 @@ export function renderInvoices(panel, ctx) {
    */
   const openInvoice = async (invoiceId, btn) => {
     btn.disabled = true;
-    showSpinner(ctx.statusEl, "Opening invoice");
+    showBusy("Opening invoice");
     try {
       const data = await downloadBillingInvoice(invoiceId);
       const url = String(data.url || "");

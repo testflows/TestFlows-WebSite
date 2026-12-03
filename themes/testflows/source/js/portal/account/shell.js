@@ -11,7 +11,7 @@ import {
 import { runConfirm, runPurchase } from "./modal.js";
 import { confirmPurchase } from "./purchase.js";
 import { clearSession, getEmail, isSignedIn, refreshDue } from "../session.js";
-import { setRefreshBusy, setStatus, showSpinner } from "../ui.js";
+import { setRefreshBusy, setStatus, showBusy, showSpinner } from "../ui.js";
 import { renderOverview } from "./overview.js";
 import { renderSessions } from "./sessions.js";
 import { renderCredits } from "./credits.js";
@@ -288,7 +288,7 @@ async function onLogout(event) {
     $("portal-account-logout")
   );
   if (button) button.disabled = true;
-  showSpinner(statusEl(), "Signing out");
+  showBusy("Signing out");
   try {
     await logout();
   } catch (err) {

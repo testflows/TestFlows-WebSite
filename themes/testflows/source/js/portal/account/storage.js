@@ -1,5 +1,5 @@
 import { ApiError, getAccount, provisionStorage } from "../api.js";
-import { setStatus, showSpinner } from "../ui.js";
+import { setStatus, showBusy } from "../ui.js";
 import { fillPct, humanSize, renderFillBar } from "./format.js";
 
 const POLL_MS = 2500;
@@ -81,7 +81,7 @@ export function renderStorage(panel, account, ctx) {
 
   const provision = async (btn) => {
     btn.disabled = true;
-    showSpinner(ctx.statusEl, "Provisioning storage");
+    showBusy("Provisioning storage");
     try {
       let result = await provisionStorage();
       let polls = 0;
@@ -90,7 +90,6 @@ export function renderStorage(panel, account, ctx) {
         (result.status === "in_progress" || !result.provisioned) &&
         polls < MAX_POLLS
       ) {
-        showSpinner(ctx.statusEl, "Provisioning storage");
         await new Promise((r) => setTimeout(r, POLL_MS));
         result = await provisionStorage();
         polls += 1;

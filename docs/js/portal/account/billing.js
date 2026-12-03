@@ -1,8 +1,8 @@
-import { ApiError, billingPortal, getBillingProducts } from "../api.js?v=3558f089ef06";
-import { setStatus, showSpinner } from "../ui.js?v=3558f089ef06";
-import { renews, since, titleCase, until } from "./format.js?v=3558f089ef06";
-import { runConfirm, runPlanPick } from "./modal.js?v=3558f089ef06";
-import { TIER_RANK, tierRank } from "./plans.js?v=3558f089ef06";
+import { ApiError, billingPortal, getBillingProducts } from "../api.js?v=7bee27897828";
+import { setStatus, showBusy } from "../ui.js?v=7bee27897828";
+import { renews, since, titleCase, until } from "./format.js?v=7bee27897828";
+import { runConfirm, runPlanPick } from "./modal.js?v=7bee27897828";
+import { TIER_RANK, tierRank } from "./plans.js?v=7bee27897828";
 
 /**
  * @param {HTMLElement} host
@@ -131,7 +131,7 @@ export function renderBilling(panel, account, ctx) {
    * @param {{ plan?: string }} [opts]
    */
   const openPortal = async (flow, opts = {}) => {
-    showSpinner(ctx.statusEl, "Opening Stripe");
+    showBusy("Opening Stripe");
     try {
       const data = await billingPortal(flow, opts);
       const url = String(data.url || "");
@@ -244,7 +244,7 @@ export function renderBilling(panel, account, ctx) {
   const onUpgrade = async () => {
     if (busy) return;
     setBusy(true);
-    showSpinner(ctx.statusEl, "Loading plans");
+    showBusy("Loading plans");
     try {
       const options = await planOptions("upgrade");
       setStatus(ctx.statusEl, "", "");
@@ -280,7 +280,7 @@ export function renderBilling(panel, account, ctx) {
   const onDowngrade = async () => {
     if (busy) return;
     setBusy(true);
-    showSpinner(ctx.statusEl, "Loading plans");
+    showBusy("Loading plans");
     try {
       const options = await planOptions("downgrade");
       setStatus(ctx.statusEl, "", "");

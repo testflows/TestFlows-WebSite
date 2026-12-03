@@ -7,25 +7,25 @@ import {
   getTerms,
   logout,
   refreshSession,
-} from "../api.js?v=3558f089ef06";
-import { runConfirm, runPurchase } from "./modal.js?v=3558f089ef06";
-import { confirmPurchase } from "./purchase.js?v=3558f089ef06";
-import { clearSession, getEmail, isSignedIn, refreshDue } from "../session.js?v=3558f089ef06";
-import { setRefreshBusy, setStatus, showSpinner } from "../ui.js?v=3558f089ef06";
-import { renderOverview } from "./overview.js?v=3558f089ef06";
-import { renderSessions } from "./sessions.js?v=3558f089ef06";
-import { renderCredits } from "./credits.js?v=3558f089ef06";
-import { renderActivity } from "./activity.js?v=3558f089ef06";
-import { renderBuy } from "./buy.js?v=3558f089ef06";
-import { renderBilling } from "./billing.js?v=3558f089ef06";
-import { renderInvoices } from "./invoices.js?v=3558f089ef06";
-import { renderOrders } from "./orders.js?v=3558f089ef06";
-import { renderKeys } from "./keys.js?v=3558f089ef06";
-import { renderDevices } from "./devices.js?v=3558f089ef06";
-import { renderStorage } from "./storage.js?v=3558f089ef06";
-import { renderSettings } from "./settings.js?v=3558f089ef06";
-import { enhanceSelects } from "./select.js?v=3558f089ef06";
-import { todayDate } from "./format.js?v=3558f089ef06";
+} from "../api.js?v=7bee27897828";
+import { runConfirm, runPurchase } from "./modal.js?v=7bee27897828";
+import { confirmPurchase } from "./purchase.js?v=7bee27897828";
+import { clearSession, getEmail, isSignedIn, refreshDue } from "../session.js?v=7bee27897828";
+import { setRefreshBusy, setStatus, showBusy, showSpinner } from "../ui.js?v=7bee27897828";
+import { renderOverview } from "./overview.js?v=7bee27897828";
+import { renderSessions } from "./sessions.js?v=7bee27897828";
+import { renderCredits } from "./credits.js?v=7bee27897828";
+import { renderActivity } from "./activity.js?v=7bee27897828";
+import { renderBuy } from "./buy.js?v=7bee27897828";
+import { renderBilling } from "./billing.js?v=7bee27897828";
+import { renderInvoices } from "./invoices.js?v=7bee27897828";
+import { renderOrders } from "./orders.js?v=7bee27897828";
+import { renderKeys } from "./keys.js?v=7bee27897828";
+import { renderDevices } from "./devices.js?v=7bee27897828";
+import { renderStorage } from "./storage.js?v=7bee27897828";
+import { renderSettings } from "./settings.js?v=7bee27897828";
+import { enhanceSelects } from "./select.js?v=7bee27897828";
+import { todayDate } from "./format.js?v=7bee27897828";
 
 const LOGIN_HREF = "/machine/portal/login/";
 
@@ -288,7 +288,7 @@ async function onLogout(event) {
     $("portal-account-logout")
   );
   if (button) button.disabled = true;
-  showSpinner(statusEl(), "Signing out");
+  showBusy("Signing out");
   try {
     await logout();
   } catch (err) {

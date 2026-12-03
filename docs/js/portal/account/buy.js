@@ -7,10 +7,10 @@ import {
   getBillingOrder,
   getBillingProducts,
   newRequestId,
-} from "../api.js?v=3558f089ef06";
-import { setStatus, showSpinner } from "../ui.js?v=3558f089ef06";
-import { credits, eur, titleCase } from "./format.js?v=3558f089ef06";
-import { RECOMMENDED_TIER, tierRank } from "./plans.js?v=3558f089ef06";
+} from "../api.js?v=7bee27897828";
+import { noteStatus, setStatus, showBusy, showSpinner } from "../ui.js?v=7bee27897828";
+import { credits, eur, titleCase } from "./format.js?v=7bee27897828";
+import { RECOMMENDED_TIER, tierRank } from "./plans.js?v=7bee27897828";
 
 /**
  * @param {string|undefined} url
@@ -302,13 +302,15 @@ export function renderBuy(panel, account, ctx) {
   const startSwitch = async (flow, tier) => {
     if (busy) return;
     setBusy(true);
-    showSpinner(ctx.statusEl, "Opening Stripe");
+    showBusy("Opening Stripe");
     try {
       const data = await billingPortal(flow, { plan: tier });
       const url = String(data.url || "");
       if (url) {
         openStripe(url);
         setStatus(ctx.statusEl, "Continue in Stripe.", "ok");
+      } else {
+        setStatus(ctx.statusEl, "Billing link unavailable.", "err");
       }
     } catch (err) {
       setStatus(
@@ -330,7 +332,7 @@ export function renderBuy(panel, account, ctx) {
   const startCheckout = async (priceId, kind) => {
     if (!priceId || busy) return;
     setBusy(true);
-    showSpinner(ctx.statusEl, "Opening Stripe");
+    showBusy("Opening Stripe");
     try {
       const requestId = newRequestId();
       const result =
@@ -374,13 +376,15 @@ export function renderBuy(panel, account, ctx) {
       try {
         const order = await getBillingOrder(orderId);
         const st = String(order.status || "");
+        // In the background: another operation may run meanwhile, and its
+        // busy dialog is its own to close.
         if (st === "paid" || st === "fulfilled" || st === "credited") {
-          setStatus(ctx.statusEl, "Purchase completed.", "ok");
+          noteStatus(ctx.statusEl, "Purchase completed.", "ok");
           await refreshAfterPurchase();
           return;
         }
         if (st === "canceled" || st === "cancelled" || st === "failed") {
-          setStatus(ctx.statusEl, `Order ${st}.`, "info");
+          noteStatus(ctx.statusEl, `Order ${st}.`, "info");
           return;
         }
       } catch {
