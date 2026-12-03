@@ -67,8 +67,13 @@ Write as an experienced engineer explaining the system to another engineer.
   executes: "the machine's kernel", "the machine's date", "a program in the
   machine". Never "the guest".
 - **"Machine"**, capitalized with no article, is the product and service:
-  "Machine refuses the change", "Machine records every exit". A page names it
+  "Machine is in public beta", "Machine replays a run exactly". A page names it
   "TestFlows Machine" at its first mention.
+- **Make the product the subject only when nothing more specific fits.**
+  "Machine" and "the machine" differ only by a capital and an article, which
+  a reader skims past and a listener cannot hear. Name what acts instead:
+  "the command refuses the change", "the run records every exit", not
+  "Machine refuses the change".
 - **"the Machine"** appears only as part of a name: the Machine API, the
   Machine SDK, the Machine skill, the Machine client. Never "the Machine"
   alone for the product, which reads as the virtual machine at the start of a
