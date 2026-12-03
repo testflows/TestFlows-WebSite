@@ -2,7 +2,7 @@
 
 # Trademark Policy
 
-<p class="legal-updated">Last updated: 1 December 2026</p>
+<p class="legal-updated">Last updated: 3 December 2026</p>
 
 TestFlows® is a registered trademark of Katteli Inc. in the United States.
 Our logos are also trademarks of Katteli Inc.: the TestFlows symbol and the
@@ -17,8 +17,8 @@ or not a particular use is covered by a registration.
 
 ## 1. Open source and our Marks
 
-The TestFlows Framework, the TestFlows Machine SDKs and the TestFlows Machine
-examples are published under the Apache License 2.0. That license lets you
+The TestFlows Framework, the TestFlows Machine Python SDK and the TestFlows
+Machine examples are published under the Apache License 2.0. That license lets you
 use, change and share the code. It gives no rights in our Marks, as its
 Section 6 states. This policy is what governs the name and the logos,
 including in copies of that code.

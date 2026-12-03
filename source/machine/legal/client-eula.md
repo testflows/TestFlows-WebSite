@@ -1,6 +1,6 @@
 ---
 title: "Client EULA"
-description: End User License Agreement for the TestFlows Machine client and SDK core.
+description: End User License Agreement for the TestFlows Machine client and Python SDK Core.
 layout: legal
 legal_family: machine
 permalink: machine/legal/client-eula/index.html
@@ -8,12 +8,12 @@ permalink: machine/legal/client-eula/index.html
 
 # Client End User License Agreement
 
-<p class="legal-updated">Last updated: 9 November 2026</p>
+<p class="legal-updated">Last updated: 3 December 2026</p>
 <p class="legal-updated">Agreement version: 2026-12-01.1</p>
 
 Katteli Inc. (“**Katteli**,” “**we**,” “**us**,” or “**our**”)
 
-This End User License Agreement (the “**EULA**”) licenses the Machine client and the SDK core. It is part of the Agreement under the
+This End User License Agreement (the “**EULA**”) licenses the Machine client and the Python SDK Core. It is part of the Agreement under the
 [Terms of Service](/machine/legal/terms-of-service/) (the “**Terms**”).
 “**Customer**” and “**Services**” have the meanings given in the Terms.
 
@@ -21,11 +21,10 @@ This End User License Agreement (the “**EULA**”) licenses the Machine client
 
 “**Licensed Software**” means all proprietary software Katteli makes available
 for use with the Services, including the client program `machine` (the
-“**Client**”), the compiled core that a TestFlows Machine SDK runs on, such as
-the one the Python SDK runs on (each, an “**SDK Core**”), and their components,
-agents and updates, other than open-source components under Section 3. A
-TestFlows Machine SDK itself, such as the Python SDK `testflows.machine`, is
-licensed under its own open-source license and is not Licensed Software.
+“**Client**”), the compiled core that the Python SDK runs on (the “**Python SDK Core**”),
+and their components, agents and updates, other than open-source components
+under Section 3. The Python SDK `testflows.machine` itself is licensed under
+its own open-source license and is not Licensed Software.
 
 Katteli and its licensors retain all right, title and interest in the Licensed
 Software. No rights are granted except those expressly stated in this EULA, and
@@ -106,7 +105,7 @@ it is not cured within ten (10) days after we notify you. You may not keep
 using the Licensed Software under a previous version.
 
 When the license ends, stop using the Licensed Software and delete the Client,
-the SDK Core and every other copy, except a copy kept only in a routine backup
+the Python SDK Core and every other copy, except a copy kept only in a routine backup
 or under a legal retention duty, which may not be used and must be deleted in
 the ordinary retention cycle. If the license ends because you did not accept a
 changed EULA or because you breached this EULA, you must also close your

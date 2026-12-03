@@ -28,7 +28,7 @@
 # The latest is installed only when it is newer than the installed client. An older one
 # is installed when its version is named with --version.
 #
-# It also installs the Python SDK core, the one file the SDK runs on, checked the same
+# It also installs the Python SDK Core, the one file the SDK runs on, checked the same
 # way, to ~/.testflows/machine/sdk/_testflows_machine_core.abi3.so.
 #
 # On first run the client unpacks itself into ~/.cache/machine/.
@@ -1053,7 +1053,7 @@ sha256_of() {
 # platform_asset: the file each release publishes for this system, and how it installs:
 # "binary", one self-extracting file, or "tree", a .tar.gz unpacked into its own folder.
 # Sets ASSET, KIND and PLATFORM, its name for messages, PLATFORM_ID, its name in a signed
-# release line, and CORE_ASSET, the Python SDK core the release publishes for this system;
+# release line, and CORE_ASSET, the Python SDK Core the release publishes for this system;
 # fails for a system no release is built for.
 platform_asset() {
     case "$(uname -s)-$(uname -m)" in
@@ -1609,14 +1609,14 @@ next_in_env() {
     path_line "$dir"
 }
 
-# The Python SDK core: the one file the SDK loads, licensed and published as the client
+# The Python SDK Core: the one file the SDK loads, licensed and published as the client
 # is, one for each system the client is built for. It is installed under one name on
 # every system, in the client's own folder, where the SDK looks for it, with the release
 # it came from beside it.
 CORE_FILE="_testflows_machine_core.abi3.so"
 CORE_DIR_NAME=".testflows/machine/sdk"
 
-# install_core RELEASE: put RELEASE's Python SDK core in place, as the client is: downloaded
+# install_core RELEASE: put RELEASE's Python SDK Core in place, as the client is: downloaded
 # signed in, its checksum and signature checked, then renamed into place. Skipped where
 # it is that release's already, and for a release from before the core shipped. A
 # download that fails leaves the client installed and says so.
@@ -1627,7 +1627,7 @@ install_core() {
     if [ "$version" = "$release" ] && [ -s "$dir/$CORE_FILE" ]; then
         return 0
     fi
-    mkdir -p "$dir" || { warn "Could not create $(tilde "$dir"); the Python SDK core was not installed."; return 0; }
+    mkdir -p "$dir" || { warn "Could not create $(tilde "$dir"); the Python SDK Core was not installed."; return 0; }
     TMP="$(mktemp "$dir/.core.XXXXXX")" || { warn "Could not write to $(tilde "$dir")."; return 0; }
     SUMFILE="$TMP.sha256"
     # Quiet: a release from before the core answers 404, which is said below.
@@ -1635,9 +1635,9 @@ install_core() {
     if ! release_fetch "$release/$CORE_ASSET" "$TMP"; then
         FETCH_QUIET=false
         if [ "$FETCH_STATUS" = "final" ]; then
-            say "  ${DIM}Release $release has no Python SDK core.${RESET}"
+            say "  ${DIM}Release $release has no Python SDK Core.${RESET}"
         else
-            warn "Could not download the Python SDK core. Run this again to install it."
+            warn "Could not download the Python SDK Core. Run this again to install it."
         fi
         rm -f "$TMP" "$SUMFILE"
         TMP=""
@@ -1646,7 +1646,7 @@ install_core() {
     fi
     FETCH_QUIET=false
     if $NO_CHECKSUM; then
-        warn "--no-checksum: the Python SDK core's checksum and signature were not checked."
+        warn "--no-checksum: the Python SDK Core's checksum and signature were not checked."
     # The client is already in place: a core that fails its check is left
     # out with a warning, never reported as an install that did not happen.
     # The subshell keeps verify_download's exit to the core alone. Its
@@ -1656,7 +1656,7 @@ install_core() {
         rm -f "$TMP" "$SUMFILE"
         TMP=""
         SUMFILE=""
-        warn "The Python SDK core was not installed."
+        warn "The Python SDK Core was not installed."
         reason="$(printf '%s\n' "$refusal" | sed -n '/✗/{s/^.*✗[^ ]* //;s/, so it was not installed\.$/./;p;q;}')"
         [ -z "$reason" ] || say "  $reason" >&2
         # A signature or release line refused refuses again: no command to
@@ -1673,7 +1673,7 @@ install_core() {
     rm -f "$SUMFILE"
     TMP=""
     SUMFILE=""
-    ok "Installed the Python SDK core to $(tilde "$dir/$CORE_FILE")"
+    ok "Installed the Python SDK Core to $(tilde "$dir/$CORE_FILE")"
 }
 
 # up_to_date VERSION TARGET: the latest is installed already; say so, and how to

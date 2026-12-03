@@ -47,7 +47,7 @@ instead, which is not on your `PATH`, and `~/.local/bin` holds `machine-env`
 alone. If `~/.local/bin` isn't on your `PATH` yet and your shell is bash or
 zsh, the installer offers to add it to `~/.bashrc` or `~/.zshrc`. Otherwise,
 or if you decline, it shows you the line to add yourself.
-The installer also puts the SDK Core,
+The installer also puts the Python SDK Core,
 which the [Python SDK](python-sdk.md#installing) runs on, in
 `~/.testflows/machine/sdk`, checked the same way. Run the same command again
 whenever you want to update.

@@ -6,7 +6,7 @@
 
 Each plan is priced for one user. A team takes a plan for each of its users. Starter, Plus and Pro start from a free account: your person signs up at https://testflows.com/machine/portal/signup/, then subscribes on the account page or with `machine account buy-plan`.
 
-TestFlows Machine is in public beta. Backward compatibility isn't guaranteed yet, and you may need to update the client and the SDK Core often.
+TestFlows Machine is in public beta. Backward compatibility isn't guaranteed yet, and you may need to update the client and the Python SDK Core often.
 
 ## Plans
 

@@ -71,7 +71,7 @@ container that Compose recreates, or `start --fresh` replaces, is a new
 container and starts without the limit.
 
 `memory` limits the memory a container's processes may use, as its cgroup's
-`memory.max`. A limit below what they use makes the guest kernel reclaim
+`memory.max`. A limit below what they use makes the machine's kernel reclaim
 memory, and its out-of-memory killer kill a process of the container when it
 cannot. A process killed that way exits 137, by SIGKILL:
 

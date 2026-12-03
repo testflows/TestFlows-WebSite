@@ -7,8 +7,8 @@ terminal, you can call it from a program.
 
 ## Installing
 
-The SDK runs on the SDK Core, a proprietary compiled module licensed under the
-[Client EULA](/machine/legal/client-eula/). The SDK Core is not on PyPI. The
+The SDK runs on the Python SDK Core, a proprietary compiled module licensed under the
+[Client EULA](/machine/legal/client-eula/). The Python SDK Core is not on PyPI. The
 client's installer installs it with the client, so install the client first:
 
 ```bash
@@ -25,9 +25,9 @@ It needs Python 3.11 or later, on the systems the client runs on: Linux x86_64
 and arm64, and Macs with Apple Silicon. If you need another platform,
 [contact us](/contact.html?topic=machine).
 
-Without the SDK Core, `import testflows.machine.v1` raises `ImportError` with
+Without the Python SDK Core, `import testflows.machine.v1` raises `ImportError` with
 the installer's command. Running the installer again updates the client and
-the SDK Core together.
+the Python SDK Core together.
 
 ## Hello Machine
 
@@ -166,7 +166,7 @@ These are the calls used most often:
 | `run.replay()`, `run.play(...)`, `run.diff(...)` | replays and compares |
 | `run.hash()` | the hashes of the machine as it stands, memory and the disk included, as [`machine hash`](commands.md#machine-hash) |
 | `run.dump(show="regs")`, `run.vcpu()` | the machine's state, and where one vCPU stopped |
-| `run.rng()`, `run.rng.seed(7)`, `run.fork(at="^booted", rng_seed=7)` | the RNG device's seed, seeding it again, and a branch whose guest draws other random numbers |
+| `run.rng()`, `run.rng.seed(7)`, `run.fork(at="^booted", rng_seed=7)` | the RNG device's seed, seeding it again, and a branch whose machine draws other random numbers |
 | `run.run(irq_delay="blk=1ms", timer_slack="0:20ms")`, `run.irq.pending()` | hold interrupts a drawn time, draw how late a timer may be, and list the interrupts owed and held |
 | `run.describe()`, `run.state()`, `run.now()`, `run.entries(...)` | reads it |
 | `run.output(...)` | reads what it printed |
@@ -187,7 +187,7 @@ These are the calls used most often:
 | `run.tasks()`, `run.focus.add(...)`, `run.irq(...)`, `run.vtime.rate(...)` | steers the machine |
 | `run.inject.add("syscall", "read", "valid", in_="/usr/bin/app", pick=1, prob=0.1)`, `run.inject.add("syscall", "read", delay="0:20ms", in_="/usr/bin/app")`, `run.inject.add("disk", in_="all", prob=0.01)`, `run.inject.add("function", "malloc", ret=0, prob=0.01, in_="/usr/bin/app")`, `run.inject.add("disk-corrupt", in_="all", file="/var/lib/db/*/data.bin", op="write", bytes=8, times=1)`, `run.inject()`, `run.inject.delete(2)`, `run.inject.clear()` | injects faults as `machine inject` does: system calls fail with chosen errors or wait first, a program's function returns `ret` without running, and the kernel's disk, allocation, usercopy and futex-access sites fail, and the disk corrupts, tears or loses data; lists the faults with their counts, and deletes them; `in_` takes the words `--in` takes, `delay` the span `--delay` takes, `at` the tid whose files hold the function, as `--at` takes it, and `file`, `op`, `sectors` and `bytes` the disk options |
 | `run.tasks.exist("/usr/bin/app")` | returns the tasks running that program, comm, tid or tgid now, or raises `NotFound`; it changes nothing |
-| `run.task(tid)` | a guest task to debug, by its tid: `registers()`, `read(address, size)`, `address("main+4")`, `symbol(address)`, `symbols(regex="^wait")`, `backtrace()`, `libraries()` |
+| `run.task(tid)` | a task of the machine to debug, by its tid: `registers()`, `read(address, size)`, `address("main+4")`, `symbol(address)`, `symbols(regex="^wait")`, `backtrace()`, `libraries()` |
 | `task.set(rax=0, rip="main+4")`, `task.write(address, data)` | writes its registers and its tgid's memory; a replay makes the writes again |
 | `task.print("shape->at.x", frame=1)`, `task.print("counter = 3")`, `task.locals(args=True)` | an expression in a frame, a write with `TARGET = VALUE`, the locals or the arguments of a frame |
 | `task.step()`, `task.step(line=True, over=True)`, `task.finish()` | steps an instruction or a line, over calls, or out of the function |
@@ -353,7 +353,7 @@ service and reads its volume after the restart.
 
 ## Clock faults
 
-`run.clock` changes the guest's date or one container's, as
+`run.clock` changes the machine's date or one container's, as
 [Clock faults](clock-faults.md) describes. Each method returns the date as it
 is now, with the change pending until the run next executes:
 
@@ -370,12 +370,13 @@ run.clock.reset()
 ```
 
 `run.clock(container="db")` reads one container. `ClockInfo.containers` lists
-each container off the guest's date with its `offset`, `drift`, `slew` and
-`jitter`. `ClockInfo.jitter` and `ClockInfo.leap` are the guest's own.
+each container whose date differs from the machine's, with its `offset`,
+`drift`, `slew` and `jitter`. `ClockInfo.jitter` and `ClockInfo.leap` are the
+machine's own.
 
-The guest kernel takes a change when the run executes, so read the clock after
+The machine's kernel takes a change when the run executes, so read the clock after
 the next run to see whether the change was refused. `ClockInfo.refused` names each change
-of the last batch the guest refused, with its errno and the reason:
+of the last batch the kernel refused, with its errno and the reason:
 
 ```python
 run.clock.set("2038-01-19T03:13:30Z")
@@ -675,6 +676,6 @@ the disk at the end.
 
 The SDK is licensed under Apache 2.0, and its source is in
 [`sdk/python`](https://github.com/testflows/Machine/tree/main/sdk/python) of the TestFlows Machine repository.
-The SDK Core it runs on is proprietary
+The Python SDK Core it runs on is proprietary
 and is not part of the SDK. It comes with the client, under the
 [Client EULA](/machine/legal/client-eula/).

@@ -166,7 +166,7 @@ A client older than 20261106-1345 has no `machine upgrade`. It upgrades with the
 
 ## A specific version
 
-The installer gets the latest release. `--list` shows the versions there are, newest first, and `--version` installs one of them, with that version's SDK core. Both sign in first, as an install does:
+The installer gets the latest release. `--list` shows the versions there are, newest first, and `--version` installs one of them, with that version's Python SDK Core. Both sign in first, as an install does:
 
 ```bash
 curl https://testflows.com/machine/install -fsS | bash -s -- --list

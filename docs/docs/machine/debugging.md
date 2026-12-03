@@ -2,8 +2,8 @@
 
 # Debugging
 
-There are two ways to debug a program in a machine. The machine's own
-debugger works from outside the guest: `machine regs`, `mem`, `step`, `break`
+There are two ways to debug a program in a machine. Machine's own debugger
+works from outside the machine: `machine regs`, `mem`, `step`, `break`
 and the rest read and change a task while the machine is stopped, and they
 work on any program, including one with no debugger on its disk. GDB works
 from inside: install it on the disk, attach it with `gdb -p`, and use it as on
@@ -144,7 +144,7 @@ machine locals app 412 --args          # the arguments of the innermost frame
 ### Stepping
 
 [`machine step`](commands.md#machine-step) steps one task. The machine runs
-whichever task the guest schedules, so other tasks run meanwhile:
+whichever task the machine's kernel schedules, so other tasks run meanwhile:
 
 ```bash
 machine step app 412                   # one instruction, as stepi
@@ -262,7 +262,7 @@ The branch keeps the run's stops as they are now.
 ```bash
 machine call app 412 square 3          # call a function in the task, as call
 machine return app 412 0               # leave the innermost function, returning 0
-machine tasks app signal 412 SIGTERM   # the guest sends it, the run log keeps it
+machine tasks app signal 412 SIGTERM   # the machine's kernel sends it, the run log keeps it
 ```
 
 `call` puts the task's registers back after the call. Each of these is part of
@@ -433,8 +433,8 @@ later read. An older image's GDB may not: GDB 9.2, Ubuntu 20.04's, does not.
 
 GDB holds what it reads in memory, and the machine needs room for it beside the
 program. ClickHouse's 1.7GB of debug information grows to about 3.8GB in GDB,
-so that machine needs `--mem 12288`; with 4GB the guest's out-of-memory killer
-ends GDB.
+so that machine needs `--mem 12288`; with 4GB its out-of-memory killer ends
+GDB.
 
 The [ClickHouse example](https://github.com/testflows/Machine/tree/main/examples/debug/clickhouse)
 builds both kinds of image for ClickHouse 26.8: one with the symbol table

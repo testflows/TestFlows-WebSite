@@ -7,7 +7,7 @@ is the machine's own, and [Machine time](steering-programs.md#machine-time)
 controls it. The date, `CLOCK_REALTIME`, is what `date`, `time()` and
 `gettimeofday` return, and on a real fleet it jumps, drifts and disagrees
 between hosts. [`machine clock`](commands.md#machine-clock) changes the date
-inside the machine, for the whole guest or for one container, and leaves
+the machine reads, for every process in it or for one container, and leaves
 elapsed time alone.
 
 | Command | What the date does |
@@ -18,17 +18,17 @@ elapsed time alone.
 | `jump +4s --slew 30s --container db` | moves 4 seconds over 30 seconds of machine time, with no step |
 | `jitter -200ms:200ms --every 10m` | is set to a drawn offset every 10 minutes of machine time |
 | `leap insert` | repeats a second, 23:59:60, at the next UTC midnight |
-| `reset` | returns to machine time, for the guest and every container |
+| `reset` | returns to machine time, for the whole machine and every container |
 
-The guest kernel makes each change, so a change takes effect when the run next
+The machine's kernel makes each change, so a change takes effect when the run next
 executes. The run records every change: a replay makes it at the same
 instruction, a checkpoint keeps the date, and a branch starts with its
 parent's date.
 
-### The guest's date
+### The machine's date
 
-`jump`, `set` and `reset` change the date every process in the guest reads,
-in every container. The step is a real step of the guest kernel's clock: a
+`jump`, `set` and `reset` change the date every process in the machine reads,
+in every container. The step is a real step of the kernel's clock: a
 timer armed for an absolute date sees it, and a timerfd with
 `TFD_TIMER_CANCEL_ON_SET` is woken, which is how systemd and cron notice a
 step.
@@ -54,9 +54,9 @@ kernel cannot set either.
 ### A container's date
 
 With `--container`, a change moves one container's date alone, as an offset
-from the guest's date. Every process of the container reads it, including
+from the machine's date. Every process of the container reads it, including
 those `docker exec` and `machine exec --container` start. The other
-containers keep the guest's date.
+containers keep the machine's date.
 
 ```bash
 machine clock app jump -6m --container client
@@ -72,7 +72,7 @@ read the date in the vDSO, without a system call. System calls, POSIX timers,
 timerfd and `clock_nanosleep` agree with the container's date, and so do the
 futex waits behind `pthread_cond_timedwait` and `sem_timedwait` and message
 queue timeouts. A restarted container keeps its offset, while a container
-created again starts on the guest's date.
+created again starts on the machine's date.
 
 `--container` takes a container's id, its name or its Compose service. Machine
 finds the container without running the machine, so a clock change made at a
@@ -81,10 +81,10 @@ as soon as Docker creates the container, and learns the name shortly after the
 container starts. `machine containers app` lists both.
 
 A stopped container that has an offset keeps it, and takes it again when it
-starts. `machine clock app reset --container db` returns it to the guest's
+starts. `machine clock app reset --container db` returns it to the machine's
 date, stopped or running. A container Docker removes, with `docker rm` or a
 `--fresh` restart, loses its offset, and the container that replaces it starts
-on the guest's date. At most 8 containers have dates of their own at once;
+on the machine's date. At most 8 containers have dates of their own at once;
 the next is refused until one is reset or removed.
 
 ### Drift and slew
@@ -125,8 +125,8 @@ refuses a shorter one:
   Slew it over 8s machine clock app jump +4s --slew 8s --container db
 ```
 
-The guest's date has no drift. To make the whole machine's time run fast or
-slow, use the [clock rate](steering-programs.md#clock-rate).
+`drift` applies to a container alone, never to the machine's date. To make
+all of the machine's time run fast or slow, use the [clock rate](steering-programs.md#clock-rate).
 
 ### Jitter
 
@@ -141,7 +141,7 @@ machine run app --within 2h
 
 Every 10 minutes of machine time, api's offset is set to a value from -200ms
 to 200ms around the date without the jitter. The first step is taken when the
-guest takes the command. A weight in brackets draws a choice more often:
+run next executes. A weight in brackets draws a choice more often:
 `-1s[1],0[8],1s[1]` is in sync most of the time and a second off now and then.
 A jitter takes 4 choices at most, each a whole number of microseconds.
 
@@ -155,8 +155,8 @@ returns the date to where it would be without it.
 ### Leap seconds
 
 In 2012 a leap second livelocked Linux futexes, and services across the
-industry went down with it. `leap insert` makes the guest kernel repeat a
-second, 23:59:60, at the next UTC midnight of the guest's date, and
+industry went down with it. `leap insert` makes the kernel repeat a
+second, 23:59:60, at the next UTC midnight of the machine's date, and
 `leap delete` makes it skip 23:59:59:
 
 ```bash
@@ -166,7 +166,7 @@ machine run app --within 20s
 ```
 
 After the 20 seconds the date is a second behind where it would have been
-without the leap. With `leap delete` it is a second ahead. A leap second moves the guest's date and every container
+without the leap. With `leap delete` it is a second ahead. A leap second moves the machine's date and every container
 with it, so `leap` takes no `--container`. `leap off` cancels a leap still
 pending, and so does `reset`.
 
@@ -184,8 +184,8 @@ A later change cancels an undo still pending.
 ### Reading the date
 
 `machine clock app` reads the date without running the machine. It shows the
-guest's date and its offset from machine time, then each container whose date
-is off the guest's, with its offset, drift, slew and jitter. To see the date a
+machine's date and its offset from machine time, then each container whose
+date differs from it, with its offset, drift, slew and jitter. To see the date a
 program reads, ask from inside its container, which runs the machine:
 
 ```bash
@@ -210,9 +210,9 @@ container: compose-db-1
 every field.
 
 A change is taken when the run next executes, so the command that asks for it
-cannot say whether the guest kernel accepts it. Read the clock after the run
-that takes it. The reading names each change of the last batch the guest
-kernel refused, as you typed it, and why:
+cannot say whether the machine's kernel accepts it. Read the clock after the
+run that takes it. The reading names each change of the last batch the kernel
+refused, as you typed it, and why:
 
 ```bash
 machine clock app set 1970-01-01T00:00:01Z
@@ -342,12 +342,12 @@ reconstruct. Investigate it as any other failure, with
 ### What a clock change misses
 
 - **File timestamps.** The kernel stamps files with its own clock, so `make`
-  in a container behind the guest reports clock skew.
-- **Socket timestamps.** `SO_TIMESTAMP` and `SIOCGSTAMP` carry the guest's
+  in a container whose date is behind the machine's reports clock skew.
+- **Socket timestamps.** `SO_TIMESTAMP` and `SIOCGSTAMP` carry the machine's
   date, so `ping` in a skewed container reports the offset as round trip time.
 - **Timers already armed.** A container's change does not move a deadline
   armed before it; a timerfd with `TFD_TIMER_CANCEL_ON_SET` is woken so the
   program can re-arm.
 - **A container that sets the date.** A container given `CAP_SYS_TIME` that
-  calls `settimeofday` sets the guest's date, as it would set a host's; its
+  calls `settimeofday` sets the machine's date, as it would set a host's; its
   own offset stays.

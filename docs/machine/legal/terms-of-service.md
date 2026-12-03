@@ -2,7 +2,7 @@
 
 # Terms of Service
 
-<p class="legal-updated">Last updated: 1 December 2026</p>
+<p class="legal-updated">Last updated: 3 December 2026</p>
 <p class="legal-updated">Agreement version: 2026-12-01.1</p>
 
 Katteli Inc. (“**Katteli**,” “**we**,” “**us**,” or “**our**”)
@@ -18,7 +18,7 @@ These Terms of Service (the “**Terms**”), the
 organization that holds an account (the “**Customer**,” “**you**”).
 
 By creating an account, you accept the Agreement. The Agreement applies while
-your account remains open. It also governs the Client and the SDK Core
+your account remains open. It also governs the Client and the Python SDK Core
 downloaded for your account for so long as any copy remains in your possession
 or control, subject to Section 14.
 
@@ -38,7 +38,7 @@ TestFlows Machine provides a deterministic execution environment for software
 testing and related engineering workflows. Subject to the Agreement and payment
 of applicable fees, we grant you a limited, non-exclusive, non-transferable,
 non-sublicensable right to use the Services for your internal business purposes
-during your account term. The Client and the SDK Core are not part of the
+during your account term. The Client and the Python SDK Core are not part of the
 Services for the purposes of this grant and are licensed under the Client EULA.
 
 We may modify, suspend, or discontinue features (including Free-tier
@@ -48,17 +48,17 @@ credits, takes effect with at least one week's notice. Preview or beta features
 are provided as-is and may change or end without notice. We do not provide
 legal, financial, or other professional advice; workload outputs are yours.
 
-**Public beta.** The Services, the Client and the SDK Core are in public beta.
+**Public beta.** The Services, the Client and the Python SDK Core are in public beta.
 They change often, and we do not guarantee backward compatibility between
-versions. A change may require you to update the Client or the SDK Core with
+versions. A change may require you to update the Client or the Python SDK Core with
 the official installer, and a version we no longer support may stop working
 with the Services. Runs, recordings, checkpoints, disk images and other
 Customer Content made with an earlier version may not start, replay or be
 usable with a later one, and you may need to recreate them.
 
-## 3. Client and SDK Core
+## 3. Client and Python SDK Core
 
-The Client and the SDK Core are licensed only under the
+The Client and the Python SDK Core are licensed only under the
 [Client EULA](/machine/legal/client-eula.md), which is part of the Agreement.
 They may be downloaded only with the official installer, for an account that
 has accepted the current Agreement.
@@ -145,7 +145,7 @@ rights are granted. Without our prior written authorization, you shall not, dire
 indirectly, reverse engineer any part of the Services, or attempt to derive
 its source code, algorithms, structure, protocols, interfaces or non-public
 APIs, except where applicable law prohibits this restriction. The Client EULA
-governs the Client and the SDK Core, and the Acceptable Use Policy prohibits
+governs the Client and the Python SDK Core, and the Acceptable Use Policy prohibits
 unauthorized security testing of the Services. Open-source components are
 governed by their licenses.
 
@@ -266,7 +266,7 @@ any change to any of them makes a new version. Material changes will be
 notified by email to your account address and/or by posting on the Services.
 Continued use after the effective date constitutes acceptance where permitted
 by law. If you do not agree, stop using the Services and cancel any paid plan.
-If you have the Client or the SDK Core, the Client EULA also requires you to
+If you have the Client or the Python SDK Core, the Client EULA also requires you to
 delete it and close your account.
 
 ## 17. General
@@ -281,7 +281,7 @@ International Sale of Goods does not apply.
 Services. You acknowledge that you have not relied on any representation not
 stated in the Agreement. A signed order or enterprise agreement controls over
 these Terms if there is a conflict. The Client EULA controls for the Client
-and the SDK Core, the Acceptable Use Policy and the Usage Credit Terms control
+and the Python SDK Core, the Acceptable Use Policy and the Usage Credit Terms control
 for their subject matter, and the Privacy Policy controls for personal-data
 practices. Otherwise, these Terms control over the other documents in the
 Agreement.

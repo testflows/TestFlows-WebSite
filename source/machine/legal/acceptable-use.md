@@ -8,14 +8,14 @@ permalink: machine/legal/acceptable-use/index.html
 
 # Acceptable Use Policy
 
-<p class="legal-updated">Last updated: 18 October 2026</p>
+<p class="legal-updated">Last updated: 3 December 2026</p>
 <p class="legal-updated">Agreement version: 2026-12-01.1</p>
 
 Katteli Inc. (“**Katteli**,” “**we**,” “**us**,” or “**our**”)
 
 This Acceptable Use Policy (this “**Policy**”) is part of the
 [Terms of Service](/machine/legal/terms-of-service/). It applies to use of the
-Services. It does not license the Client or the SDK Core, which the
+Services. It does not license the Client or the Python SDK Core, which the
 [Client EULA](/machine/legal/client-eula/) governs.
 
 You are responsible for activity on your account and for workloads you run.
@@ -83,4 +83,4 @@ We may act without prior notice when risk is urgent.
 ## 7. Reporting
 
 Report abuse, violations of this Policy, or a vulnerability in the Services,
-the Client or the SDK Core to `abuse@testflows.com`.
+the Client or the Python SDK Core to `abuse@testflows.com`.

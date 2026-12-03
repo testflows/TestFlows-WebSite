@@ -14,7 +14,7 @@ narrows a fault to some of those packets: the ones to one peer, of one
 protocol, of one port, or the TCP SYNs that open a connection. Each match has
 faults, a seed and counts of its own.
 
-Every `net` command runs the machine until the guest has made the change, so
+Every `net` command runs the machine until its kernel has made the change, so
 the run moves forward.
 
 ```bash
@@ -205,7 +205,7 @@ release, db receives the 47 held and later requests, the new fault drops
 all 47 replies, and the listing's `DROPPED` reads 47. No packet crosses a
 link under the old faults after the hold.
 
-The guest's programs and timers keep running during a hold. A
+The machine's programs and timers keep running during a hold. A
 retransmission or an application timeout can expire while the links are
 held. To hold for a time, run the machine for that time between the two
 commands:
@@ -303,7 +303,7 @@ machine net app                                        # FAULTS: loss 30% log
 machine net app loss db 30% --to nest --seed 7 --no-log  # the same fault, no longer logged
 ```
 
-The guest kernel writes one line per decision, where the fault decides, to
+The machine's kernel writes one line per decision, where the fault decides, to
 `/output/drop/.machine/net/<container>.log`. The `.machine` folder holds the
 files the machine itself writes, apart from a program's own, and it is under
 `drop`, so a run stores the log only when it keeps that output. When a run
@@ -318,7 +318,7 @@ machine output app --source /output/drop/.machine/net/compose-db-1.log --plain -
 ```
 
 `machine output` prints the last 25 lines unless `-n` says otherwise; `-n :`
-prints every line. The guest kernel writes the lines in batches, at most 1
+prints every line. The kernel writes the lines in batches, at most 1
 millisecond of machine time after the first line of a batch. Lines decided
 in the last millisecond before the machine stops reach the run when the
 machine runs again, and a checkpoint keeps them. Run the machine for 10
@@ -510,7 +510,7 @@ nothing on this computer, so filter by address rather than by interface.
 
 A replay writes the same capture, byte for byte, with loss, delay and clock
 jumps in effect. The timestamps are the machine's date: `clock jump` of the
-whole guest moves them, and a container's offset does not. A link between
+whole machine moves them, and a container's offset does not. A link between
 containers carries TCP segments larger than its MTU, since the kernel
 segments them only where a real interface needs it.
 

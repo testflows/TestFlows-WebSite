@@ -105,7 +105,7 @@ keywords: deterministic simulation testing, DST, pricing, free plan, AI coding a
 </div>
 
 <p class="pricing-note">Each plan is priced for one user. A team takes a plan for each of its users. Starter, Plus and Pro start from a free account. Sign up, then subscribe on your account page or with <code>machine account buy-plan</code>.</p>
-<p class="pricing-note">TestFlows Machine is in public beta. Backward compatibility isn't guaranteed yet, and you may need to update the client and the SDK Core often.</p>
+<p class="pricing-note">TestFlows Machine is in public beta. Backward compatibility isn't guaranteed yet, and you may need to update the client and the Python SDK Core often.</p>
 
 <section class="pricing-section pricing-compare-section">
 <h2>Compare plans</h2>

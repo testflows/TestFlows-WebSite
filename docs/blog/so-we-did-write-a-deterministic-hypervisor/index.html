@@ -63,7 +63,7 @@
 <meta property="article:author" content="Vitaliy Zakaznikov">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"So We Did Write a Deterministic Hypervisor","description":"We wrote a deterministic hypervisor, and it turns testing into a walk through a state space that you and your AI agent control: forcing the bugs you can name, and guiding the fuzzing that finds the ones you can't.","image":"https://testflows.com/images/so-we-did-write-a-deterministic-hypervisor-card.jpg","datePublished":"2026-11-28T00:00:00-05:00","dateModified":"2026-11-30T19:09:39-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/so-we-did-write-a-deterministic-hypervisor/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"So We Did Write a Deterministic Hypervisor","description":"We wrote a deterministic hypervisor, and it turns testing into a walk through a state space that you and your AI agent control: forcing the bugs you can name, and guiding the fuzzing that finds the ones you can't.","image":"https://testflows.com/images/so-we-did-write-a-deterministic-hypervisor-card.jpg","datePublished":"2026-11-28T00:00:00-05:00","dateModified":"2026-12-03T09:42:07-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/so-we-did-write-a-deterministic-hypervisor/"}</script>
 
   
   
@@ -82,40 +82,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" media="screen" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796308686399" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796308971875" media="screen" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796308686399" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796308971875" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796308686399" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796308971875" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796308686399" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796308971875" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796308686399" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796308971875" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796308686399" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796308971875" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796308686399" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796308971875" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796308686399" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796308971875" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796308686399" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796308971875" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796308686399" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796308971875" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796308686399" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796308971875" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796308686399" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796308971875" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796308686399" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796308971875" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796308686399" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796308971875" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796308686399" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796308971875" media="screen" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796308686399" media="screen" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796308971875" media="screen" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -400,7 +400,7 @@
 <p>So when we say “you” in the examples below, we mean you and your agent. None of this has to be manual work: the agent can type every command, and you can read and repeat each one of them.</p>
 <p>Now let’s quickly review what you can do today.</p>
 <h2 id="a-bug-you-can-see-in-the-code"><a href="#a-bug-you-can-see-in-the-code" class="headerlink" title="A bug you can see in the code"></a>A bug you can see in the code</h2><p>If the bug can be seen in the source, an agent is very good at seeing it. A good toy example is <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/blob/main/examples/starvation/missed-wakeup.c">missed-wakeup.c</a>, where the waiter unlocks a mutex, and the signaler can deliver its signal before the waiter starts waiting. On ordinary hardware, that window rarely lines up with the moment you are looking, so the failure shows up only once in a while, and almost never when you need it. Instead, the agent reads the code and quickly names that window as the suspect race. Then it confirms it: in a machine, it holds the waiter in the window, lets the signaler run through the signal, and the waiter times out on the very first try. Then it applies its fix, builds the fixed program into a new run, forces the same interleaving again, and it passes. Identify, confirm, verify, all with the same <code>machine</code> CLI. In <a href="/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment/">Introducing TestFlows Machine</a>, we walk through these steps command by command, the way an agent runs them.</p>
-<h2 id="a-bug-a-test-found"><a href="#a-bug-a-test-found" class="headerlink" title="A bug a test found"></a>A bug a test found</h2><p>If, while running inside the machine, a test finds a bug, you keep the run that found it. For example, we ran an unmodified Jepsen test of etcd in a machine, with one option added to its command to turn on serializable reads, and Jepsen reported a stale read: a write of 0 completed, and the very next read, invoked 10 ms later, came back with 1. Serializable reads are allowed to return stale values, so this is a failure we asked for, not a defect in etcd, but it is a real failure that Jepsen caught. We forked that run at checkpoint 1 and replayed it, and all 460,379 entries converged. The output of the replay matched the original line for line, timestamps included. You can read the whole story in <a href="/blog/running-jepsen-in-a-deterministic-hypervisor-a-stale-read-that-replays-exactly/">Running Jepsen in a Deterministic Hypervisor</a>. For an agent, that kept run is something to investigate rather than a line in a CI log: it can replay the failing history as many times as it needs, stop at the moment the stale read is served, or fork just before the partition and try something else by <a href="/docs/machine/#commands-in-the-guest">running custom commands</a> inside the machine, including using the machine’s own <a href="/docs/machine/#debugging">debugger from the outside</a> or <a href="/docs/machine/#gdb-inside-the-machine">GDB on the inside</a>.</p>
+<h2 id="a-bug-a-test-found"><a href="#a-bug-a-test-found" class="headerlink" title="A bug a test found"></a>A bug a test found</h2><p>If, while running inside the machine, a test finds a bug, you keep the run that found it. For example, we ran an unmodified Jepsen test of etcd in a machine, with one option added to its command to turn on serializable reads, and Jepsen reported a stale read: a write of 0 completed, and the very next read, invoked 10 ms later, came back with 1. Serializable reads are allowed to return stale values, so this is a failure we asked for, not a defect in etcd, but it is a real failure that Jepsen caught. We forked that run at checkpoint 1 and replayed it, and all 460,379 entries converged. The output of the replay matched the original line for line, timestamps included. You can read the whole story in <a href="/blog/running-jepsen-in-a-deterministic-hypervisor-a-stale-read-that-replays-exactly/">Running Jepsen in a Deterministic Hypervisor</a>. For an agent, that kept run is something to investigate rather than a line in a CI log: it can replay the failing history as many times as it needs, stop at the moment the stale read is served, or fork just before the partition and try something else by <a href="/docs/machine/#commands-in-the-machine">running custom commands</a> inside the machine, including using the machine’s own <a href="/docs/machine/#debugging">debugger from the outside</a> or <a href="/docs/machine/#gdb-inside-the-machine">GDB on the inside</a>.</p>
 <h2 id="a-bug-you-haven’t-found-yet"><a href="#a-bug-you-haven’t-found-yet" class="headerlink" title="A bug you haven’t found yet"></a>A bug you haven’t found yet</h2><p>And if you don’t know yet which path fails, you are looking for the unknown unknowns, and this is where fuzzing starts. A program with threads can behave differently depending on how its threads interleave, and we call one such interleaving a schedule. A machine already has support to draw the <a href="/docs/machine/#schedules">schedules</a> for you. For example, you can give a range for how long each stretch of execution lasts, and each draw picks a length from it, so every draw results in a different interleaving. Each draw takes a seed, and the same seed always draws the same values. Note that the same values do not mean the same run: drawing a seed again records a new run, which repeats the old one only when the run is repeatable. What reproduces a run is replaying its recording.</p>
 <p>The <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/blob/main/sdk/python/examples/explore_seeds.py">explore_seeds.py</a> example shows how: for each seed, it forks a branch from the booted checkpoint and runs it with a schedule drawn from that seed. A branch whose program is killed by a signal is kept and marked <code>%bug-N</code>, since its recording is the finding, and the branches where nothing was killed are deleted, since there is nothing in them worth keeping. Replaying a kept branch fails the same way.</p>
 <p>This is also where the agent guiding the walk can come in. The agent can decide where to start the walk, how many seeds to draw, and what each draw varies. A schedule varies only the length of each stretch, and a <a href="/docs/machine/#plans">plan</a> can go further. It can define rules that say, for each state of the program, what to draw, such as whether a thread is held, preempted or moved to another vCPU, how fast the machine’s clock runs, or how long an interrupt waits. Again, every branch that fails can be kept for investigation the same way as we did in the Jepsen run.</p>
@@ -986,9 +986,9 @@ In many cases, writing a good te...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796308686400"></script>
-<script src="/js/download-platforms.js?v=1796308686400"></script>
-<script src="/js/anchor-case.js?v=1796308686400"></script>
+<script src="/js/machine-hero-type.js?v=1796308971876"></script>
+<script src="/js/download-platforms.js?v=1796308971876"></script>
+<script src="/js/anchor-case.js?v=1796308971876"></script>
 
 
 

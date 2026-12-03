@@ -433,7 +433,7 @@ machine upgrade YYYYMMDD-HHMM
 
 <div class="download-section">
 <h2>A specific version</h2>
-<p>The installer gets the latest release. <code>--list</code> shows the versions there are, newest first, and <code>--version</code> installs one of them, with that version's SDK core. Both sign in first, as an install does:</p>
+<p>The installer gets the latest release. <code>--list</code> shows the versions there are, newest first, and <code>--version</code> installs one of them, with that version's Python SDK Core. Both sign in first, as an install does:</p>
 
 ```bash
 curl https://testflows.com/machine/install -fsS | bash -s -- --list

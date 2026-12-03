@@ -32,7 +32,7 @@ The defaults are 1 CPU and 256 MB of memory. Other options of `create`:
 ## Random numbers
 
 A machine has an RNG device, on unless the run was created with `--no-rng`.
-The device gives the guest its random bytes from a seed. The default seed is
+The device gives the machine its random bytes from a seed. The default seed is
 0, so a program sees the same random numbers every time. `--rng-seed` chooses
 another, from 0 to 2^64-1.
 
@@ -41,8 +41,8 @@ machine create app --disk app --rng-seed 42
 machine rng app
 ```
 
-[`machine rng`](commands.md#machine-rng) prints the seed, and whether the guest
-reseeds its own generator at once.
+[`machine rng`](commands.md#machine-rng) prints the seed, and whether the
+machine's kernel reseeds its own generator at once.
 
 To seed the device again, where the run is now:
 
@@ -50,9 +50,9 @@ To seed the device again, where the run is now:
 machine rng app seed 7
 ```
 
-The run records that seed, so a replay seeds the device at the same point. A
-guest kernel that reads the seed reseeds at once. A kernel that does not
-read the seed picks it up the next time that kernel reseeds. A run created with `--no-rng` has no
+The run records that seed, so a replay seeds the device at the same point. If
+the machine's kernel reads the seed, it reseeds at once. A kernel that does
+not read the seed picks it up the next time it reseeds. A run created with `--no-rng` has no
 device, and the command refuses it.
 
 A branch can draw other random numbers than its parent. [`machine fork`](commands.md#machine-fork),
@@ -77,13 +77,13 @@ From Python, `client.create("app", disk="app", rng_seed=42)` seeds a new run,
 
 ## Multiple vCPUs
 
-A machine can have more than one vCPU. Ask for them with `--cpus` and the guest
-sees every one, so its kernel spreads threads across them.
+A machine can have more than one vCPU. Ask for them with `--cpus`, and the
+machine's kernel sees every one and spreads threads across them.
 
 Build a disk from Ubuntu 26.04 whose container runs `sleep infinity`, so it
 stays up and waits for your commands. Then
 create a run with four vCPUs, run it for 15 seconds of machine time so that
-its container is up, and ask the guest what it has:
+its container is up, and ask the machine what it has:
 
 ```bash
 machine disks build --from ubuntu:26.04 ubuntu-26.04 --entrypoint /bin/sleep -- infinity
@@ -173,8 +173,7 @@ A source name with a `~` in it is quoted inside the pattern, as in
 whichever limit it reaches first.
 
 An iteration has no fixed length. It is one dispatch of a vCPU, and it ends
-where the guest next exits to the machine: after five instructions or after a
-million. Because of that, no iteration count can be chosen in advance to match
+at the vCPU's next exit: after five instructions or after a million. Because of that, no iteration count can be chosen in advance to match
 how long a program runs. Stop on a condition, and use `--iters` or a `vtime`
 condition as a limit. Every run ends by saying how far it went:
 
@@ -239,7 +238,7 @@ record the same way every time.
 ### What a task does
 
 Drawing the length of a stretch varies where threads are interrupted. To vary
-what the guest's scheduler does with them, draw what the task on the vCPU does
+what the machine's scheduler does with them, draw what the task on the vCPU does
 at each dispatch:
 
 ```bash
@@ -361,7 +360,7 @@ default, and [`machine describe`](commands.md#machine-describe) shows them as
 | `--instr-margin n` | how many instructions short of a stop placed by an instruction count the CPU's counter interrupts; the default is the host's, 3,630 on Intel and 50,000 on AMD, which `describe` shows as `host's` |
 | `--dispatch-bound d` | how much host time a fast dispatch runs before it stops, 1s by default; it takes a duration such as `500ms` or `2s` |
 | `--fast-backstop n` | how many instructions a fast dispatch runs with no other stop, 100,000,000 by default |
-| `--irq-wait n` | how many conditional branches a dispatch runs while an interrupt waits for the guest to take it, 200 by default |
+| `--irq-wait n` | how many conditional branches a dispatch runs while an interrupt waits for the vCPU to take it, 200 by default |
 
 A stop placed by `--dispatch-bound` falls where host time put it, so another
 recording of the same state does not stop there. A margin the run gives must
@@ -416,13 +415,13 @@ followed by the command's place among the commands sent at that entry.
 
 ## Time compression
 
-Time the guest spends idle costs almost no time on the host.
+Time the machine spends idle costs almost no time on the host.
 
 When every vCPU is halted and waiting for a timer, the machine doesn't sit
-through the wait. It moves its clock straight to the earliest timer the guest
-armed, and the guest wakes up at exactly the time it asked for, as if it had
+through the wait. It moves its clock straight to the earliest timer its kernel
+armed, and the kernel wakes up at exactly the time it asked for, as if it had
 waited. No instruction runs in between, so there is nothing for the host to
-do. Time the guest spends working is never skipped.
+do. Time the machine spends working is never skipped.
 
 So a program that sleeps for ten minutes sleeps ten minutes of machine time,
 and only a few seconds of yours. Try it on a one-vCPU run of the Ubuntu disk
@@ -440,7 +439,7 @@ Sun Mar  1 00:10:14 UTC 2026
 real	0m3.171s
 ```
 
-Ten minutes went by in the guest, and 3.2 seconds went by for you.
+Ten minutes went by in the machine, and 3.2 seconds went by for you.
 
 ### Every vCPU idle
 
@@ -480,7 +479,7 @@ machine diff app4/check
 ✔ No differences
 ```
 
-How much a run compresses depends on how idle the guest really is. A database
+How much a run compresses depends on how idle the machine really is. A database
 that keeps running background tasks while your test sleeps uses machine time
 for them, and that time is never skipped.
 
@@ -629,9 +628,9 @@ machine output app -n -5                      # with their entries
 machine output app -n : --plain > boot.log    # the text alone
 ```
 
-On a terminal, a control character the guest printed shows as text, such as
+On a terminal, a control character the machine printed shows as text, such as
 `␛[?25l`, and your terminal does not act on it. Colors stay colors. A pipe or a
-file gets every byte as the guest printed it.
+file gets every byte as it was printed.
 
 From Python, `run.output.find` returns the first match, with the entry that
 printed it and a `place` that `go` takes, and `run.output.search` yields the
@@ -648,12 +647,12 @@ for match in run.output.search("ERROR", from_="^booted", to="^done"):
 ### Sources
 
 The console is not the only place a machine prints. It has four serial ports,
-`ttyS0` to `ttyS3`, and the console is the first. A program in the guest that
+`ttyS0` to `ttyS3`, and the console is the first. A program in the machine that
 writes to `/dev/ttyS1` prints on `ttyS1`, apart from the boot log and from
 everything else on the console:
 
 ```bash
-# inside the guest
+# inside the machine
 my-app > /dev/ttyS1 2> /dev/ttyS2
 ```
 
@@ -872,7 +871,7 @@ types it on a US keyboard, a key pressed and released for each character, with
 Shift or Ctrl held where the character needs one. Use it for a program that
 reads the screen's terminal and not a serial line.
 
-## Commands in the guest
+## Commands in the machine
 
 [`machine exec`](commands.md#machine-exec) executes a command in the machine,
 beside the programs already running there:
@@ -1273,9 +1272,9 @@ the page faults of touching fresh memory.
 
 - `-o json` gives the same stacks as data.
 
-Machine takes the samples from outside the guest, at every timer interrupt of
-each CPU. Nothing is installed in your image and nothing runs in the guest for
-it, so a run is the same with a profile and without. Your programs do not need
+The samples are taken from outside the machine, at every timer interrupt of
+each CPU. Nothing is installed in your image and nothing runs in the machine
+for it, so a run is the same with a profile and without. Your programs do not need
 frame pointers: a stack is walked by the unwind information every program
 carries for exceptions.
 
@@ -1297,13 +1296,13 @@ and you get the same samples.
 
 - Names come from the program files on the machine's disk as it is when the
   stretch ends. You do not need a checkpoint, and a profile does not take one.
-- A file the guest has written but not synced to disk yet shows as `[file]`.
-  Run `sync` in the guest first.
+- A file a program in the machine has written but not synced to disk yet
+  shows as `[file]`. Run `sync` in the machine first.
 - A stripped program with no unwind information, such as Alpine's `busybox`,
   is one frame named after its file.
 - Time in the kernel is one frame. The functions of the kernel itself are not
   shown.
-- `--in-guest` samples with a small process inside the guest instead. Use it
+- `--in-guest` samples with a small process inside the machine instead. Use it
   when you need the kernel's own functions by name. It is part of the run, and
   it cannot profile a recorded stretch.
 - Samples are taken 250 times a second on each CPU.
@@ -1328,7 +1327,7 @@ You issue commands to the run as slash commands, like `/checkpoint`,
 the same way without the run's name. Commands that run the machine, take
 checkpoints or make and switch branches take their options as plain words, so
 `--at ^booted` becomes `at ^booted`. Commands that execute something in the
-guest or read its state, such as `/exec`, `/send`, `/profile` or `/regs`, take
+machine or read its state, such as `/exec`, `/send`, `/profile` or `/regs`, take
 the same flags as on the command line: `/exec run --container app nproc`. Type
 `/help` to see them all, and `/q` or Ctrl+D to leave.
 

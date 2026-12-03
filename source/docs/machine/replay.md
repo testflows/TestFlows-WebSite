@@ -24,7 +24,7 @@ which is slower.
 
 Each entry holds hashes of the machine's state: its registers, its devices
 and its timers. A replay compares them all. A run created with `--mem-hash`
-also hashes the guest's memory at every entry, and one created with
+also hashes the machine's memory at every entry, and one created with
 `--disk-hash` its disk, and a replay of it compares those as well. Hashing
 costs time at every entry, so both are off by default. Without them, a
 divergence in memory or on the disk alone shows up later, once it reaches a

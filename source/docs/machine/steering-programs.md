@@ -2,7 +2,7 @@
 
 # Steering programs
 
-By default the guest kernel's scheduler decides which thread runs when. A bug
+By default the scheduler of the machine's kernel decides which thread runs when. A bug
 that needs one thread to run past another will not show up if the scheduler
 never picks that order, so Machine lets you pick it.
 
@@ -196,7 +196,7 @@ The interrupt is queued, then delivered at the next boundary and recorded
 there, so a replay delivers it at the same place.
 
 `--nmi` delivers a non-maskable interrupt instead, which reaches a vCPU even
-while the guest has interrupts turned off, so you can test how a program or
+while it has interrupts turned off, so you can test how a program or
 the kernel handles one:
 
 ```bash
@@ -265,7 +265,7 @@ The run keeps its starting date, and every branch of it has the same one.
 
 ### Clock rate
 
-The machine's clock moves with the work the guest does: 10 nanoseconds for
+The machine's clock moves with the work its vCPUs do: 10 nanoseconds for
 each conditional branch a vCPU retires, unless the run was created with
 `--vtime-rate`. A higher rate makes the same work take more machine time,
 which brings timeouts closer, and a lower one makes it take less. The rate
@@ -284,6 +284,34 @@ From Python, `client.create("app", disk="app", vtime_base=1893456000)` sets
 the starting date, `run.vtime.rate("20")` the rate, and `run.vtime.add("5s")`
 pushes the clock forward.
 
+## The Machine SDK
+
+A program in the machine can also take part in its own test. The Machine SDK
+is the interface a program calls from inside the machine for three things: a
+random value or a choice when the program makes a decision, an event when it
+checks an assertion or finishes its setup, and coverage of the code it
+reaches. The run records the answers, so a replay gives the program the same
+values.
+
+The Machine SDK is compatible with the Antithesis SDK. A program built with an
+Antithesis SDK, in Go, Rust, Python, C++, Java or another language, runs in
+the machine unchanged, and the Machine SDK serves its calls. A Go program needs
+cgo for that. Built without cgo, the Antithesis SDK answers its decisions
+itself and writes its events to `sdk.jsonl`, which `machine events` reads too.
+
+Three commands read what the Machine SDK records:
+
+| Command | Shows |
+|---|---|
+| [`machine decisions`](commands.md#machine-decisions) | the program's decisions, the seed of their default answers, and the rules that answer them with values you choose |
+| [`machine events`](commands.md#machine-events) | the events the program reported: assertions that passed or failed, its setup, and events of its own |
+| [`machine coverage`](commands.md#machine-coverage) | the modules of an instrumented program and the code edges it reached |
+
+A decision no rule answers takes the next value of a default stream, seeded
+by `machine create --rng-seed`. To see what the program does with another
+answer, fork the run before the decision and add a rule on the branch with
+[`machine decisions add`](commands.md#machine-decisions-add).
+
 [Fault injection](fault-injection.md) makes things fail: system calls, the
-kernel and the disk, a service's container, and the date the guest and its
+kernel and the disk, a service's container, and the date the machine and its
 containers read.

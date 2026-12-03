@@ -10,7 +10,7 @@ way. There are four kinds of fault, each with its own command:
 |---|---|---|
 | `machine inject` | a program's system calls and its functions, the kernel's disk requests and memory allocations, and the disk's data | [System call faults](#system-call-faults), [Function faults](#function-faults), [Kernel faults](#kernel-faults), [Disk faults](#disk-faults) |
 | `machine containers` | one service's container: stopped, killed, crashed, paused, throttled, or limited in memory, processes, open files or local ports | [Container faults](container-faults.md), [Resource exhaustion](#resource-exhaustion) |
-| `machine clock` | the date the guest or one container reads: stepped, drifting, jittering, or a leap second | [Clock faults](clock-faults.md) |
+| `machine clock` | the date the machine or one container reads: stepped, drifting, jittering, or a leap second | [Clock faults](clock-faults.md) |
 | `machine net` | the links between containers: slow, lossy, out of order, rate limited, or cut | [Network faults](network-faults.md) |
 
 
@@ -38,8 +38,8 @@ Every subsystem takes the same options: `--in` for whose calls, `--prob` for the
 chance, `--after` to let calls through first, `--times` to stop after a number,
 `--seed`, and `--on` and `--off` to make the fault [cycle](#faults-that-cycle).
 The disk subsystems also take `--file`, `--op` and `--sectors` to say which
-requests. The guest kernel decides each call itself, without stopping
-the machine, and a replay fails exactly the same calls.
+requests. The machine's kernel decides each call itself, so the run does not
+stop for it, and a replay fails exactly the same calls.
 
 ## System call faults
 
@@ -62,7 +62,7 @@ seed is drawn, so yours differs:
 1   syscall connect        ECONNREFUSED             -            /usr/bin/app     every call               1 1820473361        1       1
 ```
 
-The guest kernel decides at each call, and the run records every fault you
+The machine's kernel decides at each call, and the run records every fault you
 add, so a replay fails the same calls with the same errors. A checkpoint keeps
 the faults and their counts, and a branch has its parent's.
 
@@ -328,7 +328,7 @@ test, failing the 51st slab allocation of `sort` killed it with `SIGSEGV`.
 ### A service out of memory
 
 [`machine containers memory`](container-faults.md) limits a container's
-memory. Past the limit the guest kernel reclaims memory, and its
+memory. Past the limit the machine's kernel reclaims memory, and its
 out-of-memory killer kills a process of the container when it cannot:
 
 ```bash
@@ -446,7 +446,7 @@ program runs its first instruction, and a limit set on a stopped container
 applies when the container starts. A container that Compose recreates is a
 new container and starts without the limit. Use `--for 30s` to set the previous limit back after 30 seconds
 of machine time, on whichever start of the container runs then. A disk built
-before the guest kept container limits is refused, with a hint to build the
+before the machine's kernel kept container limits is refused, with a hint to build the
 disk again.
 
 A limit of 0 sets back the container's own: what its Compose file gives it,
@@ -933,7 +933,7 @@ machine inject app add syscall open,openat ENOENT --in tgid=63 --on 2s --off 3s 
 The first fails the data file's disk requests for 2 seconds in every 7. The
 cycle starts when the fault is added, active first, on the machine's own
 clock, so a slow host changes nothing and a replay crosses every edge at the
-same instruction. The machine's clock is not the date the guest reads, so a
+same instruction. The machine's clock is not the date programs in the machine read, so a
 `machine clock` change does not move a window. While a fault is off, it
 matches no call and counts none, so `--after` and `--times` count only the
 calls in its active windows. A cycling fault needs both `--on` and `--off`,
