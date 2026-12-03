@@ -1,8 +1,10 @@
 """Render each blog post's card: the one image a post has, on the blog and in
 a link preview on social sites. Render the site's cards too: the image every
 other page shows in a link preview, one for each section in
-source/_data/site_cards.yml, from tools/site_card.html, written as
-source/images/site-card-<name>.jpg.
+source/_data/site_cards.yml, written as source/images/site-card-<name>.jpg.
+They are the posts' cards, with the headline and painting of their kind
+(SITE_KINDS) and the section's topic and address: a card with its text across
+the whole width lost it to Slack, which shows only the middle square.
 
     python3 tools/blog_cards.py [post.md ...]
 
@@ -46,7 +48,19 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 POSTS = ROOT / "source" / "_posts" / "blog"
 IMAGES = ROOT / "source" / "images"
 POST_TEMPLATE = ROOT / "tools" / "blog_card.html"
-SITE_TEMPLATE = ROOT / "tools" / "site_card.html"
+# The headline and painting of each kind of site card, and the slice of the painting it shows.
+SITE_KINDS = {
+    "machine": {
+        "title": "Deterministic Hypervisor and Simulation Testing Environment",
+        "art": "_card_art/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment.jpg",
+        "x": "74%",
+    },
+    "framework": {
+        "title": "Not a typical framework. Test programs in Python.",
+        "art": "_card_art/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment.jpg",
+        "x": "0%",
+    },
+}
 SITE_CARDS = ROOT / "source" / "_data" / "site_cards.yml"
 CARD_SIZE = (2400, 1256)
 CSS_SIZE = (CARD_SIZE[0] // 2, CARD_SIZE[1] // 2)
@@ -102,11 +116,19 @@ def site_cards():
     rules may share a card."""
     cards = {}
     for rule in yaml.safe_load(SITE_CARDS.read_text()):
-        query = urllib.parse.urlencode({"kind": rule["kind"], "label": rule["label"]})
+        kind = SITE_KINDS[rule["kind"]]
+        art = ROOT / "source" / kind["art"]
+        query = urllib.parse.urlencode({
+            "title": kind["title"],
+            "topic": rule["topic"],
+            "site": rule["label"],
+            "art": site_path(art),
+            "x": kind["x"],
+        })
         cards.setdefault(rule["name"], {
             "name": f"site card {rule['name']}",
-            "page": f"{site_path(SITE_TEMPLATE)}?{query}",
-            "inputs": [SITE_TEMPLATE, SITE_CARDS],
+            "page": f"{site_path(POST_TEMPLATE)}?{query}",
+            "inputs": [POST_TEMPLATE, SITE_CARDS, art, pathlib.Path(__file__)],
             "out": IMAGES / f"site-card-{rule['name']}.jpg",
         })
     return list(cards.values())

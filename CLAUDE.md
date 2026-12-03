@@ -104,7 +104,7 @@ Write as an experienced engineer explaining the system to another engineer.
   is a form takes a step less, so its button stays in a laptop's first screen:
   contact, sign-in and sign-up are 55 under the nav and 34 to their form.
 - The landings (`.landing` in `hero.css`), the page headers and the share cards
-  (`tools/site_card.html`) follow this. Say the step in a comment where a value
+  (`tools/blog_card.html`) follow this. Say the step in a comment where a value
   is set.
 
 ## Updating a page
@@ -152,9 +152,11 @@ Write as an experienced engineer explaining the system to another engineer.
   2400px card; the site's pages use its 1200px copy, `<post>-card-1200.jpg`.
   The masters are JPEG; `_card_art` is never published.
 - Every other page shares its section's card, `source/images/site-card-<name>.jpg`,
-  rendered by the same script from `tools/site_card.html`. The sections, their
-  headline and their top-right address are `source/_data/site_cards.yml`; the
-  first rule whose path starts the page's path wins.
+  rendered by the same script as a post's card: Slack shows only a card's middle
+  square, and a card with its text across the whole width lost it there. The
+  sections, their kind, topic and address are `source/_data/site_cards.yml`; the
+  first rule whose path starts the page's path wins. A kind's headline and painting
+  are `SITE_KINDS` in `tools/blog_cards.py`.
 - The mark, a golden-ratio swirl in a chamfered frame, is drawn by
   `python3 tools/logo_mark.py`, which writes every file of it: the black and
   white marks and their bold versions in `themes/testflows/source/img/`, the

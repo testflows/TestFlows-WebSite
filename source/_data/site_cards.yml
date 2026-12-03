@@ -1,16 +1,18 @@
 # The card a page shares when it is not a blog post, by the start of its path. The first rule
 # that matches wins; the last has no path and matches every page. tools/blog_cards.py renders each
-# as images/site-card-<name>.jpg from tools/site_card.html, and _partial/head.ejs names it.
+# as images/site-card-<name>.jpg from tools/blog_card.html, as a post's, and _partial/head.ejs names it.
 #
-#   kind   machine: the hypervisor's headline; framework: the framework's
-#   label  the address in the card's top-right corner, the section the page is in
+#   kind   machine: the hypervisor's headline and painting; framework: the framework's
+#          (SITE_KINDS in tools/blog_cards.py)
+#   topic  the line over the headline, the section the page is in
+#   label  the address at the card's foot
 
-- {path: machine/pricing/, name: machine-pricing, kind: machine, label: testflows.com/machine/pricing}
-- {path: machine/, name: machine, kind: machine, label: testflows.com/machine}
-- {path: docs/framework/, name: docs-framework, kind: framework, label: testflows.com/docs}
-- {path: docs/, name: docs, kind: machine, label: testflows.com/docs}
-- {path: framework/, name: framework, kind: framework, label: testflows.com/framework}
-- {path: handbook/, name: handbook, kind: framework, label: testflows.com/handbook}
-- {path: blog/, name: blog, kind: machine, label: testflows.com/blog}
-- {path: tags/, name: blog, kind: machine, label: testflows.com/blog}
-- {name: home, kind: machine, label: testflows.com}
+- {path: machine/pricing/, name: machine-pricing, kind: machine, topic: Machine pricing, label: testflows.com/machine/pricing}
+- {path: machine/, name: machine, kind: machine, topic: Machine, label: testflows.com/machine}
+- {path: docs/framework/, name: docs-framework, kind: framework, topic: Framework docs, label: testflows.com/docs/framework}
+- {path: docs/, name: docs, kind: machine, topic: Machine docs, label: testflows.com/docs}
+- {path: framework/, name: framework, kind: framework, topic: Framework, label: testflows.com/framework}
+- {path: handbook/, name: handbook, kind: framework, topic: Framework docs, label: testflows.com/docs/framework}
+- {path: blog/, name: blog, kind: machine, topic: Blog, label: testflows.com/blog}
+- {path: tags/, name: blog, kind: machine, topic: Blog, label: testflows.com/blog}
+- {name: home, kind: machine, topic: Machine and Framework, label: testflows.com}
