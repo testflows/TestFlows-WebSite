@@ -318,7 +318,7 @@ When the 3 are taken, the next is refused. A `machine watch add` refused while
 GDB holds some says how many:
 
 ```text
-✗ No room: a run holds 3 hardware breakpoints and watchpoints. The debugger in the guest holds 2.
+✗ No room: a run holds 3 hardware breakpoints and watchpoints. The debugger in the machine holds 2.
   Delete watchpoint 1 machine watch app delete 1
   Or list them machine watch app
 ```

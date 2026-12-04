@@ -201,7 +201,7 @@ jitter:  -200ms:200ms every 10m, seed 42, at -0.022376s after 1 draw
 leap:    23:59:60 inserted before 2027-01-01T00:00:00Z
 container: compose-db-1
   date:    2026-12-31T23:59:57.645176188Z
-  offset:  +2.667662065s from the guest's date
+  offset:  +2.667662065s from the machine's date
   drift:   +200ppm
   slew:    to +6.00600183s at 122.130465170s of machine time
 ```
@@ -225,7 +225,7 @@ machine clock app
 date:    2026-03-01T00:00:40.556767815Z
 offset:  +0.000356s from machine time
 jitter:  -5ms:5ms every 1s, seed 1, at +0.000356s after 1 draw
-refused: clock set 1970-01-01T00:00:01Z: the date, the guest's or a container's, would leave the range the kernel takes: from 1970 plus the time since the guest booted, to 2232-04-18T23:47:16Z
+refused: clock set 1970-01-01T00:00:01Z: the date, the machine's or a container's, would leave the range the kernel takes: from 1970 plus the time since the machine booted, to 2232-04-18T23:47:16Z
 ```
 
 The jitter applied and the set did not. A refused change changes nothing.

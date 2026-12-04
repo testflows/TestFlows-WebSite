@@ -1302,7 +1302,7 @@ and you get the same samples.
   is one frame named after its file.
 - Time in the kernel is one frame. The functions of the kernel itself are not
   shown.
-- `--in-guest` samples with a small process inside the machine instead. Use it
+- `--in-machine` samples with a small process inside the machine instead. Use it
   when you need the kernel's own functions by name. It is part of the run, and
   it cannot profile a recorded stretch.
 - Samples are taken 250 times a second on each CPU.

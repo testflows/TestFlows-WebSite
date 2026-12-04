@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796330213896" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796345089478" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796330213896" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796345089478" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796330213896" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796345089478" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796330213896" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796345089478" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796330213896" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796345089478" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796330213896" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796345089478" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796330213896" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796345089478" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796330213896" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796345089478" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796330213896" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796345089478" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796330213896" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796345089478" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796330213896" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796345089478" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796330213896" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796345089478" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796330213896" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796345089478" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796330213896" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796345089478" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796330213896" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796345089478" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796330213896" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796345089478" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -487,7 +487,7 @@ the describe command shows them.</p>
 name and no bytes. A program writes under /output/drop through
 MACHINE_DROP_OUTPUT_DIR. It writes under /output/keep through
 MACHINE_OUTPUT_DIR.</p>
-<p>A run stores the events an Antithesis SDK writes to /output/drop/sdk.jsonl and
+<p>A run stores the events a program writes to /output/drop/sdk.jsonl and
 /output/drop/*/sdk.jsonl. A name the run keeps or drops decides before that.</p>
 <p>A name given to either option may be a pattern, such as /output/drop/<em>/</em>.log. A
 star matches within one directory name, a leading dot included, and never a
@@ -579,7 +579,7 @@ once the request is accepted.</p>
 </tr>
 <tr>
 <td><code>--rng, --no-rng</code></td>
-<td>Give the guest an RNG device, whose seed a branch can change (default: on)</td>
+<td>Give the machine an RNG device, whose seed a branch can change (default: on)</td>
 </tr>
 <tr>
 <td><code>--rng-seed n</code></td>
@@ -623,7 +623,7 @@ once the request is accepted.</p>
 </tr>
 <tr>
 <td><code>--irq-wait n</code></td>
-<td>Conditional branches a dispatch runs while an interrupt waits for the guest to take it, 0 for 200 (default: 200)</td>
+<td>Conditional branches a dispatch runs while an interrupt waits for the machine to take it, 0 for 200 (default: 200)</td>
 </tr>
 <tr>
 <td><code>--limit n</code></td>
@@ -643,7 +643,7 @@ once the request is accepted.</p>
 </tr>
 <tr>
 <td><code>--vtime-rate rate</code></td>
-<td>Nanoseconds of machine time for each conditional branch the guest retires, a number or num/den, and N=rate for vCPU N’s own, such as 10,1=40 (default: 10)</td>
+<td>Nanoseconds of machine time for each conditional branch the machine retires, a number or num/den, and N=rate for vCPU N’s own, such as 10,1=40 (default: 10)</td>
 </tr>
 <tr>
 <td><code>--vtime-io-cost ns</code></td>
@@ -671,11 +671,11 @@ once the request is accepted.</p>
 </tr>
 <tr>
 <td><code>--mem-hash, --no-mem-hash</code></td>
-<td>Hash guest memory at every entry, for a replay to compare (default: off)</td>
+<td>Hash the machine’s memory at every entry, for a replay to compare (default: off)</td>
 </tr>
 <tr>
 <td><code>--disk-hash, --no-disk-hash</code></td>
-<td>Hash the guest’s disk at every entry, for a replay to compare (default: off)</td>
+<td>Hash the machine’s disk at every entry, for a replay to compare (default: off)</td>
 </tr>
 </tbody></table>
 <p>Examples:</p>
@@ -1211,9 +1211,9 @@ that belong to no run, and to remove those runs from the list.</p>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796330213897"></script>
-<script src="/js/download-platforms.js?v=1796330213897"></script>
-<script src="/js/anchor-case.js?v=1796330213897"></script>
+<script src="/js/machine-hero-type.js?v=1796345089479"></script>
+<script src="/js/download-platforms.js?v=1796345089479"></script>
+<script src="/js/anchor-case.js?v=1796345089479"></script>
 
 
 

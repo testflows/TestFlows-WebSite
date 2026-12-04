@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796330213899" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796345089481" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796330213900" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796345089481" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796330213900" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796345089481" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796330213900" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796345089481" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796330213900" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796345089481" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796330213900" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796345089481" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796330213900" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796345089481" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796330213900" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796345089481" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796330213900" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796345089481" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796330213900" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796345089481" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796330213900" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796345089481" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796330213900" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796345089481" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796330213900" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796345089481" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796330213900" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796345089481" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796330213900" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796345089481" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796330213900" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796345089481" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -512,7 +512,7 @@ checkpoint at or before the earlier point.</p>
 name and no bytes. A program writes under /output/drop through
 MACHINE_DROP_OUTPUT_DIR. It writes under /output/keep through
 MACHINE_OUTPUT_DIR.</p>
-<p>A run stores the events an Antithesis SDK writes to /output/drop/sdk.jsonl and
+<p>A run stores the events a program writes to /output/drop/sdk.jsonl and
 /output/drop/*/sdk.jsonl. A name the run keeps or drops decides before that.</p>
 <p>A name given to either option may be a pattern, such as /output/drop/<em>/</em>.log. A
 star matches within one directory name, a leading dot included, and never a
@@ -584,7 +584,7 @@ once the request is accepted.</p>
 </tr>
 <tr>
 <td><code>--mem-hash, --no-mem-hash</code></td>
-<td>Hash guest memory at every entry, whatever the run it comes from records</td>
+<td>Hash the machine’s memory at every entry, whatever the run it comes from records</td>
 </tr>
 <tr>
 <td><code>--repeatable, --no-repeatable</code></td>
@@ -612,11 +612,11 @@ once the request is accepted.</p>
 </tr>
 <tr>
 <td><code>--irq-wait n</code></td>
-<td>Conditional branches a dispatch runs while an interrupt waits for the guest to take it, 0 for 200 (default: the run’s)</td>
+<td>Conditional branches a dispatch runs while an interrupt waits for the machine to take it, 0 for 200 (default: the run’s)</td>
 </tr>
 <tr>
 <td><code>--disk-hash, --no-disk-hash</code></td>
-<td>Hash the guest’s disk at every entry, whatever the run it comes from records</td>
+<td>Hash the machine’s disk at every entry, whatever the run it comes from records</td>
 </tr>
 <tr>
 <td><code>--rng-seed n</code></td>
@@ -628,7 +628,7 @@ once the request is accepted.</p>
 </tr>
 <tr>
 <td><code>--events, --no-events</code></td>
-<td>Write the program’s events; <code>--no-events</code> writes none, and the call returns inside the guest</td>
+<td>Write the program’s events; <code>--no-events</code> writes none, and the call returns inside the machine</td>
 </tr>
 <tr>
 <td><code>--keep-output name</code></td>
@@ -704,7 +704,7 @@ checkpoint at or before the earlier point.</p>
 name and no bytes. A program writes under /output/drop through
 MACHINE_DROP_OUTPUT_DIR. It writes under /output/keep through
 MACHINE_OUTPUT_DIR.</p>
-<p>A run stores the events an Antithesis SDK writes to /output/drop/sdk.jsonl and
+<p>A run stores the events a program writes to /output/drop/sdk.jsonl and
 /output/drop/*/sdk.jsonl. A name the run keeps or drops decides before that.</p>
 <p>A name given to either option may be a pattern, such as /output/drop/<em>/</em>.log. A
 star matches within one directory name, a leading dot included, and never a
@@ -770,7 +770,7 @@ where the run would have the names of another run.</p>
 </tr>
 <tr>
 <td><code>--mem-hash, --no-mem-hash</code></td>
-<td>Hash guest memory at every entry, whatever the run it comes from records</td>
+<td>Hash the machine’s memory at every entry, whatever the run it comes from records</td>
 </tr>
 <tr>
 <td><code>--repeatable, --no-repeatable</code></td>
@@ -798,11 +798,11 @@ where the run would have the names of another run.</p>
 </tr>
 <tr>
 <td><code>--irq-wait n</code></td>
-<td>Conditional branches a dispatch runs while an interrupt waits for the guest to take it, 0 for 200 (default: the run’s)</td>
+<td>Conditional branches a dispatch runs while an interrupt waits for the machine to take it, 0 for 200 (default: the run’s)</td>
 </tr>
 <tr>
 <td><code>--disk-hash, --no-disk-hash</code></td>
-<td>Hash the guest’s disk at every entry, whatever the run it comes from records</td>
+<td>Hash the machine’s disk at every entry, whatever the run it comes from records</td>
 </tr>
 <tr>
 <td><code>--rng-seed n</code></td>
@@ -814,7 +814,7 @@ where the run would have the names of another run.</p>
 </tr>
 <tr>
 <td><code>--events, --no-events</code></td>
-<td>Write the program’s events; <code>--no-events</code> writes none, and the call returns inside the guest</td>
+<td>Write the program’s events; <code>--no-events</code> writes none, and the call returns inside the machine</td>
 </tr>
 <tr>
 <td><code>--keep-output name</code></td>
@@ -951,7 +951,7 @@ checkpoint at or before the earlier point.</p>
 name and no bytes. A program writes under /output/drop through
 MACHINE_DROP_OUTPUT_DIR. It writes under /output/keep through
 MACHINE_OUTPUT_DIR.</p>
-<p>A run stores the events an Antithesis SDK writes to /output/drop/sdk.jsonl and
+<p>A run stores the events a program writes to /output/drop/sdk.jsonl and
 /output/drop/*/sdk.jsonl. A name the run keeps or drops decides before that.</p>
 <p>A name given to either option may be a pattern, such as /output/drop/<em>/</em>.log. A
 star matches within one directory name, a leading dot included, and never a
@@ -1009,7 +1009,7 @@ where the run would have the names of another run.</p>
 </tr>
 <tr>
 <td><code>--mem-hash, --no-mem-hash</code></td>
-<td>Hash guest memory at every entry, whatever the run it comes from records</td>
+<td>Hash the machine’s memory at every entry, whatever the run it comes from records</td>
 </tr>
 <tr>
 <td><code>--repeatable, --no-repeatable</code></td>
@@ -1037,11 +1037,11 @@ where the run would have the names of another run.</p>
 </tr>
 <tr>
 <td><code>--irq-wait n</code></td>
-<td>Conditional branches a dispatch runs while an interrupt waits for the guest to take it, 0 for 200 (default: the run’s)</td>
+<td>Conditional branches a dispatch runs while an interrupt waits for the machine to take it, 0 for 200 (default: the run’s)</td>
 </tr>
 <tr>
 <td><code>--disk-hash, --no-disk-hash</code></td>
-<td>Hash the guest’s disk at every entry, whatever the run it comes from records</td>
+<td>Hash the machine’s disk at every entry, whatever the run it comes from records</td>
 </tr>
 <tr>
 <td><code>--rng-seed n</code></td>
@@ -1053,7 +1053,7 @@ where the run would have the names of another run.</p>
 </tr>
 <tr>
 <td><code>--events, --no-events</code></td>
-<td>Write the program’s events; <code>--no-events</code> writes none, and the call returns inside the guest</td>
+<td>Write the program’s events; <code>--no-events</code> writes none, and the call returns inside the machine</td>
 </tr>
 <tr>
 <td><code>--keep-output name</code></td>
@@ -1227,9 +1227,9 @@ where the run would have the names of another run.</p>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796330213900"></script>
-<script src="/js/download-platforms.js?v=1796330213900"></script>
-<script src="/js/anchor-case.js?v=1796330213900"></script>
+<script src="/js/machine-hero-type.js?v=1796345089482"></script>
+<script src="/js/download-platforms.js?v=1796345089482"></script>
+<script src="/js/anchor-case.js?v=1796345089482"></script>
 
 
 

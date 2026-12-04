@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796330213903" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796345089484" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796330213903" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796345089484" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796330213903" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796345089484" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796330213903" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796345089484" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796330213903" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796345089484" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796330213903" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796345089484" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796330213903" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796345089484" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796330213903" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796345089484" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796330213903" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796345089484" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796330213903" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796345089484" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796330213903" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796345089484" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796330213903" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796345089484" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796330213903" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796345089484" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796330213903" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796345089484" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796330213903" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796345089484" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796330213903" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796345089484" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -648,7 +648,7 @@ machine.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine state run1  state, activity and position of run1</span><br></pre></td></tr></table></figure>
 
 <p>Prints:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">running   state activity vtime entry cpus vcpu memory host cpu</span><br><span class="line">stopped   state vtime entry cpus memory, and halted for a halted machine</span><br><span class="line">activity  idle sched_wait guest io mmio halted stopping</span><br><span class="line">          paused starting, where sched_wait is waiting for a command</span><br><span class="line">switch    the task switch the machine stopped at, when at one</span><br><span class="line">          &lt;tid&gt; -&gt; &lt;tid&gt;, with in or out for the focused side</span><br><span class="line">plan      the clauses of the plan and the tally of its last run</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">running   state activity vtime entry cpus vcpu memory host cpu</span><br><span class="line">stopped   state vtime entry cpus memory, and halted for a halted machine</span><br><span class="line">activity  idle sched_wait executing io mmio halted stopping</span><br><span class="line">          paused starting, where sched_wait is waiting for a command</span><br><span class="line">switch    the task switch the machine stopped at, when at one</span><br><span class="line">          &lt;tid&gt; -&gt; &lt;tid&gt;, with in or out for the focused side</span><br><span class="line">plan      the clauses of the plan and the tally of its last run</span><br></pre></td></tr></table></figure>
 
 <p>See also:</p>
 <ul>
@@ -696,13 +696,13 @@ tells apart the entries that share it. 0.2s is the first entry at that time and
 See <a href="/docs/machine/running-a-machine/#inspecting-a-run">Inspecting a run</a>.</p>
 <p>The output is everything the machine printed, in the order it was printed. Each
 line has a source. The console is one source, and it is the one shown.</p>
-<p>The serial ports ttyS1 to ttyS3 are sources too. A program in the guest that
-writes to /dev/ttyS1 prints on ttyS1. Use <code>--source</code> to read another source. The
-sources subcommand lists the sources that printed.</p>
-<p>An output file is a source, named by its path. A program in the guest writes its
-files under the directory that MACHINE_OUTPUT_DIR names. A file events.jsonl
-that the service app writes there is /output/keep/app/events.jsonl. The path of
-a directory is every file under it.</p>
+<p>The serial ports ttyS1 to ttyS3 are sources too. A program that writes to
+/dev/ttyS1 prints on ttyS1. Use <code>--source</code> to read another source. The sources
+subcommand lists the sources that printed.</p>
+<p>An output file is a source, named by its path. A program writes its files under
+the directory that MACHINE_OUTPUT_DIR names. A file events.jsonl that the
+service app writes there is /output/keep/app/events.jsonl. The path of a
+directory is every file under it.</p>
 <p>The directory that MACHINE_DROP_OUTPUT_DIR names is for output too large to
 store. A file under it has a name and no bytes. A branch forked with
 <code>--keep-output</code> stores the file when replayed.</p>
@@ -968,11 +968,11 @@ other commands that take a point.</p>
 <li><a href="/docs/machine/commands/running/#machine-wait"><code>machine wait</code></a></li>
 </ul>
 <h2 id="machine-events"><a href="#machine-events" class="headerlink" title="machine events"></a>machine events</h2><p>Show the events a program reported.</p>
-<p>A program built with an Antithesis SDK reports assertions, its setup and events
-of its own. The library the machine serves writes each event to /output/events.
-A program that does not load the library writes the same lines to sdk.jsonl in
-its ANTITHESIS_OUTPUT_DIR. The command lists the events of both by the entry
-that wrote them.</p>
+<p>A program reports assertions, its setup and events of its own through the
+Machine SDK. The Machine SDK writes each event to /output/events. A program that
+does not use the Machine SDK writes the same lines to sdk.jsonl in its
+ANTITHESIS_OUTPUT_DIR. The command lists the events of both by the entry that
+wrote them.</p>
 <p>Each event shows its entries, its source and line, the task that wrote it and
 its key. The command shows the last 25 events by default. Use -n to show others,
 as output does. The sources subcommand lists the files.</p>
@@ -1057,9 +1057,8 @@ need to run. The events are printed as they are read.</p>
 <li><a href="/docs/machine/commands/inside-the-machine/#machine-decisions"><code>machine decisions</code></a></li>
 </ul>
 <h3 id="machine-events-sources"><a href="#machine-events-sources" class="headerlink" title="machine events sources"></a>machine events sources</h3><p>List the files that hold the events and how many each holds.</p>
-<p>The library the machine serves writes events to /output/events. A program that
-does not load it writes them to sdk.jsonl. The command prints a row for each
-file the run stored.</p>
+<p>The Machine SDK writes events to /output/events. A program that does not use it
+writes them to sdk.jsonl. The command prints a row for each file the run stored.</p>
 <p>Use the name with <code>--source</code> to read the events of one file.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine events run sources [-h]</span><br></pre></td></tr></table></figure>
 
@@ -1187,7 +1186,7 @@ hashes after the entry, with its exit handled.</p>
 </tr>
 <tr>
 <td><code>--mem addr</code></td>
-<td>Dump guest memory at an address: pADDR physical, vADDR virtual in the page tables of the vCPU</td>
+<td>Dump the machine’s memory at an address: pADDR physical, vADDR virtual in the page tables of the vCPU</td>
 </tr>
 <tr>
 <td><code>--vcpu n</code></td>
@@ -1609,9 +1608,9 @@ See <a href="/docs/machine/running-a-machine/#inspecting-a-run">Inspecting a run
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796330213904"></script>
-<script src="/js/download-platforms.js?v=1796330213904"></script>
-<script src="/js/anchor-case.js?v=1796330213904"></script>
+<script src="/js/machine-hero-type.js?v=1796345089484"></script>
+<script src="/js/download-platforms.js?v=1796345089484"></script>
+<script src="/js/anchor-case.js?v=1796345089484"></script>
 
 
 

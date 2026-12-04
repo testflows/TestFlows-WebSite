@@ -697,7 +697,7 @@ machine account upgrade-plan [-h] [--link] [-y] [plan]
 
 | Option | Does |
 |---|---|
-| `--link` | Print the link only (don't open a browser) |
+| `--link` | Print the link without opening a browser |
 | `-y, --yes` | Skip the confirmation prompt |
 
 Examples:
@@ -730,7 +730,7 @@ machine account downgrade-plan [-h] [--link] [-y] [plan]
 
 | Option | Does |
 |---|---|
-| `--link` | Print the link only (don't open a browser) |
+| `--link` | Print the link without opening a browser |
 | `-y, --yes` | Skip the confirmation prompt |
 
 Examples:
@@ -758,7 +758,7 @@ machine account payment [-h] [--link]
 
 | Option | Does |
 |---|---|
-| `--link` | Print the link only (don't open a browser) |
+| `--link` | Print the link without opening a browser |
 
 Examples:
 
@@ -784,7 +784,7 @@ machine account portal [-h] [--link]
 
 | Option | Does |
 |---|---|
-| `--link` | Print the link only (don't open a browser) |
+| `--link` | Print the link without opening a browser |
 
 Examples:
 
@@ -883,7 +883,7 @@ machine account invoices download [-h] [--link] invoice-id
 
 | Option | Does |
 |---|---|
-| `--link` | Print the link only (don't open a browser) |
+| `--link` | Print the link without opening a browser |
 
 Examples:
 
@@ -910,7 +910,7 @@ machine account cancel [-h] [--link]
 
 | Option | Does |
 |---|---|
-| `--link` | Print the link only (don't open a browser) |
+| `--link` | Print the link without opening a browser |
 
 Examples:
 
@@ -1153,7 +1153,7 @@ machine account orders resume [-h] [--link]
 
 | Option | Does |
 |---|---|
-| `--link` | Print the link only (don't open a browser) |
+| `--link` | Print the link without opening a browser |
 
 Examples:
 
@@ -1389,8 +1389,8 @@ The command opens the page when the computer has a screen to show it on. It
 prints the address of the page in every case. It exits with code 2 because it
 creates no account.
 
-Use `--email` to fill in the address on the page. Use the login command to sign
-in after the signup.
+Use `--email` to fill in the address on the page. Use machine login to sign in
+after the signup.
 
 ```
 machine account signup [-h] [--email address]
@@ -1507,7 +1507,7 @@ with the release key built into the client. The signature names the version, the
 platform and the file. The download then replaces the installed client by a
 rename.
 
-The command also installs the release's Python SDK core. It removes the files
+The command also installs the release's Python SDK Core. It removes the files
 older versions unpacked. It runs no downloaded script.
 
 The download uses the client's own sign-in, or the API key in
@@ -1715,8 +1715,8 @@ from the disk has every image present and loads nothing. Use `--load-at-boot` to
 keep them on the disk as save tars. Docker then loads them each time a machine
 starts from the disk.
 
-A guest that runs docker save or docker push on one of the images needs the save
-tars. Such a disk holds each image twice and is sized for both.
+A machine that runs docker save or docker push on one of the images needs the
+save tars. Such a disk holds each image twice and is sized for both.
 
 ```
 machine disks build [-h] (--binary path | --image ref | --from ref | --compose dir)
@@ -2576,7 +2576,7 @@ name and no bytes. A program writes under /output/drop through
 MACHINE_DROP_OUTPUT_DIR. It writes under /output/keep through
 MACHINE_OUTPUT_DIR.
 
-A run stores the events an Antithesis SDK writes to /output/drop/sdk.jsonl and
+A run stores the events a program writes to /output/drop/sdk.jsonl and
 /output/drop/*/sdk.jsonl. A name the run keeps or drops decides before that.
 
 A name given to either option may be a pattern, such as /output/drop/*/*.log. A
@@ -2632,7 +2632,7 @@ machine create [-h] [--like run] [--label name=value] [--no-wait] [--keep-output
 | `--fs-sync, --no-fs-sync` | Mount filesystem with sync (default: off) |
 | `--fs-dirsync, --no-fs-dirsync` | Mount filesystem with dirsync (default: off) |
 | `--fb type` | Framebuffer type: vnc, gtk, sdl, or none |
-| `--rng, --no-rng` | Give the guest an RNG device, whose seed a branch can change (default: on) |
+| `--rng, --no-rng` | Give the machine an RNG device, whose seed a branch can change (default: on) |
 | `--rng-seed n` | Seed of the RNG device, 0 to 2^64-1 (default: 0) |
 | `--daemon, --no-daemon` | Wait for commands instead of running to completion (default: on) |
 | `--single-step, --no-single-step` | Run in step mode, with `--no-daemon`. A run that waits for commands takes its mode from machine run `--mode` |
@@ -2643,20 +2643,20 @@ machine create [-h] [--like run] [--label name=value] [--no-wait] [--keep-output
 | `--instr-margin n` | Instructions short of a stop placed by an instruction count where the CPU's counter interrupts, 0 for the host's (default: the host's) |
 | `--dispatch-bound duration` | Host time a fast dispatch may run before it stops, 0 for 1s. A stop it places does not repeat (default: 1s) |
 | `--fast-backstop n` | Instructions a fast dispatch may run with no other stop, 0 for 100000000 (default: 100000000) |
-| `--irq-wait n` | Conditional branches a dispatch runs while an interrupt waits for the guest to take it, 0 for 200 (default: 200) |
+| `--irq-wait n` | Conditional branches a dispatch runs while an interrupt waits for the machine to take it, 0 for 200 (default: 200) |
 | `--limit n` | Conditional branches per dispatch in fast mode, steps in step mode, 0 to leave it to the machine (default: 0) |
 | `--backstop-limit n` | Step modes only: machine instructions a dispatch may run without stepping before it ends, 0 for the machine default (default: 0) |
 | `--pin-cpu n` | Pin to this host CPU (default: the least-loaded) |
 | `--vtime-base n` | The vtime base (Unix timestamp, default: 2026-03-01) |
-| `--vtime-rate rate` | Nanoseconds of machine time for each conditional branch the guest retires, a number or num/den, and N=rate for vCPU N's own, such as 10,1=40 (default: 10) |
+| `--vtime-rate rate` | Nanoseconds of machine time for each conditional branch the machine retires, a number or num/den, and N=rate for vCPU N's own, such as 10,1=40 (default: 10) |
 | `--vtime-io-cost ns` | IO exit vtime cost in ns (default: 2000) |
 | `--vtime-rdtsc-cost ns` | RDTSC exit vtime cost in ns (default: the IO cost) |
 | `--vtime-pause-cost ns` | Vtime cost of each PAUSE in ns (default: 2000) |
 | `--auto-checkpoints n` | Checkpoint every n entries, 0 for never (default: scaled by memory, 50000 per 512MB) |
 | `--side-dump, --no-side-dump` | Record a per-entry debug dump in the run log (default: off) |
 | `--side-trace, --no-side-trace` | Record the hypervisor's trace of each entry, for diagnosis (default: off) |
-| `--mem-hash, --no-mem-hash` | Hash guest memory at every entry, for a replay to compare (default: off) |
-| `--disk-hash, --no-disk-hash` | Hash the guest's disk at every entry, for a replay to compare (default: off) |
+| `--mem-hash, --no-mem-hash` | Hash the machine's memory at every entry, for a replay to compare (default: off) |
+| `--disk-hash, --no-disk-hash` | Hash the machine's disk at every entry, for a replay to compare (default: off) |
 
 Examples:
 
@@ -3020,9 +3020,9 @@ The mode sets how an iteration executes. Fast mode stops near the limit, a
 little late. Step mode stops exactly. Step-into mode also steps into syscalls,
 gates and injected events.
 
-An iteration is one dispatch of a vCPU. It ends where the guest next exits to
-the machine, or at the limit. Its length is not fixed. One may be five
-instructions and the next a million.
+An iteration is one dispatch of a vCPU. It ends at the vCPU's next exit, or at
+the limit. Its length is not fixed. One may be five instructions and the next a
+million.
 
 The run stops after `--iters` iterations or when the `--until` predicate holds.
 No count is right in advance, because how long a program runs is not known. Use
@@ -3037,9 +3037,9 @@ counts from the start of the run. vtime=+T counts from where the run is. The run
 stops at the end of the iteration that reaches the time.
 
 A decisions, events or coverage predicate counts what a program makes through
-the guest API. Use decisions=+N to stop N decisions from now, before the last
-one is answered. Use events>=N to stop after event N is written. The guest stops
-there itself, so the stop is exact.
+the Machine SDK. Use decisions=+N to stop N decisions from now, before the last
+one is answered. Use events>=N to stop after event N is written. The machine
+stops there itself, so the stop is exact.
 
 Options vary the run. They draw the mode, the limit and the virtual time rate.
 They also draw a scheduling mark, slice and interrupt for a task. The same seed
@@ -3242,22 +3242,22 @@ machine run run1 --timer-slack 0:20ms        draw the timer slack
 Prints:
 
 ```
-progress       <done>/<batch> vtime=<time> entry=<id> ic=<instructions>
-summary        iterations: <n> run ic: <instructions in this run>
-               vtime: +<how far the clock moved in this run>
-last dispatch  VCPU EXIT ID RUN IC RCB TOTAL IC REGS HASH RIP RCX ITER
-EXIT           why it ended: IO, MMIO, HYPERCALL, HLT, INSTR_LIMIT
-               INSTR_LIMIT is the limit reached, or a cancel
-               IO with EXIT_SHUTDOWN is the guest powering off
-ID             the entry the dispatch wrote
-RCB            conditional branches retired, which replay matches on
-REGS HASH      a hash of the registers, which replay matches on
-ITER           which iteration of this command it was
-task:          the task event an --until predicate was met by
-guest event    a stop the guest asked for, such as a task switch
-matched <n>    with --when, how many dispatches it applied to
-               the rest of the iterations ran free
-Stopped at     the breakpoint, watchpoint or catchpoint hit, and tid
+progress        <done>/<batch> vtime=<time> entry=<id> ic=<instructions>
+summary         iterations: <n> run ic: <instructions in this run>
+                vtime: +<how far the clock moved in this run>
+last dispatch   VCPU EXIT ID RUN IC RCB TOTAL IC REGS HASH RIP RCX ITER
+EXIT            why it ended: IO, MMIO, HYPERCALL, HLT, INSTR_LIMIT
+                INSTR_LIMIT is the limit reached, or a cancel
+                IO with EXIT_SHUTDOWN is the machine powering off
+ID              the entry the dispatch wrote
+RCB             conditional branches retired, which replay matches on
+REGS HASH       a hash of the registers, which replay matches on
+ITER            which iteration of this command it was
+task:           the task event an --until predicate was met by
+kernel request  a stop the machine's kernel asked for, such as a task switch
+matched <n>     with --when, how many dispatches it applied to
+                the rest of the iterations ran free
+Stopped at      the breakpoint, watchpoint or catchpoint hit, and tid
 ```
 
 See also:
@@ -3874,7 +3874,7 @@ name and no bytes. A program writes under /output/drop through
 MACHINE_DROP_OUTPUT_DIR. It writes under /output/keep through
 MACHINE_OUTPUT_DIR.
 
-A run stores the events an Antithesis SDK writes to /output/drop/sdk.jsonl and
+A run stores the events a program writes to /output/drop/sdk.jsonl and
 /output/drop/*/sdk.jsonl. A name the run keeps or drops decides before that.
 
 A name given to either option may be a pattern, such as /output/drop/*/*.log. A
@@ -3921,18 +3921,18 @@ machine fork [-h] [--at point [point ...]] [--from point [point ...]] [--name na
 | `--no-start` | Create the new run without starting it |
 | `--side-dump, --no-side-dump` | Record a per-entry debug dump, whatever the run it comes from records |
 | `--side-trace, --no-side-trace` | Record the hypervisor's trace of each entry, for diagnosis, whatever the run it comes from records |
-| `--mem-hash, --no-mem-hash` | Hash guest memory at every entry, whatever the run it comes from records |
+| `--mem-hash, --no-mem-hash` | Hash the machine's memory at every entry, whatever the run it comes from records |
 | `--repeatable, --no-repeatable` | Stop fast exactly at the limit, so recording again gives the same entries, whatever the run it comes from does |
 | `--limit-margin n` | Conditional branches short of a stop where the CPU's counter interrupts (default: the run's) |
 | `--timer-slack duration` | How late a timer may be in code that takes no exit, 0 for none (default: the run's) |
 | `--instr-margin n` | Instructions short of a stop placed by an instruction count where the CPU's counter interrupts, 0 for the host's (default: the run's) |
 | `--dispatch-bound duration` | Host time a fast dispatch may run before it stops, 0 for 1s. A stop it places does not repeat (default: the run's) |
 | `--fast-backstop n` | Instructions a fast dispatch may run with no other stop, 0 for 100000000 (default: the run's) |
-| `--irq-wait n` | Conditional branches a dispatch runs while an interrupt waits for the guest to take it, 0 for 200 (default: the run's) |
-| `--disk-hash, --no-disk-hash` | Hash the guest's disk at every entry, whatever the run it comes from records |
+| `--irq-wait n` | Conditional branches a dispatch runs while an interrupt waits for the machine to take it, 0 for 200 (default: the run's) |
+| `--disk-hash, --no-disk-hash` | Hash the machine's disk at every entry, whatever the run it comes from records |
 | `--rng-seed n` | Seed the new run's RNG device from n once it is up, and its decisions' default stream where the run records decisions |
 | `--decisions, --no-decisions` | Record the program's decisions; `--no-decisions` answers them by the default stream and records none |
-| `--events, --no-events` | Write the program's events; `--no-events` writes none, and the call returns inside the guest |
+| `--events, --no-events` | Write the program's events; `--no-events` writes none, and the call returns inside the machine |
 | `--keep-output name` | Source that the run stores though it is dropped: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
 | `--drop-output name` | Source that the run does not store: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
 | `--no-wait` | Return without waiting |
@@ -4009,7 +4009,7 @@ name and no bytes. A program writes under /output/drop through
 MACHINE_DROP_OUTPUT_DIR. It writes under /output/keep through
 MACHINE_OUTPUT_DIR.
 
-A run stores the events an Antithesis SDK writes to /output/drop/sdk.jsonl and
+A run stores the events a program writes to /output/drop/sdk.jsonl and
 /output/drop/*/sdk.jsonl. A name the run keeps or drops decides before that.
 
 A name given to either option may be a pattern, such as /output/drop/*/*.log. A
@@ -4042,18 +4042,18 @@ machine go [options] <run> <point>
 | `--lean` | With `--rebase`, keep no history shared with the ancestors, so they can be deleted |
 | `--side-dump, --no-side-dump` | Record a per-entry debug dump, whatever the run it comes from records |
 | `--side-trace, --no-side-trace` | Record the hypervisor's trace of each entry, for diagnosis, whatever the run it comes from records |
-| `--mem-hash, --no-mem-hash` | Hash guest memory at every entry, whatever the run it comes from records |
+| `--mem-hash, --no-mem-hash` | Hash the machine's memory at every entry, whatever the run it comes from records |
 | `--repeatable, --no-repeatable` | Stop fast exactly at the limit, so recording again gives the same entries, whatever the run it comes from does |
 | `--limit-margin n` | Conditional branches short of a stop where the CPU's counter interrupts (default: the run's) |
 | `--timer-slack duration` | How late a timer may be in code that takes no exit, 0 for none (default: the run's) |
 | `--instr-margin n` | Instructions short of a stop placed by an instruction count where the CPU's counter interrupts, 0 for the host's (default: the run's) |
 | `--dispatch-bound duration` | Host time a fast dispatch may run before it stops, 0 for 1s. A stop it places does not repeat (default: the run's) |
 | `--fast-backstop n` | Instructions a fast dispatch may run with no other stop, 0 for 100000000 (default: the run's) |
-| `--irq-wait n` | Conditional branches a dispatch runs while an interrupt waits for the guest to take it, 0 for 200 (default: the run's) |
-| `--disk-hash, --no-disk-hash` | Hash the guest's disk at every entry, whatever the run it comes from records |
+| `--irq-wait n` | Conditional branches a dispatch runs while an interrupt waits for the machine to take it, 0 for 200 (default: the run's) |
+| `--disk-hash, --no-disk-hash` | Hash the machine's disk at every entry, whatever the run it comes from records |
 | `--rng-seed n` | Seed the new run's RNG device from n once it is up, and its decisions' default stream where the run records decisions |
 | `--decisions, --no-decisions` | Record the program's decisions; `--no-decisions` answers them by the default stream and records none |
-| `--events, --no-events` | Write the program's events; `--no-events` writes none, and the call returns inside the guest |
+| `--events, --no-events` | Write the program's events; `--no-events` writes none, and the call returns inside the machine |
 | `--keep-output name` | Source that the run stores though it is dropped: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
 | `--drop-output name` | Source that the run does not store: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
 | `--no-wait` | Return without waiting |
@@ -4201,7 +4201,7 @@ name and no bytes. A program writes under /output/drop through
 MACHINE_DROP_OUTPUT_DIR. It writes under /output/keep through
 MACHINE_OUTPUT_DIR.
 
-A run stores the events an Antithesis SDK writes to /output/drop/sdk.jsonl and
+A run stores the events a program writes to /output/drop/sdk.jsonl and
 /output/drop/*/sdk.jsonl. A name the run keeps or drops decides before that.
 
 A name given to either option may be a pattern, such as /output/drop/*/*.log. A
@@ -4241,18 +4241,18 @@ machine detach [-h] [--at point [point ...]] [--from point [point ...]] [--name 
 | `--no-start` | Create the new run without starting it |
 | `--side-dump, --no-side-dump` | Record a per-entry debug dump, whatever the run it comes from records |
 | `--side-trace, --no-side-trace` | Record the hypervisor's trace of each entry, for diagnosis, whatever the run it comes from records |
-| `--mem-hash, --no-mem-hash` | Hash guest memory at every entry, whatever the run it comes from records |
+| `--mem-hash, --no-mem-hash` | Hash the machine's memory at every entry, whatever the run it comes from records |
 | `--repeatable, --no-repeatable` | Stop fast exactly at the limit, so recording again gives the same entries, whatever the run it comes from does |
 | `--limit-margin n` | Conditional branches short of a stop where the CPU's counter interrupts (default: the run's) |
 | `--timer-slack duration` | How late a timer may be in code that takes no exit, 0 for none (default: the run's) |
 | `--instr-margin n` | Instructions short of a stop placed by an instruction count where the CPU's counter interrupts, 0 for the host's (default: the run's) |
 | `--dispatch-bound duration` | Host time a fast dispatch may run before it stops, 0 for 1s. A stop it places does not repeat (default: the run's) |
 | `--fast-backstop n` | Instructions a fast dispatch may run with no other stop, 0 for 100000000 (default: the run's) |
-| `--irq-wait n` | Conditional branches a dispatch runs while an interrupt waits for the guest to take it, 0 for 200 (default: the run's) |
-| `--disk-hash, --no-disk-hash` | Hash the guest's disk at every entry, whatever the run it comes from records |
+| `--irq-wait n` | Conditional branches a dispatch runs while an interrupt waits for the machine to take it, 0 for 200 (default: the run's) |
+| `--disk-hash, --no-disk-hash` | Hash the machine's disk at every entry, whatever the run it comes from records |
 | `--rng-seed n` | Seed the new run's RNG device from n once it is up, and its decisions' default stream where the run records decisions |
 | `--decisions, --no-decisions` | Record the program's decisions; `--no-decisions` answers them by the default stream and records none |
-| `--events, --no-events` | Write the program's events; `--no-events` writes none, and the call returns inside the guest |
+| `--events, --no-events` | Write the program's events; `--no-events` writes none, and the call returns inside the machine |
 | `--keep-output name` | Source that the run stores though it is dropped: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
 | `--drop-output name` | Source that the run does not store: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
 | `--no-wait` | Return without waiting |
@@ -4744,7 +4744,7 @@ Prints:
 ```
 running   state activity vtime entry cpus vcpu memory host cpu
 stopped   state vtime entry cpus memory, and halted for a halted machine
-activity  idle sched_wait guest io mmio halted stopping
+activity  idle sched_wait executing io mmio halted stopping
           paused starting, where sched_wait is waiting for a command
 switch    the task switch the machine stopped at, when at one
           <tid> -> <tid>, with in or out for the focused side
@@ -4811,14 +4811,14 @@ See [Inspecting a run](running-a-machine.md#inspecting-a-run).
 The output is everything the machine printed, in the order it was printed. Each
 line has a source. The console is one source, and it is the one shown.
 
-The serial ports ttyS1 to ttyS3 are sources too. A program in the guest that
-writes to /dev/ttyS1 prints on ttyS1. Use `--source` to read another source. The
-sources subcommand lists the sources that printed.
+The serial ports ttyS1 to ttyS3 are sources too. A program that writes to
+/dev/ttyS1 prints on ttyS1. Use `--source` to read another source. The sources
+subcommand lists the sources that printed.
 
-An output file is a source, named by its path. A program in the guest writes its
-files under the directory that MACHINE_OUTPUT_DIR names. A file events.jsonl
-that the service app writes there is /output/keep/app/events.jsonl. The path of
-a directory is every file under it.
+An output file is a source, named by its path. A program writes its files under
+the directory that MACHINE_OUTPUT_DIR names. A file events.jsonl that the
+service app writes there is /output/keep/app/events.jsonl. The path of a
+directory is every file under it.
 
 The directory that MACHINE_DROP_OUTPUT_DIR names is for output too large to
 store. A file under it has a name and no bytes. A branch forked with
@@ -5138,11 +5138,11 @@ See also:
 
 Show the events a program reported.
 
-A program built with an Antithesis SDK reports assertions, its setup and events
-of its own. The library the machine serves writes each event to /output/events.
-A program that does not load the library writes the same lines to sdk.jsonl in
-its ANTITHESIS_OUTPUT_DIR. The command lists the events of both by the entry
-that wrote them.
+A program reports assertions, its setup and events of its own through the
+Machine SDK. The Machine SDK writes each event to /output/events. A program that
+does not use the Machine SDK writes the same lines to sdk.jsonl in its
+ANTITHESIS_OUTPUT_DIR. The command lists the events of both by the entry that
+wrote them.
 
 Each event shows its entries, its source and line, the task that wrote it and
 its key. The command shows the last 25 events by default. Use -n to show others,
@@ -5217,9 +5217,8 @@ See also:
 
 List the files that hold the events and how many each holds.
 
-The library the machine serves writes events to /output/events. A program that
-does not load it writes them to sdk.jsonl. The command prints a row for each
-file the run stored.
+The Machine SDK writes events to /output/events. A program that does not use it
+writes them to sdk.jsonl. The command prints a row for each file the run stored.
 
 Use the name with `--source` to read the events of one file.
 
@@ -5317,7 +5316,7 @@ machine dump [-h] [--entry n] [--show sections] [--mem addr] [--vcpu n] run
 |---|---|
 | `--entry n` | Entry whose recorded state to dump, instead of the state now |
 | `--show sections` | One or more, comma-separated: code, regs, stack, pt, instr, trace, events, timers, debug, xsave, irq, pic, ioapic, devs, mem, disk, hash, entry, io, msrs, fullhash, all |
-| `--mem addr` | Dump guest memory at an address: pADDR physical, vADDR virtual in the page tables of the vCPU |
+| `--mem addr` | Dump the machine's memory at an address: pADDR physical, vADDR virtual in the page tables of the vCPU |
 | `--vcpu n` | The vCPU whose state and page tables are read (default: 0) |
 
 Examples:
@@ -5613,10 +5612,10 @@ See also:
 
 ### machine tasks
 
-List the tasks the guest runs.
+List the tasks the machine runs.
 See [Looking at tasks](steering-programs.md#looking-at-tasks).
 
-A task is what the guest kernel schedules: a thread of a program, or the
+A task is what the machine's kernel schedules: a thread of a program, or the
 kernel's own. Each task has a tid. Its tgid names its thread group, the process
 it belongs to.
 
@@ -5958,9 +5957,9 @@ See also:
 
 Send a task a signal.
 
-The guest sends the signal at its next entry from user mode, as GDB's signal
-command delivers one. The task acts on it when it next runs. The run log keeps
-the request, so a replay sends it at the same instruction.
+The machine's kernel sends the signal at its next entry from user mode, as GDB's
+signal command delivers one. The task acts on it when it next runs. The run log
+keeps the request, so a replay sends it at the same instruction.
 
 ```
 machine tasks run signal [-h] tid signal
@@ -5986,14 +5985,14 @@ See also:
 
 ### machine meminfo
 
-Show the guest's memory.
+Show the machine's memory.
 
-The command shows the guest's memory as free -h shows it. Then it shows the
+The command shows the machine's memory as free -h shows it. Then it shows the
 dirty pages and the memory events since boot.
 
-The machine reads the guest kernel's own counters from guest memory with the
-guest stopped. Nothing runs in the guest, and the run records nothing. The
-answer agrees with /proc/meminfo in the guest.
+The command reads the kernel's own counters from the machine's memory while the
+machine is stopped. Nothing runs in the machine, and the run records nothing.
+The answer agrees with /proc/meminfo in the machine.
 
 ```
 machine meminfo [-h] run
@@ -6006,15 +6005,15 @@ machine meminfo [-h] run
 Examples:
 
 ```
-machine meminfo run1          the guest's memory, as free -h shows it
+machine meminfo run1          the machine's memory, as free -h shows it
 machine -o json meminfo run1  the sizes in bytes, as JSON
 ```
 
 Refuses, and the way past:
 
 ```
-a run on an older guest kernel  machine create run2 --disk hello
-a run in progress               machine cancel run1
+a run on an older kernel  machine create run2 --disk hello
+a run in progress         machine cancel run1
 ```
 
 See also:
@@ -6025,14 +6024,14 @@ See also:
 
 ### machine diskinfo
 
-Show the guest's root filesystem.
+Show the machine's root filesystem.
 
 The command shows the root filesystem's size, use and inodes as df shows them.
 Then it shows its device's reads and writes since boot.
 
-The machine reads the guest kernel's own counters from guest memory with the
-guest stopped. Nothing runs in the guest, and the run records nothing. The space
-agrees with df in the guest before a sync.
+The command reads the kernel's own counters from the machine's memory while the
+machine is stopped. Nothing runs in the machine, and the run records nothing.
+The space agrees with df in the machine before a sync.
 
 The root is the filesystem the kernel mounted at boot. Its space is read on
 ext2, ext3 and ext4.
@@ -6055,8 +6054,8 @@ machine -o json diskinfo run1  the sizes in bytes, as JSON
 Refuses, and the way past:
 
 ```
-a run on an older guest kernel  machine create run2 --disk hello
-a run in progress               machine cancel run1
+a run on an older kernel  machine create run2 --disk hello
+a run in progress         machine cancel run1
 ```
 
 See also:
@@ -6271,8 +6270,7 @@ See also:
 Send input to a device of a run.
 
 The command writes bytes to a serial port, the virtio console or the keyboard of
-a run. A program in the guest reads them from the device, as it reads what a
-person types.
+a run. A program reads them from the device, as it reads what a person types.
 
 The text is sent as written, and a newline follows it, which is Enter. Use -n to
 send no newline. Use -e to read escapes in the text, so that Ctrl-C is \x03.
@@ -6354,7 +6352,7 @@ See also:
 
 ### machine exec
 
-Execute a command in the guest.
+Execute a command in the machine.
 
 A command is a program of the machine's disk and its arguments, written after
 two dashes. No shell reads it. Use -c to give a line to the shell of the disk,
@@ -6545,7 +6543,7 @@ See also:
 Show a process: its state, its output and its events.
 
 The summary has the command, the pid, the state and how the process ended. A
-process is pending until the machine runs and the guest takes the request.
+process is pending until the run executes and the exec agent takes the request.
 
 The events view lists every line the process printed and every change of its
 state, each with its entry. The stdout and stderr views print one stream. The
@@ -6585,7 +6583,7 @@ json     the process, or the events of the view
 Refuses, and the way past:
 
 ```
-a process the guest has not taken  machine run run1
+a process the machine has not taken  machine run run1
 ```
 
 See also:
@@ -6597,7 +6595,7 @@ See also:
 
 ### machine put
 
-Put a file into the guest or a container.
+Put a file into the machine or a container.
 
 The command copies a file on this computer to a path in the running machine. Use
 `--container` to put it in a container instead. A file of any size is put. The
@@ -6666,7 +6664,7 @@ See also:
 
 ### machine get
 
-Get a file from the guest or a container.
+Get a file from the machine or a container.
 
 The command copies a file of the running machine to a file on this computer. Use
 `--container` to get it from a container instead. A file of any size is copied.
@@ -6851,7 +6849,7 @@ See also:
 Kill a container.
 
 Every process of the container gets SIGKILL and no cleanup runs. What the
-programs wrote stays, since the guest's kernel writes it out.
+programs wrote stays, since the machine's kernel writes it out.
 
 The container stays down. Use `--restart 5s` to start it again after 5 seconds
 of machine time. Use `--restart 0` to start it at once. Other containers keep
@@ -7138,7 +7136,7 @@ The container's processes may use the memory given and no more. A size of 0 sets
 back the container's own limit, its Compose file's or none. The limit holds when
 the container starts again.
 
-A limit below what they use makes the guest kernel reclaim memory. What it
+A limit below what they use makes the machine's kernel reclaim memory. What it
 cannot reclaim, its out-of-memory killer takes: a process of the container is
 killed.
 
@@ -8214,10 +8212,10 @@ See also:
 
 ### machine profile
 
-Profile what the guest runs.
+Profile what the machine runs.
 
-The machine samples each CPU at every timer interrupt, 250 times a second.
-Nothing runs in the guest for it. The command prints the functions that ran.
+The command samples each vCPU at every timer interrupt, 250 times a second.
+Nothing runs in the machine for it. The command prints the functions that ran.
 Each has the share of samples it ran in and the share it was on the stack of.
 
 Use `--from` to profile a stretch the run already recorded. The stretch is
@@ -8237,14 +8235,14 @@ Time in the kernel is one frame for each system call, named like sys_read_[k].
 Without `--from` the machine runs for the time sampled. A machine that is idle
 has no samples.
 
-Use `--in-guest` to sample with a program in the guest, which the exec agent of
-the disk runs. It names the functions of the kernel, and programs not yet
+Use `--in-machine` to sample with a program in the machine, which the exec agent
+of the disk runs. It names the functions of the kernel, and programs not yet
 written to the disk. The run records that program like any other.
 
 ```
 machine profile [-h] [--for duration | --from point [point ...]] [--to point [point ...]]
-                [--pid pid] [--container name] [--in-guest] [--folded | --flame] [--top n]
-                [--within duration]
+                [--pid pid] [--container name] [--in-machine] [--folded | --flame]
+                [--top n] [--within duration]
                 run
 ```
 
@@ -8259,7 +8257,7 @@ machine profile [-h] [--for duration | --from point [point ...]] [--to point [po
 | `--to point [point ...]` | Point the recorded stretch ends at, as `--from` takes one (default: the run's last entry) |
 | `--pid pid` | Process to show, by its pid in the machine or in the container (default: every process) |
 | `--container name` | Container to show, by its id, its name or its Compose service (default: the machine itself) |
-| `--in-guest` | Sample with the profiler of the exec agent, a process of the guest: kernel functions by name, at the cost of changing the run |
+| `--in-machine` | Sample with the profiler of the exec agent, a process of the machine: kernel functions by name, at the cost of changing the run |
 | `--folded` | Print the stacks, one a line with its count, for another tool to draw |
 | `--flame` | Draw a flame graph in the terminal |
 | `--top n` | Functions the table shows (default: 20) |
@@ -8272,7 +8270,7 @@ machine profile run1                          where a second of run1 went
 machine profile run1 --for 5s --container db  one container
 machine profile run1 --from ^slow --to ^done  a recorded stretch
 machine profile run1 --flame                  a flame graph in the terminal
-machine profile run1 --in-guest               kernel functions by name
+machine profile run1 --in-machine             kernel functions by name
 machine profile run1 --folded                 the stacks, for another tool
 ```
 
@@ -8290,7 +8288,7 @@ Refuses, and the way past:
 
 ```
 a container the run does not have  machine containers run1
---in-guest with --from             machine profile run1 --from ^slow
+--in-machine with --from           machine profile run1 --from ^slow
 ```
 
 See also:
@@ -8309,9 +8307,9 @@ See [Interrupts](steering-programs.md#interrupts).
 The command takes a vector, or `--nmi` alone for an NMI. Use irqs to list the
 vector names.
 
-The vector is a number, or a name from irq_vectors.h of the guest kernel. The
-name preempt is 0xf5, the vector Machine preempts a task with. The name
-reschedule is 0xfd, the reschedule vector of the guest kernel.
+The vector is a number, or a name from irq_vectors.h of the machine's kernel.
+The name preempt is 0xf5, the vector Machine preempts a task with. The name
+reschedule is 0xfd, the reschedule vector of the machine's kernel.
 
 The vector is delivered as given. It reaches the handler that the kernel of the
 machine installed for it. A vector with no handler is a spurious interrupt.
@@ -8362,7 +8360,7 @@ dispatch. A held interrupt waits for its due, which run `--irq-delay` drew. The
 state hash irq_pending is of the held ones, and dump `--show` irq keeps the
 first 32 of them.
 
-The command changes nothing. Use ints for the interrupts the guest took, by
+The command changes nothing. Use ints for the interrupts the machine took, by
 vector.
 
 ```
@@ -8389,12 +8387,12 @@ See also:
 
 ### machine inject
 
-Inject faults into the guest's system calls and kernel.
+Inject faults into the machine's system calls and kernel.
 
 A fault makes a system call fail with an error, or wait. A fault at a kernel
 site fails a disk request or drops its completion. It also fails an allocation
-of the kernel, or a copy to or from a program's memory. The guest kernel decides
-at each call, without stopping the machine.
+of the kernel, or a copy to or from a program's memory. The machine's kernel
+decides at each call, without stopping the run.
 
 A replay acts on the same calls the same way. The faults are part of the
 machine. A checkpoint keeps them, and a fork has its parent's. The run records
@@ -8449,7 +8447,7 @@ See also:
 
 #### machine inject add
 
-Inject a fault into a subsystem of the guest.
+Inject a fault into a subsystem of the machine.
 
 The subsystem is syscall, or one of the kernel's own fault sites: disk,
 disk-timeout, slab, pages, usercopy and futex-access. The subsystems
@@ -8505,7 +8503,7 @@ that error out.
 
 Use `--delay` to hold each call the fault fires on for a time, drawn from a
 span. A fault with a delay and no errors runs the call after the hold. A fault
-with both holds the call, then fails it. The hold is on the guest's own clock,
+with both holds the call, then fails it. The hold is on the machine's own clock,
 so a replay holds the same calls for the same time.
 
 Use `--pick` to take a number of the set at random when the fault is added. Each
@@ -8573,8 +8571,8 @@ the program itself. The task is one `--in` names, or the task of `--at` when
 what `--in` names does not run yet. The fault acts on every task that maps the
 same file and that `--in` names.
 
-The guest kernel puts a breakpoint at the function in the tasks `--in` names.
-Each call there traps into the kernel, which decides as for every fault.
+The machine's kernel puts a breakpoint at the function in the tasks `--in`
+names. Each call there traps into the kernel, which decides as for every fault.
 
 ```
 machine inject run add function [-h] [--return value] [--at tid] --in who [--prob p]
@@ -8616,7 +8614,7 @@ See also:
 
 ##### machine inject add disk
 
-Fail block requests of the guest's disks with EIO.
+Fail block requests of the machine's disks with EIO.
 
 A read or write request fails with EIO in the task that submits it. A program
 submits its reads, its O_DIRECT writes and the writes its fsync forces. The
@@ -8636,9 +8634,9 @@ the disk from the kernel's flusher, so use `--in` all with `--file`.
 A file matches whether it is opened or mapped before or after the fault is
 added.
 
-The guest kernel decides at the kernel's own fault site. It decides after the
-checks that keep a promised operation from failing. A site takes no errors and
-no delay, because it fails its own way.
+The machine's kernel decides at the kernel's own fault site. It decides after
+the checks that keep a promised operation from failing. A site takes no errors
+and no delay, because it fails its own way.
 
 ```
 machine inject run add disk [-h] --in who [--prob p] [--after n] [--times n] [--seed n]
@@ -8679,7 +8677,7 @@ See also:
 Drop the completions of block requests.
 
 The request is decided in the task that submits it, and its completion is
-dropped when the disk answers. The guest's disk driver has no timeout handler,
+dropped when the disk answers. The machine's disk driver has no timeout handler,
 so the request never completes and the task waiting on it hangs. The tasks that
 submit a request are as for disk.
 
@@ -8690,9 +8688,9 @@ the disk from the kernel's flusher, so use `--in` all with `--file`.
 A file matches whether it is opened or mapped before or after the fault is
 added.
 
-The guest kernel decides at the kernel's own fault site. It decides after the
-checks that keep a promised operation from failing. A site takes no errors and
-no delay, because it fails its own way.
+The machine's kernel decides at the kernel's own fault site. It decides after
+the checks that keep a promised operation from failing. A site takes no errors
+and no delay, because it fails its own way.
 
 ```
 machine inject run add disk-timeout [-h] --in who [--prob p] [--after n] [--times n]
@@ -8726,15 +8724,15 @@ See also:
 
 ##### machine inject add slab
 
-Fail slab allocations of the guest kernel.
+Fail slab allocations of the machine's kernel.
 
 The allocation returns NULL, and the call that made it fails with ENOMEM or as
 the kernel handles it. An allocation the kernel promised, with __GFP_NOFAIL,
 never fails.
 
-The guest kernel decides at the kernel's own fault site. It decides after the
-checks that keep a promised operation from failing. A site takes no errors and
-no delay, because it fails its own way.
+The machine's kernel decides at the kernel's own fault site. It decides after
+the checks that keep a promised operation from failing. A site takes no errors
+and no delay, because it fails its own way.
 
 ```
 machine inject run add slab [-h] --in who [--prob p] [--after n] [--times n] [--seed n]
@@ -8764,15 +8762,15 @@ See also:
 
 ##### machine inject add pages
 
-Fail page allocations of the guest kernel.
+Fail page allocations of the machine's kernel.
 
 The allocation returns no pages, and the call that made it fails with ENOMEM or
 as the kernel handles it. An allocation the kernel promised, with __GFP_NOFAIL,
 never fails.
 
-The guest kernel decides at the kernel's own fault site. It decides after the
-checks that keep a promised operation from failing. A site takes no errors and
-no delay, because it fails its own way.
+The machine's kernel decides at the kernel's own fault site. It decides after
+the checks that keep a promised operation from failing. A site takes no errors
+and no delay, because it fails its own way.
 
 ```
 machine inject run add pages [-h] --in who [--prob p] [--after n] [--times n] [--seed n]
@@ -8808,9 +8806,9 @@ The copy fails, and the system call that made it returns EFAULT or a short
 count. A system call that copies a buffer to or from the program copies through
 it. A call that reads or writes one value with get_user or put_user does not.
 
-The guest kernel decides at the kernel's own fault site. It decides after the
-checks that keep a promised operation from failing. A site takes no errors and
-no delay, because it fails its own way.
+The machine's kernel decides at the kernel's own fault site. It decides after
+the checks that keep a promised operation from failing. A site takes no errors
+and no delay, because it fails its own way.
 
 ```
 machine inject run add usercopy [-h] --in who [--prob p] [--after n] [--times n] [--seed n]
@@ -8845,9 +8843,9 @@ Fail a futex's access to a program's memory.
 A futex operation's access to the program's memory fails. The futex call returns
 EFAULT, or EDEADLK where a priority-inheritance futex checks its owner.
 
-The guest kernel decides at the kernel's own fault site. It decides after the
-checks that keep a promised operation from failing. A site takes no errors and
-no delay, because it fails its own way.
+The machine's kernel decides at the kernel's own fault site. It decides after
+the checks that keep a promised operation from failing. A site takes no errors
+and no delay, because it fails its own way.
 
 ```
 machine inject run add futex-access [-h] --in who [--prob p] [--after n] [--times n]
@@ -8877,12 +8875,12 @@ See also:
 
 ##### machine inject add disk-corrupt
 
-Change bytes of reads and writes of the guest's disks.
+Change bytes of reads and writes of the machine's disks.
 
 The disk stores a write with bytes changed, or returns a read with bytes
 changed. The request succeeds. The changed bytes are drawn from the fault's
 seed. A program's own reads of a written file come from the page cache until the
-guest drops it.
+machine's kernel drops it.
 
 A disk fault matches a request by its operation, its sectors and its file. Use
 `--file` to name the file whose data the request carries. Buffered writes reach
@@ -8891,7 +8889,7 @@ the disk from the kernel's flusher, so use `--in` all with `--file`.
 A file matches whether it is opened or mapped before or after the fault is
 added.
 
-The guest kernel decides on each request in the task that submits it. The
+The machine's kernel decides on each request in the task that submits it. The
 virtual disk then changes what it stores or returns. A replay makes the same
 decisions and changes the same bytes.
 
@@ -8933,7 +8931,7 @@ See also:
 
 ##### machine inject add disk-torn
 
-Store part of a write of the guest's disks.
+Store part of a write of the machine's disks.
 
 The disk stores the first sectors of a write and reports success. It stores one
 sector at least, and fewer than all. The rest keeps what the disk held. A sector
@@ -8946,7 +8944,7 @@ the disk from the kernel's flusher, so use `--in` all with `--file`.
 A file matches whether it is opened or mapped before or after the fault is
 added.
 
-The guest kernel decides on each request in the task that submits it. The
+The machine's kernel decides on each request in the task that submits it. The
 virtual disk then changes what it stores or returns. A replay makes the same
 decisions and changes the same bytes.
 
@@ -8982,7 +8980,7 @@ See also:
 
 ##### machine inject add disk-lost
 
-Lose writes of the guest's disks.
+Lose writes of the machine's disks.
 
 The disk reports a write done and stores none of it. The disk keeps what it
 held, as a disk that lost its cache does.
@@ -8994,7 +8992,7 @@ the disk from the kernel's flusher, so use `--in` all with `--file`.
 A file matches whether it is opened or mapped before or after the fault is
 added.
 
-The guest kernel decides on each request in the task that submits it. The
+The machine's kernel decides on each request in the task that submits it. The
 virtual disk then changes what it stores or returns. A replay makes the same
 decisions and changes the same bytes.
 
@@ -9229,8 +9227,8 @@ See also:
 Show and change machine time.
 See [Machine time](steering-programs.md#machine-time).
 
-Machine time is the guest's clock. It is derived from what the machine executes,
-not from the host clock.
+Machine time is the machine's clock. It is derived from what the machine
+executes, not from the host clock.
 
 Use rate to change how fast machine time passes. Use cost to change what each
 exit costs on it. Use add to push the clock forward without running the machine.
@@ -9266,7 +9264,7 @@ Set how fast machine time passes.
 See [Machine time](steering-programs.md#machine-time).
 
 The rate is the nanoseconds of machine time for each conditional branch the
-guest retires. A run starts at 10 unless create was given `--vtime-rate`.
+machine retires. A run starts at 10 unless create was given `--vtime-rate`.
 
 Give the rate as a number or as num/den. Add N=rate to give vCPU N its own rate,
 so its work costs more or less time than the others'. A rate for every vCPU
@@ -9329,9 +9327,9 @@ See also:
 
 Set what each exit costs on the machine's clock.
 
-Each exit of the guest advances machine time by a cost. The exits priced are an
+Each exit of a vCPU advances machine time by a cost. The exits priced are an
 I/O, MMIO or hypercall exit, an RDTSC and each PAUSE of a spin loop. The rate
-prices the guest's computing, and the costs price its waiting. Their ratio
+prices the machine's computing, and the costs price its waiting. Their ratio
 decides whether a spin or an I/O completion wins a race.
 
 Give io=, rdtsc= or pause= with a time from 1ns to 1s. A bare number is
@@ -9368,24 +9366,24 @@ See also:
 
 ### machine clock
 
-Show and change the guest's date and each container's.
+Show and change the machine's date and each container's.
 
 The command steps the date and sets it. It makes a container's date drift, or
 slews it to a new value. It steps the date to a drawn offset each period, as NTP
 does. It inserts or deletes a leap second.
 
 The date is what date, time and gettimeofday return. A change moves it for every
-process in the guest. Elapsed time, the TSC and timers measured in elapsed time
-do not move. Use vtime to change how fast time runs.
+process in the machine. Elapsed time, the TSC and timers measured in elapsed
+time do not move. Use vtime to change how fast time runs.
 
-The guest kernel applies a change when the run next executes. The command
+The machine's kernel applies a change when the run next executes. The command
 answers with the date as it stands and the change waiting. The reading after
-that run names a change the guest kernel refused.
+that run names a change the machine's kernel refused.
 
 A change is part of the machine. The run records it, and a replay makes it at
 the same point. A checkpoint keeps the date and a pending undo.
 
-A container's date is an offset from the guest's date. Every process of the
+A container's date is an offset from the machine's date. Every process of the
 container reads it, those docker exec starts included. A timer armed after a
 change agrees with it. A timer armed before keeps its deadline.
 
@@ -9412,7 +9410,7 @@ machine clock [-h] [--container name] run command ...
 Examples:
 
 ```
-machine clock run1                                   the guest's date
+machine clock run1                                   the machine's date
 machine clock run1 jump +59m50s                      10s short of an hour
 machine clock run1 jump -2s                          a step back
 machine clock run1 set 2038-01-19T03:13:30Z          a date
@@ -9436,7 +9434,7 @@ See also:
 
 #### machine clock jump
 
-Step the guest's date forward or back.
+Step the machine's date forward or back.
 
 The step is the one an NTP step or date -s makes. A timer armed for an absolute
 date sees the step. A timerfd with TFD_TIMER_CANCEL_ON_SET is woken. Each step
@@ -9451,7 +9449,7 @@ of machine time. No read in it sees a jump. With `--for`, the date slews back
 over the same time.
 
 Use `--container` db to change one container's date alone. The container keeps
-its offset from the guest's date across a restart.
+its offset from the machine's date across a restart.
 
 ```
 machine clock run jump [-h] [--for duration] [--slew duration] [--container name] offset
@@ -9485,7 +9483,7 @@ See also:
 
 #### machine clock set
 
-Set the guest's date.
+Set the machine's date.
 
 The date is written with its zone, such as 2027-03-28T00:59:50Z. The change is a
 step, as date -s makes one.
@@ -9499,7 +9497,7 @@ of machine time. No read in it sees a jump. With `--for`, the date slews back
 over the same time.
 
 Use `--container` db to change one container's date alone. The container keeps
-its offset from the guest's date across a restart.
+its offset from the machine's date across a restart.
 
 ```
 machine clock run set [-h] [--for duration] [--slew duration] [--container name] date
@@ -9539,7 +9537,7 @@ vDSO and in system calls. A timer armed after agrees with it.
 Use drift 0 to stop it and keep the offset it reached. A jump, a set or a jitter
 moves the date under the drift.
 
-The guest's date has no drift. Use vtime rate to make the whole machine's time
+The machine's date has no drift. Use vtime rate to make the whole machine's time
 run fast or slow.
 
 Use `--for 30s` to undo the change after 30 seconds of machine time. The undo
@@ -9575,17 +9573,17 @@ See also:
 
 #### machine clock jitter
 
-Step the guest's date to a drawn offset each period.
+Step the machine's date to a drawn offset each period.
 
 Each period of machine time the date is set to a value drawn from the choices.
 The value is around the date the jitter leaves alone. A choice is a span such as
 -200ms:200ms or one value such as 1s. A weight in brackets draws a choice more
 often, as -1s[1],0[8],1s[1] does.
 
-The first step is taken when the guest takes the command, and the next a period
-later. Each step is a step of the date, as NTP makes one. A jump or a set moves
-the date under the jitter, which goes on around it. Use jitter off to stop it
-and return to the date without it.
+The first step is taken when the machine takes the command, and the next a
+period later. Each step is a step of the date, as NTP makes one. A jump or a set
+moves the date under the jitter, which goes on around it. Use jitter off to stop
+it and return to the date without it.
 
 The draws come from `--seed`, or from a seed drawn at random and shown. A replay
 steps by the same amounts at the same points. A fork has its parent's jitter and
@@ -9596,7 +9594,7 @@ takes back the command's own change, and what a drift gave meanwhile stays. A
 later change cancels an undo still pending.
 
 Use `--container` db to change one container's date alone. The container keeps
-its offset from the guest's date across a restart.
+its offset from the machine's date across a restart.
 
 ```
 machine clock run jitter [-h] [--every duration] [--seed n] [--for duration]
@@ -9635,12 +9633,12 @@ See also:
 
 Insert or delete a second at the next UTC midnight.
 
-The guest kernel inserts 23:59:60 or skips 23:59:59 at the next midnight of the
-guest's date. It does so as an NTP daemon's leap flag asks it to. Then it clears
-the flag. Use leap off to cancel a leap still pending.
+The machine's kernel inserts 23:59:60 or skips 23:59:59 at the next midnight of
+the machine's date. It does so as an NTP daemon's leap flag asks it to. Then it
+clears the flag. Use leap off to cancel a leap still pending.
 
-A leap second is the guest kernel's timekeeping, so it moves every container
-with the guest's date. A reset cancels it too.
+A leap second is the kernel's timekeeping, so it moves every container with the
+machine's date. A reset cancels it too.
 
 ```
 machine clock run leap [-h] [--container name] {insert,delete,off}
@@ -9670,14 +9668,14 @@ See also:
 
 #### machine clock reset
 
-Step the guest's date and every container's back to machine time.
+Step the machine's date and every container's back to machine time.
 
-Machine time is the date the guest kernel had at boot, moved by elapsed time.
-The reset undoes every step, those of clock and those a process made, and
+Machine time is the date the machine's kernel had at boot, moved by elapsed
+time. The reset undoes every step, those of clock and those a process made, and
 cancels every pending undo.
 
-Use `--container` db to return one container to the guest's date. The guest's
-date and the other containers stay as they are.
+Use `--container` db to return one container to the machine's date. The
+machine's date and the other containers stay as they are.
 
 ```
 machine clock run reset [-h] [--container name]
@@ -9690,7 +9688,7 @@ machine clock run reset [-h] [--container name]
 Examples:
 
 ```
-machine clock run1 reset                 the guest and every container
+machine clock run1 reset                 the machine and every container
 machine clock run1 reset --container db  db alone
 ```
 
@@ -9704,11 +9702,11 @@ See also:
 Show and seed the RNG device of a machine.
 See [Random numbers](running-a-machine.md#random-numbers).
 
-The RNG device gives the guest its random bytes from a seed. A run takes the
+The RNG device gives the machine its random bytes from a seed. A run takes the
 seed from create `--rng-seed`.
 
 Use seed to seed it again here. The run records the seed, and a replay seeds the
-device at the same point. A guest kernel that reads the seed reseeds its own
+device at the same point. A machine whose kernel reads the seed reseeds its own
 generator at once. A kernel that does not read the seed picks it up the next
 time that kernel reseeds.
 
@@ -9725,7 +9723,7 @@ machine rng [-h] run command ...
 Examples:
 
 ```
-machine rng run1         the seed and whether the guest reseeds at once
+machine rng run1         the seed and whether the machine reseeds at once
 machine rng run1 seed 7  seed the RNG device from 7
 ```
 
@@ -9766,16 +9764,15 @@ See also:
 
 Show and change how a program's decisions are answered.
 
-A program built with an Antithesis SDK draws its random values through the
-library the machine serves. Each draw is a decision. The guest kernel answers it
-from a seeded default stream. A run takes the stream's seed from create
-`--rng-seed`.
+A program draws its random values through the Machine SDK. Each draw is a
+decision. The machine's kernel answers it from a seeded default stream. A run
+takes the stream's seed from create `--rng-seed`.
 
 Use add to answer decisions from a list of values, and delete to remove the
 rule. Use seed to seed the stream again here. A branch starts with its parent's
 seed, settings and rules, and changes its own.
 
-The command also turns parts of the guest API off and on. Use `--no-decisions`
+The command also turns parts of the Machine SDK off and on. Use `--no-decisions`
 to stop recording decisions, and `--decisions` to record them again. Use
 `--no-events` to write no events, and `--events` to write them again.
 
@@ -9789,7 +9786,7 @@ numbers change only where a rule says.
 The run records every change, and a replay makes it at the same point.
 
 A run created before decisions were recorded draws from seed 0, and a change to
-it is refused. A guest kernel without the API is refused.
+it is refused. A machine whose kernel does not serve the Machine SDK is refused.
 
 ```
 machine decisions [-h] [--decisions | --no-decisions] [--events | --no-events]
@@ -9804,7 +9801,7 @@ machine decisions [-h] [--decisions | --no-decisions] [--events | --no-events]
 | Option | Does |
 |---|---|
 | `--decisions, --no-decisions` | Record the program's decisions; `--no-decisions` answers them by the default stream and records none |
-| `--events, --no-events` | Write the program's events; `--no-events` writes none, and the call returns inside the guest |
+| `--events, --no-events` | Write the program's events; `--no-events` writes none, and the call returns inside the machine |
 | `--intercept, --no-intercept` | Intercept the random draws of programs started after, each a decision at its stack site |
 
 Examples:
@@ -9920,8 +9917,8 @@ See also:
 List the sites where programs made decisions.
 
 A site is a path of names that a program gives a decision, such as level1/enemy.
-A program names it with fuzz_get_random_id from the library the machine serves.
-A decision of an Antithesis SDK is at the site antithesis.
+A program names it with fuzz_get_random_id from the Machine SDK. A decision that
+names no site is at the site antithesis.
 
 Each program counts the decisions of each site apart. One site drawing more
 moves no other site's defaults. A program is its file: its copies in every
@@ -10108,9 +10105,9 @@ See also:
 List the coverage modules of a run and the edges hit.
 
 A program built with coverage instrumentation registers its modules through the
-library the machine serves. The machine keeps a bit for each edge of each
-module. It records an edge the first time any process of the program hits it. A
-branch has its parent's edges, so an edge is new once along a lineage.
+Machine SDK. The machine keeps a bit for each edge of each module. It records an
+edge the first time any process of the program hits it. A branch has its
+parent's edges, so an edge is new once along a lineage.
 
 Name a module, by its number or its name, to list its edges hit. The output
 source coverage has a line for each new edge, in order.
@@ -10163,9 +10160,9 @@ See also:
 
 Show the registers of a task.
 
-The registers are the user registers of a task of the guest, by its tid. A task
-on a vCPU has them in the vCPU. A task off every vCPU has them where it saved
-them. A task in the kernel has the ones it entered with.
+The registers are the user registers of a task of the machine, by its tid. A
+task on a vCPU has them in the vCPU. A task off every vCPU has them where it
+saved them. A task in the kernel has the ones it entered with.
 
 Without names the general registers are shown. Use `--all` to show the x87, SSE
 and AVX registers as well. Name registers to show those alone.
@@ -10222,7 +10219,7 @@ See also:
 Show the memory of a tgid.
 
 The memory is the tgid's own, through its page tables. The task names its tgid.
-Guest kernel memory is not shown.
+The kernel's memory is not shown.
 
 A location names an address in the task's process. Every command that takes a
 location takes one of these:
@@ -10678,8 +10675,8 @@ A step is one instruction of the task. Use `--line` to step a source line. Use
 `--over` to step over a call, so the function and all it calls are one step. Use
 `--out` to run until the function returns.
 
-The machine runs whichever task the guest schedules. A step of one task runs the
-machine until that task is in its own code, then steps it. Other tasks run
+The machine runs whichever task its kernel schedules. A step of one task runs
+the machine until that task is in its own code, then steps it. Other tasks run
 meanwhile.
 
 Each step runs the machine, and the run records it, so a replay makes it again.
@@ -11550,7 +11547,7 @@ up. Use decisions refill at the stop, and the decision takes the first new
 value.
 
 An event catchpoint stops after a program writes an event whose first key it
-names, such as antithesis_setup. The guest compares the key alone and reads no
+names, such as antithesis_setup. The machine compares the key alone and reads no
 more of the event.
 
 A coverage catchpoint stops after a new edge of the module it names, or of any
@@ -11585,7 +11582,7 @@ exit.
 
 An exit catchpoint sees the comm of the tgid's leader, its last task to go. A
 worker of that comm in a tgid whose leader has another does not stop it. A
-syscall catchpoint with a comm makes the guest report every task's calls while
+syscall catchpoint with a comm makes the machine report every task's calls while
 it is armed.
 
 An exit is the end of a tgid, so an exit catchpoint takes `--in` tgid=N and not

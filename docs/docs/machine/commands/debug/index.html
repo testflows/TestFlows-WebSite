@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796330213908" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796345089488" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796330213908" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796345089488" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796330213908" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796345089488" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796330213908" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796345089488" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796330213908" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796345089488" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796330213908" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796345089488" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796330213908" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796345089488" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796330213908" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796345089488" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796330213908" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796345089488" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796330213908" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796345089488" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796330213908" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796345089488" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796330213908" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796345089488" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796330213908" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796345089488" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796330213908" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796345089488" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796330213908" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796345089488" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796330213908" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796345089488" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -492,9 +492,9 @@
 </tr>
 </tbody></table>
 <h2 id="machine-regs"><a href="#machine-regs" class="headerlink" title="machine regs"></a>machine regs</h2><p>Show the registers of a task.</p>
-<p>The registers are the user registers of a task of the guest, by its tid. A task
-on a vCPU has them in the vCPU. A task off every vCPU has them where it saved
-them. A task in the kernel has the ones it entered with.</p>
+<p>The registers are the user registers of a task of the machine, by its tid. A
+task on a vCPU has them in the vCPU. A task off every vCPU has them where it
+saved them. A task in the kernel has the ones it entered with.</p>
 <p>Without names the general registers are shown. Use <code>--all</code> to show the x87, SSE
 and AVX registers as well. Name registers to show those alone.</p>
 <p>NAME=VALUE writes a register. A value is a number or a location as mem takes
@@ -552,7 +552,7 @@ The selectors and the x87, SSE and AVX registers are not written.</p>
 </ul>
 <h2 id="machine-mem"><a href="#machine-mem" class="headerlink" title="machine mem"></a>machine mem</h2><p>Show the memory of a tgid.</p>
 <p>The memory is the tgid’s own, through its page tables. The task names its tgid.
-Guest kernel memory is not shown.</p>
+The kernel’s memory is not shown.</p>
 <p>A location names an address in the task’s process. Every command that takes a
 location takes one of these:</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">0x401136            an address</span><br><span class="line">*0x401136           an address, as GDB writes it</span><br><span class="line">main                a function or a variable, by its name</span><br><span class="line">libc.so.6:malloc    a name in one file, by its path or file name</span><br><span class="line">init.c:106          a source line, at its first code</span><br><span class="line">$rsp                a register of the task, as it is now</span><br><span class="line">main+4, $rsp-8      any of these moved by +N or -N</span><br></pre></td></tr></table></figure>
@@ -1021,8 +1021,8 @@ symbols.</p>
 <p>A step is one instruction of the task. Use <code>--line</code> to step a source line. Use
 <code>--over</code> to step over a call, so the function and all it calls are one step. Use
 <code>--out</code> to run until the function returns.</p>
-<p>The machine runs whichever task the guest schedules. A step of one task runs the
-machine until that task is in its own code, then steps it. Other tasks run
+<p>The machine runs whichever task its kernel schedules. A step of one task runs
+the machine until that task is in its own code, then steps it. Other tasks run
 meanwhile.</p>
 <p>Each step runs the machine, and the run records it, so a replay makes it again.
 A breakpoint the step reaches ends it. A line step steps out of a function that
@@ -1877,7 +1877,7 @@ at the stop answers that decision.</p>
 up. Use decisions refill at the stop, and the decision takes the first new
 value.</p>
 <p>An event catchpoint stops after a program writes an event whose first key it
-names, such as antithesis_setup. The guest compares the key alone and reads no
+names, such as antithesis_setup. The machine compares the key alone and reads no
 more of the event.</p>
 <p>A coverage catchpoint stops after a new edge of the module it names, or of any
 module. It names a module by the number or name machine coverage lists.</p>
@@ -1904,7 +1904,7 @@ A task renamed after exec is seen by its new comm at the next fork, exec or
 exit.</p>
 <p>An exit catchpoint sees the comm of the tgid’s leader, its last task to go. A
 worker of that comm in a tgid whose leader has another does not stop it. A
-syscall catchpoint with a comm makes the guest report every task’s calls while
+syscall catchpoint with a comm makes the machine report every task’s calls while
 it is armed.</p>
 <p>An exit is the end of a tgid, so an exit catchpoint takes <code>--in</code> tgid=N and not
 a tid. A throw, catch or rethrow catchpoint is a breakpoint at the C++ runtime’s
@@ -2313,9 +2313,9 @@ ignore count lasts. A count of 0 stops at the next.</p>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796330213909"></script>
-<script src="/js/download-platforms.js?v=1796330213909"></script>
-<script src="/js/anchor-case.js?v=1796330213909"></script>
+<script src="/js/machine-hero-type.js?v=1796345089489"></script>
+<script src="/js/download-platforms.js?v=1796345089489"></script>
+<script src="/js/anchor-case.js?v=1796345089489"></script>
 
 
 

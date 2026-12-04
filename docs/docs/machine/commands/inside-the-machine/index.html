@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796330213906" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796345089486" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796330213906" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796345089486" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796330213906" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796345089486" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796330213906" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796345089486" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796330213906" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796345089486" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796330213906" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796345089486" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796330213906" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796345089486" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796330213906" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796345089486" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796330213906" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796345089486" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796330213906" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796345089486" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796330213906" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796345089486" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796330213906" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796345089486" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796330213906" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796345089486" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796330213906" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796345089486" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796330213906" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796345089486" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796330213906" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796345089486" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -527,9 +527,9 @@
 <td>List the coverage modules of a run and the edges hit</td>
 </tr>
 </tbody></table>
-<h2 id="machine-tasks"><a href="#machine-tasks" class="headerlink" title="machine tasks"></a>machine tasks</h2><p>List the tasks the guest runs.
+<h2 id="machine-tasks"><a href="#machine-tasks" class="headerlink" title="machine tasks"></a>machine tasks</h2><p>List the tasks the machine runs.
 See <a href="/docs/machine/steering-programs/#looking-at-tasks">Looking at tasks</a>.</p>
-<p>A task is what the guest kernel schedules: a thread of a program, or the
+<p>A task is what the machine’s kernel schedules: a thread of a program, or the
 kernel’s own. Each task has a tid. Its tgid names its thread group, the process
 it belongs to.</p>
 <p>Each row is one task, by its tid, the thread id ps -L shows. Its tgid is the pid
@@ -836,9 +836,9 @@ keeps that vCPU until it wakes.</p>
 <li><a href="/docs/machine/commands/running/#machine-plan"><code>machine plan</code></a></li>
 </ul>
 <h3 id="machine-tasks-signal"><a href="#machine-tasks-signal" class="headerlink" title="machine tasks signal"></a>machine tasks signal</h3><p>Send a task a signal.</p>
-<p>The guest sends the signal at its next entry from user mode, as GDB’s signal
-command delivers one. The task acts on it when it next runs. The run log keeps
-the request, so a replay sends it at the same instruction.</p>
+<p>The machine’s kernel sends the signal at its next entry from user mode, as GDB’s
+signal command delivers one. The task acts on it when it next runs. The run log
+keeps the request, so a replay sends it at the same instruction.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine tasks run signal [-h] tid signal</span><br></pre></td></tr></table></figure>
 
 <table>
@@ -866,12 +866,12 @@ the request, so a replay sends it at the same instruction.</p>
 <li><a href="#machine-tasks"><code>machine tasks</code></a></li>
 <li><a href="/docs/machine/commands/running/#machine-run"><code>machine run</code></a></li>
 </ul>
-<h2 id="machine-meminfo"><a href="#machine-meminfo" class="headerlink" title="machine meminfo"></a>machine meminfo</h2><p>Show the guest’s memory.</p>
-<p>The command shows the guest’s memory as free -h shows it. Then it shows the
+<h2 id="machine-meminfo"><a href="#machine-meminfo" class="headerlink" title="machine meminfo"></a>machine meminfo</h2><p>Show the machine’s memory.</p>
+<p>The command shows the machine’s memory as free -h shows it. Then it shows the
 dirty pages and the memory events since boot.</p>
-<p>The machine reads the guest kernel’s own counters from guest memory with the
-guest stopped. Nothing runs in the guest, and the run records nothing. The
-answer agrees with /proc/meminfo in the guest.</p>
+<p>The command reads the kernel’s own counters from the machine’s memory while the
+machine is stopped. Nothing runs in the machine, and the run records nothing.
+The answer agrees with /proc/meminfo in the machine.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine meminfo [-h] run</span><br></pre></td></tr></table></figure>
 
 <table>
@@ -887,10 +887,10 @@ answer agrees with /proc/meminfo in the guest.</p>
 </tr>
 </tbody></table>
 <p>Examples:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine meminfo run1          the guest&#x27;s memory, as free -h shows it</span><br><span class="line">machine -o json meminfo run1  the sizes in bytes, as JSON</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine meminfo run1          the machine&#x27;s memory, as free -h shows it</span><br><span class="line">machine -o json meminfo run1  the sizes in bytes, as JSON</span><br></pre></td></tr></table></figure>
 
 <p>Refuses, and the way past:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">a run on an older guest kernel  machine create run2 --disk hello</span><br><span class="line">a run in progress               machine cancel run1</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">a run on an older kernel  machine create run2 --disk hello</span><br><span class="line">a run in progress         machine cancel run1</span><br></pre></td></tr></table></figure>
 
 <p>See also:</p>
 <ul>
@@ -898,12 +898,12 @@ answer agrees with /proc/meminfo in the guest.</p>
 <li><a href="#machine-tasks"><code>machine tasks</code></a></li>
 <li><a href="/docs/machine/commands/inspect/#machine-state"><code>machine state</code></a></li>
 </ul>
-<h2 id="machine-diskinfo"><a href="#machine-diskinfo" class="headerlink" title="machine diskinfo"></a>machine diskinfo</h2><p>Show the guest’s root filesystem.</p>
+<h2 id="machine-diskinfo"><a href="#machine-diskinfo" class="headerlink" title="machine diskinfo"></a>machine diskinfo</h2><p>Show the machine’s root filesystem.</p>
 <p>The command shows the root filesystem’s size, use and inodes as df shows them.
 Then it shows its device’s reads and writes since boot.</p>
-<p>The machine reads the guest kernel’s own counters from guest memory with the
-guest stopped. Nothing runs in the guest, and the run records nothing. The space
-agrees with df in the guest before a sync.</p>
+<p>The command reads the kernel’s own counters from the machine’s memory while the
+machine is stopped. Nothing runs in the machine, and the run records nothing.
+The space agrees with df in the machine before a sync.</p>
 <p>The root is the filesystem the kernel mounted at boot. Its space is read on
 ext2, ext3 and ext4.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine diskinfo [-h] run</span><br></pre></td></tr></table></figure>
@@ -924,7 +924,7 @@ ext2, ext3 and ext4.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine diskinfo run1          the root filesystem, as df shows it</span><br><span class="line">machine -o json diskinfo run1  the sizes in bytes, as JSON</span><br></pre></td></tr></table></figure>
 
 <p>Refuses, and the way past:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">a run on an older guest kernel  machine create run2 --disk hello</span><br><span class="line">a run in progress               machine cancel run1</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">a run on an older kernel  machine create run2 --disk hello</span><br><span class="line">a run in progress         machine cancel run1</span><br></pre></td></tr></table></figure>
 
 <p>See also:</p>
 <ul>
@@ -1110,8 +1110,7 @@ or tgid=<code>&lt;n&gt;</code>.</p>
 </ul>
 <h2 id="machine-send"><a href="#machine-send" class="headerlink" title="machine send"></a>machine send</h2><p>Send input to a device of a run.</p>
 <p>The command writes bytes to a serial port, the virtio console or the keyboard of
-a run. A program in the guest reads them from the device, as it reads what a
-person types.</p>
+a run. A program reads them from the device, as it reads what a person types.</p>
 <p>The text is sent as written, and a newline follows it, which is Enter. Use -n to
 send no newline. Use -e to read escapes in the text, so that Ctrl-C is \x03.</p>
 <p>The text - sends standard input as it is. The command adds no newline to it and
@@ -1186,7 +1185,7 @@ there. A replay reproduces them.</p>
 <li><a href="#machine-irq"><code>machine irq</code></a></li>
 <li><a href="/docs/machine/commands/running/#machine-control"><code>machine control</code></a></li>
 </ul>
-<h2 id="machine-exec"><a href="#machine-exec" class="headerlink" title="machine exec"></a>machine exec</h2><p>Execute a command in the guest.</p>
+<h2 id="machine-exec"><a href="#machine-exec" class="headerlink" title="machine exec"></a>machine exec</h2><p>Execute a command in the machine.</p>
 <p>A command is a program of the machine’s disk and its arguments, written after
 two dashes. No shell reads it. Use -c to give a line to the shell of the disk,
 with its pipes and redirections.</p>
@@ -1364,7 +1363,7 @@ the machine on a container’s network.</p>
 </ul>
 <h3 id="machine-exec-proc"><a href="#machine-exec-proc" class="headerlink" title="machine exec proc"></a>machine exec proc</h3><p>Show a process: its state, its output and its events.</p>
 <p>The summary has the command, the pid, the state and how the process ended. A
-process is pending until the machine runs and the guest takes the request.</p>
+process is pending until the run executes and the exec agent takes the request.</p>
 <p>The events view lists every line the process printed and every change of its
 state, each with its entry. The stdout and stderr views print one stream. The
 exits view prints how the process ended.</p>
@@ -1395,7 +1394,7 @@ exits view prints how the process ended.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">summary  Process Run Command Pid State Entries Stdout Stderr</span><br><span class="line">events   ENTRY STREAM TEXT, the stream stdout, stderr or status</span><br><span class="line">exits    ENTRY and exited &lt;code&gt; or killed &lt;signal&gt;</span><br><span class="line">json     the process, or the events of the view</span><br></pre></td></tr></table></figure>
 
 <p>Refuses, and the way past:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">a process the guest has not taken  machine run run1</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">a process the machine has not taken  machine run run1</span><br></pre></td></tr></table></figure>
 
 <p>See also:</p>
 <ul>
@@ -1404,7 +1403,7 @@ exits view prints how the process ended.</p>
 <li><a href="/docs/machine/commands/inspect/#machine-output"><code>machine output</code></a></li>
 <li><a href="/docs/machine/commands/branches/#machine-go"><code>machine go</code></a></li>
 </ul>
-<h2 id="machine-put"><a href="#machine-put" class="headerlink" title="machine put"></a>machine put</h2><p>Put a file into the guest or a container.</p>
+<h2 id="machine-put"><a href="#machine-put" class="headerlink" title="machine put"></a>machine put</h2><p>Put a file into the machine or a container.</p>
 <p>The command copies a file on this computer to a path in the running machine. Use
 <code>--container</code> to put it in a container instead. A file of any size is put. The
 directories on the way to the path are made.</p>
@@ -1481,7 +1480,7 @@ after it has the file, and fs reads it there.</p>
 <li><a href="/docs/machine/commands/disks/#machine-fs"><code>machine fs</code></a></li>
 <li><a href="/docs/machine/commands/branches/#machine-checkpoint"><code>machine checkpoint</code></a></li>
 </ul>
-<h2 id="machine-get"><a href="#machine-get" class="headerlink" title="machine get"></a>machine get</h2><p>Get a file from the guest or a container.</p>
+<h2 id="machine-get"><a href="#machine-get" class="headerlink" title="machine get"></a>machine get</h2><p>Get a file from the machine or a container.</p>
 <p>The command copies a file of the running machine to a file on this computer. Use
 <code>--container</code> to get it from a container instead. A file of any size is copied.</p>
 <p>The file is read as it is now, with what programs wrote and the disk does not
@@ -1664,7 +1663,7 @@ Its volumes are kept.</p>
 </ul>
 <h3 id="machine-containers-kill"><a href="#machine-containers-kill" class="headerlink" title="machine containers kill"></a>machine containers kill</h3><p>Kill a container.</p>
 <p>Every process of the container gets SIGKILL and no cleanup runs. What the
-programs wrote stays, since the guest’s kernel writes it out.</p>
+programs wrote stays, since the machine’s kernel writes it out.</p>
 <p>The container stays down. Use <code>--restart 5s</code> to start it again after 5 seconds
 of machine time. Use <code>--restart 0</code> to start it at once. Other containers keep
 running while it is down.</p>
@@ -1951,7 +1950,7 @@ holds when the container starts again.</p>
 <p>The container’s processes may use the memory given and no more. A size of 0 sets
 back the container’s own limit, its Compose file’s or none. The limit holds when
 the container starts again.</p>
-<p>A limit below what they use makes the guest kernel reclaim memory. What it
+<p>A limit below what they use makes the machine’s kernel reclaim memory. What it
 cannot reclaim, its out-of-memory killer takes: a process of the container is
 killed.</p>
 <p>A soft limit, with <code>--soft</code>, is the memory past which the kernel reclaims and
@@ -3216,9 +3215,9 @@ machine run with it.</p>
 <li><a href="#machine-containers"><code>machine containers</code></a></li>
 <li><a href="/docs/machine/commands/branches/#machine-fork"><code>machine fork</code></a></li>
 </ul>
-<h2 id="machine-profile"><a href="#machine-profile" class="headerlink" title="machine profile"></a>machine profile</h2><p>Profile what the guest runs.</p>
-<p>The machine samples each CPU at every timer interrupt, 250 times a second.
-Nothing runs in the guest for it. The command prints the functions that ran.
+<h2 id="machine-profile"><a href="#machine-profile" class="headerlink" title="machine profile"></a>machine profile</h2><p>Profile what the machine runs.</p>
+<p>The command samples each vCPU at every timer interrupt, 250 times a second.
+Nothing runs in the machine for it. The command prints the functions that ran.
 Each has the share of samples it ran in and the share it was on the stack of.</p>
 <p>Use <code>--from</code> to profile a stretch the run already recorded. The stretch is
 replayed on a branch, which is deleted after. The run is not changed and need
@@ -3232,10 +3231,10 @@ shown by the file’s name.</p>
 <p>Time in the kernel is one frame for each system call, named like sys_read_[k].</p>
 <p>Without <code>--from</code> the machine runs for the time sampled. A machine that is idle
 has no samples.</p>
-<p>Use <code>--in-guest</code> to sample with a program in the guest, which the exec agent of
-the disk runs. It names the functions of the kernel, and programs not yet
+<p>Use <code>--in-machine</code> to sample with a program in the machine, which the exec agent
+of the disk runs. It names the functions of the kernel, and programs not yet
 written to the disk. The run records that program like any other.</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine profile [-h] [--for duration | --from point [point ...]] [--to point [point ...]]</span><br><span class="line">                [--pid pid] [--container name] [--in-guest] [--folded | --flame] [--top n]</span><br><span class="line">                [--within duration]</span><br><span class="line">                run</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine profile [-h] [--for duration | --from point [point ...]] [--to point [point ...]]</span><br><span class="line">                [--pid pid] [--container name] [--in-machine] [--folded | --flame]</span><br><span class="line">                [--top n] [--within duration]</span><br><span class="line">                run</span><br></pre></td></tr></table></figure>
 
 <table>
 <thead>
@@ -3277,8 +3276,8 @@ written to the disk. The run records that program like any other.</p>
 <td>Container to show, by its id, its name or its Compose service (default: the machine itself)</td>
 </tr>
 <tr>
-<td><code>--in-guest</code></td>
-<td>Sample with the profiler of the exec agent, a process of the guest: kernel functions by name, at the cost of changing the run</td>
+<td><code>--in-machine</code></td>
+<td>Sample with the profiler of the exec agent, a process of the machine: kernel functions by name, at the cost of changing the run</td>
 </tr>
 <tr>
 <td><code>--folded</code></td>
@@ -3298,13 +3297,13 @@ written to the disk. The run records that program like any other.</p>
 </tr>
 </tbody></table>
 <p>Examples:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">machine profile run1                          where a second of run1 went</span><br><span class="line">machine profile run1 --for 5s --container db  one container</span><br><span class="line">machine profile run1 --from ^slow --to ^done  a recorded stretch</span><br><span class="line">machine profile run1 --flame                  a flame graph in the terminal</span><br><span class="line">machine profile run1 --in-guest               kernel functions by name</span><br><span class="line">machine profile run1 --folded                 the stacks, for another tool</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">machine profile run1                          where a second of run1 went</span><br><span class="line">machine profile run1 --for 5s --container db  one container</span><br><span class="line">machine profile run1 --from ^slow --to ^done  a recorded stretch</span><br><span class="line">machine profile run1 --flame                  a flame graph in the terminal</span><br><span class="line">machine profile run1 --in-machine             kernel functions by name</span><br><span class="line">machine profile run1 --folded                 the stacks, for another tool</span><br></pre></td></tr></table></figure>
 
 <p>Prints:</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">text      SELF TOTAL FUNCTION</span><br><span class="line">SELF      the share of samples the function was running in</span><br><span class="line">TOTAL     the share it was on the stack of</span><br><span class="line">--folded  comm;outer;...;inner &lt;count&gt;</span><br><span class="line">json      samples hz stacks left run_id name</span><br></pre></td></tr></table></figure>
 
 <p>Refuses, and the way past:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">a container the run does not have  machine containers run1</span><br><span class="line">--in-guest with --from             machine profile run1 --from ^slow</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">a container the run does not have  machine containers run1</span><br><span class="line">--in-machine with --from           machine profile run1 --from ^slow</span><br></pre></td></tr></table></figure>
 
 <p>See also:</p>
 <ul>
@@ -3318,9 +3317,9 @@ written to the disk. The run records that program like any other.</p>
 See <a href="/docs/machine/steering-programs/#interrupts">Interrupts</a>.</p>
 <p>The command takes a vector, or <code>--nmi</code> alone for an NMI. Use irqs to list the
 vector names.</p>
-<p>The vector is a number, or a name from irq_vectors.h of the guest kernel. The
-name preempt is 0xf5, the vector Machine preempts a task with. The name
-reschedule is 0xfd, the reschedule vector of the guest kernel.</p>
+<p>The vector is a number, or a name from irq_vectors.h of the machine’s kernel.
+The name preempt is 0xf5, the vector Machine preempts a task with. The name
+reschedule is 0xfd, the reschedule vector of the machine’s kernel.</p>
 <p>The vector is delivered as given. It reaches the handler that the kernel of the
 machine installed for it. A vector with no handler is a spurious interrupt.
 Vectors below 32 are CPU exceptions and are refused.</p>
@@ -3378,7 +3377,7 @@ vectors irq injects.</p>
 dispatch. A held interrupt waits for its due, which run <code>--irq-delay</code> drew. The
 state hash irq_pending is of the held ones, and dump <code>--show</code> irq keeps the
 first 32 of them.</p>
-<p>The command changes nothing. Use ints for the interrupts the guest took, by
+<p>The command changes nothing. Use ints for the interrupts the machine took, by
 vector.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine irqs [-h] run</span><br></pre></td></tr></table></figure>
 
@@ -3404,11 +3403,11 @@ vector.</p>
 <li><a href="/docs/machine/commands/running/#machine-run"><code>machine run</code></a></li>
 <li><a href="/docs/machine/commands/inspect/#machine-hash"><code>machine hash</code></a></li>
 </ul>
-<h2 id="machine-inject"><a href="#machine-inject" class="headerlink" title="machine inject"></a>machine inject</h2><p>Inject faults into the guest’s system calls and kernel.</p>
+<h2 id="machine-inject"><a href="#machine-inject" class="headerlink" title="machine inject"></a>machine inject</h2><p>Inject faults into the machine’s system calls and kernel.</p>
 <p>A fault makes a system call fail with an error, or wait. A fault at a kernel
 site fails a disk request or drops its completion. It also fails an allocation
-of the kernel, or a copy to or from a program’s memory. The guest kernel decides
-at each call, without stopping the machine.</p>
+of the kernel, or a copy to or from a program’s memory. The machine’s kernel
+decides at each call, without stopping the run.</p>
 <p>A replay acts on the same calls the same way. The faults are part of the
 machine. A checkpoint keeps them, and a fork has its parent’s. The run records
 each change, and a replay makes it at the same point.</p>
@@ -3451,7 +3450,7 @@ check that what <code>--in</code> names is running.</p>
 <li><a href="#machine-syscalls"><code>machine syscalls</code></a></li>
 <li><a href="/docs/machine/commands/debug/#machine-catch-add"><code>machine catch add</code></a></li>
 </ul>
-<h3 id="machine-inject-add"><a href="#machine-inject-add" class="headerlink" title="machine inject add"></a>machine inject add</h3><p>Inject a fault into a subsystem of the guest.</p>
+<h3 id="machine-inject-add"><a href="#machine-inject-add" class="headerlink" title="machine inject add"></a>machine inject add</h3><p>Inject a fault into a subsystem of the machine.</p>
 <p>The subsystem is syscall, or one of the kernel’s own fault sites: disk,
 disk-timeout, slab, pages, usercopy and futex-access. The subsystems
 disk-corrupt, disk-torn and disk-lost are faults of the disk itself. The
@@ -3485,7 +3484,7 @@ page documents, and all for every error Linux names. A -ERRNO in the set takes
 that error out.</p>
 <p>Use <code>--delay</code> to hold each call the fault fires on for a time, drawn from a
 span. A fault with a delay and no errors runs the call after the hold. A fault
-with both holds the call, then fails it. The hold is on the guest’s own clock,
+with both holds the call, then fails it. The hold is on the machine’s own clock,
 so a replay holds the same calls for the same time.</p>
 <p>Use <code>--pick</code> to take a number of the set at random when the fault is added. Each
 system call picks its own. A run then fails with its own few errors, as swarm
@@ -3573,8 +3572,8 @@ C library does not set errno, so a caller that reads errno reads what was there.
 the program itself. The task is one <code>--in</code> names, or the task of <code>--at</code> when
 what <code>--in</code> names does not run yet. The fault acts on every task that maps the
 same file and that <code>--in</code> names.</p>
-<p>The guest kernel puts a breakpoint at the function in the tasks <code>--in</code> names.
-Each call there traps into the kernel, which decides as for every fault.</p>
+<p>The machine’s kernel puts a breakpoint at the function in the tasks <code>--in</code>
+names. Each call there traps into the kernel, which decides as for every fault.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine inject run add function [-h] [--return value] [--at tid] --in who [--prob p]</span><br><span class="line">                                [--after n] [--times n] [--seed n] [--on duration]</span><br><span class="line">                                [--off duration]</span><br><span class="line">                                function</span><br></pre></td></tr></table></figure>
 
 <table>
@@ -3643,7 +3642,7 @@ Each call there traps into the kernel, which decides as for every fault.</p>
 <li><a href="/docs/machine/commands/debug/#machine-symbols"><code>machine symbols</code></a></li>
 <li><a href="#machine-tasks-exist"><code>machine tasks exist</code></a></li>
 </ul>
-<h4 id="machine-inject-add-disk"><a href="#machine-inject-add-disk" class="headerlink" title="machine inject add disk"></a>machine inject add disk</h4><p>Fail block requests of the guest’s disks with EIO.</p>
+<h4 id="machine-inject-add-disk"><a href="#machine-inject-add-disk" class="headerlink" title="machine inject add disk"></a>machine inject add disk</h4><p>Fail block requests of the machine’s disks with EIO.</p>
 <p>A read or write request fails with EIO in the task that submits it. A program
 submits its reads, its O_DIRECT writes and the writes its fsync forces. The
 kernel’s flusher threads submit buffered writes later, so <code>--in</code> all or a
@@ -3658,9 +3657,9 @@ read fails on its first request.</p>
 the disk from the kernel’s flusher, so use <code>--in</code> all with <code>--file</code>.</p>
 <p>A file matches whether it is opened or mapped before or after the fault is
 added.</p>
-<p>The guest kernel decides at the kernel’s own fault site. It decides after the
-checks that keep a promised operation from failing. A site takes no errors and
-no delay, because it fails its own way.</p>
+<p>The machine’s kernel decides at the kernel’s own fault site. It decides after
+the checks that keep a promised operation from failing. A site takes no errors
+and no delay, because it fails its own way.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine inject run add disk [-h] --in who [--prob p] [--after n] [--times n] [--seed n]</span><br><span class="line">                            [--on duration] [--off duration] [--file pattern]</span><br><span class="line">                            [--op &#123;read,write&#125;] [--sectors lo:hi]</span><br></pre></td></tr></table></figure>
 
 <table>
@@ -3722,7 +3721,7 @@ no delay, because it fails its own way.</p>
 </ul>
 <h4 id="machine-inject-add-disk-timeout"><a href="#machine-inject-add-disk-timeout" class="headerlink" title="machine inject add disk-timeout"></a>machine inject add disk-timeout</h4><p>Drop the completions of block requests.</p>
 <p>The request is decided in the task that submits it, and its completion is
-dropped when the disk answers. The guest’s disk driver has no timeout handler,
+dropped when the disk answers. The machine’s disk driver has no timeout handler,
 so the request never completes and the task waiting on it hangs. The tasks that
 submit a request are as for disk.</p>
 <p>A disk fault matches a request by its operation, its sectors and its file. Use
@@ -3730,9 +3729,9 @@ submit a request are as for disk.</p>
 the disk from the kernel’s flusher, so use <code>--in</code> all with <code>--file</code>.</p>
 <p>A file matches whether it is opened or mapped before or after the fault is
 added.</p>
-<p>The guest kernel decides at the kernel’s own fault site. It decides after the
-checks that keep a promised operation from failing. A site takes no errors and
-no delay, because it fails its own way.</p>
+<p>The machine’s kernel decides at the kernel’s own fault site. It decides after
+the checks that keep a promised operation from failing. A site takes no errors
+and no delay, because it fails its own way.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine inject run add disk-timeout [-h] --in who [--prob p] [--after n] [--times n]</span><br><span class="line">                                    [--seed n] [--on duration] [--off duration]</span><br><span class="line">                                    [--file pattern] [--op &#123;read,write&#125;] [--sectors lo:hi]</span><br></pre></td></tr></table></figure>
 
 <table>
@@ -3791,13 +3790,13 @@ no delay, because it fails its own way.</p>
 <li><a href="#machine-inject"><code>machine inject</code></a></li>
 <li><a href="#machine-inject-add-disk"><code>machine inject add disk</code></a></li>
 </ul>
-<h4 id="machine-inject-add-slab"><a href="#machine-inject-add-slab" class="headerlink" title="machine inject add slab"></a>machine inject add slab</h4><p>Fail slab allocations of the guest kernel.</p>
+<h4 id="machine-inject-add-slab"><a href="#machine-inject-add-slab" class="headerlink" title="machine inject add slab"></a>machine inject add slab</h4><p>Fail slab allocations of the machine’s kernel.</p>
 <p>The allocation returns NULL, and the call that made it fails with ENOMEM or as
 the kernel handles it. An allocation the kernel promised, with __GFP_NOFAIL,
 never fails.</p>
-<p>The guest kernel decides at the kernel’s own fault site. It decides after the
-checks that keep a promised operation from failing. A site takes no errors and
-no delay, because it fails its own way.</p>
+<p>The machine’s kernel decides at the kernel’s own fault site. It decides after
+the checks that keep a promised operation from failing. A site takes no errors
+and no delay, because it fails its own way.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine inject run add slab [-h] --in who [--prob p] [--after n] [--times n] [--seed n]</span><br><span class="line">                            [--on duration] [--off duration]</span><br></pre></td></tr></table></figure>
 
 <table>
@@ -3844,13 +3843,13 @@ no delay, because it fails its own way.</p>
 <li><a href="#machine-inject"><code>machine inject</code></a></li>
 <li><a href="#machine-inject-add-pages"><code>machine inject add pages</code></a></li>
 </ul>
-<h4 id="machine-inject-add-pages"><a href="#machine-inject-add-pages" class="headerlink" title="machine inject add pages"></a>machine inject add pages</h4><p>Fail page allocations of the guest kernel.</p>
+<h4 id="machine-inject-add-pages"><a href="#machine-inject-add-pages" class="headerlink" title="machine inject add pages"></a>machine inject add pages</h4><p>Fail page allocations of the machine’s kernel.</p>
 <p>The allocation returns no pages, and the call that made it fails with ENOMEM or
 as the kernel handles it. An allocation the kernel promised, with __GFP_NOFAIL,
 never fails.</p>
-<p>The guest kernel decides at the kernel’s own fault site. It decides after the
-checks that keep a promised operation from failing. A site takes no errors and
-no delay, because it fails its own way.</p>
+<p>The machine’s kernel decides at the kernel’s own fault site. It decides after
+the checks that keep a promised operation from failing. A site takes no errors
+and no delay, because it fails its own way.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine inject run add pages [-h] --in who [--prob p] [--after n] [--times n] [--seed n]</span><br><span class="line">                             [--on duration] [--off duration]</span><br></pre></td></tr></table></figure>
 
 <table>
@@ -3901,9 +3900,9 @@ no delay, because it fails its own way.</p>
 <p>The copy fails, and the system call that made it returns EFAULT or a short
 count. A system call that copies a buffer to or from the program copies through
 it. A call that reads or writes one value with get_user or put_user does not.</p>
-<p>The guest kernel decides at the kernel’s own fault site. It decides after the
-checks that keep a promised operation from failing. A site takes no errors and
-no delay, because it fails its own way.</p>
+<p>The machine’s kernel decides at the kernel’s own fault site. It decides after
+the checks that keep a promised operation from failing. A site takes no errors
+and no delay, because it fails its own way.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine inject run add usercopy [-h] --in who [--prob p] [--after n] [--times n] [--seed n]</span><br><span class="line">                                [--on duration] [--off duration]</span><br></pre></td></tr></table></figure>
 
 <table>
@@ -3953,9 +3952,9 @@ no delay, because it fails its own way.</p>
 <h4 id="machine-inject-add-futex-access"><a href="#machine-inject-add-futex-access" class="headerlink" title="machine inject add futex-access"></a>machine inject add futex-access</h4><p>Fail a futex’s access to a program’s memory.</p>
 <p>A futex operation’s access to the program’s memory fails. The futex call returns
 EFAULT, or EDEADLK where a priority-inheritance futex checks its owner.</p>
-<p>The guest kernel decides at the kernel’s own fault site. It decides after the
-checks that keep a promised operation from failing. A site takes no errors and
-no delay, because it fails its own way.</p>
+<p>The machine’s kernel decides at the kernel’s own fault site. It decides after
+the checks that keep a promised operation from failing. A site takes no errors
+and no delay, because it fails its own way.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine inject run add futex-access [-h] --in who [--prob p] [--after n] [--times n]</span><br><span class="line">                                    [--seed n] [--on duration] [--off duration]</span><br></pre></td></tr></table></figure>
 
 <table>
@@ -4002,17 +4001,17 @@ no delay, because it fails its own way.</p>
 <li><a href="#machine-inject"><code>machine inject</code></a></li>
 <li><a href="#machine-inject-add-syscall"><code>machine inject add syscall</code></a></li>
 </ul>
-<h4 id="machine-inject-add-disk-corrupt"><a href="#machine-inject-add-disk-corrupt" class="headerlink" title="machine inject add disk-corrupt"></a>machine inject add disk-corrupt</h4><p>Change bytes of reads and writes of the guest’s disks.</p>
+<h4 id="machine-inject-add-disk-corrupt"><a href="#machine-inject-add-disk-corrupt" class="headerlink" title="machine inject add disk-corrupt"></a>machine inject add disk-corrupt</h4><p>Change bytes of reads and writes of the machine’s disks.</p>
 <p>The disk stores a write with bytes changed, or returns a read with bytes
 changed. The request succeeds. The changed bytes are drawn from the fault’s
 seed. A program’s own reads of a written file come from the page cache until the
-guest drops it.</p>
+machine’s kernel drops it.</p>
 <p>A disk fault matches a request by its operation, its sectors and its file. Use
 <code>--file</code> to name the file whose data the request carries. Buffered writes reach
 the disk from the kernel’s flusher, so use <code>--in</code> all with <code>--file</code>.</p>
 <p>A file matches whether it is opened or mapped before or after the fault is
 added.</p>
-<p>The guest kernel decides on each request in the task that submits it. The
+<p>The machine’s kernel decides on each request in the task that submits it. The
 virtual disk then changes what it stores or returns. A replay makes the same
 decisions and changes the same bytes.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine inject run add disk-corrupt [-h] --in who [--prob p] [--after n] [--times n]</span><br><span class="line">                                    [--seed n] [--on duration] [--off duration]</span><br><span class="line">                                    [--file pattern] [--op &#123;read,write&#125;] [--sectors lo:hi]</span><br><span class="line">                                    [--bytes n]</span><br></pre></td></tr></table></figure>
@@ -4078,7 +4077,7 @@ decisions and changes the same bytes.</p>
 <li><a href="#machine-inject-add-disk-torn"><code>machine inject add disk-torn</code></a></li>
 <li><a href="/docs/machine/commands/debug/#machine-catch-add"><code>machine catch add</code></a></li>
 </ul>
-<h4 id="machine-inject-add-disk-torn"><a href="#machine-inject-add-disk-torn" class="headerlink" title="machine inject add disk-torn"></a>machine inject add disk-torn</h4><p>Store part of a write of the guest’s disks.</p>
+<h4 id="machine-inject-add-disk-torn"><a href="#machine-inject-add-disk-torn" class="headerlink" title="machine inject add disk-torn"></a>machine inject add disk-torn</h4><p>Store part of a write of the machine’s disks.</p>
 <p>The disk stores the first sectors of a write and reports success. It stores one
 sector at least, and fewer than all. The rest keeps what the disk held. A sector
 is written whole, so a write of one sector does not tear.</p>
@@ -4087,7 +4086,7 @@ is written whole, so a write of one sector does not tear.</p>
 the disk from the kernel’s flusher, so use <code>--in</code> all with <code>--file</code>.</p>
 <p>A file matches whether it is opened or mapped before or after the fault is
 added.</p>
-<p>The guest kernel decides on each request in the task that submits it. The
+<p>The machine’s kernel decides on each request in the task that submits it. The
 virtual disk then changes what it stores or returns. A replay makes the same
 decisions and changes the same bytes.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine inject run add disk-torn [-h] --in who [--prob p] [--after n] [--times n]</span><br><span class="line">                                 [--seed n] [--on duration] [--off duration]</span><br><span class="line">                                 [--file pattern] [--sectors lo:hi]</span><br></pre></td></tr></table></figure>
@@ -4144,7 +4143,7 @@ decisions and changes the same bytes.</p>
 <li><a href="#machine-inject"><code>machine inject</code></a></li>
 <li><a href="#machine-inject-add-disk-lost"><code>machine inject add disk-lost</code></a></li>
 </ul>
-<h4 id="machine-inject-add-disk-lost"><a href="#machine-inject-add-disk-lost" class="headerlink" title="machine inject add disk-lost"></a>machine inject add disk-lost</h4><p>Lose writes of the guest’s disks.</p>
+<h4 id="machine-inject-add-disk-lost"><a href="#machine-inject-add-disk-lost" class="headerlink" title="machine inject add disk-lost"></a>machine inject add disk-lost</h4><p>Lose writes of the machine’s disks.</p>
 <p>The disk reports a write done and stores none of it. The disk keeps what it
 held, as a disk that lost its cache does.</p>
 <p>A disk fault matches a request by its operation, its sectors and its file. Use
@@ -4152,7 +4151,7 @@ held, as a disk that lost its cache does.</p>
 the disk from the kernel’s flusher, so use <code>--in</code> all with <code>--file</code>.</p>
 <p>A file matches whether it is opened or mapped before or after the fault is
 added.</p>
-<p>The guest kernel decides on each request in the task that submits it. The
+<p>The machine’s kernel decides on each request in the task that submits it. The
 virtual disk then changes what it stores or returns. A replay makes the same
 decisions and changes the same bytes.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine inject run add disk-lost [-h] --in who [--prob p] [--after n] [--times n]</span><br><span class="line">                                 [--seed n] [--on duration] [--off duration]</span><br><span class="line">                                 [--file pattern] [--sectors lo:hi]</span><br></pre></td></tr></table></figure>
@@ -4373,8 +4372,8 @@ removes the defaults that have no condition.</p>
 </ul>
 <h2 id="machine-vtime"><a href="#machine-vtime" class="headerlink" title="machine vtime"></a>machine vtime</h2><p>Show and change machine time.
 See <a href="/docs/machine/steering-programs/#machine-time">Machine time</a>.</p>
-<p>Machine time is the guest’s clock. It is derived from what the machine executes,
-not from the host clock.</p>
+<p>Machine time is the machine’s clock. It is derived from what the machine
+executes, not from the host clock.</p>
 <p>Use rate to change how fast machine time passes. Use cost to change what each
 exit costs on it. Use add to push the clock forward without running the machine.
 The clock only goes forward.</p>
@@ -4405,7 +4404,7 @@ The clock only goes forward.</p>
 <h3 id="machine-vtime-rate"><a href="#machine-vtime-rate" class="headerlink" title="machine vtime rate"></a>machine vtime rate</h3><p>Set how fast machine time passes.
 See <a href="/docs/machine/steering-programs/#machine-time">Machine time</a>.</p>
 <p>The rate is the nanoseconds of machine time for each conditional branch the
-guest retires. A run starts at 10 unless create was given <code>--vtime-rate</code>.</p>
+machine retires. A run starts at 10 unless create was given <code>--vtime-rate</code>.</p>
 <p>Give the rate as a number or as num/den. Add N=rate to give vCPU N its own rate,
 so its work costs more or less time than the others’. A rate for every vCPU
 clears each vCPU’s own.</p>
@@ -4461,9 +4460,9 @@ See <a href="/docs/machine/steering-programs/#machine-time">Machine time</a>.</p
 <li><a href="/docs/machine/commands/branches/#machine-fork"><code>machine fork</code></a></li>
 </ul>
 <h3 id="machine-vtime-cost"><a href="#machine-vtime-cost" class="headerlink" title="machine vtime cost"></a>machine vtime cost</h3><p>Set what each exit costs on the machine’s clock.</p>
-<p>Each exit of the guest advances machine time by a cost. The exits priced are an
+<p>Each exit of a vCPU advances machine time by a cost. The exits priced are an
 I/O, MMIO or hypercall exit, an RDTSC and each PAUSE of a spin loop. The rate
-prices the guest’s computing, and the costs price its waiting. Their ratio
+prices the machine’s computing, and the costs price its waiting. Their ratio
 decides whether a spin or an I/O completion wins a race.</p>
 <p>Give io=, rdtsc= or pause= with a time from 1ns to 1s. A bare number is
 nanoseconds. A cost not given stays as it is. The RDTSC cost follows the I/O
@@ -4495,19 +4494,19 @@ costs for that run alone.</p>
 <li><a href="/docs/machine/commands/running/#machine-run"><code>machine run</code></a></li>
 <li><a href="/docs/machine/commands/running/#machine-plan"><code>machine plan</code></a></li>
 </ul>
-<h2 id="machine-clock"><a href="#machine-clock" class="headerlink" title="machine clock"></a>machine clock</h2><p>Show and change the guest’s date and each container’s.</p>
+<h2 id="machine-clock"><a href="#machine-clock" class="headerlink" title="machine clock"></a>machine clock</h2><p>Show and change the machine’s date and each container’s.</p>
 <p>The command steps the date and sets it. It makes a container’s date drift, or
 slews it to a new value. It steps the date to a drawn offset each period, as NTP
 does. It inserts or deletes a leap second.</p>
 <p>The date is what date, time and gettimeofday return. A change moves it for every
-process in the guest. Elapsed time, the TSC and timers measured in elapsed time
-do not move. Use vtime to change how fast time runs.</p>
-<p>The guest kernel applies a change when the run next executes. The command
+process in the machine. Elapsed time, the TSC and timers measured in elapsed
+time do not move. Use vtime to change how fast time runs.</p>
+<p>The machine’s kernel applies a change when the run next executes. The command
 answers with the date as it stands and the change waiting. The reading after
-that run names a change the guest kernel refused.</p>
+that run names a change the machine’s kernel refused.</p>
 <p>A change is part of the machine. The run records it, and a replay makes it at
 the same point. A checkpoint keeps the date and a pending undo.</p>
-<p>A container’s date is an offset from the guest’s date. Every process of the
+<p>A container’s date is an offset from the machine’s date. Every process of the
 container reads it, those docker exec starts included. A timer armed after a
 change agrees with it. A timer armed before keeps its deadline.</p>
 <p>Without a verb the command shows the date and each container’s. The command
@@ -4543,7 +4542,7 @@ stopped one with an offset. A service stands for its one container of those.</p>
 </tr>
 </tbody></table>
 <p>Examples:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">machine clock run1                                   the guest&#x27;s date</span><br><span class="line">machine clock run1 jump +59m50s                      10s short of an hour</span><br><span class="line">machine clock run1 jump -2s                          a step back</span><br><span class="line">machine clock run1 set 2038-01-19T03:13:30Z          a date</span><br><span class="line">machine clock run1 reset                             machine time</span><br><span class="line">machine clock run1 --container db                    db&#x27;s date</span><br><span class="line">machine clock run1 jump +2s --for 1m --container db  db alone</span><br><span class="line">machine clock run1 drift +200ppm --container db      db drifts</span><br><span class="line">machine clock run1 jitter -200ms:200ms --every 10m   NTP&#x27;s steps</span><br><span class="line">machine clock run1 leap insert                       23:59:60 at midnight</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">machine clock run1                                   the machine&#x27;s date</span><br><span class="line">machine clock run1 jump +59m50s                      10s short of an hour</span><br><span class="line">machine clock run1 jump -2s                          a step back</span><br><span class="line">machine clock run1 set 2038-01-19T03:13:30Z          a date</span><br><span class="line">machine clock run1 reset                             machine time</span><br><span class="line">machine clock run1 --container db                    db&#x27;s date</span><br><span class="line">machine clock run1 jump +2s --for 1m --container db  db alone</span><br><span class="line">machine clock run1 drift +200ppm --container db      db drifts</span><br><span class="line">machine clock run1 jitter -200ms:200ms --every 10m   NTP&#x27;s steps</span><br><span class="line">machine clock run1 leap insert                       23:59:60 at midnight</span><br></pre></td></tr></table></figure>
 
 <p>See also:</p>
 <ul>
@@ -4555,7 +4554,7 @@ stopped one with an offset. A service stands for its one container of those.</p>
 <li><a href="#machine-containers"><code>machine containers</code></a></li>
 <li><a href="#machine-vtime"><code>machine vtime</code></a></li>
 </ul>
-<h3 id="machine-clock-jump"><a href="#machine-clock-jump" class="headerlink" title="machine clock jump"></a>machine clock jump</h3><p>Step the guest’s date forward or back.</p>
+<h3 id="machine-clock-jump"><a href="#machine-clock-jump" class="headerlink" title="machine clock jump"></a>machine clock jump</h3><p>Step the machine’s date forward or back.</p>
 <p>The step is the one an NTP step or date -s makes. A timer armed for an absolute
 date sees the step. A timerfd with TFD_TIMER_CANCEL_ON_SET is woken. Each step
 adds to the ones before it.</p>
@@ -4566,7 +4565,7 @@ later change cancels an undo still pending.</p>
 of machine time. No read in it sees a jump. With <code>--for</code>, the date slews back
 over the same time.</p>
 <p>Use <code>--container</code> db to change one container’s date alone. The container keeps
-its offset from the guest’s date across a restart.</p>
+its offset from the machine’s date across a restart.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine clock run jump [-h] [--for duration] [--slew duration] [--container name] offset</span><br></pre></td></tr></table></figure>
 
 <table>
@@ -4610,7 +4609,7 @@ its offset from the guest’s date across a restart.</p>
 <li><a href="#machine-clock-set"><code>machine clock set</code></a></li>
 <li><a href="#machine-clock-reset"><code>machine clock reset</code></a></li>
 </ul>
-<h3 id="machine-clock-set"><a href="#machine-clock-set" class="headerlink" title="machine clock set"></a>machine clock set</h3><p>Set the guest’s date.</p>
+<h3 id="machine-clock-set"><a href="#machine-clock-set" class="headerlink" title="machine clock set"></a>machine clock set</h3><p>Set the machine’s date.</p>
 <p>The date is written with its zone, such as 2027-03-28T00:59:50Z. The change is a
 step, as date -s makes one.</p>
 <p>Use <code>--for 30s</code> to undo the change after 30 seconds of machine time. The undo
@@ -4620,7 +4619,7 @@ later change cancels an undo still pending.</p>
 of machine time. No read in it sees a jump. With <code>--for</code>, the date slews back
 over the same time.</p>
 <p>Use <code>--container</code> db to change one container’s date alone. The container keeps
-its offset from the guest’s date across a restart.</p>
+its offset from the machine’s date across a restart.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine clock run set [-h] [--for duration] [--slew duration] [--container name] date</span><br></pre></td></tr></table></figure>
 
 <table>
@@ -4669,7 +4668,7 @@ its offset from the guest’s date across a restart.</p>
 vDSO and in system calls. A timer armed after agrees with it.</p>
 <p>Use drift 0 to stop it and keep the offset it reached. A jump, a set or a jitter
 moves the date under the drift.</p>
-<p>The guest’s date has no drift. Use vtime rate to make the whole machine’s time
+<p>The machine’s date has no drift. Use vtime rate to make the whole machine’s time
 run fast or slow.</p>
 <p>Use <code>--for 30s</code> to undo the change after 30 seconds of machine time. The undo
 takes back the command’s own change, and what a drift gave meanwhile stays. A
@@ -4713,15 +4712,15 @@ later change cancels an undo still pending.</p>
 <li><a href="#machine-clock-jump"><code>machine clock jump</code></a></li>
 <li><a href="#machine-vtime"><code>machine vtime</code></a></li>
 </ul>
-<h3 id="machine-clock-jitter"><a href="#machine-clock-jitter" class="headerlink" title="machine clock jitter"></a>machine clock jitter</h3><p>Step the guest’s date to a drawn offset each period.</p>
+<h3 id="machine-clock-jitter"><a href="#machine-clock-jitter" class="headerlink" title="machine clock jitter"></a>machine clock jitter</h3><p>Step the machine’s date to a drawn offset each period.</p>
 <p>Each period of machine time the date is set to a value drawn from the choices.
 The value is around the date the jitter leaves alone. A choice is a span such as
 -200ms:200ms or one value such as 1s. A weight in brackets draws a choice more
 often, as -1s[1],0[8],1s[1] does.</p>
-<p>The first step is taken when the guest takes the command, and the next a period
-later. Each step is a step of the date, as NTP makes one. A jump or a set moves
-the date under the jitter, which goes on around it. Use jitter off to stop it
-and return to the date without it.</p>
+<p>The first step is taken when the machine takes the command, and the next a
+period later. Each step is a step of the date, as NTP makes one. A jump or a set
+moves the date under the jitter, which goes on around it. Use jitter off to stop
+it and return to the date without it.</p>
 <p>The draws come from <code>--seed</code>, or from a seed drawn at random and shown. A replay
 steps by the same amounts at the same points. A fork has its parent’s jitter and
 draws on from where it was.</p>
@@ -4729,7 +4728,7 @@ draws on from where it was.</p>
 takes back the command’s own change, and what a drift gave meanwhile stays. A
 later change cancels an undo still pending.</p>
 <p>Use <code>--container</code> db to change one container’s date alone. The container keeps
-its offset from the guest’s date across a restart.</p>
+its offset from the machine’s date across a restart.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine clock run jitter [-h] [--every duration] [--seed n] [--for duration]</span><br><span class="line">                         [--container name]</span><br><span class="line">                         choices</span><br></pre></td></tr></table></figure>
 
 <table>
@@ -4778,11 +4777,11 @@ its offset from the guest’s date across a restart.</p>
 <li><a href="#machine-clock-reset"><code>machine clock reset</code></a></li>
 </ul>
 <h3 id="machine-clock-leap"><a href="#machine-clock-leap" class="headerlink" title="machine clock leap"></a>machine clock leap</h3><p>Insert or delete a second at the next UTC midnight.</p>
-<p>The guest kernel inserts 23:59:60 or skips 23:59:59 at the next midnight of the
-guest’s date. It does so as an NTP daemon’s leap flag asks it to. Then it clears
-the flag. Use leap off to cancel a leap still pending.</p>
-<p>A leap second is the guest kernel’s timekeeping, so it moves every container
-with the guest’s date. A reset cancels it too.</p>
+<p>The machine’s kernel inserts 23:59:60 or skips 23:59:59 at the next midnight of
+the machine’s date. It does so as an NTP daemon’s leap flag asks it to. Then it
+clears the flag. Use leap off to cancel a leap still pending.</p>
+<p>A leap second is the kernel’s timekeeping, so it moves every container with the
+machine’s date. A reset cancels it too.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine clock run leap [-h] [--container name] &#123;insert,delete,off&#125;</span><br></pre></td></tr></table></figure>
 
 <table>
@@ -4818,12 +4817,12 @@ with the guest’s date. A reset cancels it too.</p>
 <li><a href="#machine-clock-set"><code>machine clock set</code></a></li>
 <li><a href="#machine-clock-reset"><code>machine clock reset</code></a></li>
 </ul>
-<h3 id="machine-clock-reset"><a href="#machine-clock-reset" class="headerlink" title="machine clock reset"></a>machine clock reset</h3><p>Step the guest’s date and every container’s back to machine time.</p>
-<p>Machine time is the date the guest kernel had at boot, moved by elapsed time.
-The reset undoes every step, those of clock and those a process made, and
+<h3 id="machine-clock-reset"><a href="#machine-clock-reset" class="headerlink" title="machine clock reset"></a>machine clock reset</h3><p>Step the machine’s date and every container’s back to machine time.</p>
+<p>Machine time is the date the machine’s kernel had at boot, moved by elapsed
+time. The reset undoes every step, those of clock and those a process made, and
 cancels every pending undo.</p>
-<p>Use <code>--container</code> db to return one container to the guest’s date. The guest’s
-date and the other containers stay as they are.</p>
+<p>Use <code>--container</code> db to return one container to the machine’s date. The
+machine’s date and the other containers stay as they are.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine clock run reset [-h] [--container name]</span><br></pre></td></tr></table></figure>
 
 <table>
@@ -4839,7 +4838,7 @@ date and the other containers stay as they are.</p>
 </tr>
 </tbody></table>
 <p>Examples:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine clock run1 reset                 the guest and every container</span><br><span class="line">machine clock run1 reset --container db  db alone</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine clock run1 reset                 the machine and every container</span><br><span class="line">machine clock run1 reset --container db  db alone</span><br></pre></td></tr></table></figure>
 
 <p>See also:</p>
 <ul>
@@ -4848,10 +4847,10 @@ date and the other containers stay as they are.</p>
 </ul>
 <h2 id="machine-rng"><a href="#machine-rng" class="headerlink" title="machine rng"></a>machine rng</h2><p>Show and seed the RNG device of a machine.
 See <a href="/docs/machine/running-a-machine/#random-numbers">Random numbers</a>.</p>
-<p>The RNG device gives the guest its random bytes from a seed. A run takes the
+<p>The RNG device gives the machine its random bytes from a seed. A run takes the
 seed from create <code>--rng-seed</code>.</p>
 <p>Use seed to seed it again here. The run records the seed, and a replay seeds the
-device at the same point. A guest kernel that reads the seed reseeds its own
+device at the same point. A machine whose kernel reads the seed reseeds its own
 generator at once. A kernel that does not read the seed picks it up the next
 time that kernel reseeds.</p>
 <p>A run created with <code>--no-rng</code> has no RNG device, and the command refuses it.</p>
@@ -4870,7 +4869,7 @@ time that kernel reseeds.</p>
 </tr>
 </tbody></table>
 <p>Examples:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine rng run1         the seed and whether the guest reseeds at once</span><br><span class="line">machine rng run1 seed 7  seed the RNG device from 7</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine rng run1         the seed and whether the machine reseeds at once</span><br><span class="line">machine rng run1 seed 7  seed the RNG device from 7</span><br></pre></td></tr></table></figure>
 
 <p>See also:</p>
 <ul>
@@ -4905,14 +4904,13 @@ run records the seed, so a replay seeds the device at the same point.</p>
 <li><a href="/docs/machine/commands/branches/#machine-go"><code>machine go</code></a></li>
 </ul>
 <h2 id="machine-decisions"><a href="#machine-decisions" class="headerlink" title="machine decisions"></a>machine decisions</h2><p>Show and change how a program’s decisions are answered.</p>
-<p>A program built with an Antithesis SDK draws its random values through the
-library the machine serves. Each draw is a decision. The guest kernel answers it
-from a seeded default stream. A run takes the stream’s seed from create
-<code>--rng-seed</code>.</p>
+<p>A program draws its random values through the Machine SDK. Each draw is a
+decision. The machine’s kernel answers it from a seeded default stream. A run
+takes the stream’s seed from create <code>--rng-seed</code>.</p>
 <p>Use add to answer decisions from a list of values, and delete to remove the
 rule. Use seed to seed the stream again here. A branch starts with its parent’s
 seed, settings and rules, and changes its own.</p>
-<p>The command also turns parts of the guest API off and on. Use <code>--no-decisions</code>
+<p>The command also turns parts of the Machine SDK off and on. Use <code>--no-decisions</code>
 to stop recording decisions, and <code>--decisions</code> to record them again. Use
 <code>--no-events</code> to write no events, and <code>--events</code> to write them again.</p>
 <p>Use <code>--intercept</code> to make the random draws of programs started after it
@@ -4923,7 +4921,7 @@ random/randbelow/main.py:42. With no rule a draw keeps its own value, so the
 numbers change only where a rule says.</p>
 <p>The run records every change, and a replay makes it at the same point.</p>
 <p>A run created before decisions were recorded draws from seed 0, and a change to
-it is refused. A guest kernel without the API is refused.</p>
+it is refused. A machine whose kernel does not serve the Machine SDK is refused.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine decisions [-h] [--decisions | --no-decisions] [--events | --no-events]</span><br><span class="line">                  [--intercept | --no-intercept]</span><br><span class="line">                  run command ...</span><br></pre></td></tr></table></figure>
 
 <table>
@@ -4951,7 +4949,7 @@ it is refused. A guest kernel without the API is refused.</p>
 </tr>
 <tr>
 <td><code>--events, --no-events</code></td>
-<td>Write the program’s events; <code>--no-events</code> writes none, and the call returns inside the guest</td>
+<td>Write the program’s events; <code>--no-events</code> writes none, and the call returns inside the machine</td>
 </tr>
 <tr>
 <td><code>--intercept, --no-intercept</code></td>
@@ -5070,8 +5068,8 @@ the same way. A run holds 16 rules.</p>
 </ul>
 <h3 id="machine-decisions-sites"><a href="#machine-decisions-sites" class="headerlink" title="machine decisions sites"></a>machine decisions sites</h3><p>List the sites where programs made decisions.</p>
 <p>A site is a path of names that a program gives a decision, such as level1/enemy.
-A program names it with fuzz_get_random_id from the library the machine serves.
-A decision of an Antithesis SDK is at the site antithesis.</p>
+A program names it with fuzz_get_random_id from the Machine SDK. A decision that
+names no site is at the site antithesis.</p>
 <p>Each program counts the decisions of each site apart. One site drawing more
 moves no other site’s defaults. A program is its file: its copies in every
 container share each site’s count, and the table names the first container.</p>
@@ -5252,9 +5250,9 @@ so a replay makes it at the same point.</p>
 </ul>
 <h2 id="machine-coverage"><a href="#machine-coverage" class="headerlink" title="machine coverage"></a>machine coverage</h2><p>List the coverage modules of a run and the edges hit.</p>
 <p>A program built with coverage instrumentation registers its modules through the
-library the machine serves. The machine keeps a bit for each edge of each
-module. It records an edge the first time any process of the program hits it. A
-branch has its parent’s edges, so an edge is new once along a lineage.</p>
+Machine SDK. The machine keeps a bit for each edge of each module. It records an
+edge the first time any process of the program hits it. A branch has its
+parent’s edges, so an edge is new once along a lineage.</p>
 <p>Name a module, by its number or its name, to list its edges hit. The output
 source coverage has a line for each new edge, in order.</p>
 <p>The command reads the machine’s memory. Nothing runs and nothing is recorded.</p>
@@ -5415,9 +5413,9 @@ source coverage has a line for each new edge, in order.</p>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796330213907"></script>
-<script src="/js/download-platforms.js?v=1796330213907"></script>
-<script src="/js/anchor-case.js?v=1796330213907"></script>
+<script src="/js/machine-hero-type.js?v=1796345089487"></script>
+<script src="/js/download-platforms.js?v=1796345089487"></script>
+<script src="/js/anchor-case.js?v=1796345089487"></script>
 
 
 

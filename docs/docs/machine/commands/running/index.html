@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796330213898" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796345089480" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796330213898" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796345089480" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796330213898" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796345089480" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796330213898" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796345089480" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796330213898" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796345089480" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796330213898" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796345089480" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796330213898" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796345089480" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796330213898" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796345089480" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796330213898" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796345089480" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796330213898" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796345089480" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796330213898" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796345089480" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796330213898" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796345089480" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796330213898" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796345089480" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796330213898" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796345089480" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796330213898" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796345089480" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796330213898" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796345089480" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -474,9 +474,9 @@ replayed.</p>
 <p>The mode sets how an iteration executes. Fast mode stops near the limit, a
 little late. Step mode stops exactly. Step-into mode also steps into syscalls,
 gates and injected events.</p>
-<p>An iteration is one dispatch of a vCPU. It ends where the guest next exits to
-the machine, or at the limit. Its length is not fixed. One may be five
-instructions and the next a million.</p>
+<p>An iteration is one dispatch of a vCPU. It ends at the vCPU’s next exit, or at
+the limit. Its length is not fixed. One may be five instructions and the next a
+million.</p>
 <p>The run stops after <code>--iters</code> iterations or when the <code>--until</code> predicate holds.
 No count is right in advance, because how long a program runs is not known. Use
 <code>--until</code> to stop where something happens, with <code>--iters</code> or a vtime predicate
@@ -487,9 +487,9 @@ point.</p>
 counts from the start of the run. vtime=+T counts from where the run is. The run
 stops at the end of the iteration that reaches the time.</p>
 <p>A decisions, events or coverage predicate counts what a program makes through
-the guest API. Use decisions=+N to stop N decisions from now, before the last
-one is answered. Use events&gt;=N to stop after event N is written. The guest stops
-there itself, so the stop is exact.</p>
+the Machine SDK. Use decisions=+N to stop N decisions from now, before the last
+one is answered. Use events&gt;=N to stop after event N is written. The machine
+stops there itself, so the stop is exact.</p>
 <p>Options vary the run. They draw the mode, the limit and the virtual time rate.
 They also draw a scheduling mark, slice and interrupt for a task. The same seed
 draws the same values.</p>
@@ -727,7 +727,7 @@ wait with the same predicate to wait for it later.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">machine run run1                             run one iteration</span><br><span class="line">machine run run1 --iters 100                 run 100 iterations</span><br><span class="line">machine run run1 --iters 0                   continue to the next hit</span><br><span class="line">machine run run1 --mode step --iters 20      single-step 20 iterations</span><br><span class="line">machine run run1 --mode fence --limit 50000  stop on 50000 branches</span><br><span class="line">machine run run1 --until halted --no-wait    leave it to the session</span><br><span class="line">machine run run1 --until &#x27;console~login:&#x27;    until the console prints login:</span><br><span class="line">machine run run1 --until &#x27;entry&gt;=500&#x27;        until it reaches entry 500</span><br><span class="line">machine run run1 --until vtime=+10ms         until its clock moves 10 ms</span><br><span class="line">machine run run1 --until tasks               until its tasks can be listed</span><br><span class="line">machine run run1 --until tid=41:at=main      until tid 41 is at main</span><br><span class="line">machine run run1 --until tgid=7:at=a.c:9     until tgid 7 reaches a.c:9</span><br><span class="line">machine run run1 --until tid=41:write=sum    until tid 41 writes sum</span><br><span class="line">machine run run1 --until tgid=7:access=buf   until tgid 7 touches buf</span><br><span class="line">machine run run1 --within 10s                until its clock has moved 10 s</span><br><span class="line">machine run run1 --vtime-pause-cost 50:20us  a PAUSE&#x27;s cost drawn</span><br><span class="line">machine run run1 --task-pin 56=1,2           tid 56 on vCPU 1 or 2</span><br><span class="line">machine run run1 --until tasks --within 9s   the first of the two</span><br><span class="line">machine run run1 --irq-delay 0:2ms           hold each interrupt up to 2 ms</span><br><span class="line">machine run run1 --irq-delay blk=1ms         hold disk interrupts 1 ms</span><br><span class="line">machine run run1 --timer-slack 0:20ms        draw the timer slack</span><br></pre></td></tr></table></figure>
 
 <p>Prints:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">progress       &lt;done&gt;/&lt;batch&gt; vtime=&lt;time&gt; entry=&lt;id&gt; ic=&lt;instructions&gt;</span><br><span class="line">summary        iterations: &lt;n&gt; run ic: &lt;instructions in this run&gt;</span><br><span class="line">               vtime: +&lt;how far the clock moved in this run&gt;</span><br><span class="line">last dispatch  VCPU EXIT ID RUN IC RCB TOTAL IC REGS HASH RIP RCX ITER</span><br><span class="line">EXIT           why it ended: IO, MMIO, HYPERCALL, HLT, INSTR_LIMIT</span><br><span class="line">               INSTR_LIMIT is the limit reached, or a cancel</span><br><span class="line">               IO with EXIT_SHUTDOWN is the guest powering off</span><br><span class="line">ID             the entry the dispatch wrote</span><br><span class="line">RCB            conditional branches retired, which replay matches on</span><br><span class="line">REGS HASH      a hash of the registers, which replay matches on</span><br><span class="line">ITER           which iteration of this command it was</span><br><span class="line">task:          the task event an --until predicate was met by</span><br><span class="line">guest event    a stop the guest asked for, such as a task switch</span><br><span class="line">matched &lt;n&gt;    with --when, how many dispatches it applied to</span><br><span class="line">               the rest of the iterations ran free</span><br><span class="line">Stopped at     the breakpoint, watchpoint or catchpoint hit, and tid</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">progress        &lt;done&gt;/&lt;batch&gt; vtime=&lt;time&gt; entry=&lt;id&gt; ic=&lt;instructions&gt;</span><br><span class="line">summary         iterations: &lt;n&gt; run ic: &lt;instructions in this run&gt;</span><br><span class="line">                vtime: +&lt;how far the clock moved in this run&gt;</span><br><span class="line">last dispatch   VCPU EXIT ID RUN IC RCB TOTAL IC REGS HASH RIP RCX ITER</span><br><span class="line">EXIT            why it ended: IO, MMIO, HYPERCALL, HLT, INSTR_LIMIT</span><br><span class="line">                INSTR_LIMIT is the limit reached, or a cancel</span><br><span class="line">                IO with EXIT_SHUTDOWN is the machine powering off</span><br><span class="line">ID              the entry the dispatch wrote</span><br><span class="line">RCB             conditional branches retired, which replay matches on</span><br><span class="line">REGS HASH       a hash of the registers, which replay matches on</span><br><span class="line">ITER            which iteration of this command it was</span><br><span class="line">task:           the task event an --until predicate was met by</span><br><span class="line">kernel request  a stop the machine&#x27;s kernel asked for, such as a task switch</span><br><span class="line">matched &lt;n&gt;     with --when, how many dispatches it applied to</span><br><span class="line">                the rest of the iterations ran free</span><br><span class="line">Stopped at      the breakpoint, watchpoint or catchpoint hit, and tid</span><br></pre></td></tr></table></figure>
 
 <p>See also:</p>
 <ul>
@@ -1385,9 +1385,9 @@ two recordings says that they differ, not that a replay diverged.</p>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796330213899"></script>
-<script src="/js/download-platforms.js?v=1796330213899"></script>
-<script src="/js/anchor-case.js?v=1796330213899"></script>
+<script src="/js/machine-hero-type.js?v=1796345089480"></script>
+<script src="/js/download-platforms.js?v=1796345089480"></script>
+<script src="/js/anchor-case.js?v=1796345089480"></script>
 
 
 
