@@ -151,12 +151,15 @@ Write as an experienced engineer explaining the system to another engineer.
   slice shows the painting's subject and no text. Link previews use the
   2400px card; the site's pages use its 1200px copy, `<post>-card-1200.jpg`.
   The masters are JPEG; `_card_art` is never published.
-- Every other page shares its section's card, `source/images/site-card-<name>.jpg`,
-  rendered by the same script as a post's card: Slack shows only a card's middle
-  square, and a card with its text across the whole width lost it there. The
-  sections, their kind, topic and address are `source/_data/site_cards.yml`; the
-  first rule whose path starts the page's path wins. A kind's headline and painting
-  are `SITE_KINDS` in `tools/blog_cards.py`.
+- Every other page shares its kind's card, `source/images/site-card-<kind>.jpg`:
+  machine or framework. The same script renders it from a post's template, with
+  `?headline=1`: a larger logo and the headline alone, as large as fits the middle
+  square, the one part Slack shows, so it reads at a thumbnail's size. Its painting
+  reaches 35px into the square, so the thumbnail shows a touch of it. The
+  headline's `*starred*` words are set in green heavy italic, as the home page's
+  title sets its own. The paths of each kind are `source/_data/site_cards.yml`;
+  the first rule whose path starts the page's path wins. A kind's headline and
+  painting are `SITE_KINDS` in `tools/blog_cards.py`.
 - The mark, a golden-ratio swirl in a chamfered frame, is drawn by
   `python3 tools/logo_mark.py`, which writes every file of it: the black and
   white marks and their bold versions in `themes/testflows/source/img/`, the

@@ -1,10 +1,11 @@
 """Render each blog post's card: the one image a post has, on the blog and in
 a link preview on social sites. Render the site's cards too: the image every
-other page shows in a link preview, one for each section in
-source/_data/site_cards.yml, written as source/images/site-card-<name>.jpg.
-They are the posts' cards, with the headline and painting of their kind
-(SITE_KINDS) and the section's topic and address: a card with its text across
-the whole width lost it to Slack, which shows only the middle square.
+other page shows in a link preview, one for each kind in
+source/_data/site_cards.yml, written as source/images/site-card-<kind>.jpg.
+They are the posts' cards in their headline layout: a larger logo
+and the headline of their kind (SITE_KINDS) alone, as large as fits the middle
+square, the one part Slack shows, so it reads at the size of a thumbnail. The
+headline's *starred* words are set as the home page's title sets its own.
 
     python3 tools/blog_cards.py [post.md ...]
 
@@ -51,12 +52,12 @@ POST_TEMPLATE = ROOT / "tools" / "blog_card.html"
 # The headline and painting of each kind of site card, and the slice of the painting it shows.
 SITE_KINDS = {
     "machine": {
-        "title": "Deterministic Hypervisor and Simulation Testing Environment",
+        "title": "*Deterministic* Hypervisor and *Simulation Testing*",
         "art": "_card_art/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment.jpg",
         "x": "74%",
     },
     "framework": {
-        "title": "Not a typical framework. Test programs in Python.",
+        "title": "Not a *typical* framework.",
         "art": "_card_art/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment.jpg",
         "x": "0%",
     },
@@ -112,25 +113,23 @@ def post_card(path):
 
 
 def site_cards():
-    """The site's cards, one for each name in site_cards.yml: a section's
-    rules may share a card."""
+    """The site's cards, one for each kind site_cards.yml names."""
     cards = {}
-    for rule in yaml.safe_load(SITE_CARDS.read_text()):
-        kind = SITE_KINDS[rule["kind"]]
+    for name in {rule["kind"] for rule in yaml.safe_load(SITE_CARDS.read_text())}:
+        kind = SITE_KINDS[name]
         art = ROOT / "source" / kind["art"]
         query = urllib.parse.urlencode({
             "title": kind["title"],
-            "topic": rule["topic"],
-            "site": rule["label"],
             "art": site_path(art),
             "x": kind["x"],
+            "headline": "1",
         })
-        cards.setdefault(rule["name"], {
-            "name": f"site card {rule['name']}",
+        cards[name] = {
+            "name": f"site card {name}",
             "page": f"{site_path(POST_TEMPLATE)}?{query}",
             "inputs": [POST_TEMPLATE, SITE_CARDS, art, pathlib.Path(__file__)],
-            "out": IMAGES / f"site-card-{rule['name']}.jpg",
-        })
+            "out": IMAGES / f"site-card-{name}.jpg",
+        }
     return list(cards.values())
 
 

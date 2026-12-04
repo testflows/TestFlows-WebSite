@@ -71,7 +71,7 @@
   <%- partial('_partial/post_meta') %>
   <% } else { %>
   <%# How a page looks when it is shared. A post says it in post_meta, with its own image. %>
-  <% var tShare = tTitle; var tShareDesc = tDesc; var tShareCard = (site.data.site_cards || []).find(function (c) { return !c.path || tPath.indexOf(c.path) === 0; }); var tShareImg = full_url_for(tShareCard ? 'images/site-card-' + tShareCard.name + '.jpg' : config.social_share); %>
+  <% var tShare = tTitle; var tShareDesc = tDesc; var tShareCard = (site.data.site_cards || []).find(function (c) { return !c.path || tPath.indexOf(c.path) === 0; }); var tShareImg = full_url_for(tShareCard ? 'images/site-card-' + tShareCard.kind + '.jpg' : config.social_share); %>
   <meta property="og:type" content="website">
   <meta property="og:title" content="<%= tShare %>">
   <meta property="og:description" content="<%= tShareDesc %>">

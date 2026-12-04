@@ -5,10 +5,14 @@
      address all sit in that square, left-aligned. A slice of a square painting fills the left; ?x=
      and ?y= say which, 0% to 100% across and down, 50% by default, and ?zoom= enlarges the
      painting, 1 by default, so a slice can leave out a part with text. ?site= is the address,
-     testflows.com/blog by default. -->
+     testflows.com/blog by default.
+     ?headline=1 is the site's card, as the home page's title: a larger logo and the headline alone,
+     filling the square, in heavy Inter Tight, its *starred* words in green italic. -->
 <html><head><meta charset="utf-8">
 <style>
 @font-face { font-family: 'Instrument Sans'; font-weight: 500; src: url(/themes/testflows/source/fonts/instrument-sans/instrument-sans-500-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 800; font-style: italic; src: url(/themes/testflows/source/fonts/inter-tight/inter-tight-800-italic-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 800; src: url(/themes/testflows/source/fonts/inter-tight/inter-tight-800-latin.woff2) format('woff2'); }
 @font-face { font-family: 'Titillium Web'; font-weight: 400; src: url(/themes/testflows/source/fonts/titillium-web/titillium-web-400-latin.woff2) format('woff2'); }
 @font-face { font-family: 'Titillium Web'; font-weight: 600; src: url(/themes/testflows/source/fonts/titillium-web/titillium-web-600-latin.woff2) format('woff2'); }
 html, body { margin: 0; width: 1200px; height: 628px; overflow: hidden; background: #0f1311; }
@@ -34,6 +38,19 @@ h1 {
   margin: 0; color: #f2f5f3;
   font: 500 54px/1.06 'Instrument Sans'; letter-spacing: -0.03em;
 }
+h1 em {
+  color: #3dd6a0; font-family: 'Inter Tight'; font-style: italic; font-weight: 800; letter-spacing: -0.035em;
+}
+/* The site's card: the logo half again as large, the headline as large as fits */
+.headline .logo { width: 333px; height: 36px; }
+.headline .logo img { height: 90px; margin-top: -19.8px; }
+.headline .eyebrow, .headline .site { display: none; }
+/* The painting reaches into the square by a touch, 628 / φ⁶, 35px, so Slack's crop shows it too;
+   the text is as far from it as from the square's right edge */
+.headline .art { width: 321px; }
+.headline .square { padding-left: 91px; }
+/* Its words all one heavy weight, as the green ones, so a white word is not the thinner */
+.headline h1 { font-family: 'Inter Tight'; font-weight: 800; font-size: 80px; line-height: 1.02; letter-spacing: -0.035em; }
 .site { color: rgba(242, 245, 243, 0.55); font: 400 26px/1 'Titillium Web'; }
 </style></head>
 <body>
@@ -45,7 +62,13 @@ h1 {
   </div>
 <script>
 var q = new URLSearchParams(location.search);
-document.getElementById("title").textContent = q.get("title");
+// The title as text, its *starred* words as <em>
+q.get("title").split("*").forEach(function (part, i) {
+  var node = i % 2 ? document.createElement("em") : document.createTextNode(part);
+  if (i % 2) node.textContent = part;
+  document.getElementById("title").appendChild(node);
+});
+if (q.get("headline")) document.body.className = "headline";
 document.getElementById("eyebrow").textContent = q.get("topic");
 if (q.get("site")) document.getElementById("site").textContent = q.get("site");
 var art = document.getElementById("art");
@@ -53,11 +76,15 @@ art.style.backgroundImage = "url(" + q.get("art") + ")";
 var zoom = parseFloat(q.get("zoom") || "1");
 art.style.backgroundSize = 628 * zoom + "px " + 628 * zoom + "px";
 art.style.backgroundPosition = (q.get("x") || "50%") + " " + (q.get("y") || "50%");
-// A long title is set smaller, until it fits between the logo and the address.
+// A long title is set smaller, until it fits between the logo and the address, and its longest
+// word fits the column.
 var title = document.getElementById("title");
-var TITLE_MAX_PX = 54, TITLE_MIN_PX = 36, TITLE_MAX_HEIGHT = 300;
+var headline = !!q.get("headline");
+var TITLE_MAX_PX = headline ? 80 : 54, TITLE_MIN_PX = 36, TITLE_MAX_HEIGHT = headline ? 440 : 300;
+var square = getComputedStyle(document.querySelector(".square"));
+var COLUMN_PX = parseFloat(square.width) - parseFloat(square.paddingLeft) - parseFloat(square.paddingRight);
 document.fonts.ready.then(function () {
-  for (var px = TITLE_MAX_PX; px > TITLE_MIN_PX && title.offsetHeight > TITLE_MAX_HEIGHT; px -= 2) {
+  for (var px = TITLE_MAX_PX; px > TITLE_MIN_PX && (title.offsetHeight > TITLE_MAX_HEIGHT || title.scrollWidth > COLUMN_PX); px -= 2) {
     title.style.fontSize = px - 2 + "px";
   }
 });
