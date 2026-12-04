@@ -295,9 +295,11 @@ values.
 
 The Machine SDK is compatible with the Antithesis SDK. A program built with an
 Antithesis SDK, in Go, Rust, Python, C++, Java or another language, runs in
-the machine unchanged, and the Machine SDK serves its calls. A Go program needs
-cgo for that. Built without cgo, the Antithesis SDK answers its decisions
-itself and writes its events to `sdk.jsonl`, which `machine events` reads too.
+the machine unchanged. The Machine SDK serves its calls when the program
+loads libraries at run time. A statically linked program, a 32-bit program
+and a Go program built without cgo cannot load it. Their Antithesis SDK
+answers its decisions itself and writes its events to `sdk.jsonl`, which
+`machine events` reads too.
 
 Three commands read what the Machine SDK records:
 
@@ -307,10 +309,41 @@ Three commands read what the Machine SDK records:
 | [`machine events`](commands.md#machine-events) | the events the program reported: assertions that passed or failed, its setup, and events of its own |
 | [`machine coverage`](commands.md#machine-coverage) | the modules of an instrumented program and the code edges it reached |
 
-A decision no rule answers takes the next value of a default stream, seeded
-by `machine create --rng-seed`. To see what the program does with another
-answer, fork the run before the decision and add a rule on the branch with
+A decision no rule answers takes a value from the default stream, which
+`machine create --rng-seed` seeds. Each site of each program draws from it on
+a count of its own, so one site drawing more changes no other site's
+answers. `machine decisions seed` and `machine fork --rng-seed` seed the
+stream again. To see what the program does with another answer, fork the run
+before the decision and add a rule on the branch with
 [`machine decisions add`](commands.md#machine-decisions-add).
+
+A program names the site of a decision with `fuzz_get_random_id`, such as
+`level1/enemy`, and a rule on `level1` answers every site under it. A draw
+that names no site, such as `fuzz_get_random`, is at a site its caller names,
+`antithesis/main.py:42/<id>`, so each call site of the program draws on its
+own. [`machine decisions sites`](commands.md#machine-decisions-sites) lists
+the sites, and a rule takes a site's name as the list shows it.
+
+A program that never calls the Machine SDK can still be steered. With
+`machine decisions <run> --intercept`, the random draws of programs started
+after it become decisions. It takes libc's `rand`, `random`, `lrand48`,
+`drand48`, `mrand48`, `arc4random` and `arc4random_uniform`. It also takes
+Python's `random`, Perl's `rand`, Node's `Math.random`, `java.util.Random`
+and `std::random_device`. With no rule each draw keeps its own value. For a program's own generator, or a statically linked
+program, [`machine decisions functions add`](commands.md#machine-decisions-functions-add)
+makes a function's return value a decision.
+
+Decisions, events and new edges are also points of the run. `decisions:4321`
+is the 4321st decision, `events:57` the 57th event the Machine SDK wrote and
+`coverage:812` the 812th new edge. An event a program wrote to `sdk.jsonl`
+is not counted there: a line of that file is a point by the file's path and
+the line, the path as `machine events sources` lists it. So `machine fork <run> --at decisions:4321` branches right
+before that decision is answered, and `machine run <run> --until coverage=+1`
+runs until the program reaches code it has not reached before.
+
+From Python, `run.decisions()` reads the decisions and the rules,
+`run.decisions.add("random", values=[1, 2, 3], site="level1/boss")` adds a
+rule, `run.events()` lists the events, and `run.coverage()` lists the modules.
 
 [Fault injection](fault-injection.md) makes things fail: system calls, the
 kernel and the disk, a service's container, and the date the machine and its
