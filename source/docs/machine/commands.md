@@ -9785,8 +9785,8 @@ also takes Python's random, Perl's rand, Node's Math.random, java.util.Random
 and std::random_device.
 
 An intercepted draw is a decision at a site its caller names, such as
-random/randbelow/main.py:42/`<id>`. With no rule a draw keeps its own value. So
-the numbers change only where a rule says.
+random/randbelow/main.py:42/`<id>`. With no rule a draw keeps its own value. A
+rule changes only the draws it matches.
 
 The run records every change, and a replay makes it at the same point.
 
