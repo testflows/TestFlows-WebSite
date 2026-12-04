@@ -154,8 +154,8 @@ Write as an experienced engineer explaining the system to another engineer.
 - Every other page shares its kind's card, `source/images/site-card-<kind>.jpg`:
   machine or framework. The same script renders it from a post's template, with
   `?headline=1`: a larger logo and the headline alone, as large as fits the middle
-  square, the one part Slack shows, so it reads at a thumbnail's size. Its painting
-  reaches 35px into the square, so the thumbnail shows a touch of it. The
+  square, the one part Slack shows, so it reads at a thumbnail's size. The painting
+  stays outside the square, so the thumbnail is the logo and headline alone. The
   headline's `*starred*` words are set in green heavy italic, as the home page's
   title sets its own. The paths of each kind are `source/_data/site_cards.yml`;
   the first rule whose path starts the page's path wins. A kind's headline and
