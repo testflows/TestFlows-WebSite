@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796396393964" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796431538333" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796396393964" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796431538333" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796396393964" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796431538333" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796396393964" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796431538333" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796396393964" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796431538333" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796396393964" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796431538333" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796396393964" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796431538333" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796396393964" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796431538333" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796396393964" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796431538333" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796396393964" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796431538333" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796396393964" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796431538333" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796396393964" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796431538333" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796396393964" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796431538333" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796396393964" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796431538333" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796396393964" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796431538333" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796396393964" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796431538333" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -696,9 +696,11 @@ reaches. The run records the answers, so a replay gives the program the same
 values.</p>
 <p>The Machine SDK is compatible with the Antithesis SDK. A program built with an
 Antithesis SDK, in Go, Rust, Python, C++, Java or another language, runs in
-the machine unchanged, and the Machine SDK serves its calls. A Go program needs
-cgo for that. Built without cgo, the Antithesis SDK answers its decisions
-itself and writes its events to <code>sdk.jsonl</code>, which <code>machine events</code> reads too.</p>
+the machine unchanged. The Machine SDK serves its calls when the program
+loads libraries at run time. A statically linked program, a 32-bit program
+and a Go program built without cgo cannot load it. Their Antithesis SDK
+answers its decisions itself and writes its events to <code>sdk.jsonl</code>, which
+<code>machine events</code> reads too.</p>
 <p>Three commands read what the Machine SDK records:</p>
 <table>
 <thead>
@@ -720,10 +722,37 @@ itself and writes its events to <code>sdk.jsonl</code>, which <code>machine even
 <td>the modules of an instrumented program and the code edges it reached</td>
 </tr>
 </tbody></table>
-<p>A decision no rule answers takes the next value of a default stream, seeded
-by <code>machine create --rng-seed</code>. To see what the program does with another
-answer, fork the run before the decision and add a rule on the branch with
+<p>A decision no rule answers takes a value from the default stream, which
+<code>machine create --rng-seed</code> seeds. Each site of each program draws from it on
+a count of its own, so one site drawing more changes no other site’s
+answers. <code>machine decisions seed</code> and <code>machine fork --rng-seed</code> seed the
+stream again. To see what the program does with another answer, fork the run
+before the decision and add a rule on the branch with
 <a href="/docs/machine/commands/inside-the-machine/#machine-decisions-add"><code>machine decisions add</code></a>.</p>
+<p>A program names the site of a decision with <code>fuzz_get_random_id</code>, such as
+<code>level1/enemy</code>, and a rule on <code>level1</code> answers every site under it. A draw
+that names no site, such as <code>fuzz_get_random</code>, is at a site its caller names,
+<code>antithesis/main.py:42/&lt;id&gt;</code>, so each call site of the program draws on its
+own. <a href="/docs/machine/commands/inside-the-machine/#machine-decisions-sites"><code>machine decisions sites</code></a> lists
+the sites, and a rule takes a site’s name as the list shows it.</p>
+<p>A program that never calls the Machine SDK can still be steered. With
+<code>machine decisions &lt;run&gt; --intercept</code>, the random draws of programs started
+after it become decisions. It takes libc’s <code>rand</code>, <code>random</code>, <code>lrand48</code>,
+<code>drand48</code>, <code>mrand48</code>, <code>arc4random</code> and <code>arc4random_uniform</code>. It also takes
+Python’s <code>random</code>, Perl’s <code>rand</code>, Node’s <code>Math.random</code>, <code>java.util.Random</code>
+and <code>std::random_device</code>. With no rule each draw keeps its own value. For a program’s own generator, or a statically linked
+program, <a href="/docs/machine/commands/inside-the-machine/#machine-decisions-functions-add"><code>machine decisions functions add</code></a>
+makes a function’s return value a decision.</p>
+<p>Decisions, events and new edges are also points of the run. <code>decisions:4321</code>
+is the 4321st decision, <code>events:57</code> the 57th event the Machine SDK wrote and
+<code>coverage:812</code> the 812th new edge. An event a program wrote to <code>sdk.jsonl</code>
+is not counted there: a line of that file is a point by the file’s path and
+the line, the path as <code>machine events sources</code> lists it. So <code>machine fork &lt;run&gt; --at decisions:4321</code> branches right
+before that decision is answered, and <code>machine run &lt;run&gt; --until coverage=+1</code>
+runs until the program reaches code it has not reached before.</p>
+<p>From Python, <code>run.decisions()</code> reads the decisions and the rules,
+<code>run.decisions.add(&quot;random&quot;, values=[1, 2, 3], site=&quot;level1/boss&quot;)</code> adds a
+rule, <code>run.events()</code> lists the events, and <code>run.coverage()</code> lists the modules.</p>
 <p><a href="/docs/machine/fault-injection/#fault-injection">Fault injection</a> makes things fail: system calls, the
 kernel and the disk, a service’s container, and the date the machine and its
 containers read.</p>
@@ -855,9 +884,9 @@ containers read.</p>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796396393965"></script>
-<script src="/js/download-platforms.js?v=1796396393965"></script>
-<script src="/js/anchor-case.js?v=1796396393965"></script>
+<script src="/js/machine-hero-type.js?v=1796431538334"></script>
+<script src="/js/download-platforms.js?v=1796431538334"></script>
+<script src="/js/anchor-case.js?v=1796431538334"></script>
 
 
 

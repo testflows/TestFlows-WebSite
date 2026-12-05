@@ -3436,9 +3436,11 @@ values.
 
 The Machine SDK is compatible with the Antithesis SDK. A program built with an
 Antithesis SDK, in Go, Rust, Python, C++, Java or another language, runs in
-the machine unchanged, and the Machine SDK serves its calls. A Go program needs
-cgo for that. Built without cgo, the Antithesis SDK answers its decisions
-itself and writes its events to `sdk.jsonl`, which `machine events` reads too.
+the machine unchanged. The Machine SDK serves its calls when the program
+loads libraries at run time. A statically linked program, a 32-bit program
+and a Go program built without cgo cannot load it. Their Antithesis SDK
+answers its decisions itself and writes its events to `sdk.jsonl`, which
+`machine events` reads too.
 
 Three commands read what the Machine SDK records:
 
@@ -3448,10 +3450,41 @@ Three commands read what the Machine SDK records:
 | [`machine events`](commands.md#machine-events) | the events the program reported: assertions that passed or failed, its setup, and events of its own |
 | [`machine coverage`](commands.md#machine-coverage) | the modules of an instrumented program and the code edges it reached |
 
-A decision no rule answers takes the next value of a default stream, seeded
-by `machine create --rng-seed`. To see what the program does with another
-answer, fork the run before the decision and add a rule on the branch with
+A decision no rule answers takes a value from the default stream, which
+`machine create --rng-seed` seeds. Each site of each program draws from it on
+a count of its own, so one site drawing more changes no other site's
+answers. `machine decisions seed` and `machine fork --rng-seed` seed the
+stream again. To see what the program does with another answer, fork the run
+before the decision and add a rule on the branch with
 [`machine decisions add`](commands.md#machine-decisions-add).
+
+A program names the site of a decision with `fuzz_get_random_id`, such as
+`level1/enemy`, and a rule on `level1` answers every site under it. A draw
+that names no site, such as `fuzz_get_random`, is at a site its caller names,
+`antithesis/main.py:42/<id>`, so each call site of the program draws on its
+own. [`machine decisions sites`](commands.md#machine-decisions-sites) lists
+the sites, and a rule takes a site's name as the list shows it.
+
+A program that never calls the Machine SDK can still be steered. With
+`machine decisions <run> --intercept`, the random draws of programs started
+after it become decisions. It takes libc's `rand`, `random`, `lrand48`,
+`drand48`, `mrand48`, `arc4random` and `arc4random_uniform`. It also takes
+Python's `random`, Perl's `rand`, Node's `Math.random`, `java.util.Random`
+and `std::random_device`. With no rule each draw keeps its own value. For a program's own generator, or a statically linked
+program, [`machine decisions functions add`](commands.md#machine-decisions-functions-add)
+makes a function's return value a decision.
+
+Decisions, events and new edges are also points of the run. `decisions:4321`
+is the 4321st decision, `events:57` the 57th event the Machine SDK wrote and
+`coverage:812` the 812th new edge. An event a program wrote to `sdk.jsonl`
+is not counted there: a line of that file is a point by the file's path and
+the line, the path as `machine events sources` lists it. So `machine fork <run> --at decisions:4321` branches right
+before that decision is answered, and `machine run <run> --until coverage=+1`
+runs until the program reaches code it has not reached before.
+
+From Python, `run.decisions()` reads the decisions and the rules,
+`run.decisions.add("random", values=[1, 2, 3], site="level1/boss")` adds a
+rule, `run.events()` lists the events, and `run.coverage()` lists the modules.
 
 [Fault injection](fault-injection.md) makes things fail: system calls, the
 kernel and the disk, a service's container, and the date the machine and its
@@ -9218,7 +9251,7 @@ machine create [-h] [--like run] [--label name=value] [--no-wait] [--keep-output
 | `--fs-dirsync, --no-fs-dirsync` | Mount filesystem with dirsync (default: off) |
 | `--fb type` | Framebuffer type: vnc, gtk, sdl, or none |
 | `--rng, --no-rng` | Give the machine an RNG device, whose seed a branch can change (default: on) |
-| `--rng-seed n` | Seed of the RNG device, 0 to 2^64-1 (default: 0) |
+| `--rng-seed n` | Seed of the RNG device and of the decisions' default stream, 0 to 2^64-1 (default: 0) |
 | `--daemon, --no-daemon` | Wait for commands instead of running to completion (default: on) |
 | `--single-step, --no-single-step` | Run in step mode, with `--no-daemon`. A run that waits for commands takes its mode from machine run `--mode` |
 | `--rdtsc-exit, --no-rdtsc-exit` | Record an entry for every RDTSC exit, with `--no-daemon` only |
@@ -10517,7 +10550,7 @@ machine fork [-h] [--at point [point ...]] [--from point [point ...]] [--name na
 | `--disk-hash, --no-disk-hash` | Hash the machine's disk at every entry, whatever the run it comes from records |
 | `--rng-seed n` | Seed the new run's RNG device from n once it is up, and its decisions' default stream where the run records decisions |
 | `--decisions, --no-decisions` | Record the program's decisions; `--no-decisions` answers them by the default stream and records none |
-| `--events, --no-events` | Write the program's events; `--no-events` writes none, and the call returns inside the machine |
+| `--events, --no-events` | Write the program's events; `--no-events` writes none |
 | `--keep-output name` | Source that the run stores though it is dropped: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
 | `--drop-output name` | Source that the run does not store: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
 | `--no-wait` | Return without waiting |
@@ -10638,7 +10671,7 @@ machine go [options] <run> <point>
 | `--disk-hash, --no-disk-hash` | Hash the machine's disk at every entry, whatever the run it comes from records |
 | `--rng-seed n` | Seed the new run's RNG device from n once it is up, and its decisions' default stream where the run records decisions |
 | `--decisions, --no-decisions` | Record the program's decisions; `--no-decisions` answers them by the default stream and records none |
-| `--events, --no-events` | Write the program's events; `--no-events` writes none, and the call returns inside the machine |
+| `--events, --no-events` | Write the program's events; `--no-events` writes none |
 | `--keep-output name` | Source that the run stores though it is dropped: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
 | `--drop-output name` | Source that the run does not store: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
 | `--no-wait` | Return without waiting |
@@ -10837,7 +10870,7 @@ machine detach [-h] [--at point [point ...]] [--from point [point ...]] [--name 
 | `--disk-hash, --no-disk-hash` | Hash the machine's disk at every entry, whatever the run it comes from records |
 | `--rng-seed n` | Seed the new run's RNG device from n once it is up, and its decisions' default stream where the run records decisions |
 | `--decisions, --no-decisions` | Record the program's decisions; `--no-decisions` answers them by the default stream and records none |
-| `--events, --no-events` | Write the program's events; `--no-events` writes none, and the call returns inside the machine |
+| `--events, --no-events` | Write the program's events; `--no-events` writes none |
 | `--keep-output name` | Source that the run stores though it is dropped: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
 | `--drop-output name` | Source that the run does not store: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
 | `--no-wait` | Return without waiting |
@@ -11733,20 +11766,20 @@ Each event shows its entries, its source and line, the task that wrote it and
 its key. The command shows the last 25 events by default. Use -n to show others,
 as output does. The sources subcommand lists the files.
 
-Use `--key`, `--outcome`, `--in`, `--entries` and `--source` to show some events
-alone. Every filter given has to hold. The search subcommand finds a pattern in
-them. Use -o jsonl and jq to filter on any field.
+The options filter the events, and every filter given has to hold. The search
+subcommand finds a pattern in them. Use jq on -o jsonl to filter on any field.
 
 The run stores sdk.jsonl at the top of the drop directory and of each service's
 directory there. A name the run keeps or drops decides first.
 
-An assertion shows whether it was declared, passed or failed. An Always
+An assertion shows whether it was declared, passed, unmet or failed. An Always
 assertion fails where it is false. An Unreachable assertion fails where it is
-reached. A Sometimes assertion that is false has not failed.
+reached. A Sometimes assertion that is false is unmet, not failed.
 
 A source and a line such as /output/events:57 are a point for `--at` and other
-options. Use run `--until` with the source's name, \~ and a pattern to stop
-where an event is written.
+options. That point is line 57 of the file. The point events:57 is the 57th
+event the Machine SDK wrote, and it does not count sdk.jsonl. Use run `--until`
+with the source's name, \~ and a pattern to stop where an event is written.
 
 An event is what the program says. The machine stores it as it was written and
 does not check it. A line that is not one JSON object of one key is shown as its
@@ -11758,7 +11791,7 @@ clickhouse local. Use -o raw to write each line as the program wrote it. A line
 over the limit becomes a machine_error line with its bytes, source and line.
 
 The command reads what the run stored, across its lineage. The machine does not
-need to run. The events are printed as they are read.
+need to run.
 
 ```
 machine events [-h] [-n range] [--key key] [--outcome outcomes] [--in who]
@@ -11774,8 +11807,8 @@ machine events [-h] [-n range] [--key key] [--outcome outcomes] [--in who]
 |---|---|
 | `-n, --lines range` | Events: N for one, A:B for A through B, A: from A on, :B up to B, : for all, -N or -N: for the last N, and -A:-B counted from the end |
 | `--key key` | Events of this key alone, such as antithesis_setup |
-| `--outcome outcomes` | Assertions of these outcomes alone, comma-separated: declared, passed, false, failed |
-| `--in who` | Events a task wrote: comm=NAME, tid=N, tgid=N or all |
+| `--outcome outcomes` | Assertions of these outcomes alone, comma-separated: declared, passed, unmet, failed |
+| `--in who` | Events a task wrote: comm=name, tid=n, tgid=n or all |
 | `--entries range` | Events of entry N, or of entries A:B, both ends included |
 | `--source name` | Events of one file: events, or the path of an sdk.jsonl |
 | `--wide` | Show each event whole, an assertion's outcome in a column of its own |
@@ -11797,13 +11830,15 @@ See also:
 - [`machine events sources`](#machine-events-sources)
 - [`machine output`](#machine-output)
 - [`machine decisions`](#machine-decisions)
+- [`machine coverage`](#machine-coverage)
 
 #### machine events sources
 
 List the files that hold the events and how many each holds.
 
-The Machine SDK writes events to /output/events. A program that does not use it
-writes them to sdk.jsonl. The command prints a row for each file the run stored.
+The Machine SDK writes events to /output/events. A program whose Antithesis SDK
+finds no Machine SDK writes them to sdk.jsonl in its ANTITHESIS_OUTPUT_DIR. The
+command prints a row for each file the run stored.
 
 Use the name with `--source` to read the events of one file.
 
@@ -11853,8 +11888,8 @@ machine events run search [-h] [--max n] [--from point [point ...]]
 | `--from point [point ...]` | Point the search begins at: ^checkpoint, #entry, -N for N entries back, a time such as 10ms or -10ms, console\~regex, console:N where line N was printed, parent [n], root, or %mark (default: the first event) |
 | `--to point [point ...]` | Point the search ends at, as `--from` takes one (default: the last event) |
 | `--key key` | Events of this key alone, such as antithesis_setup |
-| `--outcome outcomes` | Assertions of these outcomes alone, comma-separated: declared, passed, false, failed |
-| `--in who` | Events a task wrote: comm=NAME, tid=N, tgid=N or all |
+| `--outcome outcomes` | Assertions of these outcomes alone, comma-separated: declared, passed, unmet, failed |
+| `--in who` | Events a task wrote: comm=name, tid=n, tgid=n or all |
 | `--entries range` | Events of entry N, or of entries A:B, both ends included |
 | `--source name` | Events of one file: events, or the path of an sdk.jsonl |
 | `--wide` | Show each event whole, an assertion's outcome in a column of its own |
@@ -16353,20 +16388,23 @@ A program draws its random values through the Machine SDK. Each draw is a
 decision. The machine's kernel answers it from a seeded default stream. A run
 takes the stream's seed from create `--rng-seed`.
 
-Use add to answer decisions from a list of values, and delete to remove the
-rule. Use seed to seed the stream again here. A branch starts with its parent's
-seed, settings and rules, and changes its own.
+Use add to answer decisions from a list of values. Use refill to give a rule new
+values, and delete to remove one. Use seed to seed the stream again here. A
+branch starts with its parent's seed, settings and rules, and changes its own.
 
 The command also turns parts of the Machine SDK off and on. Use `--no-decisions`
 to stop recording decisions, and `--decisions` to record them again. Use
 `--no-events` to write no events, and `--events` to write them again.
 
-Use `--intercept` to make the random draws of programs started after it
-decisions, though the programs never call the library. The draws taken are rand
-of libc, random of Python, rand of Perl, Math.random of Node, java.util.Random
-and std::random_device. Each is a decision at its stack site, such as
-random/randbelow/main.py:42. With no rule a draw keeps its own value, so the
-numbers change only where a rule says.
+Use `--intercept` to make each random draw of a program a decision. It takes the
+programs started after it, which need not call the Machine SDK. It takes libc's
+rand, random, lrand48, drand48, mrand48, arc4random and arc4random_uniform. It
+also takes Python's random, Perl's rand, Node's Math.random, java.util.Random
+and std::random_device.
+
+An intercepted draw is a decision at a site its caller names, such as
+random/randbelow/main.py:42/`<id>`. With no rule a draw keeps its own value. A
+rule changes only the draws it matches.
 
 The run records every change, and a replay makes it at the same point.
 
@@ -16386,7 +16424,7 @@ machine decisions [-h] [--decisions | --no-decisions] [--events | --no-events]
 | Option | Does |
 |---|---|
 | `--decisions, --no-decisions` | Record the program's decisions; `--no-decisions` answers them by the default stream and records none |
-| `--events, --no-events` | Write the program's events; `--no-events` writes none, and the call returns inside the machine |
+| `--events, --no-events` | Write the program's events; `--no-events` writes none |
 | `--intercept, --no-intercept` | Intercept the random draws of programs started after, each a decision at its stack site |
 
 Examples:
@@ -16406,8 +16444,10 @@ See also:
 - [`machine decisions delete`](#machine-decisions-delete)
 - [`machine decisions sites`](#machine-decisions-sites)
 - [`machine decisions seed`](#machine-decisions-seed)
+- [`machine decisions refill`](#machine-decisions-refill)
 - [`machine decisions functions`](#machine-decisions-functions)
 - [`machine events`](#machine-events)
+- [`machine coverage`](#machine-coverage)
 - [`machine fork`](#machine-fork)
 - [`machine rng`](#machine-rng)
 
@@ -16446,8 +16486,8 @@ rule that matches a decision answers with the next value of its list. A rule
 whose list is used up stops matching. A decision no rule answers takes the
 default stream.
 
-Use `--site` to answer the decisions of one site and the sites under it. Use
-`--in` to answer the decisions of one program or task.
+A site answers the decisions of that site and the sites under it. Use `--in` to
+answer the decisions of one program or task.
 
 A choice rule answers with the index of an option. The rule is pinned to the
 options of its site's last choice, as decisions sites lists them. A choice that
@@ -16462,20 +16502,20 @@ The run records the rule and its list, so a replay answers the same decisions
 the same way. A run holds 16 rules.
 
 ```
-machine decisions run add [-h] [--options hash] [--in who] [--site path] [--after n]
-                          (--values list | --values-file file)
-                          kind
+machine decisions run add [-h] [--options hash] [--in who] [--after n] (--values list |
+                          --values-file file)
+                          kind [site]
 ```
 
 | Argument | Does |
 |---|---|
 | `kind` | The decisions the rule answers: random, choice or bytes |
+| `[site]` | Site path such as level1/enemy, matching the sites under it too (default: any) |
 
 | Option | Does |
 |---|---|
 | `--options hash` | A choice rule's options: any, or a hash as decisions sites shows it in JSON (default: the site's) |
 | `--in who` | Whose decisions: a program by the absolute path of its file, comm=name, tid=n, tgid=n, container=name, or all (default: all) |
-| `--site path` | Site path such as level1/enemy, matching the sites under it too (default: any) |
 | `--after n` | Matching decisions let through first (default: 0) |
 | `--values list` | Values, comma-separated, each 0 to 2^64-1 |
 | `--values-file file` | File of values, each 8 bytes little-endian; for bytes, one input a file (repeatable) |
@@ -16483,12 +16523,12 @@ machine decisions run add [-h] [--options hash] [--in who] [--site path] [--afte
 Examples:
 
 ```
-machine decisions run1 add random --values 1,2,3                 3 draws
-machine decisions run1 add random --in comm=app --values 7       app's
-machine decisions run1 add random --after 9 --values 5           from 10
-machine decisions run1 add random --site level1 --values 1       level1/*
-machine decisions run1 add choice --site ui.action --values 1,0  type, click
-machine decisions run1 add bytes --values-file a                 input a
+machine decisions run1 add random --values 1,2,3            3 draws
+machine decisions run1 add random --in comm=app --values 7  app's
+machine decisions run1 add random --after 9 --values 5      from 10
+machine decisions run1 add random level1 --values 1         level1/*
+machine decisions run1 add choice ui.action --values 1,0    type, click
+machine decisions run1 add bytes --values-file a            input a
 ```
 
 See also:
@@ -16503,7 +16543,8 @@ List the sites where programs made decisions.
 
 A site is a path of names that a program gives a decision, such as level1/enemy.
 A program names it with fuzz_get_random_id from the Machine SDK. A decision that
-names no site is at the site antithesis.
+names no site is at a site its caller names, such as
+antithesis/main.py:42/`<id>`.
 
 Each program counts the decisions of each site apart. One site drawing more
 moves no other site's defaults. A program is its file: its copies in every
@@ -16559,8 +16600,8 @@ See also:
 
 Give a rule a new list of values.
 
-The rule keeps what it matches and answers from the first new value. A decision
-an exhausted catchpoint stopped at takes it.
+The rule keeps what it matches and answers from the first new value. At an
+exhausted catchpoint's stop, the decision takes the first new value.
 
 The run records the refill, so a replay makes it at the same point.
 
@@ -16597,8 +16638,8 @@ With no rule the decision is the function's own value. This reaches what
 `--intercept` does not: a static binary, a Go program, a program's own
 generator.
 
-The machine reads the caller by the frame pointers. A program built without
-frame pointers has the first frame of its caller alone.
+The machine reads the caller by the frame pointers. In a program built without
+frame pointers, the site names the direct caller alone.
 
 ```
 machine decisions run functions [-h] command ...
@@ -16607,8 +16648,8 @@ machine decisions run functions [-h] command ...
 Examples:
 
 ```
-machine decisions run1 functions               every one intercepted
-machine decisions run1 functions add 412 --go  a Go program's
+machine decisions run1 functions                    every one intercepted
+machine decisions run1 functions add --go --at 412  a Go program's
 ```
 
 See also:
@@ -16634,24 +16675,24 @@ run intercepts 32 return instructions, and a function takes one for each of its
 own.
 
 ```
-machine decisions run functions add [-h] [--go] [--range n] tid [function ...]
+machine decisions run functions add [-h] --at tid [--go] [--range n] [function ...]
 ```
 
 | Argument | Does |
 |---|---|
-| `tid` | A task that runs the program |
 | `[function ...]` | Function name, as machine symbols lists it |
 
 | Option | Does |
 |---|---|
+| `--at tid` | A task that runs the program, whose files are searched |
 | `--go` | Intercept the generators of Go's math/rand and math/rand/v2 |
 | `--range n` | Values the functions return, 0 to n-1 (default: all of 64 bits) |
 
 Examples:
 
 ```
-machine decisions run1 functions add 412 --go  Go's math/rand
-machine decisions run1 functions add 412 rand  a static rand
+machine decisions run1 functions add --go --at 412  Go's math/rand
+machine decisions run1 functions add rand --at 412  a static rand
 ```
 
 See also:
@@ -16718,6 +16759,8 @@ machine output run1 --source coverage  a line for each new edge
 
 See also:
 
+- [`machine decisions`](#machine-decisions)
+- [`machine events`](#machine-events)
 - [`machine output`](#machine-output)
 - [`machine catch add`](#machine-catch-add)
 - [`machine fork`](#machine-fork)
@@ -18602,6 +18645,9 @@ These are the calls used most often:
 | `run.output(...)` | reads what it printed |
 | `run.output.search(pattern, from_=..., to=...)`, `run.output.find(pattern)`, `run.output.entry(offset)` | finds text in what it printed, between two points if you like; each match has the entry that printed it and a `place` to go to |
 | `run.output.sources()`, `run.output(source="ttyS1")`, `run.output.lines(source="all")` | lists the sources that printed, reads one, and reads them all with the source of each line |
+| `run.decisions()`, `run.decisions.add("random", values=[1, 2], site="level1/boss")`, `run.decisions.sites()`, `run.decisions(intercept=True)`, `run.decisions.functions.add("rand", at=412)` | reads the program's decisions and answers them with rules, as [`machine decisions`](commands.md#machine-decisions) does |
+| `run.events()`, `run.events(outcome=["failed"])`, `run.events.search(pattern)`, `run.events.sources()` | lists the events the program reported, as [`machine events`](commands.md#machine-events) does |
+| `run.coverage()`, `run.coverage.edges(1)` | lists the coverage modules and a module's edges reached, as [`machine coverage`](commands.md#machine-coverage) does |
 | `run.fs.ls(path, at=...)`, `.cat(...)`, `.cp(...)` | reads its disk at a checkpoint, which `at` names |
 | `run.send(text, device=...)` | sends input to a device or to a file in the machine, as [`machine send`](commands.md#machine-send) does; returns a `Sent` with `queued`, and `process` for a file |
 | `run.exec(command)`, `run.exec(command, wait=False)`, `run.process(id)`, `run.processes()` | executes a command in the machine, a list for a program and a str for a shell line, and returns its `Process`: `pid`, `exit_code`, `stdout`, `stderr`, `events`, `exits` |

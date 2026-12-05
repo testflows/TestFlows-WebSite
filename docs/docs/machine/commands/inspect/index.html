@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796396393986" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796431538354" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796396393986" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796431538354" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796396393986" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796431538354" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796396393986" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796431538354" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796396393986" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796431538354" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796396393986" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796431538354" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796396393986" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796431538354" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796396393986" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796431538354" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796396393986" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796431538354" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796396393986" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796431538354" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796396393986" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796431538354" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796396393986" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796431538354" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796396393986" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796431538354" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796396393986" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796431538354" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796396393986" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796431538354" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796396393986" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796431538354" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -976,17 +976,17 @@ wrote them.</p>
 <p>Each event shows its entries, its source and line, the task that wrote it and
 its key. The command shows the last 25 events by default. Use -n to show others,
 as output does. The sources subcommand lists the files.</p>
-<p>Use <code>--key</code>, <code>--outcome</code>, <code>--in</code>, <code>--entries</code> and <code>--source</code> to show some events
-alone. Every filter given has to hold. The search subcommand finds a pattern in
-them. Use -o jsonl and jq to filter on any field.</p>
+<p>The options filter the events, and every filter given has to hold. The search
+subcommand finds a pattern in them. Use jq on -o jsonl to filter on any field.</p>
 <p>The run stores sdk.jsonl at the top of the drop directory and of each service’s
 directory there. A name the run keeps or drops decides first.</p>
-<p>An assertion shows whether it was declared, passed or failed. An Always
+<p>An assertion shows whether it was declared, passed, unmet or failed. An Always
 assertion fails where it is false. An Unreachable assertion fails where it is
-reached. A Sometimes assertion that is false has not failed.</p>
+reached. A Sometimes assertion that is false is unmet, not failed.</p>
 <p>A source and a line such as /output/events:57 are a point for <code>--at</code> and other
-options. Use run <code>--until</code> with the source’s name, ~ and a pattern to stop
-where an event is written.</p>
+options. That point is line 57 of the file. The point events:57 is the 57th
+event the Machine SDK wrote, and it does not count sdk.jsonl. Use run <code>--until</code>
+with the source’s name, ~ and a pattern to stop where an event is written.</p>
 <p>An event is what the program says. The machine stores it as it was written and
 does not check it. A line that is not one JSON object of one key is shown as its
 text. A line longer than 65536 bytes is shown up to that limit and marked
@@ -995,7 +995,7 @@ truncated.</p>
 clickhouse local. Use -o raw to write each line as the program wrote it. A line
 over the limit becomes a machine_error line with its bytes, source and line.</p>
 <p>The command reads what the run stored, across its lineage. The machine does not
-need to run. The events are printed as they are read.</p>
+need to run.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine events [-h] [-n range] [--key key] [--outcome outcomes] [--in who]</span><br><span class="line">               [--entries range] [--source name] [--wide]</span><br><span class="line">               run command ...</span><br></pre></td></tr></table></figure>
 
 <table>
@@ -1027,11 +1027,11 @@ need to run. The events are printed as they are read.</p>
 </tr>
 <tr>
 <td><code>--outcome outcomes</code></td>
-<td>Assertions of these outcomes alone, comma-separated: declared, passed, false, failed</td>
+<td>Assertions of these outcomes alone, comma-separated: declared, passed, unmet, failed</td>
 </tr>
 <tr>
 <td><code>--in who</code></td>
-<td>Events a task wrote: comm=NAME, tid=N, tgid=N or all</td>
+<td>Events a task wrote: comm=name, tid=n, tgid=n or all</td>
 </tr>
 <tr>
 <td><code>--entries range</code></td>
@@ -1055,10 +1055,12 @@ need to run. The events are printed as they are read.</p>
 <li><a href="#machine-events-sources"><code>machine events sources</code></a></li>
 <li><a href="#machine-output"><code>machine output</code></a></li>
 <li><a href="/docs/machine/commands/inside-the-machine/#machine-decisions"><code>machine decisions</code></a></li>
+<li><a href="/docs/machine/commands/inside-the-machine/#machine-coverage"><code>machine coverage</code></a></li>
 </ul>
 <h3 id="machine-events-sources"><a href="#machine-events-sources" class="headerlink" title="machine events sources"></a>machine events sources</h3><p>List the files that hold the events and how many each holds.</p>
-<p>The Machine SDK writes events to /output/events. A program that does not use it
-writes them to sdk.jsonl. The command prints a row for each file the run stored.</p>
+<p>The Machine SDK writes events to /output/events. A program whose Antithesis SDK
+finds no Machine SDK writes them to sdk.jsonl in its ANTITHESIS_OUTPUT_DIR. The
+command prints a row for each file the run stored.</p>
 <p>Use the name with <code>--source</code> to read the events of one file.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine events run sources [-h]</span><br></pre></td></tr></table></figure>
 
@@ -1117,11 +1119,11 @@ stop after a number of matches.</p>
 </tr>
 <tr>
 <td><code>--outcome outcomes</code></td>
-<td>Assertions of these outcomes alone, comma-separated: declared, passed, false, failed</td>
+<td>Assertions of these outcomes alone, comma-separated: declared, passed, unmet, failed</td>
 </tr>
 <tr>
 <td><code>--in who</code></td>
-<td>Events a task wrote: comm=NAME, tid=N, tgid=N or all</td>
+<td>Events a task wrote: comm=name, tid=n, tgid=n or all</td>
 </tr>
 <tr>
 <td><code>--entries range</code></td>
@@ -1608,9 +1610,9 @@ See <a href="/docs/machine/running-a-machine/#inspecting-a-run">Inspecting a run
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796396393987"></script>
-<script src="/js/download-platforms.js?v=1796396393987"></script>
-<script src="/js/anchor-case.js?v=1796396393987"></script>
+<script src="/js/machine-hero-type.js?v=1796431538354"></script>
+<script src="/js/download-platforms.js?v=1796431538354"></script>
+<script src="/js/anchor-case.js?v=1796431538354"></script>
 
 
 

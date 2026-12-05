@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796396393988" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796431538356" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796396393988" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796431538356" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796396393988" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796431538356" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796396393988" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796431538356" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796396393988" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796431538356" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796396393988" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796431538356" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796396393988" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796431538356" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796396393988" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796431538356" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796396393988" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796431538356" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796396393988" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796431538356" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796396393988" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796431538356" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796396393988" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796431538356" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796396393988" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796431538356" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796396393988" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796431538356" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796396393988" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796431538356" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796396393988" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796431538356" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -4907,18 +4907,20 @@ run records the seed, so a replay seeds the device at the same point.</p>
 <p>A program draws its random values through the Machine SDK. Each draw is a
 decision. The machine’s kernel answers it from a seeded default stream. A run
 takes the stream’s seed from create <code>--rng-seed</code>.</p>
-<p>Use add to answer decisions from a list of values, and delete to remove the
-rule. Use seed to seed the stream again here. A branch starts with its parent’s
-seed, settings and rules, and changes its own.</p>
+<p>Use add to answer decisions from a list of values. Use refill to give a rule new
+values, and delete to remove one. Use seed to seed the stream again here. A
+branch starts with its parent’s seed, settings and rules, and changes its own.</p>
 <p>The command also turns parts of the Machine SDK off and on. Use <code>--no-decisions</code>
 to stop recording decisions, and <code>--decisions</code> to record them again. Use
 <code>--no-events</code> to write no events, and <code>--events</code> to write them again.</p>
-<p>Use <code>--intercept</code> to make the random draws of programs started after it
-decisions, though the programs never call the library. The draws taken are rand
-of libc, random of Python, rand of Perl, Math.random of Node, java.util.Random
-and std::random_device. Each is a decision at its stack site, such as
-random/randbelow/main.py:42. With no rule a draw keeps its own value, so the
-numbers change only where a rule says.</p>
+<p>Use <code>--intercept</code> to make each random draw of a program a decision. It takes the
+programs started after it, which need not call the Machine SDK. It takes libc’s
+rand, random, lrand48, drand48, mrand48, arc4random and arc4random_uniform. It
+also takes Python’s random, Perl’s rand, Node’s Math.random, java.util.Random
+and std::random_device.</p>
+<p>An intercepted draw is a decision at a site its caller names, such as
+random/randbelow/main.py:42/<code>&lt;id&gt;</code>. With no rule a draw keeps its own value. A
+rule changes only the draws it matches.</p>
 <p>The run records every change, and a replay makes it at the same point.</p>
 <p>A run created before decisions were recorded draws from seed 0, and a change to
 it is refused. A machine whose kernel does not serve the Machine SDK is refused.</p>
@@ -4949,7 +4951,7 @@ it is refused. A machine whose kernel does not serve the Machine SDK is refused.
 </tr>
 <tr>
 <td><code>--events, --no-events</code></td>
-<td>Write the program’s events; <code>--no-events</code> writes none, and the call returns inside the machine</td>
+<td>Write the program’s events; <code>--no-events</code> writes none</td>
 </tr>
 <tr>
 <td><code>--intercept, --no-intercept</code></td>
@@ -4965,8 +4967,10 @@ it is refused. A machine whose kernel does not serve the Machine SDK is refused.
 <li><a href="#machine-decisions-delete"><code>machine decisions delete</code></a></li>
 <li><a href="#machine-decisions-sites"><code>machine decisions sites</code></a></li>
 <li><a href="#machine-decisions-seed"><code>machine decisions seed</code></a></li>
+<li><a href="#machine-decisions-refill"><code>machine decisions refill</code></a></li>
 <li><a href="#machine-decisions-functions"><code>machine decisions functions</code></a></li>
 <li><a href="/docs/machine/commands/inspect/#machine-events"><code>machine events</code></a></li>
+<li><a href="#machine-coverage"><code>machine coverage</code></a></li>
 <li><a href="/docs/machine/commands/branches/#machine-fork"><code>machine fork</code></a></li>
 <li><a href="#machine-rng"><code>machine rng</code></a></li>
 </ul>
@@ -5000,8 +5004,8 @@ replay seeds the stream at the same point.</p>
 rule that matches a decision answers with the next value of its list. A rule
 whose list is used up stops matching. A decision no rule answers takes the
 default stream.</p>
-<p>Use <code>--site</code> to answer the decisions of one site and the sites under it. Use
-<code>--in</code> to answer the decisions of one program or task.</p>
+<p>A site answers the decisions of that site and the sites under it. Use <code>--in</code> to
+answer the decisions of one program or task.</p>
 <p>A choice rule answers with the index of an option. The rule is pinned to the
 options of its site’s last choice, as decisions sites lists them. A choice that
 offers other options stops the run before its answer. Use <code>--options</code> any to
@@ -5011,7 +5015,7 @@ such as a corpus file. A call takes the next input, its first bytes up to the
 length the call asks for.</p>
 <p>The run records the rule and its list, so a replay answers the same decisions
 the same way. A run holds 16 rules.</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine decisions run add [-h] [--options hash] [--in who] [--site path] [--after n]</span><br><span class="line">                          (--values list | --values-file file)</span><br><span class="line">                          kind</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine decisions run add [-h] [--options hash] [--in who] [--after n] (--values list |</span><br><span class="line">                          --values-file file)</span><br><span class="line">                          kind [site]</span><br></pre></td></tr></table></figure>
 
 <table>
 <thead>
@@ -5023,6 +5027,10 @@ the same way. A run holds 16 rules.</p>
 <tbody><tr>
 <td><code>kind</code></td>
 <td>The decisions the rule answers: random, choice or bytes</td>
+</tr>
+<tr>
+<td><code>[site]</code></td>
+<td>Site path such as level1/enemy, matching the sites under it too (default: any)</td>
 </tr>
 </tbody></table>
 <table>
@@ -5041,10 +5049,6 @@ the same way. A run holds 16 rules.</p>
 <td>Whose decisions: a program by the absolute path of its file, comm=name, tid=n, tgid=n, container=name, or all (default: all)</td>
 </tr>
 <tr>
-<td><code>--site path</code></td>
-<td>Site path such as level1/enemy, matching the sites under it too (default: any)</td>
-</tr>
-<tr>
 <td><code>--after n</code></td>
 <td>Matching decisions let through first (default: 0)</td>
 </tr>
@@ -5058,7 +5062,7 @@ the same way. A run holds 16 rules.</p>
 </tr>
 </tbody></table>
 <p>Examples:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">machine decisions run1 add random --values 1,2,3                 3 draws</span><br><span class="line">machine decisions run1 add random --in comm=app --values 7       app&#x27;s</span><br><span class="line">machine decisions run1 add random --after 9 --values 5           from 10</span><br><span class="line">machine decisions run1 add random --site level1 --values 1       level1/*</span><br><span class="line">machine decisions run1 add choice --site ui.action --values 1,0  type, click</span><br><span class="line">machine decisions run1 add bytes --values-file a                 input a</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">machine decisions run1 add random --values 1,2,3            3 draws</span><br><span class="line">machine decisions run1 add random --in comm=app --values 7  app&#x27;s</span><br><span class="line">machine decisions run1 add random --after 9 --values 5      from 10</span><br><span class="line">machine decisions run1 add random level1 --values 1         level1/*</span><br><span class="line">machine decisions run1 add choice ui.action --values 1,0    type, click</span><br><span class="line">machine decisions run1 add bytes --values-file a            input a</span><br></pre></td></tr></table></figure>
 
 <p>See also:</p>
 <ul>
@@ -5069,7 +5073,8 @@ the same way. A run holds 16 rules.</p>
 <h3 id="machine-decisions-sites"><a href="#machine-decisions-sites" class="headerlink" title="machine decisions sites"></a>machine decisions sites</h3><p>List the sites where programs made decisions.</p>
 <p>A site is a path of names that a program gives a decision, such as level1/enemy.
 A program names it with fuzz_get_random_id from the Machine SDK. A decision that
-names no site is at the site antithesis.</p>
+names no site is at a site its caller names, such as
+antithesis/main.py:42/<code>&lt;id&gt;</code>.</p>
 <p>Each program counts the decisions of each site apart. One site drawing more
 moves no other site’s defaults. A program is its file: its copies in every
 container share each site’s count, and the table names the first container.</p>
@@ -5112,8 +5117,8 @@ records the delete, so a replay makes it at the same point.</p>
 <li><a href="#machine-decisions-add"><code>machine decisions add</code></a></li>
 </ul>
 <h3 id="machine-decisions-refill"><a href="#machine-decisions-refill" class="headerlink" title="machine decisions refill"></a>machine decisions refill</h3><p>Give a rule a new list of values.</p>
-<p>The rule keeps what it matches and answers from the first new value. A decision
-an exhausted catchpoint stopped at takes it.</p>
+<p>The rule keeps what it matches and answers from the first new value. At an
+exhausted catchpoint’s stop, the decision takes the first new value.</p>
 <p>The run records the refill, so a replay makes it at the same point.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine decisions run refill [-h] (--values list | --values-file file) n</span><br></pre></td></tr></table></figure>
 
@@ -5158,12 +5163,12 @@ an exhausted catchpoint stopped at takes it.</p>
 With no rule the decision is the function’s own value. This reaches what
 <code>--intercept</code> does not: a static binary, a Go program, a program’s own
 generator.</p>
-<p>The machine reads the caller by the frame pointers. A program built without
-frame pointers has the first frame of its caller alone.</p>
+<p>The machine reads the caller by the frame pointers. In a program built without
+frame pointers, the site names the direct caller alone.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine decisions run functions [-h] command ...</span><br></pre></td></tr></table></figure>
 
 <p>Examples:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine decisions run1 functions               every one intercepted</span><br><span class="line">machine decisions run1 functions add 412 --go  a Go program&#x27;s</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine decisions run1 functions                    every one intercepted</span><br><span class="line">machine decisions run1 functions add --go --at 412  a Go program&#x27;s</span><br></pre></td></tr></table></figure>
 
 <p>See also:</p>
 <ul>
@@ -5181,7 +5186,7 @@ libc.</p>
 <p>The run records each function, so a replay intercepts it at the same point. A
 run intercepts 32 return instructions, and a function takes one for each of its
 own.</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine decisions run functions add [-h] [--go] [--range n] tid [function ...]</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine decisions run functions add [-h] --at tid [--go] [--range n] [function ...]</span><br></pre></td></tr></table></figure>
 
 <table>
 <thead>
@@ -5191,10 +5196,6 @@ own.</p>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>tid</code></td>
-<td>A task that runs the program</td>
-</tr>
-<tr>
 <td><code>[function ...]</code></td>
 <td>Function name, as machine symbols lists it</td>
 </tr>
@@ -5207,6 +5208,10 @@ own.</p>
 </tr>
 </thead>
 <tbody><tr>
+<td><code>--at tid</code></td>
+<td>A task that runs the program, whose files are searched</td>
+</tr>
+<tr>
 <td><code>--go</code></td>
 <td>Intercept the generators of Go’s math/rand and math/rand/v2</td>
 </tr>
@@ -5216,7 +5221,7 @@ own.</p>
 </tr>
 </tbody></table>
 <p>Examples:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine decisions run1 functions add 412 --go  Go&#x27;s math/rand</span><br><span class="line">machine decisions run1 functions add 412 rand  a static rand</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine decisions run1 functions add --go --at 412  Go&#x27;s math/rand</span><br><span class="line">machine decisions run1 functions add rand --at 412  a static rand</span><br></pre></td></tr></table></figure>
 
 <p>See also:</p>
 <ul>
@@ -5279,6 +5284,8 @@ source coverage has a line for each new edge, in order.</p>
 
 <p>See also:</p>
 <ul>
+<li><a href="#machine-decisions"><code>machine decisions</code></a></li>
+<li><a href="/docs/machine/commands/inspect/#machine-events"><code>machine events</code></a></li>
 <li><a href="/docs/machine/commands/inspect/#machine-output"><code>machine output</code></a></li>
 <li><a href="/docs/machine/commands/debug/#machine-catch-add"><code>machine catch add</code></a></li>
 <li><a href="/docs/machine/commands/branches/#machine-fork"><code>machine fork</code></a></li>
@@ -5413,9 +5420,9 @@ source coverage has a line for each new edge, in order.</p>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796396393989"></script>
-<script src="/js/download-platforms.js?v=1796396393989"></script>
-<script src="/js/anchor-case.js?v=1796396393989"></script>
+<script src="/js/machine-hero-type.js?v=1796431538357"></script>
+<script src="/js/download-platforms.js?v=1796431538357"></script>
+<script src="/js/anchor-case.js?v=1796431538357"></script>
 
 
 
