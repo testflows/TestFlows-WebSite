@@ -74,7 +74,7 @@
 <meta property="article:author" content="Vitaliy Zakaznikov">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"What Happens When Bombadil Finds libvoidstar?","description":"Part 1: with libvoidstar in TestFlows Machine, the run records Bombadil's decisions, events and coverage, and every record is a point in the run to branch from.","image":"https://testflows.com/images/what-happens-when-bombadil-finds-libvoidstar-card.jpg","datePublished":"2026-12-06T10:00:00-05:00","dateModified":"2026-12-06T18:19:03-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/what-happens-when-bombadil-finds-libvoidstar/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"What Happens When Bombadil Finds libvoidstar?","description":"Part 1: with libvoidstar in TestFlows Machine, the run records Bombadil's decisions, events and coverage, and every record is a point in the run to branch from.","image":"https://testflows.com/images/what-happens-when-bombadil-finds-libvoidstar-card.jpg","datePublished":"2026-12-06T10:00:00-05:00","dateModified":"2026-12-06T18:56:49-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/what-happens-when-bombadil-finds-libvoidstar/"}</script>
 
   
   
@@ -93,40 +93,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796600908682" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796601431363" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796600908682" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796601431363" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796600908682" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796601431363" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796600908682" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796601431363" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796600908682" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796601431363" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796600908682" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796601431363" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796600908682" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796601431363" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796600908682" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796601431363" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796600908682" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796601431363" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796600908682" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796601431363" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796600908682" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796601431363" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796600908682" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796601431363" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796600908682" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796601431363" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796600908682" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796601431363" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796600908682" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796601431363" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796600908682" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796601431363" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -380,7 +380,7 @@
         </nav>
         
         <div class="post-content col-lg-9">
-            <p>Once you get <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil">Bombadil</a> <a href="/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful/">to find the <code>libvoidstar.so</code> library</a>, it is natural to ask: what can we do with it? To answer this question, we will first have to take a little detour into what it means to explore a program in a deterministic environment. If everything is deterministic, how can you explore anything in the first place? Bombadil helps to unravel it. Bombadil is a property-based testing tool for web and terminal user interfaces: it generates actions to exercise a program and checks the program’s properties as it goes. When it runs, it asks the library for a random value every time it needs to make a choice, such as which action it should take next. If it is to resize a terminal, how many rows and columns should it have? Without the library, random values come from <code>rand::random()</code> provided by Rust’s <a target="_blank" rel="noopener external nofollow noreferrer" href="https://docs.rs/rand/0.8/rand/fn.random.html"><code>rand</code></a> crate, which draws them from a random number generator inside Bombadil’s own process. With the library in place, each request for a random value goes through the library, and the library answers it. This means that if we go back to a point in the run where Bombadil is about to make a choice and through the library give it a different random value, we could steer the run down a different path.<span id="more"></span></p>
+            <p>Once you get <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil">Bombadil</a> <a href="/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful/">to find the <code>libvoidstar.so</code> library</a>, it is natural to ask: what can we do with it? To answer this question, we will first have to take a little detour into what it means to explore a program in a deterministic environment. If everything is deterministic, how can you explore anything in the first place? Bombadil helps to unravel it. Bombadil is a property-based testing tool for web and terminal user interfaces: it generates actions to exercise a program and checks the program’s properties as it goes. When it runs, it asks the <code>libvoidstar.so</code> library for a random value every time it needs to make a choice, such as which action it should take next. If it is to resize a terminal, how many rows and columns should it have? Without the library, random values come from <code>rand::random()</code> provided by Rust’s <a target="_blank" rel="noopener external nofollow noreferrer" href="https://docs.rs/rand/0.8/rand/fn.random.html"><code>rand</code></a> crate, which draws them from a random number generator inside Bombadil’s own process. With the library in place, each request for a random value goes through the library, and the library answers it. This means that if we go back to a point in the run where Bombadil is about to make a choice and through the library give it a different random value, we could steer the run down a different path.<span id="more"></span></p>
 <p>This article will be the first part of a two-part series. In it, we will see how we can observe the records Bombadil leaves in the run through the library. In the second part, <a href="/blog/taking-the-wheel-steering-bombadil-through-libvoidstar/">Taking the Wheel: Steering Bombadil Through libvoidstar</a>, we will see how we can steer Bombadil’s exploration. For consistency, we’ll use the same <a href="/blog/why-run-bombadil-in-a-deterministic-hypervisor/">five terminal examples</a> we ran before, in addition to a small web page from Bombadil’s own <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/tree/v0.8.0/lib/bombadil-browser-integration-tests/tests">integration tests</a>, which provides us with coverage and a failure to steer around. And as before, we will run everything inside <a href="/machine/">TestFlows Machine</a> without changing Bombadil or its specifications.</p>
 <h2 id="exploration-and-random-numbers"><a href="#exploration-and-random-numbers" class="headerlink" title="Exploration and random numbers"></a>Exploration and random numbers</h2><p>Why should changing a random value take us down a different path if the execution is deterministic? To see why, we need to look at random numbers as inputs to a test.</p>
 <p>In a deterministic machine, a run is an execution of the machine from a particular starting state, and its course is a function of that initial state and its inputs. Start from the same state and give the machine the same inputs, and it does the same thing every time, which is what makes a replay exact. A tester like Bombadil has an input of its own: the stream of random values from which it picks an action, a key to press, or the dimensions of a terminal. The specification tells Bombadil what actions it can take, but the random values guide its choice of action and the values it uses for that action. Of course, we could change the specification, adding an action or widening a range, and Bombadil might reach states it could not reach before. But we are interested in what we can explore without changing the specification. With the program, the specification and the other inputs fixed, we can vary just the stream of random values.</p>
@@ -1263,9 +1263,9 @@ In many cases, writing a good te...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796600908683"></script>
-<script src="/js/download-platforms.js?v=1796600908683"></script>
-<script src="/js/anchor-case.js?v=1796600908683"></script>
+<script src="/js/machine-hero-type.js?v=1796601431364"></script>
+<script src="/js/download-platforms.js?v=1796601431364"></script>
+<script src="/js/anchor-case.js?v=1796601431364"></script>
 
 
 
