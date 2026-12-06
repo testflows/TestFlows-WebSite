@@ -31,7 +31,7 @@ Here is how the three compare at the site where Bombadil picks its next action. 
 <figure class="post-figure">
 <svg viewBox="0 0 760 282" role="img" aria-labelledby="ct-title ct-desc" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;font-family:inherit">
 <title id="ct-title">A new seed, a rule and a catchpoint at one site</title>
-<desc id="ct-desc">Five picks at one site. With seed 0, the original run, the picks are 0.725, 0.753, 0.677, 0.297 and 0.639. A new seed changes every pick at every site. A rule with --after 2 answers the third and fourth picks with 0.950 and 0.995, and the fifth is 0.639 again, from the default stream. A catchpoint stops the run at the third pick, before it is answered, and the run makes no later picks until it is continued.</desc>
+<desc id="ct-desc">Five picks at one site. With seed 0, the original run, the picks are 0.725, 0.753, 0.677, 0.297 and 0.639. A new seed changes the default stream of every site. A rule with --after 2 answers the third and fourth picks with 0.950 and 0.995, and the fifth is 0.639 again, from the default stream. A catchpoint stops the run at the third pick, before it is answered, and the run makes no later picks until it is continued.</desc>
 <style>.ct-c{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}.ct-r{fill:var(--tf-cta);fill-opacity:.15;stroke:var(--tf-cta);stroke-width:1.5}.ct-x{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-opacity:.8;stroke-width:1.6}.ct-e{fill:none;stroke:currentColor;stroke-opacity:.25;stroke-width:1.2;stroke-dasharray:4 4}.ct-v{fill:currentColor;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.ct-t{fill:currentColor;font-size:13px;font-weight:600}.ct-n{fill:currentColor;fill-opacity:.55;font-size:12px}.ct-h{fill:currentColor;font-size:15px;font-weight:700}.ct-s{fill:currentColor;fill-opacity:.65;font-size:12px;font-style:italic}</style>
 <text class="ct-n" x="246" y="36" text-anchor="middle">pick 1</text><text class="ct-n" x="350" y="36" text-anchor="middle">pick 2</text><text class="ct-n" x="454" y="36" text-anchor="middle">pick 3</text><text class="ct-n" x="558" y="36" text-anchor="middle">pick 4</text><text class="ct-n" x="662" y="36" text-anchor="middle">pick 5</text>
 <text class="ct-h" x="20" y="66">seed 0</text><text class="ct-s" x="20" y="83">the original run</text>
@@ -40,7 +40,7 @@ Here is how the three compare at the site where Bombadil picks its next action. 
 <rect class="ct-c" x="408" y="50" width="92" height="34" rx="6"/><text class="ct-v" x="454" y="71.5" text-anchor="middle">0.677</text>
 <rect class="ct-c" x="512" y="50" width="92" height="34" rx="6"/><text class="ct-v" x="558" y="71.5" text-anchor="middle">0.297</text>
 <rect class="ct-c" x="616" y="50" width="92" height="34" rx="6"/><text class="ct-v" x="662" y="71.5" text-anchor="middle">0.639</text>
-<text class="ct-h" x="20" y="126">new seed</text><text class="ct-s" x="20" y="143">every pick, every site</text>
+<text class="ct-h" x="20" y="126">new seed</text><text class="ct-s" x="20" y="143">every site's stream</text>
 <rect class="ct-r" x="200" y="110" width="92" height="34" rx="6"/><text class="ct-v" x="246" y="131.5" text-anchor="middle">a</text>
 <rect class="ct-r" x="304" y="110" width="92" height="34" rx="6"/><text class="ct-v" x="350" y="131.5" text-anchor="middle">b</text>
 <rect class="ct-r" x="408" y="110" width="92" height="34" rx="6"/><text class="ct-v" x="454" y="131.5" text-anchor="middle">c</text>
@@ -59,16 +59,16 @@ Here is how the three compare at the site where Bombadil picks its next action. 
 <rect class="ct-e" x="512" y="230" width="92" height="34" rx="6"/>
 <rect class="ct-e" x="616" y="230" width="92" height="34" rx="6"/>
 </svg>
-<figcaption>Five picks at one site. A new seed changes the default stream of every site, so every answer changes; the letters stand for values we did not record. A rule answers only the picks it names, here the third and fourth, and the default stream answers the rest, so the fifth pick is 0.639 again. A catchpoint changes no answer: the run stops at the third request, before it is answered.</figcaption>
+<figcaption>Five picks at one site. A new seed changes the default stream of every site; the letters stand for values we did not record. A rule answers only the picks it names, here the third and fourth, and the default stream answers the rest, so the fifth pick is 0.639 again. A catchpoint changes no answer: the run stops at the third request, before it is answered.</figcaption>
 </figure>
 
-Changing the seed or adding a rule does not make the run any less reproducible. The run log keeps each seed and each rule at the point it was given, so a replay answers every decision the same way, and a branch inherits the seed and rules in effect at the point from which it branches. So any changes we make affect only our current branch.
+Changing the seed or adding a rule does not make the run any less reproducible. The run log keeps each seed and each rule at the point it was given, so a replay answers every decision the same way, and a branch inherits the seed and rules in effect at the point from which it branches. So changes we make on a branch do not affect its parent or other existing branches.
 
 ## Using the browser example
 
 The terminal examples that we used in Part 1 told us that we can distinguish the draws that pick actions from the draws that supply their parameters. Now we needed an example where we could use that distinction to change the course of a test and see what happens to a property. It would also be nice to see coverage at the same time. For this we decided to use Bombadil's own [`console-error`](https://github.com/antithesishq/bombadil/tree/v0.8.0/lib/bombadil-browser-integration-tests/tests/console-error) integration test page. This test page has only one button and a script that counts how many times it has been clicked. On the third click, the script writes `oh no you pressed too much` to the console. Reloading the page resets the count, which gives us a simple way to change when the failure occurs. Bombadil checks the page with its default properties, including `noConsoleErrors`, which expects the browser's console to show no errors. With such a small page, it should be easy to see how a change in the choice of action affects the test.
 
-The page is served over HTTP by a second Compose service, and Bombadil runs from Antithesis's `antithesishq/bombadil` image, which includes the Chromium browser. You can find this example in [`examples/compose/bombadil-antithesis-browser`](https://github.com/testflows/Machine/tree/main/examples/compose/bombadil-antithesis-browser).
+In our Compose environment, one service runs Bombadil from Antithesis's `antithesishq/bombadil` image, which includes the Chromium browser, and another serves the page over HTTP. You can find this example in [`examples/compose/bombadil-antithesis-browser`](https://github.com/testflows/Machine/tree/main/examples/compose/bombadil-antithesis-browser).
 
 Chromium needs plenty of memory, so we gave the machine 3 GB and created a session of 2 vCPUs and 4 GB to hold it. We built a disk from the example's Compose environment and created a machine named `page` from that disk:
 
@@ -110,7 +110,7 @@ antithesis/bombadil+0xaebc36/784f0dd74ac97035        252  /nix/store/ii9fkhfwc1a
 Showing 3/3
 ```
 
-As we can see above, there are only three sites. To find the one that picks the action, we can count as we did in Part 1: one site draws once for every state Bombadil captured, except the last. The run has 281 events. Take away the SDK's announcement and the five assertion results, and 275 are state boundaries, so 275 states and 274 actions. The first site in the table, `antithesis/bombadil+0xad6acc/5473517a0bc6e308`, drew exactly 274 times. That is the site where Bombadil picks its next action, and its draws are the picks. The other two sites share a call location in Bombadil but are reached by two different call paths. Each draws once for every click, 252 times. A reload or a wait takes no additional draws beyond the pick. So 252 of the 274 actions were clicks. Not too surprising for a page with one button.
+As we can see above, there are only three sites. To find the one that picks the action, we can count as we did in Part 1: one site draws once for every state Bombadil captured, except the last. The run has 281 events. Take away the SDK's announcement and the five assertion results, and 275 are state boundaries, so 275 states and 274 actions. The first site in the table, `antithesis/bombadil+0xad6acc/5473517a0bc6e308`, drew exactly 274 times. That is the site where Bombadil picks its next action, and its draws are the picks. The other two sites share a call location in Bombadil but are reached by two different call paths. Each draws once for every click, 252 times. A reload or a wait takes no additional draws beyond the pick. So 252 of the 274 actions were clicks. The order of the decisions agrees. In the run's first four decisions, which we listed in Part 1, the first pick, a click, is followed by one draw at each of the other two sites before the next pick. In the branch we steer below, the reload and the wait are each followed directly by the next pick. Not too surprising for a page with one button.
 
 Here is where the 778 draws come from:
 
@@ -175,7 +175,7 @@ MODULE  KIND  EDGES  HIT  NAME
 Showing 1/1
 ```
 
-Bombadil reported four distinct edge identifiers from the page's script. Each coverage edge is a point in the run, `coverage:1` to `coverage:4`. To relate these points to the states and the failure we just saw in the event log, we can look at the entries at which Bombadil reported these edges:
+Bombadil reported four distinct edge identifiers from the page's script. Each coverage record is a point in the run, `coverage:1` to `coverage:4`. To relate these points to the states and the failure we just saw in the event log, we can look at the entries at which Bombadil reported these edges:
 
 ```
 $ machine output page --source coverage --wide
@@ -188,7 +188,7 @@ ENTRIES  SOURCE    LINE  OUTPUT
 
 Notice that the four coverage entries match the entries of four state boundaries in the event log: `events:7`, `events:8`, `events:9` and `events:11`.
 
-That is how Bombadil works! It reads the page's edge map when it captures a state, so the coverage of an action arrives with the state after it. Each of the first four actions brought a new coverage record. At the third click the page took the `if` for the first time, a new edge was reported at the resulting state (`events:9`), and the failure followed at `events:10`. After the fourth action, the other 270 actions brought no new coverage record. There was much activity in the rest of the run, but by this measure Bombadil was no longer exploring anything new.
+That is how Bombadil works! It reads the page's edge map when it captures a state, so the coverage of an action arrives with the state after it. Each of the first four actions brought a new coverage record. On the third click, the script entered the body of the `if` for the first time, a new edge was reported at the resulting state (`events:9`), and the failure followed at `events:10`. After the fourth action, the other 270 actions brought no new coverage record. There was much activity in the rest of the run, but by this measure Bombadil was no longer exploring anything new.
 
 We cannot name the code behind each edge from these numbers. Bombadil numbers an edge by a hash of the block the script left and the block it entered, the same way [AFL](https://github.com/google/AFL) (American Fuzzy Lop), the coverage-guided fuzzer, numbers its edges.
 
@@ -238,7 +238,7 @@ Here are the three ranges, with the part above 0.9 enlarged, and the rule's two 
 <path class="wr-m" d="M647,138 L659,138 L653,147 Z"/><text class="wr-k" x="653" y="132" text-anchor="middle">0.995</text>
 <text class="wr-a" x="85" y="202" text-anchor="middle">0.901</text><text class="wr-a" x="626" y="202" text-anchor="middle">0.991</text><text class="wr-a" x="680" y="202" text-anchor="middle">1</text>
 </svg>
-<figcaption>The ranges after a click, when a pick selects an action by its weight out of a total of 111. The lower bar is the part from 0.9 to 1 enlarged ten times: the rule's 0.950 falls in the reload range and 0.995 in the wait range.</figcaption>
+<figcaption>The ranges after a click, when a pick selects an action by its weight out of a total of 111. The lower bar is the part from 0.9 to 1 enlarged ten times: the rule's 0.950 falls in the reload range and 0.995 in the wait range. The second value also falls in the wait range after a reload.</figcaption>
 </figure>
 
 We used the `machine go` command to branch and switch the machine onto the new branch without starting a second machine:
@@ -322,7 +322,7 @@ As we saw in Part 1, few places in Bombadil actually draw random values. In the 
 
 By changing two answers at that site, we got Bombadil to reload the page and wait. When our rule ran out, Bombadil carried on choosing its own actions, and eventually found the same violation. We did not have to modify the specification, let alone Bombadil itself.
 
-There is something rather nice about being able to return to a point in a recorded test and answer one of its decisions differently. Taking the wheel did not need a fuzzer. It needed knowing which decision to answer and when.
+There is something rather nice about being able to return to a point in a recorded test and answer one of its decisions differently. Taking the wheel did not need another fuzzer. It needed knowing which decision to answer and when.
 
 There is a broader picture here, and it has little to do with Bombadil in particular. A program can ask for values, tell us something about its state or the properties it has checked, and report the code it reaches. The machine can answer those requests, return to the points at which any of these things happened, and take the run in another direction. Decisions, events, coverage and branching are general-purpose primitives for programmable deterministic exploration. How we put them together is up to us. Bombadil is one rather nice example of what we can do with them.
 

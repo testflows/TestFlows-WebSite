@@ -74,7 +74,7 @@
 <meta property="article:author" content="Vitaliy Zakaznikov">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Taking the Wheel: Steering Bombadil Through libvoidstar","description":"Part 2: we go back to a state before a failure, answer two of Bombadil's decisions differently through libvoidstar in TestFlows Machine, and steer it.","image":"https://testflows.com/images/taking-the-wheel-steering-bombadil-through-libvoidstar-card.jpg","datePublished":"2026-12-06T10:01:00-05:00","dateModified":"2026-12-06T18:04:55-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/taking-the-wheel-steering-bombadil-through-libvoidstar/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Taking the Wheel: Steering Bombadil Through libvoidstar","description":"Part 2: we go back to a state before a failure, answer two of Bombadil's decisions differently through libvoidstar in TestFlows Machine, and steer it.","image":"https://testflows.com/images/taking-the-wheel-steering-bombadil-through-libvoidstar-card.jpg","datePublished":"2026-12-06T10:01:00-05:00","dateModified":"2026-12-06T18:24:03-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/taking-the-wheel-steering-bombadil-through-libvoidstar/"}</script>
 
   
   
@@ -93,40 +93,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796598307691" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796599597789" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796598307691" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796599597789" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796598307691" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796599597789" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796598307691" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796599597789" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796598307691" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796599597789" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796598307691" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796599597789" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796598307691" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796599597789" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796598307691" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796599597789" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796598307691" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796599597789" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796598307691" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796599597789" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796598307691" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796599597789" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796598307691" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796599597789" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796598307691" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796599597789" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796598307691" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796599597789" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796598307691" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796599597789" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796598307691" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796599597789" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -378,7 +378,7 @@
 <figure class="post-figure">
 <svg viewBox="0 0 760 282" role="img" aria-labelledby="ct-title ct-desc" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;font-family:inherit">
 <title id="ct-title">A new seed, a rule and a catchpoint at one site</title>
-<desc id="ct-desc">Five picks at one site. With seed 0, the original run, the picks are 0.725, 0.753, 0.677, 0.297 and 0.639. A new seed changes every pick at every site. A rule with --after 2 answers the third and fourth picks with 0.950 and 0.995, and the fifth is 0.639 again, from the default stream. A catchpoint stops the run at the third pick, before it is answered, and the run makes no later picks until it is continued.</desc>
+<desc id="ct-desc">Five picks at one site. With seed 0, the original run, the picks are 0.725, 0.753, 0.677, 0.297 and 0.639. A new seed changes the default stream of every site. A rule with --after 2 answers the third and fourth picks with 0.950 and 0.995, and the fifth is 0.639 again, from the default stream. A catchpoint stops the run at the third pick, before it is answered, and the run makes no later picks until it is continued.</desc>
 <style>.ct-c{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}.ct-r{fill:var(--tf-cta);fill-opacity:.15;stroke:var(--tf-cta);stroke-width:1.5}.ct-x{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-opacity:.8;stroke-width:1.6}.ct-e{fill:none;stroke:currentColor;stroke-opacity:.25;stroke-width:1.2;stroke-dasharray:4 4}.ct-v{fill:currentColor;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.ct-t{fill:currentColor;font-size:13px;font-weight:600}.ct-n{fill:currentColor;fill-opacity:.55;font-size:12px}.ct-h{fill:currentColor;font-size:15px;font-weight:700}.ct-s{fill:currentColor;fill-opacity:.65;font-size:12px;font-style:italic}</style>
 <text class="ct-n" x="246" y="36" text-anchor="middle">pick 1</text><text class="ct-n" x="350" y="36" text-anchor="middle">pick 2</text><text class="ct-n" x="454" y="36" text-anchor="middle">pick 3</text><text class="ct-n" x="558" y="36" text-anchor="middle">pick 4</text><text class="ct-n" x="662" y="36" text-anchor="middle">pick 5</text>
 <text class="ct-h" x="20" y="66">seed 0</text><text class="ct-s" x="20" y="83">the original run</text>
@@ -387,7 +387,7 @@
 <rect class="ct-c" x="408" y="50" width="92" height="34" rx="6"/><text class="ct-v" x="454" y="71.5" text-anchor="middle">0.677</text>
 <rect class="ct-c" x="512" y="50" width="92" height="34" rx="6"/><text class="ct-v" x="558" y="71.5" text-anchor="middle">0.297</text>
 <rect class="ct-c" x="616" y="50" width="92" height="34" rx="6"/><text class="ct-v" x="662" y="71.5" text-anchor="middle">0.639</text>
-<text class="ct-h" x="20" y="126">new seed</text><text class="ct-s" x="20" y="143">every pick, every site</text>
+<text class="ct-h" x="20" y="126">new seed</text><text class="ct-s" x="20" y="143">every site's stream</text>
 <rect class="ct-r" x="200" y="110" width="92" height="34" rx="6"/><text class="ct-v" x="246" y="131.5" text-anchor="middle">a</text>
 <rect class="ct-r" x="304" y="110" width="92" height="34" rx="6"/><text class="ct-v" x="350" y="131.5" text-anchor="middle">b</text>
 <rect class="ct-r" x="408" y="110" width="92" height="34" rx="6"/><text class="ct-v" x="454" y="131.5" text-anchor="middle">c</text>
@@ -406,12 +406,12 @@
 <rect class="ct-e" x="512" y="230" width="92" height="34" rx="6"/>
 <rect class="ct-e" x="616" y="230" width="92" height="34" rx="6"/>
 </svg>
-<figcaption>Five picks at one site. A new seed changes the default stream of every site, so every answer changes; the letters stand for values we did not record. A rule answers only the picks it names, here the third and fourth, and the default stream answers the rest, so the fifth pick is 0.639 again. A catchpoint changes no answer: the run stops at the third request, before it is answered.</figcaption>
+<figcaption>Five picks at one site. A new seed changes the default stream of every site; the letters stand for values we did not record. A rule answers only the picks it names, here the third and fourth, and the default stream answers the rest, so the fifth pick is 0.639 again. A catchpoint changes no answer: the run stops at the third request, before it is answered.</figcaption>
 </figure>
 
-<p>Changing the seed or adding a rule does not make the run any less reproducible. The run log keeps each seed and each rule at the point it was given, so a replay answers every decision the same way, and a branch inherits the seed and rules in effect at the point from which it branches. So any changes we make affect only our current branch.</p>
+<p>Changing the seed or adding a rule does not make the run any less reproducible. The run log keeps each seed and each rule at the point it was given, so a replay answers every decision the same way, and a branch inherits the seed and rules in effect at the point from which it branches. So changes we make on a branch do not affect its parent or other existing branches.</p>
 <h2 id="using-the-browser-example"><a href="#using-the-browser-example" class="headerlink" title="Using the browser example"></a>Using the browser example</h2><p>The terminal examples that we used in Part 1 told us that we can distinguish the draws that pick actions from the draws that supply their parameters. Now we needed an example where we could use that distinction to change the course of a test and see what happens to a property. It would also be nice to see coverage at the same time. For this we decided to use Bombadil’s own <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/tree/v0.8.0/lib/bombadil-browser-integration-tests/tests/console-error"><code>console-error</code></a> integration test page. This test page has only one button and a script that counts how many times it has been clicked. On the third click, the script writes <code>oh no you pressed too much</code> to the console. Reloading the page resets the count, which gives us a simple way to change when the failure occurs. Bombadil checks the page with its default properties, including <code>noConsoleErrors</code>, which expects the browser’s console to show no errors. With such a small page, it should be easy to see how a change in the choice of action affects the test.</p>
-<p>The page is served over HTTP by a second Compose service, and Bombadil runs from Antithesis’s <code>antithesishq/bombadil</code> image, which includes the Chromium browser. You can find this example in <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples/compose/bombadil-antithesis-browser"><code>examples/compose/bombadil-antithesis-browser</code></a>.</p>
+<p>In our Compose environment, one service runs Bombadil from Antithesis’s <code>antithesishq/bombadil</code> image, which includes the Chromium browser, and another serves the page over HTTP. You can find this example in <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples/compose/bombadil-antithesis-browser"><code>examples/compose/bombadil-antithesis-browser</code></a>.</p>
 <p>Chromium needs plenty of memory, so we gave the machine 3 GB and created a session of 2 vCPUs and 4 GB to hold it. We built a disk from the example’s Compose environment and created a machine named <code>page</code> from that disk:</p>
 <figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine sessions create bombadil --cpus 2 --mem 4G</span><br><span class="line"><span class="term-mark">$</span> cd examples/compose/bombadil-antithesis-browser</span><br><span class="line"><span class="term-mark">$</span> docker compose build</span><br><span class="line"><span class="term-mark">$</span> machine disks build --compose . bombadil-antithesis-browser</span><br><span class="line"><span class="term-mark">$</span> machine create page --disk bombadil-antithesis-browser --cpus 2 --mem 3072</span><br><span class="line"><span class="term-mark">$</span> machine run page --until &#x27;console~console-error exited&#x27; --within 10m</span><br></pre></td></tr></table></figure>
 
@@ -422,7 +422,7 @@
 <p>The seed is 0 and there are no rules, so every answer came from the default stream. The run recorded the values, so a replay gives Bombadil exactly the same ones. To change the choice of action on a branch, we first need to find the site responsible for that choice. We can do this using the <code>machine decisions &lt;run&gt; sites</code> command:</p>
 <figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine decisions page sites</span><br><span class="line">SITE                                           DECISIONS  PROGRAM                                                                  CONTAINER      OPTIONS</span><br><span class="line">antithesis/bombadil+0xad6acc/5473517a0bc6e308        274  /nix/store/ii9fkhfwc1ac6ws0phz4sl5hnsgg5ckq-bombadil-0.8.0/bin/bombadil  compose-app-1  -</span><br><span class="line">antithesis/bombadil+0xaebc36/09d4f1fc90dec0b9        252  /nix/store/ii9fkhfwc1ac6ws0phz4sl5hnsgg5ckq-bombadil-0.8.0/bin/bombadil  compose-app-1  -</span><br><span class="line">antithesis/bombadil+0xaebc36/784f0dd74ac97035        252  /nix/store/ii9fkhfwc1ac6ws0phz4sl5hnsgg5ckq-bombadil-0.8.0/bin/bombadil  compose-app-1  -</span><br><span class="line">Showing 3/3</span><br></pre></td></tr></table></figure>
 
-<p>As we can see above, there are only three sites. To find the one that picks the action, we can count as we did in Part 1: one site draws once for every state Bombadil captured, except the last. The run has 281 events. Take away the SDK’s announcement and the five assertion results, and 275 are state boundaries, so 275 states and 274 actions. The first site in the table, <code>antithesis/bombadil+0xad6acc/5473517a0bc6e308</code>, drew exactly 274 times. That is the site where Bombadil picks its next action, and its draws are the picks. The other two sites share a call location in Bombadil but are reached by two different call paths. Each draws once for every click, 252 times. A reload or a wait takes no additional draws beyond the pick. So 252 of the 274 actions were clicks. Not too surprising for a page with one button.</p>
+<p>As we can see above, there are only three sites. To find the one that picks the action, we can count as we did in Part 1: one site draws once for every state Bombadil captured, except the last. The run has 281 events. Take away the SDK’s announcement and the five assertion results, and 275 are state boundaries, so 275 states and 274 actions. The first site in the table, <code>antithesis/bombadil+0xad6acc/5473517a0bc6e308</code>, drew exactly 274 times. That is the site where Bombadil picks its next action, and its draws are the picks. The other two sites share a call location in Bombadil but are reached by two different call paths. Each draws once for every click, 252 times. A reload or a wait takes no additional draws beyond the pick. So 252 of the 274 actions were clicks. The order of the decisions agrees. In the run’s first four decisions, which we listed in Part 1, the first pick, a click, is followed by one draw at each of the other two sites before the next pick. In the branch we steer below, the reload and the wait are each followed directly by the next pick. Not too surprising for a page with one button.</p>
 <p>Here is where the 778 draws come from:</p>
 <figure class="post-figure">
 <svg viewBox="0 0 760 240" role="img" aria-labelledby="dt-title dt-desc" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;font-family:inherit">
@@ -456,11 +456,11 @@
 <h3 id="coverage"><a href="#coverage" class="headerlink" title="Coverage"></a>Coverage</h3><p>While the events tell us when the property failed, the coverage records can tell us whether the script took any new paths on the way to that failure. Here is the output of the <code>machine coverage</code> command:</p>
 <figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine coverage page</span><br><span class="line">MODULE  KIND  EDGES  HIT  NAME</span><br><span class="line">1       sdk   65536    4  bombadil.tsv</span><br><span class="line">Showing 1/1</span><br></pre></td></tr></table></figure>
 
-<p>Bombadil reported four distinct edge identifiers from the page’s script. Each coverage edge is a point in the run, <code>coverage:1</code> to <code>coverage:4</code>. To relate these points to the states and the failure we just saw in the event log, we can look at the entries at which Bombadil reported these edges:</p>
+<p>Bombadil reported four distinct edge identifiers from the page’s script. Each coverage record is a point in the run, <code>coverage:1</code> to <code>coverage:4</code>. To relate these points to the states and the failure we just saw in the event log, we can look at the entries at which Bombadil reported these edges:</p>
 <figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine output page --source coverage --wide</span><br><span class="line">ENTRIES  SOURCE    LINE  OUTPUT</span><br><span class="line">103328   coverage  1     &#123;&quot;edge_seq&quot;:1,&quot;module&quot;:&quot;bombadil.tsv&quot;,&quot;edge&quot;:54682,&quot;edges&quot;:1,&quot;tid&quot;:388,&quot;tgid&quot;:388,&quot;vcpu&quot;:1&#125;</span><br><span class="line">105574   coverage  2     &#123;&quot;edge_seq&quot;:2,&quot;module&quot;:&quot;bombadil.tsv&quot;,&quot;edge&quot;:48983,&quot;edges&quot;:2,&quot;tid&quot;:388,&quot;tgid&quot;:388,&quot;vcpu&quot;:1&#125;</span><br><span class="line">107501   coverage  3     &#123;&quot;edge_seq&quot;:3,&quot;module&quot;:&quot;bombadil.tsv&quot;,&quot;edge&quot;:42230,&quot;edges&quot;:3,&quot;tid&quot;:388,&quot;tgid&quot;:388,&quot;vcpu&quot;:1&#125;</span><br><span class="line">109809   coverage  4     &#123;&quot;edge_seq&quot;:4,&quot;module&quot;:&quot;bombadil.tsv&quot;,&quot;edge&quot;:10534,&quot;edges&quot;:4,&quot;tid&quot;:388,&quot;tgid&quot;:388,&quot;vcpu&quot;:1&#125;</span><br></pre></td></tr></table></figure>
 
 <p>Notice that the four coverage entries match the entries of four state boundaries in the event log: <code>events:7</code>, <code>events:8</code>, <code>events:9</code> and <code>events:11</code>.</p>
-<p>That is how Bombadil works! It reads the page’s edge map when it captures a state, so the coverage of an action arrives with the state after it. Each of the first four actions brought a new coverage record. At the third click the page took the <code>if</code> for the first time, a new edge was reported at the resulting state (<code>events:9</code>), and the failure followed at <code>events:10</code>. After the fourth action, the other 270 actions brought no new coverage record. There was much activity in the rest of the run, but by this measure Bombadil was no longer exploring anything new.</p>
+<p>That is how Bombadil works! It reads the page’s edge map when it captures a state, so the coverage of an action arrives with the state after it. Each of the first four actions brought a new coverage record. On the third click, the script entered the body of the <code>if</code> for the first time, a new edge was reported at the resulting state (<code>events:9</code>), and the failure followed at <code>events:10</code>. After the fourth action, the other 270 actions brought no new coverage record. There was much activity in the rest of the run, but by this measure Bombadil was no longer exploring anything new.</p>
 <p>We cannot name the code behind each edge from these numbers. Bombadil numbers an edge by a hash of the block the script left and the block it entered, the same way <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/google/AFL">AFL</a> (American Fuzzy Lop), the coverage-guided fuzzer, numbers its edges.</p>
 <h2 id="taking-the-wheel"><a href="#taking-the-wheel" class="headerlink" title="Taking the wheel"></a>Taking the wheel</h2><p>We now have both things we need for our steering experiment: the site at which Bombadil picks its next action and a state from which we can branch before the failure. Since the page reports an error on the third click, we wanted to see whether we could get Bombadil to reload the page and then wait, rather than click the button a third time. To keep the experiment simple, we changed just two decisions.</p>
 <p>However, knowing the site is not quite enough. We also need to know what values to give Bombadil at that site to make it pick a reload and a wait. Specifically, the decisions we want to change are the picks at the <code>antithesis/bombadil+0xad6acc/5473517a0bc6e308</code> site. The SDK hands Bombadil each pick as a 64-bit value, and the <code>rand</code> crate inside Bombadil turns it into a number between 0 and 1, which amounts to dividing it by 2<sup>64</sup>. Bombadil then gives each action a share of the range from 0 to 1 in proportion to its weight, and takes the action whose range the number falls in.</p>
@@ -519,7 +519,7 @@
 <path class="wr-m" d="M647,138 L659,138 L653,147 Z"/><text class="wr-k" x="653" y="132" text-anchor="middle">0.995</text>
 <text class="wr-a" x="85" y="202" text-anchor="middle">0.901</text><text class="wr-a" x="626" y="202" text-anchor="middle">0.991</text><text class="wr-a" x="680" y="202" text-anchor="middle">1</text>
 </svg>
-<figcaption>The ranges after a click, when a pick selects an action by its weight out of a total of 111. The lower bar is the part from 0.9 to 1 enlarged ten times: the rule's 0.950 falls in the reload range and 0.995 in the wait range.</figcaption>
+<figcaption>The ranges after a click, when a pick selects an action by its weight out of a total of 111. The lower bar is the part from 0.9 to 1 enlarged ten times: the rule's 0.950 falls in the reload range and 0.995 in the wait range. The second value also falls in the wait range after a reload.</figcaption>
 </figure>
 
 <p>We used the <code>machine go</code> command to branch and switch the machine onto the new branch without starting a second machine:</p>
@@ -569,7 +569,7 @@
 </ul>
 <h2 id="what-we-learned"><a href="#what-we-learned" class="headerlink" title="What we learned"></a>What we learned</h2><p>As we saw in Part 1, few places in Bombadil actually draw random values. In the terminal examples we recorded 10,396 decisions across just seven sites, and in the browser example there were only three. Of those three, only one was responsible for choosing what Bombadil would do next.</p>
 <p>By changing two answers at that site, we got Bombadil to reload the page and wait. When our rule ran out, Bombadil carried on choosing its own actions, and eventually found the same violation. We did not have to modify the specification, let alone Bombadil itself.</p>
-<p>There is something rather nice about being able to return to a point in a recorded test and answer one of its decisions differently. Taking the wheel did not need a fuzzer. It needed knowing which decision to answer and when.</p>
+<p>There is something rather nice about being able to return to a point in a recorded test and answer one of its decisions differently. Taking the wheel did not need another fuzzer. It needed knowing which decision to answer and when.</p>
 <p>There is a broader picture here, and it has little to do with Bombadil in particular. A program can ask for values, tell us something about its state or the properties it has checked, and report the code it reaches. The machine can answer those requests, return to the points at which any of these things happened, and take the run in another direction. Decisions, events, coverage and branching are general-purpose primitives for programmable deterministic exploration. How we put them together is up to us. Bombadil is one rather nice example of what we can do with them.</p>
 <div style="text-align: center; margin-bottom: 1.5rem">
 <img loading="lazy" decoding="async" alt="Bombadil in a blue starry robe, laughing, holding up a glowing cube with a radiant star inside" style="width: 60%; display: block; margin: 0 auto 0.5rem" src="/images/what-happens-when-bombadil-finds-libvoidstar-cube.jpg">
@@ -1187,9 +1187,9 @@ In many cases, writing a good te...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796598307692"></script>
-<script src="/js/download-platforms.js?v=1796598307692"></script>
-<script src="/js/anchor-case.js?v=1796598307692"></script>
+<script src="/js/machine-hero-type.js?v=1796599597789"></script>
+<script src="/js/download-platforms.js?v=1796599597789"></script>
+<script src="/js/anchor-case.js?v=1796599597789"></script>
 
 
 
