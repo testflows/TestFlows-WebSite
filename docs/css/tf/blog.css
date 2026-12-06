@@ -687,6 +687,21 @@
 .post-head + .post-body { padding-top: 3.4rem; }
 .post-head + .post-body .post-toc { padding-left: 0; }
 
+/* The way back to the blog: above the topic, and again after the article.
+   Styled as a card's Read more link, its arrow pointing back. */
+.post-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--tf-accent);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+}
+.post-back:hover,
+.post-back:focus { color: var(--tf-text-strong); text-decoration: none; }
+.post-head .post-back { display: flex; width: max-content; margin: 0 0 1.3rem; }
+
 /* The topic in green, as on the post's card */
 .post-head .post-eyebrow { margin: 0 0 1.3rem; color: var(--tf-cta); }
 

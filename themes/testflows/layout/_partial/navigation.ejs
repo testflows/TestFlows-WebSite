@@ -69,6 +69,7 @@ function navSection(item) {
                             <span class="site-menu-glyph" aria-hidden="true"><%- menuGlyphs[i] || '' %></span>
                             <a class="nav-link" href="<%- url_for(config.menu[i].path) %>"<%- navSection(i) ? ' aria-current="page"' : '' %><%- items.length ? ' aria-haspopup="true"' : '' %>><%= i %><% if (items.length) { %><span class="nav-caret" aria-hidden="true"></span><% } %></a>
                             <% if (items.length) { %>
+                            <button type="button" class="site-submenu-toggle" aria-expanded="false" aria-label="Show the <%= i %> pages"><span class="nav-caret" aria-hidden="true"></span></button>
                             <ul class="site-submenu">
                                 <% items.forEach(function (item, n) { var firstGithub = item.github && !(items[n - 1] || {}).github; %>
                                 <li<%- firstGithub ? ' class="site-submenu-divided"' : '' %>><a class="site-submenu-link" href="<%- url_for(item.path) %>"><% if (menuGlyphs[item.glyph]) { %><span class="site-submenu-glyph" aria-hidden="true"><%- menuGlyphs[item.glyph] %></span><% } %><%= item.title %><% if (item.github) { %><span class="site-submenu-out" aria-label="on GitHub"> ↗</span><% } %></a></li>
@@ -78,6 +79,18 @@ function navSection(item) {
                         </li>
                     <% } %>
                 </ul>
+                <script>
+                /* In the phone menu a submenu starts collapsed, so every section fits on the screen; its toggle opens it. */
+                document.querySelectorAll("#main-nav .site-submenu-toggle").forEach(function (toggle) {
+                    var item = toggle.parentElement;
+                    var name = item.querySelector(".nav-link").firstChild.textContent;
+                    toggle.addEventListener("click", function () {
+                        var open = item.classList.toggle("submenu-open");
+                        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+                        toggle.setAttribute("aria-label", (open ? "Hide" : "Show") + " the " + name + " pages");
+                    });
+                });
+                </script>
             </div>
             <div class="site-menu-footer">
                 <a class="site-menu-action" href="<%- url_for('machine/portal/login/') %>">

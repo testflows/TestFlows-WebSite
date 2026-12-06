@@ -923,20 +923,61 @@ a.header-anchor {
     #main-nav .site-submenu-link:focus {
         background: var(--tf-ghost-hover-bg);
     }
+
+    #main-nav .site-submenu-toggle {
+        display: none;
+    }
 }
 
+/* In the phone menu a submenu is collapsed until its toggle, the caret at the
+   end of the row, opens it. The item's name still links to its section. */
 @media (max-width: 991.98px) {
     #main-nav .site-menu .nav-item.has-submenu {
         flex-wrap: wrap;
     }
 
-    #main-nav .nav-caret {
+    #main-nav .nav-link .nav-caret {
         display: none;
     }
 
+    #main-nav .site-submenu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 3rem;
+        height: 3rem;
+        margin-left: auto;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--tf-text-muted);
+        cursor: pointer;
+    }
+
+    #main-nav .site-submenu-toggle:hover,
+    #main-nav .site-submenu-toggle:focus-visible {
+        color: var(--tf-text-strong);
+    }
+
+    #main-nav .site-submenu-toggle .nav-caret {
+        width: 0.55em;
+        height: 0.55em;
+        margin: 0;
+        transition: transform 0.15s ease;
+    }
+
+    #main-nav .submenu-open .site-submenu-toggle .nav-caret {
+        transform: translateY(0.15em) rotate(-135deg);
+    }
+
     #main-nav .site-submenu {
+        display: none;
         flex: 0 0 100%;
         padding: 0 0 0.4rem calc(var(--tf-menu-glyph-col) + var(--tf-menu-rule-gap) * 2);
+    }
+
+    #main-nav .submenu-open .site-submenu {
+        display: block;
     }
 
     #main-nav .site-submenu-link {

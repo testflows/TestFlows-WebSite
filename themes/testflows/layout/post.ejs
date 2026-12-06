@@ -3,6 +3,7 @@
         the share links at its end, and the post's card on the right. %>
     <% var headCard = post_card(page); %>
     <header class="post-head<%= headCard ? ' has-card' : '' %>">
+        <a class="post-back" href="<%- url_for('blog/') %>"><span class="fas fa-arrow-left" aria-hidden="true"></span>Return to the blog</a>
         <% if (headCard) { %><img class="post-head-card" src="<%- config.root %><%- headCard %>" alt="<%= page.title %>"><% } %>
         <%- post_eyebrow(page) %>
         <h1><%- page.title %></h1>
@@ -92,7 +93,39 @@
             </button>
         </div>
         <div class="col-12 divider"></div>
-        <div class="post-footer"></div>
+        <div class="post-footer"><a class="post-back" href="<%- url_for('blog/') %>"><span class="fas fa-arrow-left" aria-hidden="true"></span>Return to the blog</a></div>
+        <script>
+        /* Coming from the blog or a topic's page, the back links return to it as the browser's
+           Back button does, at the place in the list the reader left. */
+        (function () {
+            var from;
+            try { from = new URL(document.referrer); } catch (e) { return; }
+            if (from.origin !== location.origin || !/^\/(blog\/(index\.html)?|tags\/.*)$/.test(from.pathname)) return;
+            /* A link to a section of the post adds a history entry; each entry keeps how many
+               there are since the list, so going back skips them all. */
+            var depth = 0;
+            history.replaceState({ postDepth: 0 }, "");
+            window.addEventListener("popstate", function (event) {
+                depth = event.state && typeof event.state.postDepth === "number" ? event.state.postDepth : depth;
+            });
+            window.addEventListener("hashchange", function () {
+                if (history.state && typeof history.state.postDepth === "number") return;
+                depth += 1;
+                history.replaceState({ postDepth: depth }, "");
+            });
+            document.querySelectorAll(".post-back").forEach(function (link) {
+                link.setAttribute("href", from.pathname);
+                link.addEventListener("click", function (event) {
+                    if (window.history.length < 2 || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+                    event.preventDefault();
+                    window.history.go(-(depth + 1));
+                    /* If the history was not as counted and nothing happened, open the list. */
+                    var fallback = setTimeout(function () { location.href = from.pathname; }, 600);
+                    window.addEventListener("pagehide", function () { clearTimeout(fallback); }, { once: true });
+                });
+            });
+        })();
+        </script>
 
         <!-- Read Next Carousel Section -->
         <% 
