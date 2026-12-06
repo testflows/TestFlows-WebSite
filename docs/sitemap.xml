@@ -3,6 +3,40 @@
   
   
   <url>
+    <loc>https://testflows.com/blog/taking-the-wheel-steering-bombadil-through-libvoidstar/</loc>
+    
+    <lastmod>2026-12-06</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/blog/taking-the-wheel-steering-bombadil-through-libvoidstar.md</loc>
+    
+    <lastmod>2026-12-06</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/blog/what-happens-when-bombadil-finds-libvoidstar/</loc>
+    
+    <lastmod>2026-12-06</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/blog/what-happens-when-bombadil-finds-libvoidstar.md</loc>
+    
+    <lastmod>2026-12-06</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://testflows.com/docs/machine/</loc>
     
     <lastmod>2026-12-04</lastmod>
@@ -831,7 +865,7 @@
 
   <url>
     <loc>https://testflows.com/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -839,49 +873,49 @@
   
   <url>
     <loc>https://testflows.com/tags/case-studies/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://testflows.com/tags/deterministic-simulation/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://testflows.com/tags/deterministic-hypervisor/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://testflows.com/tags/test-design/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://testflows.com/tags/combinatorial-testing/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://testflows.com/tags/behavior-models/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://testflows.com/tags/formal-methods/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -1496,37 +1530,37 @@
   </url>
   <url>
     <loc>https://testflows.com/agents.md</loc>
-    <lastmod>2026-12-05T00:45:37.359Z</lastmod>
+    <lastmod>2026-12-06T20:44:45.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/manual.md</loc>
-    <lastmod>2026-12-05T00:45:37.359Z</lastmod>
+    <lastmod>2026-12-06T20:44:45.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/references.md</loc>
-    <lastmod>2026-12-05T00:45:37.359Z</lastmod>
+    <lastmod>2026-12-06T20:44:45.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/machine/manual.md</loc>
-    <lastmod>2026-12-05T00:45:37.359Z</lastmod>
+    <lastmod>2026-12-06T20:44:45.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/install.md</loc>
-    <lastmod>2026-12-05T00:45:37.359Z</lastmod>
+    <lastmod>2026-12-06T20:44:45.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/machine/skill.md</loc>
-    <lastmod>2026-12-05T00:45:37.359Z</lastmod>
+    <lastmod>2026-12-06T20:44:45.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

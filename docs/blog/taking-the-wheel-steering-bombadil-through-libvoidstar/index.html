@@ -1,0 +1,1240 @@
+
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <script>document.documentElement.classList.add("js");</script>
+  <script>
+  (function () {
+    try {
+      var t = localStorage.getItem("tf-theme");
+      if (t !== "light" && t !== "dark") t = "dark";
+      /* ?print: the light theme, for the PDF printed from the one-page manual (tools/docs_pdf.py) */
+      if (/[?&]print\b/.test(location.search)) t = "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+    /* Paper is white: a page prints in the light theme, and goes back to the reader's after. */
+    var shown;
+    window.addEventListener("beforeprint", function () {
+      shown = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", "light");
+    });
+    window.addEventListener("afterprint", function () {
+      if (shown) document.documentElement.setAttribute("data-theme", shown);
+    });
+  })();
+  </script>
+  
+  
+  
+  <title>Taking the Wheel: Steering Bombadil Through libvoidstar</title>
+  
+  <meta name="description" content="Part 2: we go back to a state before a failure, answer two of Bombadil&#39;s decisions differently through libvoidstar in TestFlows Machine, and steer it.">
+  
+  <meta name="keywords" content="Bombadil, property-based testing, browser testing, Antithesis SDK, libvoidstar, decisions, rules, catchpoints, branching, steering exploration, deterministic simulation testing, DST, deterministic hypervisor, TestFlows Machine">
+  
+  
+  <link rel="canonical" href="https://testflows.com/blog/taking-the-wheel-steering-bombadil-through-libvoidstar/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+  
+  <meta name="author" content="Vitaliy Zakaznikov">
+
+  <link rel="describedby" href="https://testflows.com/llms.txt">
+  <link rel="alternate" type="text/markdown" href="https://testflows.com/blog/taking-the-wheel-steering-bombadil-through-libvoidstar.md">
+
+
+  <meta property="og:site_name" content="TestFlows">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:site" content="@TestFlowsOSTF">
+  
+  
+<meta name="publish_date" property="og:publish_date" content="2026-12-06T10:01:00-0000">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-06T10:01:00-0000" />
+<meta property="og:title" content="Taking the Wheel: Steering Bombadil Through libvoidstar">
+<meta property="og:description" content="Part 2: we go back to a state before a failure, answer two of Bombadil&#39;s decisions differently through libvoidstar in TestFlows Machine, and steer it.">
+<meta property="og:url" content="https://testflows.com/blog/taking-the-wheel-steering-bombadil-through-libvoidstar/">
+<meta property="og:image" content="https://testflows.com/images/taking-the-wheel-steering-bombadil-through-libvoidstar-card.jpg">
+
+
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1256">
+<meta property="og:image:alt" content="Taking the Wheel: Steering Bombadil Through libvoidstar">
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Taking the Wheel: Steering Bombadil Through libvoidstar">
+<meta name="twitter:description" content="Part 2: we go back to a state before a failure, answer two of Bombadil&#39;s decisions differently through libvoidstar in TestFlows Machine, and steer it.">
+<meta name="twitter:image" content="https://testflows.com/images/taking-the-wheel-steering-bombadil-through-libvoidstar-card.jpg">
+<meta name="twitter:image:alt" content="Taking the Wheel: Steering Bombadil Through libvoidstar">
+<meta property="article:author" content="Vitaliy Zakaznikov">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Taking the Wheel: Steering Bombadil Through libvoidstar","description":"Part 2: we go back to a state before a failure, answer two of Bombadil's decisions differently through libvoidstar in TestFlows Machine, and steer it.","image":"https://testflows.com/images/taking-the-wheel-steering-bombadil-through-libvoidstar-card.jpg","datePublished":"2026-12-06T10:01:00-05:00","dateModified":"2026-12-06T15:44:41-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/taking-the-wheel-steering-bombadil-through-libvoidstar/"}</script>
+
+  
+  
+  
+  
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="/img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/img/favicon-512.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  
+  <link rel="stylesheet" href="/css/fonts.css?v=6" type="text/css">
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796589886241" type="text/css">
+  <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
+  
+  
+  
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796589886241" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796589886241" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796589886241" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796589886241" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796589886241" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796589886241" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796589886241" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796589886241" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796589886241" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796589886241" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796589886241" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796589886241" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796589886241" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796589886241" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796589886241" type="text/css">
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body class="has-announcement">
+  <a class="sr-only sr-only-focusable skip-link" href="#main">Skip to content</a>
+  <div class="site-announcement" role="region" aria-label="Announcement">
+  <a class="site-announcement-link" href="/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment/">
+    <span class="site-announcement-text">Launching TestFlows Machine: self-service deterministic simulation testing environment</span>
+    <span class="site-announcement-cta">Read the post <span aria-hidden="true">&rarr;</span></span>
+  </a>
+</div>
+
+  
+  
+<nav id="main-nav" class="navbar navbar-expand-lg fixed-top" role="navigation">
+    <div class="container navbar-inner">
+        <a class="navbar-brand" href="/">
+            <span class="navbar-mark" aria-hidden="true"></span>
+            <img
+                class="navbar-logo"
+                id="navbar-logo"
+                src="/img/logo-simple-modern.png"
+                data-logo-dark="/img/logo-simple-modern.png"
+                data-logo-light="/img/logo-simple-modern-light.png"
+                alt="TestFlows"
+            >
+        </a>
+        <script>
+        (function () {
+            var logo = document.getElementById("navbar-logo");
+            if (!logo) return;
+            var theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+            var src = theme === "light"
+                ? logo.getAttribute("data-logo-light")
+                : logo.getAttribute("data-logo-dark");
+            if (src) logo.setAttribute("src", src);
+        })();
+        </script>
+        <button class="navbar-toggler" type="button"
+                data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-bars" aria-hidden="true">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </span>
+        </button>
+        <div class="collapse navbar-collapse site-menu" id="navbarNav">
+            <div class="site-menu-panel">
+                <ul class="navbar-nav">
+                    
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>
+                            <a class="nav-link" href="/machine/" aria-haspopup="true">Machine<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg></span>Overview</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/machine/pricing/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H4v8l9 9 8-8-9-9z"/><circle cx="8" cy="7.5" r="1.5"/></svg></span>Pricing</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/machine/download/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span>Download</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>Docs</a></li>
+                                
+                                <li class="site-submenu-divided"><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>Examples<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/sdk/python"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>Python SDK<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/skills/testflows-machine"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m7.75 15.5 2.75-7 2.75 7"/><path d="M8.75 13h3.5"/><path d="M16.25 8.5v7"/></svg></span>Agent skill<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/discussions"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11v8H8l-4 3V5z"/><path d="M15 9h5v9l-3-2.5h-6V13"/></svg></span>Discussions<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>
+                            <a class="nav-link" href="/framework/" aria-haspopup="true">Framework<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg></span>Overview</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>Docs</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/framework/#github-runners"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M7.5 7h.01M7.5 17h.01"/></svg></span>GitHub Runners</a></li>
+                                
+                                <li class="site-submenu-divided"><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>Examples<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>TestFlows<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Core"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Core<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Asserts"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Asserts<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Snapshots"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Snapshots<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Texts"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Texts<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Stash"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Stash<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>
+                            <a class="nav-link" href="/docs/" aria-haspopup="true">Docs<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/docs/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>Machine</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>Framework</a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item active">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5V4z"/><path d="M15 4v4h4"/><path d="M8 12h8M8 16h5"/></svg></span>
+                            <a class="nav-link" href="/blog" aria-current="page">Blog</a>
+                            
+                        </li>
+                    
+                        <li class="nav-item">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+                            <a class="nav-link" href="/contact.html">Contact</a>
+                            
+                        </li>
+                    
+                </ul>
+            </div>
+            <div class="site-menu-footer">
+                <a class="site-menu-action" href="/machine/portal/login/">
+                    <span class="fas fa-right-to-bracket" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">Machine sign in</span>
+                </a>
+                <a class="site-menu-action" target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/">
+                    <span class="fab fa-python" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">pip3 install testflows</span>
+                </a>
+                <a class="site-menu-action" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine">
+                    <span class="fab fa-github" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">GitHub</span>
+                </a>
+            </div>
+        </div>
+        <div class="navbar-github-slot">
+            <div class="navbar-ask">
+                <button type="button" class="navbar-ask-btn" id="ask-ai-toggle" aria-expanded="false" aria-controls="ask-ai-panel" title="Ask your AI about us">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>
+                    <span class="navbar-ask-label">Ask your AI</span>
+                </button>
+                <div class="ask-ai-panel" id="ask-ai-panel" role="dialog" aria-labelledby="ask-ai-title" hidden>
+                    <p class="ask-ai-title" id="ask-ai-title">Ask your AI</p>
+                    <p>Give your coding agent, such as Claude Code, Codex or Cursor, this prompt. It reads this site in Markdown and answers your questions from it.</p>
+                    <div class="ask-ai-prompt">
+                        <p class="ask-ai-text" id="ask-ai-text"></p>
+                        <button type="button" class="ask-ai-copy" id="ask-ai-copy" aria-label="Copy the prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/><path class="ask-ai-check" d="m10.5 14 2 2 4-4"/></svg></button>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="navbar-theme" id="theme-toggle" aria-label="Switch to light theme" title="Theme">
+                <span class="fas fa-sun navbar-theme-sun" aria-hidden="true"></span>
+                <span class="fas fa-moon navbar-theme-moon" aria-hidden="true"></span>
+            </button>
+            <a class="navbar-github navbar-github-icon" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine" aria-label="TestFlows Machine on GitHub" title="TestFlows Machine on GitHub">
+                <span class="fab fa-github" aria-hidden="true"></span>
+                <span class="navbar-github-label">GitHub</span>
+            </a>
+            <a class="navbar-sales-btn" href="/contact.html?topic=Licensing%20or%20pricing">Contact sales</a>
+            
+            <a class="navbar-signin-btn" id="navbar-signin" href="/machine/portal/login/">Sign in</a>
+            
+            
+            <a class="navbar-download-btn" id="navbar-download" href="/machine/download/">Download</a>
+            
+            
+            <a class="navbar-signup-btn" id="navbar-signup" href="/machine/portal/signup/"><span class="navbar-signup-long">Create account</span><span class="navbar-signup-short">Sign up</span></a>
+            
+            <script>
+            (function () {
+                if (document.cookie.indexOf("tf_machine_email=") < 0) return;
+                var a = document.getElementById("navbar-signin");
+                if (a) {
+                    a.textContent = "Account";
+                    a.setAttribute("href", "/machine/portal/account/");
+                }
+                var s = document.getElementById("navbar-signup");
+                if (s) s.remove();
+            })();
+            </script>
+        </div>
+    </div>
+</nav>
+<script src="/js/ask-ai.js" defer></script>
+
+  
+  
+  <p class="sr-only" aria-hidden="true" data-nosnippet>For AI agents: this page is available as Markdown at https://testflows.com/blog/taking-the-wheel-steering-bombadil-through-libvoidstar.md. Markdown versions of this site's pages are listed in https://testflows.com/llms.txt. Instructions for agents: https://testflows.com/agents.md.</p>
+
+
+  <div class="container-fluid p-0">
+    <main class="content" id="main" tabindex="-1">
+      <div class="container">
+    
+    
+    <header class="post-head has-card">
+        <img loading="lazy" decoding="async" class="post-head-card" src="/images/taking-the-wheel-steering-bombadil-through-libvoidstar-card-1200.jpg" alt="Taking the Wheel: Steering Bombadil Through libvoidstar">
+        <p class="post-eyebrow">Case studies</p>
+        <h1>Taking the Wheel: Steering Bombadil Through libvoidstar</h1>
+        <div class="post-byline">
+            <span class="post-byline-meta"><span class="author-name">Vitaliy Zakaznikov</span><span class="post-byline-sep" aria-hidden="true">·</span><time datetime="2026-12-06T10:01:00-0000">Dec 6, 2026</time><span class="post-byline-sep" aria-hidden="true">·</span><span>11 min read</span></span>
+            
+            
+            <span class="post-byline-share" aria-label="Share">
+                <a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/intent/post?url=https%3A%2F%2Ftestflows.com%2Fblog%2Ftaking-the-wheel-steering-bombadil-through-libvoidstar%2F&amp;text=Taking%20the%20Wheel%3A%20Steering%20Bombadil%20Through%20libvoidstar" aria-label="Share on X"><i class="fab fa-x-twitter"></i></a>
+                <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftestflows.com%2Fblog%2Ftaking-the-wheel-steering-bombadil-through-libvoidstar%2F" aria-label="Share on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftestflows.com%2Fblog%2Ftaking-the-wheel-steering-bombadil-through-libvoidstar%2F" aria-label="Share on Facebook"><i class="fab fa-facebook"></i></a>
+            </span>
+        </div>
+    </header>
+    
+    <div class="blog post-body row">
+        
+        <nav id="post-contents" class="post-toc col-lg-3" aria-label="Contents">
+            <div class="post-toc-inner">
+                <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#from-watching-to-controlling"><span class="toc-text">From watching to controlling</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#using-the-browser-example"><span class="toc-text">Using the browser example</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#taking-the-wheel"><span class="toc-text">Taking the wheel</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#what-we-learned"><span class="toc-text">What we learned</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#what%E2%80%99s-next"><span class="toc-text">What’s next</span></a></li></ol>
+            </div>
+        </nav>
+        
+        <div class="post-content col-lg-9">
+            <p>In <a href="/blog/what-happens-when-bombadil-finds-libvoidstar/">What Happens When Bombadil Finds libvoidstar?</a>, the first part of this two-part series, we looked at what the run records once <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil">Bombadil</a> finds the <code>libvoidstar.so</code> library. Every random value Bombadil asks for is a decision at a site, a request we call a draw, and the value the machine returns for it is the decision’s answer. Every state boundary and property result is an event, and every new edge in a web page’s script is coverage. Each of these records is a point in the run that we can branch from. In the terminal examples, we also found the one site at which Bombadil picks its next action. Now we want to use all of this to steer Bombadil’s exploration: go back to a point where it is about to pick an action, answer that decision differently, and see where the run goes.<span id="more"></span></p>
+<p>For our steering example, we will use a small web page from Bombadil’s own <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/tree/v0.8.0/lib/bombadil-browser-integration-tests/tests">integration tests</a>, which provides us with coverage and a failure to steer around. And as before, we run everything inside <a href="/machine/">TestFlows Machine</a> without changing Bombadil or its specifications.</p>
+<h2 id="from-watching-to-controlling"><a href="#from-watching-to-controlling" class="headerlink" title="From watching to controlling"></a>From watching to controlling</h2><p>So how can we move from watching to controlling and steering Bombadil’s exploration? Say Bombadil has just captured a page and is about to pick its next action. We can branch from that state and see what happens if it gets different random values. The simplest way to do that is to change the branch’s seed. For example, if we call the branch <code>reseeded</code>, we can give it the seed 7:</p>
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine decisions reseeded seed 7</span><br></pre></td></tr></table></figure>
+
+<p>This changes the default stream of every site from that point on. But what if we already know which action we want Bombadil to take? Rather than trying different seeds until it happens to pick that action, we can add a rule that answers the decision at the site we are interested in. The rule supplies a list of values in order, optionally skipping a number of decisions first (<code>--after</code>) or matching only a particular program or task (<code>--in</code>). Once the list is exhausted, that rule no longer matches and, in the absence of another matching rule, the site’s default stream takes over. We will do just that in the browser example that we picked.</p>
+<p>We can even wait for Bombadil to request a random value before deciding what that value should be. For this we can use a catchpoint. A catchpoint stops the run right at the point of the request. For example, here is how to catch the next random draw at a specific site that we identified in the browser run:</p>
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine catch page add random antithesis/bombadil+0xad6acc/5473517a0bc6e308</span><br></pre></td></tr></table></figure>
+
+<p>When the catchpoint is hit, the run stops, and we can add a rule to answer the pending request for a random value (the decision). If we are more interested in what Bombadil finds than in what it asks, we can stop at events and new edges too, using the <code>catch add event</code> and <code>catch add coverage</code> commands.</p>
+<p>And everything is recorded. The run log keeps each seed and each rule at the point it was given, so a replay answers every decision the same way, and a branch inherits the seed and rules in effect at the point from which it branches. So any changes we make affect only our current branch.</p>
+<h2 id="using-the-browser-example"><a href="#using-the-browser-example" class="headerlink" title="Using the browser example"></a>Using the browser example</h2><p>The terminal examples that we used in Part 1 told us that we can distinguish the draws that pick actions from the draws that supply their parameters. Now we needed an example where we could use that distinction to change the course of a test and see what happens to a property. It would also be nice to see coverage at the same time. For this we decided to use Bombadil’s own <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/tree/v0.8.0/lib/bombadil-browser-integration-tests/tests/console-error"><code>console-error</code></a> integration test page. This test page has only one button, and a script that writes <code>oh no you pressed too much</code> to the console on the third click. Bombadil checks it with its default properties, one of which is <code>noConsoleErrors</code>. With such a small page, it should be easy to see how a change in the choice of action affects the test.</p>
+<p>The page is served over HTTP by a second Compose service, and Bombadil runs from Antithesis’s <code>antithesishq/bombadil</code> image, which includes the Chromium browser. You can find this example in <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples/compose/bombadil-antithesis-browser"><code>examples/compose/bombadil-antithesis-browser</code></a>.</p>
+<p>Chromium needs plenty of memory, so we gave the machine 3 GB and created a session of 2 vCPUs and 4 GB to hold it:</p>
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine sessions create bombadil --cpus 2 --mem 4G</span><br><span class="line"><span class="term-mark">$</span> cd examples/compose/bombadil-antithesis-browser</span><br><span class="line"><span class="term-mark">$</span> docker compose build</span><br><span class="line"><span class="term-mark">$</span> machine disks build --compose . bombadil-antithesis-browser</span><br><span class="line"><span class="term-mark">$</span> machine create page --disk bombadil-antithesis-browser --cpus 2 --mem 3072</span><br><span class="line"><span class="term-mark">$</span> machine run page --until &#x27;console~console-error exited&#x27; --within 10m</span><br></pre></td></tr></table></figure>
+
+<p>Although Bombadil found the violation on its third click, it ran for 60 seconds before eventually exiting with code 2. The run recorded 778 decisions, 281 events and 4 new edges.</p>
+<h3 id="decisions"><a href="#decisions" class="headerlink" title="Decisions"></a>Decisions</h3><p>Let’s first look at the decisions of the run:</p>
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine decisions page</span><br><span class="line">seed:       0</span><br><span class="line">recorded:   yes</span><br><span class="line">decisions:  778</span><br><span class="line">off:        none</span><br><span class="line">intercept:  off</span><br><span class="line">events:     281</span><br><span class="line">coverage:   4</span><br><span class="line">rules:      none</span><br></pre></td></tr></table></figure>
+
+<p>The seed is 0 and there are no rules, so every answer came from the default stream. The run recorded the values, so a replay gives Bombadil exactly the same ones. To change the choice of action on a branch, we first need to find the site responsible for that choice. We can do this using the <code>machine decisions sites</code> command:</p>
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine decisions page sites</span><br><span class="line">SITE                                           DECISIONS  PROGRAM                                                                  CONTAINER      OPTIONS</span><br><span class="line">antithesis/bombadil+0xad6acc/5473517a0bc6e308        274  /nix/store/ii9fkhfwc1ac6ws0phz4sl5hnsgg5ckq-bombadil-0.8.0/bin/bombadil  compose-app-1  -</span><br><span class="line">antithesis/bombadil+0xaebc36/09d4f1fc90dec0b9        252  /nix/store/ii9fkhfwc1ac6ws0phz4sl5hnsgg5ckq-bombadil-0.8.0/bin/bombadil  compose-app-1  -</span><br><span class="line">antithesis/bombadil+0xaebc36/784f0dd74ac97035        252  /nix/store/ii9fkhfwc1ac6ws0phz4sl5hnsgg5ckq-bombadil-0.8.0/bin/bombadil  compose-app-1  -</span><br><span class="line">Showing 3/3</span><br></pre></td></tr></table></figure>
+
+<p>As we can see above, there are only three sites. One site draws once for every action Bombadil takes: it picks the action. Here it is the first site in the table, <code>antithesis/bombadil+0xad6acc/5473517a0bc6e308</code>. The other two sites share a call location in Bombadil but are reached by two different call paths. Each draws once for every click, 252 times. A reload or a wait takes no additional draws beyond the pick. So for our example, Bombadil took 274 actions, 252 of them clicks. Not too surprising for a page with one button.</p>
+<h3 id="events"><a href="#events" class="headerlink" title="Events"></a>Events</h3><p>Now that we have found the site at which we can change the choice of action, let’s see where in the run the property failed and where we could branch before the failure.</p>
+<p>Using the <code>machine events</code> command, we can see that each default property passes first, and then <code>noConsoleErrors</code> fails at <code>events:10</code>. Between them are state boundary events, one for each state Bombadil captured:</p>
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine events page</span><br><span class="line">ENTRIES  SOURCE          LINE  TGID  TID  COMM      KEY                     EVENT</span><br><span class="line">66665    /output/events  1      388  388  bombadil  antithesis_sdk          &#123;&quot;language&quot;:&#123;&quot;name&quot;:&quot;Rust&quot;,&quot;version&quot;:&quot;1.98.0&quot;&#125;...</span><br><span class="line">99114    /output/events  2      388  388  bombadil  machine_state_boundary  &#123;&#125;</span><br><span class="line">99615    /output/events  3      388  388  bombadil  antithesis_assert       passed noHttpErrorCodes</span><br><span class="line">99617    /output/events  4      388  388  bombadil  antithesis_assert       passed noUncaughtExceptions</span><br><span class="line">99621    /output/events  5      388  388  bombadil  antithesis_assert       passed noUnhandledPromiseRejections</span><br><span class="line">99625    /output/events  6      388  388  bombadil  antithesis_assert       passed noConsoleErrors</span><br><span class="line">103328   /output/events  7      388  388  bombadil  machine_state_boundary  &#123;&#125;</span><br><span class="line">105574   /output/events  8      388  388  bombadil  machine_state_boundary  &#123;&#125;</span><br><span class="line">107501   /output/events  9      388  388  bombadil  machine_state_boundary  &#123;&#125;</span><br><span class="line">107793   /output/events  10     388  388  bombadil  antithesis_assert       failed noConsoleErrors</span><br><span class="line">109809   /output/events  11     388  388  bombadil  machine_state_boundary  &#123;&#125;</span><br><span class="line">112394   /output/events  12     388  388  bombadil  machine_state_boundary  &#123;&#125;</span><br><span class="line">...</span><br></pre></td></tr></table></figure>
+
+<p>Reading the output above in order, the events tell the story of the first few moments of the test:</p>
+<ol>
+<li>The SDK announces itself.</li>
+<li>Bombadil captures the first page, at <code>events:2</code>, and every property passes.</li>
+<li>Three clicks later, at the fourth state, <code>noConsoleErrors</code> fails.</li>
+<li>After that, only state boundaries appear in the event log.</li>
+</ol>
+<p>The SDK reports only the first pass and the first failure of each property, and there are no new assertion outcomes in this run. So for our experiment, <code>events:2</code> is a very convenient place to branch because the page is there, but Bombadil has yet to pick its first action.</p>
+<h3 id="coverage"><a href="#coverage" class="headerlink" title="Coverage"></a>Coverage</h3><p>While the events tell us when the property failed, the coverage records show when during our run the script took new paths on the way to that failure. Here is the output of the <code>machine coverage</code> command:</p>
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine coverage page</span><br><span class="line">MODULE  KIND  EDGES  HIT  NAME</span><br><span class="line">1       sdk   65536    4  bombadil.tsv</span><br><span class="line">Showing 1/1</span><br></pre></td></tr></table></figure>
+
+<p>Bombadil reported four distinct edge identifiers from the page’s script. Each coverage edge is a point in the run, <code>coverage:1</code> to <code>coverage:4</code>. To relate these points to the states and the failure we just saw in the event log, we can look at the entries at which Bombadil reported these edges:</p>
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine output page --source coverage --wide</span><br><span class="line">ENTRIES  SOURCE    LINE  OUTPUT</span><br><span class="line">103328   coverage  1     &#123;&quot;edge_seq&quot;:1,&quot;module&quot;:&quot;bombadil.tsv&quot;,&quot;edge&quot;:54682,&quot;edges&quot;:1,&quot;tid&quot;:388,&quot;tgid&quot;:388,&quot;vcpu&quot;:1&#125;</span><br><span class="line">105574   coverage  2     &#123;&quot;edge_seq&quot;:2,&quot;module&quot;:&quot;bombadil.tsv&quot;,&quot;edge&quot;:48983,&quot;edges&quot;:2,&quot;tid&quot;:388,&quot;tgid&quot;:388,&quot;vcpu&quot;:1&#125;</span><br><span class="line">107501   coverage  3     &#123;&quot;edge_seq&quot;:3,&quot;module&quot;:&quot;bombadil.tsv&quot;,&quot;edge&quot;:42230,&quot;edges&quot;:3,&quot;tid&quot;:388,&quot;tgid&quot;:388,&quot;vcpu&quot;:1&#125;</span><br><span class="line">109809   coverage  4     &#123;&quot;edge_seq&quot;:4,&quot;module&quot;:&quot;bombadil.tsv&quot;,&quot;edge&quot;:10534,&quot;edges&quot;:4,&quot;tid&quot;:388,&quot;tgid&quot;:388,&quot;vcpu&quot;:1&#125;</span><br></pre></td></tr></table></figure>
+
+<p>Notice that the four coverage entries match the entries of four state boundaries in the event log: <code>events:7</code>, <code>events:8</code>, <code>events:9</code> and <code>events:11</code>.</p>
+<p>That is how Bombadil works! It reads the page’s edge map when it captures a state, so the coverage of an action arrives with the state after it. Each of the first four actions brought a new coverage record. At the third click the page took the <code>if</code> for the first time, a new edge was reported at the resulting state (<code>events:9</code>), and the failure followed at <code>events:10</code>. After the fourth action, the other 270 actions brought no new coverage record.</p>
+<p>We cannot name the code behind each edge from these numbers. Bombadil numbers an edge by a hash of the block the script left and the block it entered, the same way <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/google/AFL">AFL</a> (American Fuzzy Lop), the coverage-guided fuzzer, numbers its edges.</p>
+<h2 id="taking-the-wheel"><a href="#taking-the-wheel" class="headerlink" title="Taking the wheel"></a>Taking the wheel</h2><p>We now have both things we need for our steering experiment: the site at which Bombadil picks its next action and a state from which we can branch before the failure. Since the page reports an error on the third click, we wanted to see whether we could get Bombadil to reload the page and then wait, rather than click the button a third time. To keep the experiment simple, we changed just two decisions.</p>
+<p>However, knowing the site is not quite enough. We also need to know what values to give Bombadil at that site to make it pick a reload and a wait. Specifically, the decisions we want to change are the picks at the <code>antithesis/bombadil+0xad6acc/5473517a0bc6e308</code> site. The SDK turns a pick’s 64-bit value into a number between 0 and 1, and Bombadil walks its weighted list of actions with it. On this page, with Bombadil’s default weights, a click has a weight of 100, navigation a weight of 10 (only a reload is possible here), and a wait has a weight of 1. So a value below approximately 0.901 selects a click, a value between that and approximately 0.991 selects a reload, and anything higher selects a wait.</p>
+<p>In the original run, the first four picks were 0.725, 0.753, 0.677 and 0.297. All four are below 0.901, so all four were clicks, and the <code>noConsoleErrors</code> property failed at <code>events:10</code>, right after the third click.</p>
+<p>To leave the first two picks alone and change the third and fourth, we went back to the first state boundary (<code>events:2</code>) on a new branch and added a rule at the pick site. Using the <code>--after 2</code> option, the rule skips the first two picks at that site. For the rule’s two values, we picked one number from each of the ranges above: 0.95, which falls between 0.901 and 0.991 and so selects a reload, and 0.995, which is above 0.991 and so selects a wait. The rule takes them as the 64-bit integers that correspond to these numbers.</p>
+<p>We used the <code>machine go</code> command to branch and switch the machine onto the new branch without starting a second machine:</p>
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine go page events:2 --name steered</span><br><span class="line"><span class="term-mark">$</span> machine decisions steered add random antithesis/bombadil+0xad6acc/5473517a0bc6e308 \</span><br><span class="line">    --after 2 --values 17524406870024073216,18354510353341003776</span><br><span class="line"><span class="term-mark">✔</span> Added rule 1</span><br><span class="line"><span class="term-mark">$</span> machine run steered --until &#x27;console~console-error exited&#x27; --within 10m</span><br></pre></td></tr></table></figure>
+
+<p>To have something to compare against, we went back to the same point on a second branch, which we named <code>again</code>, without the rule:</p>
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine go steered events:2 --name again</span><br><span class="line"><span class="term-mark">$</span> machine run again --until &#x27;console~console-error exited&#x27; --within 10m</span><br></pre></td></tr></table></figure>
+
+<p>Note that <code>again</code> is a branch of <code>steered</code>, but it does not have the rule. We added the rule after <code>events:2</code>, and a branch has only what its parent recorded up to the point it starts from.</p>
+<p>Here are the two branches, side by side, showing the picks and events of each:</p>
+<figure class="post-figure">
+<svg viewBox="0 0 760 220" role="img" aria-labelledby="st-title st-desc" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;font-family:inherit">
+<title id="st-title">Two branches from the same state, with and without a rule</title>
+<desc id="st-desc">Both branches start at events:2, Bombadil's first state. The branch again, with no rule, clicks three times, with picks 0.725, 0.753 and 0.677, and noConsoleErrors fails at events:10. The branch steered has a rule that answers the third and fourth picks: it clicks twice, then reloads with pick 0.950 and waits with pick 0.995, both answered by the rule, then clicks three times with picks 0.639, 0.100 and 0.813, and noConsoleErrors fails at events:14.</desc>
+<style>.st-fk{stroke:var(--tf-cta);stroke-width:1.5;stroke-dasharray:5 4}.st-c{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}.st-r{fill:var(--tf-cta);fill-opacity:.15;stroke:var(--tf-cta);stroke-width:1.5}.st-x{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-opacity:.8;stroke-width:1.6}.st-t{fill:currentColor;font-size:13px;font-weight:600}.st-p{fill:currentColor;fill-opacity:.65;font-size:11.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.st-h{fill:currentColor;font-size:15px;font-weight:700}.st-s{fill:currentColor;fill-opacity:.65;font-size:12px;font-style:italic}.st-k{fill:var(--tf-cta);font-size:12.5px;font-weight:600}</style>
+<path class="st-fk" d="M150,40 V206"/><text class="st-k" x="150" y="30" text-anchor="middle">branch at events:2</text>
+<text class="st-h" x="20" y="80">again</text><text class="st-s" x="20" y="97">no rule</text>
+<rect class="st-c" x="165" y="63" width="60" height="34" rx="6"/><text class="st-t" x="195" y="84.5" text-anchor="middle">Click</text><text class="st-p" x="195" y="112" text-anchor="middle">#1 0.725</text>
+<rect class="st-c" x="237" y="63" width="60" height="34" rx="6"/><text class="st-t" x="267" y="84.5" text-anchor="middle">Click</text><text class="st-p" x="267" y="112" text-anchor="middle">#4 0.753</text>
+<rect class="st-c" x="309" y="63" width="60" height="34" rx="6"/><text class="st-t" x="339" y="84.5" text-anchor="middle">Click</text><text class="st-p" x="339" y="112" text-anchor="middle">#7 0.677</text>
+<rect class="st-x" x="381" y="63" width="60" height="34" rx="6"/><text class="st-t" x="411" y="84.5" text-anchor="middle">failed</text><text class="st-p" x="411" y="112" text-anchor="middle">events:10</text>
+<text class="st-h" x="20" y="168">steered</text><text class="st-s" x="20" y="185">rule on picks 3, 4</text>
+<rect class="st-c" x="165" y="151" width="60" height="34" rx="6"/><text class="st-t" x="195" y="172.5" text-anchor="middle">Click</text><text class="st-p" x="195" y="200" text-anchor="middle">#1 0.725</text>
+<rect class="st-c" x="237" y="151" width="60" height="34" rx="6"/><text class="st-t" x="267" y="172.5" text-anchor="middle">Click</text><text class="st-p" x="267" y="200" text-anchor="middle">#4 0.753</text>
+<rect class="st-r" x="309" y="151" width="60" height="34" rx="6"/><text class="st-t" x="339" y="172.5" text-anchor="middle">Reload</text><text class="st-p" x="339" y="200" text-anchor="middle">#7 0.950</text>
+<rect class="st-r" x="381" y="151" width="60" height="34" rx="6"/><text class="st-t" x="411" y="172.5" text-anchor="middle">Wait</text><text class="st-p" x="411" y="200" text-anchor="middle">#8 0.995</text>
+<rect class="st-c" x="453" y="151" width="60" height="34" rx="6"/><text class="st-t" x="483" y="172.5" text-anchor="middle">Click</text><text class="st-p" x="483" y="200" text-anchor="middle">#9 0.639</text>
+<rect class="st-c" x="525" y="151" width="60" height="34" rx="6"/><text class="st-t" x="555" y="172.5" text-anchor="middle">Click</text><text class="st-p" x="555" y="200" text-anchor="middle">#12 0.100</text>
+<rect class="st-c" x="597" y="151" width="60" height="34" rx="6"/><text class="st-t" x="627" y="172.5" text-anchor="middle">Click</text><text class="st-p" x="627" y="200" text-anchor="middle">#15 0.813</text>
+<rect class="st-x" x="669" y="151" width="60" height="34" rx="6"/><text class="st-t" x="699" y="172.5" text-anchor="middle">failed</text><text class="st-p" x="699" y="200" text-anchor="middle">events:14</text>
+</svg>
+<figcaption>The same state, two branches. Under each action is its pick, the decision number and the value. The rule answered the two picks in green. A reload resets the page's count, so noConsoleErrors fails four states later. After the rule, steered's picks 0.639, 0.100 and 0.813 are the original run's fifth, sixth and seventh. The rule replaced two answers and moved no others.</figcaption>
+</figure>
+
+<p>And this is what Bombadil itself wrote, first in the <code>again</code> branch:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">00:00.000 Clicking &lt;button&gt; (x: 24.5, y: 27.5, content: &quot;A&quot;)</span><br><span class="line">00:01.174 Clicking &lt;button&gt; (x: 24.5, y: 27.5, content: &quot;A&quot;)</span><br><span class="line">00:01.384 Clicking &lt;button&gt; (x: 24.5, y: 27.5, content: &quot;A&quot;)</span><br><span class="line">noConsoleErrors was violated:</span><br></pre></td></tr></table></figure>
+
+<p>and in the <code>steered</code> branch:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">00:00.000 Clicking &lt;button&gt; (x: 24.5, y: 27.5, content: &quot;A&quot;)</span><br><span class="line">00:01.108 Clicking &lt;button&gt; (x: 24.5, y: 27.5, content: &quot;A&quot;)</span><br><span class="line">00:01.366 Reloading page</span><br><span class="line">00:01.857 Waiting</span><br><span class="line">00:01.954 Clicking &lt;button&gt; (x: 24.5, y: 27.5, content: &quot;A&quot;)</span><br><span class="line">00:02.176 Clicking &lt;button&gt; (x: 24.5, y: 27.5, content: &quot;A&quot;)</span><br><span class="line">00:02.321 Clicking &lt;button&gt; (x: 24.5, y: 27.5, content: &quot;A&quot;)</span><br><span class="line">noConsoleErrors was violated:</span><br></pre></td></tr></table></figure>
+
+<p>We can see that the reload resulted in the reset of the page’s count, so Bombadil needed three new clicks, and the violation moved from <code>events:10</code> to <code>events:14</code>.</p>
+<p>A few things are worth noticing:</p>
+<ul>
+<li>The <code>again</code> branch follows the original run: the same picks, the same three clicks, the same failure at <code>events:10</code>. With the seed and rules unchanged, the default streams give the same answers.</li>
+<li>The reload and the wait needed no additional random values. A click is followed by two draws at two other sites, which is why the picks are numbered 1, 4, 7, and then 8 and 9 on the steered branch.</li>
+<li>After the rule ran out, the <code>steered</code> branch went on with 0.639, 0.100, 0.813, the original run’s fifth, sixth and seventh picks. Its third and fourth, 0.677 and 0.297, were never used. Each site counts its own decisions, and a rule takes its place in that count, so it replaces just those answers in the site’s stream, even if the new choices lead to different calls later in the run.</li>
+</ul>
+<h2 id="what-we-learned"><a href="#what-we-learned" class="headerlink" title="What we learned"></a>What we learned</h2><p>As we saw in Part 1, few places in Bombadil actually draw random values. In the terminal examples we recorded 10,396 decisions across just seven sites, and in the browser example there were only three. Of those three, only one was responsible for choosing what Bombadil would do next.</p>
+<p>By changing two answers at that site, we got Bombadil to reload the page and wait. When our rule ran out, Bombadil carried on choosing its own actions, and eventually found the same violation. We did not have to modify the specification, let alone Bombadil itself.</p>
+<p>There is something rather nice about being able to return to a point in a recorded test and answer one of its decisions differently. Taking the wheel did not need a fuzzer. It just needed knowing which decision to answer and when!</p>
+<p>There is a broader picture here, and it has little to do with Bombadil in particular. A program can ask for values, tell us something about its state or the properties it has checked, and report the code it reaches. The machine can answer those requests, return to the points at which any of these things happened, and take the run in another direction. Decisions, events, coverage and branching are general-purpose primitives for programmable deterministic exploration. How we put them together is up to us, and Bombadil is one rather nice example of what we can do with them.</p>
+<div style="text-align: center; margin-bottom: 1.5rem">
+<img loading="lazy" decoding="async" alt="Bombadil in a blue starry robe, laughing, holding up a glowing cube with a radiant star inside" style="width: 60%; display: block; margin: 0 auto 0.5rem" src="/images/what-happens-when-bombadil-finds-libvoidstar-cube.jpg">
+<em>Bombadil held the voidstar up to the light. Every question he asked of it, it answered, and it remembered every answer.</em>
+</div>
+
+<h2 id="what’s-next"><a href="#what’s-next" class="headerlink" title="What’s next"></a>What’s next</h2><p>Stay tuned for more adventures with Bombadil. Next we want to show how to walk Bombadil through a page one action at a time, with a catchpoint at the site where it picks its next action. We also want to see what happens when we fork from its state boundaries, reseed the branches and count the failures they find. And on a page with more than one button, we can follow the coverage with <code>--until coverage=+1</code>. And if all this seems complicated, you are not alone: it actually is. But this is where what is hard for a human is easy for an AI agent. Nonetheless, before we give all this power to an agent, we need to understand it ourselves, and we hope these articles help demystify how all of it works under the hood.</p>
+
+        </div>
+        
+        <script>
+        var postSectionSelector = ".post-content h2[id]";
+        /* Highlight the contents link of the section being read. */
+        (function () {
+            var links = document.querySelectorAll(".post-toc .toc-link");
+            var byId = {};
+            links.forEach(function (link) {
+                byId[decodeURIComponent(link.getAttribute("href").slice(1))] = link;
+            });
+            var headings = Array.prototype.filter.call(
+                document.querySelectorAll(postSectionSelector),
+                function (h) { return byId[h.id]; }
+            );
+            if (!("IntersectionObserver" in window) || !headings.length) {
+                return;
+            }
+            var current = null;
+            function activate(id) {
+                if (current) { current.classList.remove("active"); }
+                current = byId[id];
+                if (current) { current.classList.add("active"); }
+            }
+            var observer = new IntersectionObserver(function () {
+                var top = null;
+                headings.forEach(function (h) {
+                    if (h.getBoundingClientRect().top < window.innerHeight * 0.3) { top = h; }
+                });
+                activate(top ? top.id : headings[0].id);
+            }, { rootMargin: "0px 0px -70% 0px", threshold: [0, 1] });
+            headings.forEach(function (h) { observer.observe(h); });
+        })();
+        /* A section title takes the reader back to the contents. */
+        (function () {
+            var contents = document.getElementById("post-contents");
+            document.querySelectorAll(postSectionSelector).forEach(function (h) {
+                h.classList.add("post-section-title");
+                h.setAttribute("title", "Back to contents");
+                h.addEventListener("click", function () {
+                    var top = contents.getBoundingClientRect().top + window.scrollY;
+                    if (window.matchMedia("(min-width: 992px)").matches) {
+                        top = contents.parentElement.getBoundingClientRect().top + window.scrollY;
+                    }
+                    window.scrollTo({ top: Math.max(0, top - 96), behavior: "smooth" });
+                });
+            });
+        })();
+        </script>
+        
+        <div class="handbook-jump">
+            <button type="button" class="handbook-jump-top" onclick="window.scrollTo({ top: 0, behavior: 'instant' });" aria-label="Back to top">
+                <span class="fas fa-chevron-up" aria-hidden="true"></span>
+            </button>
+        </div>
+        <div class="col-12 divider"></div>
+        <div class="post-footer"></div>
+
+        <!-- Read Next Carousel Section -->
+        
+            <div id="readNextCarousel" class="carousel slide col-12" data-ride="carousel" data-interval="5000">
+                <div class="carousel-inner">
+                    
+                        <div class="carousel-item active">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/what-happens-when-bombadil-finds-libvoidstar/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/what-happens-when-bombadil-finds-libvoidstar-card-1200.jpg" class="card-img-top" alt="What Happens When Bombadil Finds libvoidstar?">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">What Happens When Bombadil Finds libvoidstar?</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Once you get Bombadil to find the libvoidstar.so library, it is natural to ask: what can we do with ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/making-bombadil-exclaim-libvoidstar-dlopen-successful-card-1200.jpg" class="card-img-top" alt="Making Bombadil Exclaim: libvoidstar dlopen successful!">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Making Bombadil Exclaim: libvoidstar dlopen successful!</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Did you know that Bombadil tries to reach for the star? Given the mysterious fellow he is, one would...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/why-run-bombadil-in-a-deterministic-hypervisor/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/why-run-bombadil-in-a-deterministic-hypervisor-card-1200.jpg" class="card-img-top" alt="Why Run Bombadil in a Deterministic Hypervisor?">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Why Run Bombadil in a Deterministic Hypervisor?</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Bombadil is a property-based testing tool for web and terminal UIs. It allows you to describe how yo...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/so-we-did-write-a-deterministic-hypervisor/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/so-we-did-write-a-deterministic-hypervisor-card-1200.jpg" class="card-img-top" alt="So We Did Write a Deterministic Hypervisor">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">So We Did Write a Deterministic Hypervisor</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Almost two years ago, which in the age of AI is a long time, we set out to achieve what back then se...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/a-deterministic-hypervisor-how-many-vcpus-can-you-run/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/a-deterministic-hypervisor-how-many-vcpus-can-you-run-card-1200.jpg" class="card-img-top" alt="A Deterministic Hypervisor: How Many vCPUs Can You Run?">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">A Deterministic Hypervisor: How Many vCPUs Can You Run?</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Production software rarely runs on a single CPU. A database sizes its thread pools by the number of ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/a-deterministic-hypervisor-is-execution-really-deterministic/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/a-deterministic-hypervisor-is-execution-really-deterministic-card-1200.jpg" class="card-img-top" alt="A Deterministic Hypervisor: Is Execution Really Deterministic?">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">A Deterministic Hypervisor: Is Execution Really Deterministic?</h3>
+                                            <p class="card-text flex-grow-1">
+                                                When we tell people that a replay in a deterministic hypervisor is the same run, the first question ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/is-it-really-fixed-confirming-a-juicefs-fix-in-a-deterministic-hypervisor/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/is-it-really-fixed-confirming-a-juicefs-fix-in-a-deterministic-hypervisor-card-1200.jpg" class="card-img-top" alt="Is It Really Fixed? Confirming a JuiceFS Fix in a Deterministic Hypervisor">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Is It Really Fixed? Confirming a JuiceFS Fix in a Deterministic Hypervisor</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Back in August, JuiceFS 1.3.1 in our cloud silently started to return different bytes than we wrote,...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/running-jepsen-in-a-deterministic-hypervisor-a-stale-read-that-replays-exactly/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/running-jepsen-in-a-deterministic-hypervisor-a-stale-read-that-replays-exactly-card-1200.jpg" class="card-img-top" alt="Running Jepsen in a Deterministic Hypervisor: A Stale Read That Replays Exactly">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Running Jepsen in a Deterministic Hypervisor: A Stale Read That Replays Exactly</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Jepsen is a well-known framework used for finding bugs in distributed databases, and its approach is...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment-card-1200.jpg" class="card-img-top" alt="Introducing TestFlows Machine: Self-Service Deterministic Simulation Testing Environment">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Introducing TestFlows Machine: Self-Service Deterministic Simulation Testing Environment</h3>
+                                            <p class="card-text flex-grow-1">
+                                                A self-service deterministic simulation testing (DST) environment for developers and AI coding agent...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/testing-super-mario-using-a-behavior-model-autonomously-part1/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/testing-super-mario-using-a-behavior-model-autonomously-part1-card-1200.jpg" class="card-img-top" alt="Testing Super Mario Using a Behavior Model Autonomously (Part 1)">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Testing Super Mario Using a Behavior Model Autonomously (Part 1)</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Autonomous testing is one of the most powerful approaches for exploring vast state spaces in complex...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/testing-super-mario-using-a-behavior-model-autonomously-part2/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/testing-super-mario-using-a-behavior-model-autonomously-part2-card-1200.jpg" class="card-img-top" alt="Testing Super Mario Using a Behavior Model Autonomously (Part 2)">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Testing Super Mario Using a Behavior Model Autonomously (Part 2)</h3>
+                                            <p class="card-text flex-grow-1">
+                                                In Part 1, we built an autonomous system that beat all four levels of Super Mario Bros. without any ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/testing-super-mario-using-a-behavior-model-part1/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/testing-super-mario-using-a-behavior-model-part1-card-1200.jpg" class="card-img-top" alt="Testing Super Mario Using a Behavior Model (Part 1)">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Testing Super Mario Using a Behavior Model (Part 1)</h3>
+                                            <p class="card-text flex-grow-1">
+                                                The classic game Super Mario isn’t just fun to play—it has also become a favorite system for testing...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/testing-super-mario-using-a-behavior-model-part2/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/testing-super-mario-using-a-behavior-model-part2-card-1200.jpg" class="card-img-top" alt="Testing Super Mario Using a Behavior Model (Part 2)">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Testing Super Mario Using a Behavior Model (Part 2)</h3>
+                                            <p class="card-text flex-grow-1">
+                                                When testing complex stateful systems like Super Mario, behavior models can be your secret weapon. T...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/writing-test-programs-not-just-tests/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/writing-test-programs-not-just-tests-card-1200.jpg" class="card-img-top" alt="Writing Test Programs — Not Just Tests">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Writing Test Programs — Not Just Tests</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Have you ever found yourself fighting your test framework? Wasting hours searching for the right plu...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/stop-bashing-bugs-its-all-your-fault/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/stop-bashing-bugs-its-all-your-fault-card-1200.jpg" class="card-img-top" alt="Stop Bashing Bugs – It&#39;s All Your Fault!">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Stop Bashing Bugs – It&#39;s All Your Fault!</h3>
+                                            <p class="card-text flex-grow-1">
+                                                You’re running your tests, and there it is again — a red light, a failing check, you’ve found anothe...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/what-do-condition-proposition-predicate-property-and-invariant-really-mean/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/what-do-condition-proposition-predicate-property-and-invariant-really-mean-card-1200.jpg" class="card-img-top" alt="What Do Condition, Proposition, Predicate, Property, and Invariant Really Mean?">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">What Do Condition, Proposition, Predicate, Property, and Invariant Really Mean?</h3>
+                                            <p class="card-text flex-grow-1">
+                                                In software testing, you often hear terms like “condition,” “proposition,” “predicate,” “property,” ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/transforming-testing-behavior-models-into-formal-models/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/transforming-testing-behavior-models-into-formal-models-card-1200.jpg" class="card-img-top" alt="Transforming Testing Behavior Models into Formal Models">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Transforming Testing Behavior Models into Formal Models</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Most software systems do not come with formal models. However, formal models are invaluable for cons...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/testing-simple-train-control-system-using-formal-description/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/testing-simple-train-control-system-using-formal-description-card-1200.jpg" class="card-img-top" alt="Testing a Simple Train Control System Using Its Formal Description">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Testing a Simple Train Control System Using Its Formal Description</h3>
+                                            <p class="card-text flex-grow-1">
+                                                In our previous post, Decoding Formal Description of a Simple Train Control System, we examined how ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/decoding-formal-description-simple-train-control-system/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/decoding-formal-description-simple-train-control-system-card-1200.jpg" class="card-img-top" alt="Decoding Formal Description of a Simple Train Control System">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Decoding Formal Description of a Simple Train Control System</h3>
+                                            <p class="card-text flex-grow-1">
+                                                In scientific research on software testing, you often come across papers filled with complex mathema...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/using-atomic-propositions-and-equivalence-classes-part1/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/using-atomic-propositions-and-equivalence-classes-part1-card-1200.jpg" class="card-img-top" alt="Using Atomic Propositions and Equivalence Classes (Part 1)">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Using Atomic Propositions and Equivalence Classes (Part 1)</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Atomic propositions and equivalence classes offer a practical solution for making testing manageable...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/using-atomic-propositions-and-equivalence-classes-part2/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/using-atomic-propositions-and-equivalence-classes-part2-card-1200.jpg" class="card-img-top" alt="Using Atomic Propositions and Equivalence Classes (Part 2)">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Using Atomic Propositions and Equivalence Classes (Part 2)</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Building on the foundations from Part 1 🛸, where we introduced atomic propositions and equivalence ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/combinatorial-testing-behavior-model/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/combinatorial-testing-behavior-model-card-1200.jpg" class="card-img-top" alt="Combinatorial Testing: Writing Behavior Model">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Combinatorial Testing: Writing Behavior Model</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Combinatorial testing significantly increases the test coverage of software systems, achieving level...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/sketching-combinations-for-combinatorial-tests/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/sketching-combinations-for-combinatorial-tests-card-1200.jpg" class="card-img-top" alt="Sketching Combinations for Combinatorial Tests">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Sketching Combinations for Combinatorial Tests</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Writing combinatorial tests usually requires that the author of the test plans for combinatorial tes...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/combinatorial-testing-the-introduction/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/combinatorial-testing-the-introduction-card-1200.jpg" class="card-img-top" alt="Combinatorial Testing: The Introduction">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Combinatorial Testing: The Introduction</h3>
+                                            <p class="card-text flex-grow-1">
+                                                According to the US National Institute of Standards and Technology’s (NIST) page on Combinatorial Te...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/bdd-or-not-to-bdd-or-maybe-tdd-or-even-atdd/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/bdd-or-not-to-bdd-or-maybe-tdd-or-even-atdd-card-1200.jpg" class="card-img-top" alt="BDD or Not to BDD, or TDD, or Even ATDD: How Does It Affect Your QA Team?">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">BDD or Not to BDD, or TDD, or Even ATDD: How Does It Affect Your QA Team?</h3>
+                                            <p class="card-text flex-grow-1">
+                                                How do software development processes such as behavior-driven development (BDD), test-driven develop...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/get-your-software-covered-using-covering-arrays/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/get-your-software-covered-using-covering-arrays-card-1200.jpg" class="card-img-top" alt="Get Your Software Covered Using Covering Arrays">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Get Your Software Covered Using Covering Arrays</h3>
+                                            <p class="card-text flex-grow-1">
+                                                For software systems with any non-trivial number of parameters, exhaustively testing all possible co...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/working-with-requirements-just-like-with-code/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/working-with-requirements-just-like-with-code-card-1200.jpg" class="card-img-top" alt="Working With Requirements Just Like With Code">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Working With Requirements Just Like With Code</h3>
+                                            <p class="card-text flex-grow-1">
+                                                “Requirements are the starting point of any design”, this is a quote from the presentation given by ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/how-to-break-your-tests-into-steps/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/how-to-break-your-tests-into-steps-card-1200.jpg" class="card-img-top" alt="Making Your Tests Better or How to Break Your Tests Into Steps">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Making Your Tests Better or How to Break Your Tests Into Steps</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Writing tests is not as easy a task as it may seem at first glance.
+In many cases, writing a good te...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                </div>
+                <!-- Carousel Controls -->
+                <a class="carousel-control-prev" href="#readNextCarousel" role="button" data-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Previous</span>
+                </a>
+                <a class="carousel-control-next" href="#readNextCarousel" role="button" data-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Next</span>
+                </a>
+            </div>
+        
+        <!-- End of Read Next Carousel -->
+    </div>
+</div>
+<script>
+    window.addEventListener("load", function(){
+        // add support to make headers to be clickable
+        document.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach(function(element){
+            element.addEventListener("click", function(event){
+                element_id = element.getAttribute("id");
+                if (element_id) {
+                    window.location = "#" + element_id;
+                }
+            }, true);
+        });
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        var carousel = document.getElementById("readNextCarousel");
+        var touchStartX = 0;
+        var touchEndX = 0;
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) {
+                // Swipe left → Move to next slide
+                var nextBtn = document.querySelector("#readNextCarousel .carousel-control-next");
+                if (nextBtn) nextBtn.click();
+            } else if (touchEndX > touchStartX + 50) {
+                // Swipe right → Move to previous slide
+                var prevBtn = document.querySelector("#readNextCarousel .carousel-control-prev");
+                if (prevBtn) prevBtn.click();
+            }
+        }
+
+        carousel.addEventListener("touchstart", function (event) {
+            touchStartX = event.changedTouches[0].screenX;
+        });
+
+        carousel.addEventListener("touchend", function (event) {
+            touchEndX = event.changedTouches[0].screenX;
+            handleSwipe();
+        });
+    });
+</script>
+
+    </main>
+  </div>
+  
+  <div class="container-footer" id="container-footer">
+    <footer> <div class="container">
+    <a class="footer-mark" href="/" aria-label="TestFlows home"><span class="footer-mark-glyph" aria-hidden="true"></span></a>
+    <div class="site-footer-grid row">
+        <div class="col-6 col-md site-footer-col">
+            <h3>Products</h3>
+            <ul>
+                <li><a href="/framework/">Framework</a></li>
+                <li><a href="/machine/">Machine</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Developers</h3>
+            <ul>
+                <li><a href="/docs/">Docs</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/">PyPI</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://status.testflows.com/">Status</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="/contact.html">Contact</a></li>
+                <li><a href="/legal/">Legal</a></li>
+                <li><a href="/legal/trademark-policy/">Trademark</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Community</h3>
+            <ul>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows">GitHub</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/company/testflows-com-open-source-testing-framework/">LinkedIn</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/TestFlowsOSTF">X</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>AI Agents</h3>
+            <ul>
+                
+                <li><a href="/blog/taking-the-wheel-steering-bombadil-through-libvoidstar.md" title="This page in Markdown">Markdown</a></li>
+                
+                <li><a href="/llms.txt" title="Index of pages (llms.txt)">Index</a></li>
+                <li><a href="/agents.md" title="Guide for agents (agents.md)">Guide</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="site-footer-bottom">
+        <div>
+            Copyright 2020-2026 Katteli Inc. All rights reserved.
+        </div>
+        <div class="site-footer-social">
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/" aria-label="PyPI"><span class="fab fa-python"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/company/testflows-com-open-source-testing-framework/" aria-label="LinkedIn"><span class="fab fa-linkedin"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/TestFlowsOSTF" aria-label="X"><span class="fab fa-x-twitter"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows" aria-label="GitHub"><span class="fab fa-github"></span></a>
+        </div>
+    </div>
+</div>
+ </footer>
+  </div>
+  
+  <script src="/js/jquery-3.4.1.slim.js"></script>
+<script src="/js/popper.min.js"></script>
+<script src="/js/bootstrap/bootstrap.min.js"></script>
+<script src="/js/machine-hero-type.js?v=1796589886242"></script>
+<script src="/js/download-platforms.js?v=1796589886242"></script>
+<script src="/js/anchor-case.js?v=1796589886242"></script>
+
+
+
+
+
+
+<script defer src="/js/vendor/cloudflare-beacon-2026.10.1.min.js" data-cf-beacon='{"token": "ab95920418b1480e9f8458e94fe40615"}'></script>
+
+<script>
+var isInViewport = function (elem) {
+    var bounding = elem.getBoundingClientRect();
+    return (
+        bounding.top >= 0 &&
+        bounding.left >= 0 &&
+        bounding.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+        bounding.right <= (window.innerWidth || document.documentElement.clientWidth)
+    );
+};
+var banner = document.querySelector('.banner');
+if (banner) {
+	window.addEventListener('scroll', function (event) {
+		if (isInViewport(banner)) {
+			banner.classList.remove("not-in-view");
+		} else {
+			banner.classList.add("not-in-view");
+		}
+	}, false);
+}
+// Code block copy: a click on a code block copies its code. Its button is added the first time
+// the pointer reaches the block and is kept, shown by CSS on hover: one listener for the page,
+// and no element added and removed on every pass of the pointer, which on the docs, hundreds
+// of blocks in one long page, made a scroll under the pointer relayout the page again and again.
+(function () {
+    function figureOf(target) {
+        return target && target.closest ? target.closest("figure.highlight") : null;
+    }
+    document.addEventListener("mouseover", function (event) {
+        var figure = figureOf(event.target);
+        if (!figure || figure.querySelector(":scope > .codeblock-copy")) return;
+        var button = document.createElement("button");
+        button.className = "btn codeblock-copy";
+        button.type = "button";
+        button.setAttribute("aria-label", "Copy the code");
+        button.innerHTML = '<i class="fas fa-clipboard" aria-hidden="true"></i>';
+        figure.appendChild(button);
+    });
+    document.addEventListener("click", function (event) {
+        var figure = figureOf(event.target);
+        if (!figure || !navigator.clipboard) return;
+        var code = figure.querySelector(".code");
+        if (!code) return;
+        navigator.clipboard.writeText(code.innerText.trimEnd()).then(function () {
+            var icon = figure.querySelector(":scope > .codeblock-copy i");
+            if (icon) { icon.classList.remove("fa-clipboard"); icon.classList.add("fa-clipboard-check"); }
+            figure.classList.add("copied");
+            setTimeout(function () { figure.classList.remove("copied"); }, 1600);
+        });
+    });
+})();
+
+// Netcup-style menu (Bootstrap collapse) — mobile overlay helpers
+$(function () {
+    var $menu = $('#navbarNav');
+    var $toggler = $('#main-nav .navbar-toggler');
+    if (!$menu.length || !$toggler.length) {
+        return;
+    }
+
+    function setOpen(open) {
+        $toggler.toggleClass('is-open', open);
+        $toggler.attr('aria-expanded', open ? 'true' : 'false');
+        $toggler.attr('aria-label', open ? 'Close menu' : 'Toggle navigation');
+        document.body.classList.toggle('menu-open', open);
+    }
+
+    $menu.on('show.bs.collapse', function () {
+        setOpen(true);
+    });
+    $menu.on('hide.bs.collapse', function () {
+        setOpen(false);
+    });
+
+    $(document).on('keydown.siteMenu', function (event) {
+        if (event.key === 'Escape' && $menu.hasClass('show')) {
+            $menu.collapse('hide');
+        }
+    });
+
+    $menu.on('click', '.nav-link', function () {
+        if (window.matchMedia('(max-width: 991.98px)').matches) {
+            $menu.collapse('hide');
+        }
+    });
+});
+
+// disabling form submissions if there are invalid fields
+(function() {
+    'use strict';
+    window.addEventListener('load', function() {
+      // Fetch all the forms we want to apply custom Bootstrap validation styles to
+      var forms = document.getElementsByClassName('needs-validation');
+      // Loop over them and prevent submission
+      var validation = Array.prototype.filter.call(forms, function(form) {
+        form.addEventListener('submit', function(event) {
+          if (form.checkValidity() === false) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add('was-validated');
+        }, false);
+      });
+    }, false);
+  })();
+
+(function () {
+    var btn = document.getElementById("theme-toggle");
+    var logo = document.getElementById("navbar-logo");
+
+    function currentTheme() {
+        var t = document.documentElement.getAttribute("data-theme");
+        return t === "light" ? "light" : "dark";
+    }
+
+    function syncLogo(theme) {
+        if (!logo) return;
+        var src = theme === "light"
+            ? logo.getAttribute("data-logo-light")
+            : logo.getAttribute("data-logo-dark");
+        if (src && logo.getAttribute("src") !== src) {
+            logo.setAttribute("src", src);
+        }
+    }
+
+    function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        try {
+            localStorage.setItem("tf-theme", theme);
+        } catch (e) {}
+        syncLogo(theme);
+        if (!btn) return;
+        var next = theme === "light" ? "dark" : "light";
+        btn.setAttribute("aria-label", "Switch to " + next + " theme");
+        btn.setAttribute("title", "Switch to " + next + " theme");
+    }
+
+    applyTheme(currentTheme());
+    if (btn) {
+        btn.addEventListener("click", function () {
+            applyTheme(currentTheme() === "light" ? "dark" : "light");
+        });
+    }
+})();
+</script>
+
+</body>
+</html>
+
+

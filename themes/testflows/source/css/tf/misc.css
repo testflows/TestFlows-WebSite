@@ -162,6 +162,13 @@
 /* Styled tables (blog / handbook embeds) */
 .styled-table {
     overflow-x: auto;
+    /* The table's own margin sits inside this scroller, above its scrollbar: room below it too */
+    margin-bottom: 1.25rem;
+}
+
+/* A name in a cell stays whole; the table scrolls rather than break `tetris` in two */
+.styled-table code {
+    white-space: nowrap;
 }
 
 .styled-table.compact table {

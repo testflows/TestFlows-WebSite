@@ -483,6 +483,14 @@ blockquote::-webkit-scrollbar {
     box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
 }
 
+/* A long block in a post, wrapped in <div class="code-max-height">: it scrolls past 377px, a
+   golden step. Its lines start at the top, since centring a block taller than its box puts its
+   first lines out of reach of the scroll. */
+.post-body .code-max-height figure.highlight {
+    max-height: 377px;
+    justify-content: flex-start;
+}
+
 [data-theme="light"] .post-body figure.highlight,
 [data-theme="light"] .download-page figure.highlight {
     box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset;
