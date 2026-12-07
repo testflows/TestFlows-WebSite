@@ -4,13 +4,15 @@
 
 Published 2026-12-06 by Vitaliy Zakaznikov.
 
-Once you get [Bombadil](https://github.com/antithesishq/bombadil) [to find the `libvoidstar.so` library](/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful.md), it is natural to ask: what can we do with it? To answer this question, we will first have to take a little detour into what it means to explore a program in a deterministic environment. If everything is deterministic, how can you explore anything in the first place? Bombadil helps to unravel it. Bombadil is a property-based testing tool for web and terminal user interfaces: it generates actions to exercise a program and checks the program's properties as it goes. When it runs, it asks the `libvoidstar.so` library for a random value every time it needs to make a choice, such as which action it should take next. If it is to resize a terminal, how many rows and columns should it have? Without the library, random values come from `rand::random()` provided by Rust's [`rand`](https://docs.rs/rand/0.8/rand/fn.random.html) crate, which draws them from a random number generator inside Bombadil's own process. With the library in place, each request for a random value goes through the library, and the library answers it. This means that if we go back to a point in the run where Bombadil is about to make a choice and through the library give it a different random value, we could steer the run down a different path.<!-- more -->
+Once you get [Bombadil](https://github.com/antithesishq/bombadil) [to find the `libvoidstar.so` library](/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful.md), it is natural to ask: what can we do with it? Bombadil is a property-based testing tool for web and terminal user interfaces: it generates actions to exercise a program and checks the program's properties as it goes. When it runs, it asks the `libvoidstar.so` library for a random value every time it needs to make a choice, such as which action it should take next. If it is to resize a terminal, how many rows and columns should it have?
+
+Without the library, random values come from `rand::random()` provided by Rust's [`rand`](https://docs.rs/rand/0.8/rand/fn.random.html) crate, which draws them from a random number generator inside Bombadil's own process. With the library in place, each request for a random value goes through the library, and the library answers it. This means that if we go back to a point in the run where Bombadil is about to make a choice and through the library give it a different random value, we could steer the run down a different path. But if everything is deterministic, how can we explore anything in the first place? Bombadil helps to unravel it, but first we will have to take a little detour into what it means to explore a program in a deterministic environment.<!-- more -->
 
 This article will be the first part of a two-part series. In it, we will see how we can observe the records Bombadil leaves in the run through the library. In the second part, [Taking the Wheel: Steering Bombadil Through libvoidstar](/blog/taking-the-wheel-steering-bombadil-through-libvoidstar.md), we will see how we can steer Bombadil's exploration. For consistency, we'll use the same [five terminal examples](/blog/why-run-bombadil-in-a-deterministic-hypervisor.md) we ran before, in addition to a small web page from Bombadil's own [integration tests](https://github.com/antithesishq/bombadil/tree/v0.8.0/lib/bombadil-browser-integration-tests/tests), which provides us with coverage and a failure to steer around. And as before, we will run everything inside [TestFlows Machine](/machine.md) without changing Bombadil or its specifications.
 
 ## Exploration and random numbers
 
-Why should changing a random value take us down a different path if the execution is deterministic? To see why, we need to look at random numbers as inputs to a test.
+To see why changing a random value can take a deterministic run down a different path, we need to look at random numbers as inputs to a test.
 
 In a deterministic machine, a run is an execution of the machine from a particular starting state, and its course is a function of that initial state and its inputs. Start from the same state and give the machine the same inputs, and it does the same thing every time, which is what makes a replay exact. A tester like Bombadil has an input of its own: the stream of random values from which it picks an action, a key to press, or the dimensions of a terminal. The specification tells Bombadil what actions it can take, but the random values guide its choice of action and the values it uses for that action. Of course, we could change the specification, adding an action or widening a range, and Bombadil might reach states it could not reach before. But we are interested in what we can explore without changing the specification. With the program, the specification and the other inputs fixed, we can vary just the stream of random values.
 
@@ -22,13 +24,60 @@ But where should we branch? Bombadil itself gives us a suggestion. As it runs, B
 
 ## What comes through libvoidstar
 
-Inside a machine, `/usr/lib/libvoidstar.so` is Machine's own implementation of the library. It is the interface through which a program talks to the machine as it runs. The interface is part of the Machine SDK, and it accepts the calls Bombadil makes through the Antithesis SDK. When Bombadil calls the library, some calls ask the machine for values and others report what has happened in the test. The machine records every one of these exchanges, along with the point in the run where it happened. That point is an entry of the run log, which numbers everything the machine does in order: each vCPU run, interrupt or device input is one entry. A program can call the library several times while its vCPU runs, so one entry can hold several exchanges. What the machine makes of an exchange depends on the call: the requests for values become decisions, the state boundaries and property reports become events, and the reports of code reached become coverage. We will look at each in turn.
+Every value Bombadil asks for and everything it reports passes through one library, so that is where we look first. Inside a machine, `/usr/lib/libvoidstar.so` is Machine's own implementation of the library. It is the interface through which a program talks to the machine as it runs. The interface is part of the Machine SDK, and it accepts the calls Bombadil makes through the Antithesis SDK. When Bombadil calls the library, some calls ask the machine for values and others report what has happened in the test.
+
+The machine records every one of these exchanges, along with the point in the run where it happened. That point is an entry of the run log, which numbers everything the machine does in order: each vCPU run, interrupt or device input is one entry. A program can call the library several times while its vCPU runs, so one entry can hold several exchanges. What the machine makes of an exchange depends on the call: the requests for values become decisions, the state boundaries and property reports become events, and the reports of code reached become coverage. Here is what Bombadil does, the call it makes for it, and what the run records:
+
+<figure class="post-figure">
+<svg viewBox="0 0 760 312" role="img" aria-labelledby="lv-title lv-desc" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;font-family:inherit">
+<title id="lv-title">Who makes which call into libvoidstar.so</title>
+<desc id="lv-desc">Four rows. Bombadil picks an action and draws its values, in the terminal and the browser, by calling fuzz_get_random, which the run records as a decision at its site. Bombadil captures a new state and calls fuzz_getchar, which the run records as the event machine_state_boundary. Bombadil evaluates a property and calls fuzz_json_data, which the run records as the event antithesis_assert, passed or failed. In the browser only, Bombadil reads the page's new edges and calls notify_coverage, which the run records as a new edge of the module bombadil.tsv.</desc>
+<style>.lv-f{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}.lv-v{fill:var(--tf-cta);fill-opacity:.12;stroke:var(--tf-cta);stroke-width:1.2}.lv-o{fill:none;stroke:currentColor;stroke-opacity:.55;stroke-width:1.4;stroke-dasharray:6 4}.lv-a{fill:none;stroke:var(--tf-cta);stroke-width:1.8}.lv-ah{fill:var(--tf-cta)}.lv-h{fill:currentColor;font-size:15px;font-weight:700}.lv-t{fill:currentColor;font-size:13.5px;font-weight:600}.lv-s{fill:currentColor;fill-opacity:.65;font-size:12px;font-style:italic}.lv-m{fill:currentColor;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
+<text class="lv-h" x="135" y="30" text-anchor="middle">Bombadil</text>
+<text class="lv-h" x="380" y="30" text-anchor="middle">libvoidstar.so</text>
+<text class="lv-h" x="625" y="30" text-anchor="middle">The run records</text>
+<rect class="lv-o" x="290" y="44" width="180" height="256" rx="10"/>
+<rect class="lv-f" x="20" y="56" width="230" height="48" rx="8"/>
+<text class="lv-t" x="135" y="77" text-anchor="middle">Picks and fills an action</text><text class="lv-s" x="135" y="94" text-anchor="middle">terminal and browser</text>
+<path class="lv-a" d="M252,80 H289"/><path class="lv-ah" d="M297,80 l-9,-5 v10 z"/>
+<rect class="lv-v" x="302" y="64" width="156" height="32" rx="6"/><text class="lv-m" x="380" y="84.5" text-anchor="middle">fuzz_get_random</text>
+<path class="lv-a" d="M462,80 H499"/><path class="lv-ah" d="M507,80 l-9,-5 v10 z"/>
+<rect class="lv-f" x="510" y="56" width="230" height="48" rx="8"/>
+<text class="lv-t" x="625" y="77" text-anchor="middle">Decision</text><text class="lv-s" x="625" y="94" text-anchor="middle">answered, recorded at its site</text>
+<rect class="lv-f" x="20" y="118" width="230" height="48" rx="8"/>
+<text class="lv-t" x="135" y="139" text-anchor="middle">Captures a new state</text><text class="lv-s" x="135" y="156" text-anchor="middle">terminal and browser</text>
+<path class="lv-a" d="M252,142 H289"/><path class="lv-ah" d="M297,142 l-9,-5 v10 z"/>
+<rect class="lv-v" x="302" y="126" width="156" height="32" rx="6"/><text class="lv-m" x="380" y="146.5" text-anchor="middle">fuzz_getchar</text>
+<path class="lv-a" d="M462,142 H499"/><path class="lv-ah" d="M507,142 l-9,-5 v10 z"/>
+<rect class="lv-f" x="510" y="118" width="230" height="48" rx="8"/>
+<text class="lv-t" x="625" y="139" text-anchor="middle">Event</text><text class="lv-s" x="625" y="156" text-anchor="middle">{&quot;machine_state_boundary&quot;:{}}</text>
+<rect class="lv-f" x="20" y="180" width="230" height="48" rx="8"/>
+<text class="lv-t" x="135" y="201" text-anchor="middle">Evaluates a property</text><text class="lv-s" x="135" y="218" text-anchor="middle">terminal and browser</text>
+<path class="lv-a" d="M252,204 H289"/><path class="lv-ah" d="M297,204 l-9,-5 v10 z"/>
+<rect class="lv-v" x="302" y="188" width="156" height="32" rx="6"/><text class="lv-m" x="380" y="208.5" text-anchor="middle">fuzz_json_data</text>
+<path class="lv-a" d="M462,204 H499"/><path class="lv-ah" d="M507,204 l-9,-5 v10 z"/>
+<rect class="lv-f" x="510" y="180" width="230" height="48" rx="8"/>
+<text class="lv-t" x="625" y="201" text-anchor="middle">Event</text><text class="lv-s" x="625" y="218" text-anchor="middle">antithesis_assert, passed or failed</text>
+<rect class="lv-f" x="20" y="242" width="230" height="48" rx="8"/>
+<text class="lv-t" x="135" y="263" text-anchor="middle">Reads the page's new edges</text><text class="lv-s" x="135" y="280" text-anchor="middle">browser only</text>
+<path class="lv-a" d="M252,266 H289"/><path class="lv-ah" d="M297,266 l-9,-5 v10 z"/>
+<rect class="lv-v" x="302" y="250" width="156" height="32" rx="6"/><text class="lv-m" x="380" y="270.5" text-anchor="middle">notify_coverage</text>
+<path class="lv-a" d="M462,266 H499"/><path class="lv-ah" d="M507,266 l-9,-5 v10 z"/>
+<rect class="lv-f" x="510" y="242" width="230" height="48" rx="8"/>
+<text class="lv-t" x="625" y="263" text-anchor="middle">Coverage</text><text class="lv-s" x="625" y="280" text-anchor="middle">a new edge of bombadil.tsv</text>
+</svg>
+<figcaption>What Bombadil does, the call it makes into the library for it, and what the run records. Bombadil reports coverage only from a web page, so the last row appears only in the browser.</figcaption>
+</figure>
+
+We will look at each in turn.
 
 ### Decisions
 
 If we are going to change which action Bombadil takes, it would help to distinguish the random draw that picks an action from the draws that supply its parameters. Yet both go through `fuzz_get_random`, which the Antithesis Rust SDK's `AntithesisRng` uses to obtain random values. How can the machine tell them apart?
 
-In Machine, a **decision** is a request for a value: a random number (`fuzz_get_random`), a choice between named options (`fuzz_choose_id`), or bytes of an input (`fuzz_get_bytes_id`). The value the machine returns for a decision is its **answer**, and a decision for a random number is a **draw**. In addition to keeping track of which of these functions was called, the machine also needs to tell apart the places in the program they are called from. So it associates each decision with a **site**, which identifies where in the program the request comes from. A program written against the Machine SDK can explicitly name its sites, with `fuzz_get_random_id("level1/enemy")`. The Antithesis SDK has no such call, so Bombadil names none, and the library names each site from the code that made the call: the program file, the offset of the call in it, and an id computed from the chain of function calls that led there, the call path.
+In Machine, a **decision** is a request for a value: a random number (`fuzz_get_random`), a choice between named options (`fuzz_choose_id`), or bytes of an input (`fuzz_get_bytes_id`). The value the machine returns for a decision is its **answer**, and a decision for a random number is a **draw**.
+
+Knowing which function was called is not enough to tell the draw that picks an action from the draws that fill it in. The machine also needs to know where in the program each call comes from. So it associates each decision with a **site**, which identifies where the request comes from. A program written against the Machine SDK can name its sites explicitly, such as `fuzz_get_random_id("level1/enemy")`. The Antithesis SDK has no such call, so Bombadil names none. Instead, the library names each site from the code that made the call: the program file, the offset of the call in it, and an id of the call path. The **call path** is the chain of function calls that led to the request.
 
 How many such sites does Bombadil have? Here is what we got when we ran all five terminal examples:
 
@@ -121,13 +170,13 @@ Besides knowing where we might branch, events allow us to know whether the branc
 
 Everything we need to identify the violation is in that object, and we can use `machine events` to see it. The command lists it as `failed` because `hit` is true and `condition` is false.
 
-Bombadil evaluates every assertion itself during its run. It constructs one assertion for each property, either one the specification defines or one of Bombadil's defaults, such as `noConsoleErrors`. The machine itself does not evaluate assertions, and the `machine events` command simply reads what the SDK reported. An assertion that has been registered but not yet evaluated shows as `declared`. Once evaluated, it shows as `passed` if its condition held, or `failed` if it did not. The one exception is a `Sometimes` assertion that comes out false: it only needs to hold once, so the command shows it as `unmet` rather than `failed`.
-
-In practice, Bombadil reports only `Always` assertions, so in our runs we see just `passed` and `failed`. And since the SDK reports only a property’s first pass and first failure, the events tell us which properties failed in a given Bombadil process, but not how many times.
+Bombadil evaluates every assertion itself during its run, one for each property, whether the specification defines it or it is one of Bombadil's defaults, such as `noConsoleErrors`. The machine itself does not evaluate assertions, and the `machine events` command simply reads what the SDK reported. Since Bombadil reports only `Always` assertions, in our runs each one is either `passed` or `failed`. And since the SDK reports only a property’s first pass and first failure, the events tell us which properties failed in a given Bombadil process, but not how many times.
 
 ### Coverage
 
-Properties tell us whether a branch led to a violation, but not what code it reached. Two branches may both pass every property Bombadil checks, yet one may have reached parts of the program the other did not. This is where **coverage** comes in. Coverage tells us which parts of the program exploration has reached, and which it has not. The kind of coverage Bombadil reports is edge coverage. The name comes from the control-flow graph, a way to draw the possible paths through a program: blocks of code are the nodes and the transitions between them are the edges. To measure coverage, a program is instrumented, that is, code is added to it that records each edge as the program takes it. An instrumented program numbers its edges, registers them with `init_coverage_module` as a coverage **module**, a group of numbered edges the machine keeps track of, and reports each edge it reaches with `notify_coverage`. What an edge stands for is up to the instrumentation. In Bombadil's case, it is a transition the page's script makes from one block of code to the next, such as from an `if` into its body, so reaching an edge means the script took that path. Here is the click handler of the page in our browser example of Part 2, drawn as such a graph:
+Properties tell us whether a branch led to a violation, but not what code it reached. Two branches may both pass every property Bombadil checks, yet one may have reached parts of the program the other did not. This is where **coverage** comes in. Coverage tells us which parts of the program exploration has reached, and which it has not.
+
+The kind of coverage Bombadil reports is edge coverage. The name comes from the control-flow graph, a way to draw the possible paths through a program: blocks of code are the nodes and the transitions between them are the edges. In Bombadil's case, an edge is a transition the page's script makes from one block of code to the next, such as from an `if` into its body, so reaching an edge means the script took that path. Here is the click handler of the page in our browser example of Part 2, drawn as such a graph:
 
 <figure class="post-figure">
 <svg viewBox="0 0 760 300" role="img" aria-labelledby="cf-title cf-desc" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;font-family:inherit">
@@ -153,7 +202,7 @@ Properties tell us whether a branch led to a violation, but not what code it rea
 <figcaption>The page's click handler as a control-flow graph: its blocks are the nodes, and the transitions between them are the edges. The transition into the body of the <code>if</code> is taken for the first time on the third click.</figcaption>
 </figure>
 
-The machine records each reported edge the first time it appears along a run's history. In that sense, each coverage record is a discovery of a **new edge**.
+To measure coverage, a program is instrumented: code is added to it that records each edge as the program takes it. The instrumented program numbers its edges and registers them with `init_coverage_module`. The machine keeps track of each such group of numbered edges as a coverage **module**. As the program runs, it reports each edge it reaches with `notify_coverage`, and the machine records the edge the first time it appears along a run's history. In that sense, each coverage record is a discovery of a **new edge**.
 
 We will see these records in Part 2, in the browser example, where Bombadil reports the edges of the click handler above. The five terminal examples report none. Bombadil gets its coverage from the JavaScript of the web page it tests, and its terminal driver does not instrument the program it drives. That is why, besides the terminal examples, we also ran a browser example.
 
@@ -172,52 +221,11 @@ ENTRIES           SOURCE     LINE      OUTPUT
 103590            decisions  4         {"decision":4,"site":"0x9df013c974ce0890","value":13884168018884983096,"count":1,"rule":0,"tid":388,"tgid":388,"vcpu":1}
 ```
 
-Each line is one decision. The ENTRIES column is the entry at which it was recorded: the first three decisions were all made at entry 99683, and the fourth at entry 103590. The JSON gives the decision's number, its site, the value Bombadil got back, the site's count before it, the rule that answered it, and the task that asked. The site appears here by its id, a 64-bit hash of its name. A rule is a way to override the answers at a site, which we will use in Part 2, and 0 means the answer came from the default stream. The task is given by its thread id, `tid`, and its process, the thread group `tgid`. We can see that decisions 1 and 4 are at the same site, and its count went from 0 to 1.
+Each line is one decision. The ENTRIES column is the entry at which it was recorded: the first three decisions were all made at entry 99683, and the fourth at entry 103590. The JSON gives the decision's number, its site, the value Bombadil got back, the site's count before it, the rule that answered it, and the task that asked. The site appears here by its id, a 64-bit hash of its name. A rule is a way to override the answers at a site, which we will use in Part 2, and 0 means the answer came from the default stream. The task is given by its thread id, `tid`, and its process, the thread group `tgid`. We can see that decisions 1 and 4 are at the same site, and its count went from 0 to 1. After decision 4, the site has made two decisions, so when it asks again, the machine returns the third value of its default stream.
 
 ## Who makes the calls
 
-We now know what the machine can record through the library and how those records give us points to branch from. But we said we would do all this without changing Bombadil or its specifications. Where, then, do the [calls to the library](/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful.md) come from? In our examples none is written in the specification. Bombadil makes them itself:
-
-<figure class="post-figure">
-<svg viewBox="0 0 760 312" role="img" aria-labelledby="lv-title lv-desc" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;font-family:inherit">
-<title id="lv-title">Who makes which call into libvoidstar.so</title>
-<desc id="lv-desc">Four rows. Bombadil picks an action and draws its values, in the terminal and the browser, by calling fuzz_get_random, which the run records as a decision at its site. Bombadil captures a new state and calls fuzz_getchar, which the run records as the event machine_state_boundary. Bombadil evaluates a property and calls fuzz_json_data, which the run records as the event antithesis_assert, passed or failed. In the browser only, Bombadil reads the page's new edges and calls notify_coverage, which the run records as a new edge of the module bombadil.tsv.</desc>
-<style>.lv-f{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}.lv-v{fill:var(--tf-cta);fill-opacity:.12;stroke:var(--tf-cta);stroke-width:1.2}.lv-o{fill:none;stroke:currentColor;stroke-opacity:.55;stroke-width:1.4;stroke-dasharray:6 4}.lv-a{fill:none;stroke:var(--tf-cta);stroke-width:1.8}.lv-ah{fill:var(--tf-cta)}.lv-h{fill:currentColor;font-size:15px;font-weight:700}.lv-t{fill:currentColor;font-size:13.5px;font-weight:600}.lv-s{fill:currentColor;fill-opacity:.65;font-size:12px;font-style:italic}.lv-m{fill:currentColor;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
-<text class="lv-h" x="135" y="30" text-anchor="middle">Bombadil</text>
-<text class="lv-h" x="380" y="30" text-anchor="middle">libvoidstar.so</text>
-<text class="lv-h" x="625" y="30" text-anchor="middle">The run records</text>
-<rect class="lv-o" x="290" y="44" width="180" height="256" rx="10"/>
-<rect class="lv-f" x="20" y="56" width="230" height="48" rx="8"/>
-<text class="lv-t" x="135" y="77" text-anchor="middle">Picks and fills an action</text><text class="lv-s" x="135" y="94" text-anchor="middle">terminal and browser</text>
-<path class="lv-a" d="M252,80 H289"/><path class="lv-ah" d="M297,80 l-9,-5 v10 z"/>
-<rect class="lv-v" x="302" y="64" width="156" height="32" rx="6"/><text class="lv-m" x="380" y="84.5" text-anchor="middle">fuzz_get_random</text>
-<path class="lv-a" d="M462,80 H499"/><path class="lv-ah" d="M507,80 l-9,-5 v10 z"/>
-<rect class="lv-f" x="510" y="56" width="230" height="48" rx="8"/>
-<text class="lv-t" x="625" y="77" text-anchor="middle">Decision</text><text class="lv-s" x="625" y="94" text-anchor="middle">answered, recorded at its site</text>
-<rect class="lv-f" x="20" y="118" width="230" height="48" rx="8"/>
-<text class="lv-t" x="135" y="139" text-anchor="middle">Captures a new state</text><text class="lv-s" x="135" y="156" text-anchor="middle">terminal and browser</text>
-<path class="lv-a" d="M252,142 H289"/><path class="lv-ah" d="M297,142 l-9,-5 v10 z"/>
-<rect class="lv-v" x="302" y="126" width="156" height="32" rx="6"/><text class="lv-m" x="380" y="146.5" text-anchor="middle">fuzz_getchar</text>
-<path class="lv-a" d="M462,142 H499"/><path class="lv-ah" d="M507,142 l-9,-5 v10 z"/>
-<rect class="lv-f" x="510" y="118" width="230" height="48" rx="8"/>
-<text class="lv-t" x="625" y="139" text-anchor="middle">Event</text><text class="lv-s" x="625" y="156" text-anchor="middle">{&quot;machine_state_boundary&quot;:{}}</text>
-<rect class="lv-f" x="20" y="180" width="230" height="48" rx="8"/>
-<text class="lv-t" x="135" y="201" text-anchor="middle">Evaluates a property</text><text class="lv-s" x="135" y="218" text-anchor="middle">terminal and browser</text>
-<path class="lv-a" d="M252,204 H289"/><path class="lv-ah" d="M297,204 l-9,-5 v10 z"/>
-<rect class="lv-v" x="302" y="188" width="156" height="32" rx="6"/><text class="lv-m" x="380" y="208.5" text-anchor="middle">fuzz_json_data</text>
-<path class="lv-a" d="M462,204 H499"/><path class="lv-ah" d="M507,204 l-9,-5 v10 z"/>
-<rect class="lv-f" x="510" y="180" width="230" height="48" rx="8"/>
-<text class="lv-t" x="625" y="201" text-anchor="middle">Event</text><text class="lv-s" x="625" y="218" text-anchor="middle">antithesis_assert, passed or failed</text>
-<rect class="lv-f" x="20" y="242" width="230" height="48" rx="8"/>
-<text class="lv-t" x="135" y="263" text-anchor="middle">Reads the page's new edges</text><text class="lv-s" x="135" y="280" text-anchor="middle">browser only</text>
-<path class="lv-a" d="M252,266 H289"/><path class="lv-ah" d="M297,266 l-9,-5 v10 z"/>
-<rect class="lv-v" x="302" y="250" width="156" height="32" rx="6"/><text class="lv-m" x="380" y="270.5" text-anchor="middle">notify_coverage</text>
-<path class="lv-a" d="M462,266 H499"/><path class="lv-ah" d="M507,266 l-9,-5 v10 z"/>
-<rect class="lv-f" x="510" y="242" width="230" height="48" rx="8"/>
-<text class="lv-t" x="625" y="263" text-anchor="middle">Coverage</text><text class="lv-s" x="625" y="280" text-anchor="middle">a new edge of bombadil.tsv</text>
-</svg>
-<figcaption>Every call into the library is Bombadil's own. The specification describes the actions and the properties, and Bombadil turns them into decisions and events. Coverage comes from the page, in the browser only.</figcaption>
-</figure>
+We now know what the machine can record through the library and how those records give us points to branch from. But we said we would do all this without changing Bombadil or its specifications. Where, then, do the [calls to the library](/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful.md) come from? In our examples none is written in the specification. Bombadil makes them all itself, as the figure at the start of the previous section shows.
 
 Take a generator such as `{ Text: [1, 10] }`, which asks for text of 1 to 10 characters. It tells Bombadil what sort of text to generate, but not which text. The specification works this way throughout: it describes a tree of actions with integer weights, which make some actions more likely to be picked than others, and leaves the choosing to Bombadil. The JavaScript in these specifications never draws a random value of its own. Bombadil picks from the tree and generates the values itself, which is why every decision site we found is in Bombadil and none is in the specifications.
 

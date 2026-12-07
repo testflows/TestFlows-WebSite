@@ -13,7 +13,7 @@ icon: fas fa-glasses pt-5 pb-5
 
 [Bombadil](https://github.com/antithesishq/bombadil) is a property-based testing tool for web and terminal UIs. It allows you to describe how your application should behave and what actions can be taken to interact with it using a TypeScript specification. Bombadil uses this specification to explore your application, selecting and performing actions based on its current state while checking your properties along the way. You can run it in your local development environment, in CI, or inside Antithesis. Naturally, we also wanted to see how it would run inside Machine, our deterministic hypervisor behind the [TestFlows Machine](/machine/) simulation testing environment. Inside Antithesis, though, Bombadil runs differently because it is [integrated with their fuzzer](https://github.com/antithesishq/bombadil/pull/257). What we can do is run Bombadil much as you would run it locally, but deterministically.<!-- more -->
 
-Why would we want to do that? Simple. When Bombadil finds a violation, its [reproduce](https://antithesishq.github.io/bombadil/terminal/4.1-reproducing-violations.html#reproducing-violations) option allows you to play back the same sequence of actions, but reproduction is only best-effort because giving a program the same input doesn't necessarily mean you'll get the same output. However, by running both Bombadil and the application it tests inside a deterministic hypervisor, we can replay the whole run and any failures exactly, not just the actions Bombadil took.
+Why would we want to do that? Simple. When Bombadil finds a violation, its [reproduce](https://antithesishq.github.io/bombadil/terminal/4.1-reproducing-violations.html#reproducing-violations) option allows you to play back the same sequence of actions, but reproduction is only best-effort because playing back the same actions does not necessarily reproduce the conditions under which the program originally ran. However, by running both Bombadil and the application it tests inside a deterministic hypervisor, we can replay the whole run and any failures exactly, not just the actions Bombadil took.
 
 ## The setup
 
@@ -37,7 +37,7 @@ Of the five examples, the TigerBeetle example needed a little extra work. It tur
 
 > You can find the complete example in our public repository under [examples/compose/bombadil](https://github.com/testflows/Machine/tree/main/examples/compose/bombadil).
 
-We put all five examples into a single Docker container, built a disk from it, and ran the examples unchanged, one after another, inside the machine using the following commands:
+We put all five examples into a single Docker container. Then we created a session, which holds the machines we create, built a disk from the Compose environment, created a machine from that disk, and ran the examples in it unchanged, one after another:
 
 ```
 $ docker compose build
@@ -47,7 +47,7 @@ $ machine create bombadil --disk bombadil --cpus 2 --mem 2560
 $ machine run bombadil --until halted --within 15m
 ```
 
-For testing, we gave each example 20 seconds of machine time. The whole run took 194.9 seconds and had 2,316,101 entries.
+For testing, we gave each example 20 seconds of machine time. The whole run took 194.9 seconds and had 2,316,101 entries. An entry is one numbered step of the run log: a vCPU run, an interrupt or a device input.
 
 A great feature of Bombadil is that it logs every screen it samples and every action it takes. By collecting the screen log and trace for each example as output files of the run, we could go back and see what Bombadil saw at the sampled points in the run.
 
@@ -258,14 +258,16 @@ Here is what is wrong in each of the six violations:
 
 Running someone else's testing tool is also a good way to test our own. We found a few things in Machine that needed improvement.
 
-For example, reading the screen log was slow. We also found that the default 256M of memory for the run was not enough when we included TigerBeetle, and nothing told us that memory was the problem.
+For example, reading the screen log was slow. We also found that the default 256 MB of memory for the run was not enough when we included TigerBeetle, and nothing told us that memory was the problem.
 
-We also ran into an issue with `MACHINE_OUTPUT_DIR`. We save files written there with the run as they are being written, but when we tried to read one back from inside the machine, we got an empty file, even though we hadn't written it into the drop folder. Not quite what you expect when a script is waiting for something to appear in its own log.
+We also ran into an issue with `MACHINE_OUTPUT_DIR`. We save files written there with the run as they are being written, but when we tried to read one back from inside the machine, we got an empty file, even though we hadn't written it into the drop directory. Not quite what you expect when a script is waiting for something to appear in its own log.
 
 We fixed two of these. Reading a large output got a lot faster, and a file written to `MACHINE_OUTPUT_DIR` can now be read back from inside the machine. We are now working on telling you when a machine is short of memory.
 
 ## What's next
 
 One of the main use cases for Bombadil is testing web UIs through a browser. We want to try that too, with a full web application running inside the machine. We will also add support for the Antithesis interface, using their [stub library](https://github.com/antithesishq/antithesis_stub).
+
+> Update: we did both, though not quite as planned. The public stub turned out not to be enough, so Machine serves its own `libvoidstar.so`, as we describe in [Making Bombadil Exclaim: libvoidstar dlopen successful!](/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful/). We then looked at what Bombadil records through it in [What Happens When Bombadil Finds libvoidstar?](/blog/what-happens-when-bombadil-finds-libvoidstar/), and steered it through a small web page in [Taking the Wheel: Steering Bombadil Through libvoidstar](/blog/taking-the-wheel-steering-bombadil-through-libvoidstar/).
 
 If you have Bombadil specifications of your own, we'd love for you to try running them in Machine. Our example is a good place to start. You can [sign up](/machine/portal/signup/) for free, and if you need a bigger session for your project, just drop us a note at [contact@testflows.com](mailto:contact@testflows.com).

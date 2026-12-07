@@ -4,65 +4,11 @@
 
 Published 2026-12-06 by Vitaliy Zakaznikov.
 
-In [What Happens When Bombadil Finds libvoidstar?](/blog/what-happens-when-bombadil-finds-libvoidstar.md), the first part of this two-part series, we looked at what the run records once [Bombadil](https://github.com/antithesishq/bombadil) finds the `libvoidstar.so` library. Every request Bombadil makes for a random value is a decision, which in this case we call a draw. Each decision has a site that identifies where in the program the request comes from, and the value the machine returns is the decision's answer. Every state boundary and property result Bombadil reports becomes an event, and every new edge it reports from a web page's script becomes a coverage record. Each of these records is a point in the run that we can branch from. In the terminal examples, we also found the one site at which Bombadil picks its next action. Now we want to use all of this to steer Bombadil's exploration: go back to a point where it is about to pick an action, answer that decision differently, and see where the run goes.<!-- more -->
+In [What Happens When Bombadil Finds libvoidstar?](/blog/what-happens-when-bombadil-finds-libvoidstar.md), the first part of this two-part series, we looked at what the run records once [Bombadil](https://github.com/antithesishq/bombadil) finds the `libvoidstar.so` library. Every request Bombadil makes for a random value is a decision, which in this case we call a draw. Each decision has a site that identifies where in the program the request comes from, and the value the machine returns is the decision's answer. Every state boundary and property result Bombadil reports becomes an event, and every new edge it reports from a web page's script becomes a coverage record. Each of these records is a point in the run that we can branch from.
+
+In the terminal examples, we also found the one site at which Bombadil picks its next action. Now we want to use all of this to steer Bombadil's exploration: go back to a point where it is about to pick an action, answer that decision differently, and see where the run goes.<!-- more -->
 
 For our steering example, we will use a small web page from Bombadil's own [integration tests](https://github.com/antithesishq/bombadil/tree/v0.8.0/lib/bombadil-browser-integration-tests/tests), which provides us with coverage and a failure to steer around. And as before, we run everything inside [TestFlows Machine](/machine.md) without changing Bombadil or its specifications.
-
-## From watching to controlling
-
-So how can we move from watching to controlling and steering Bombadil's exploration? Say Bombadil has just captured a page and is about to pick its next action. We can branch from that state and see what happens if it gets different random values. Since the default stream of values at each site is computed from the run's seed, the simplest way to do that is to give the branch a different seed. For example, if we call the branch `reseeded`, we can give it the seed 7:
-
-```
-$ machine decisions reseeded seed 7
-```
-
-This changes the default stream of every site from that point on. But what if we already know which action we want Bombadil to take? Rather than trying different seeds until it happens to pick that action, we can add a rule. A rule supplies our own answers to the decisions at a particular site, in place of the site's default stream. It takes a list of values and gives them in order, optionally skipping a number of decisions first (`--after`) or matching only a particular program or task (`--in`). Once the list is exhausted, that rule no longer matches and, in the absence of another matching rule, the site's default stream takes over. We will do just that in the browser example that we picked.
-
-We can even wait for Bombadil to request a random value before deciding what that value should be. For this we can use a catchpoint. A catchpoint stops the run with the request made but not yet answered, so we can decide what answer to give before Bombadil continues. For example, here is how to catch the next random draw at a specific site, one we will find in the browser run below:
-
-```
-$ machine catch page add random antithesis/bombadil+0xad6acc/5473517a0bc6e308
-```
-
-When the catchpoint is hit, the run stops, and we can add a rule to answer the pending request for a random value (the decision). If we add none, the default stream answers it when the run continues. If we are more interested in what Bombadil finds than in what it asks, we can stop at events and new edges too, using the `catch add event` and `catch add coverage` commands.
-
-Here is how the three compare at the site where Bombadil picks its next action. We call a draw at that site a **pick**, to tell it apart from the draws that supply an action's parameters. The values are the first five picks of the browser example below:
-
-<figure class="post-figure">
-<svg viewBox="0 0 760 282" role="img" aria-labelledby="ct-title ct-desc" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;font-family:inherit">
-<title id="ct-title">A new seed, a rule and a catchpoint at one site</title>
-<desc id="ct-desc">Five picks at one site. With seed 0, the original run, the picks are 0.725, 0.753, 0.677, 0.297 and 0.639. A new seed changes the default stream of every site. A rule with --after 2 answers the third and fourth picks with 0.950 and 0.995, and the fifth is 0.639 again, from the default stream. A catchpoint stops the run at the third pick, before it is answered, and the run makes no later picks until it is continued.</desc>
-<style>.ct-c{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}.ct-r{fill:var(--tf-cta);fill-opacity:.15;stroke:var(--tf-cta);stroke-width:1.5}.ct-x{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-opacity:.8;stroke-width:1.6}.ct-e{fill:none;stroke:currentColor;stroke-opacity:.25;stroke-width:1.2;stroke-dasharray:4 4}.ct-v{fill:currentColor;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.ct-t{fill:currentColor;font-size:13px;font-weight:600}.ct-n{fill:currentColor;fill-opacity:.55;font-size:12px}.ct-h{fill:currentColor;font-size:15px;font-weight:700}.ct-s{fill:currentColor;fill-opacity:.65;font-size:12px;font-style:italic}</style>
-<text class="ct-n" x="246" y="36" text-anchor="middle">pick 1</text><text class="ct-n" x="350" y="36" text-anchor="middle">pick 2</text><text class="ct-n" x="454" y="36" text-anchor="middle">pick 3</text><text class="ct-n" x="558" y="36" text-anchor="middle">pick 4</text><text class="ct-n" x="662" y="36" text-anchor="middle">pick 5</text>
-<text class="ct-h" x="20" y="66">seed 0</text><text class="ct-s" x="20" y="83">the original run</text>
-<rect class="ct-c" x="200" y="50" width="92" height="34" rx="6"/><text class="ct-v" x="246" y="71.5" text-anchor="middle">0.725</text>
-<rect class="ct-c" x="304" y="50" width="92" height="34" rx="6"/><text class="ct-v" x="350" y="71.5" text-anchor="middle">0.753</text>
-<rect class="ct-c" x="408" y="50" width="92" height="34" rx="6"/><text class="ct-v" x="454" y="71.5" text-anchor="middle">0.677</text>
-<rect class="ct-c" x="512" y="50" width="92" height="34" rx="6"/><text class="ct-v" x="558" y="71.5" text-anchor="middle">0.297</text>
-<rect class="ct-c" x="616" y="50" width="92" height="34" rx="6"/><text class="ct-v" x="662" y="71.5" text-anchor="middle">0.639</text>
-<text class="ct-h" x="20" y="126">new seed</text><text class="ct-s" x="20" y="143">every site's stream</text>
-<rect class="ct-r" x="200" y="110" width="92" height="34" rx="6"/><text class="ct-v" x="246" y="131.5" text-anchor="middle">a</text>
-<rect class="ct-r" x="304" y="110" width="92" height="34" rx="6"/><text class="ct-v" x="350" y="131.5" text-anchor="middle">b</text>
-<rect class="ct-r" x="408" y="110" width="92" height="34" rx="6"/><text class="ct-v" x="454" y="131.5" text-anchor="middle">c</text>
-<rect class="ct-r" x="512" y="110" width="92" height="34" rx="6"/><text class="ct-v" x="558" y="131.5" text-anchor="middle">d</text>
-<rect class="ct-r" x="616" y="110" width="92" height="34" rx="6"/><text class="ct-v" x="662" y="131.5" text-anchor="middle">e</text>
-<text class="ct-h" x="20" y="186">rule</text><text class="ct-s" x="20" y="203">this site, --after 2</text>
-<rect class="ct-c" x="200" y="170" width="92" height="34" rx="6"/><text class="ct-v" x="246" y="191.5" text-anchor="middle">0.725</text>
-<rect class="ct-c" x="304" y="170" width="92" height="34" rx="6"/><text class="ct-v" x="350" y="191.5" text-anchor="middle">0.753</text>
-<rect class="ct-r" x="408" y="170" width="92" height="34" rx="6"/><text class="ct-v" x="454" y="191.5" text-anchor="middle">0.950</text>
-<rect class="ct-r" x="512" y="170" width="92" height="34" rx="6"/><text class="ct-v" x="558" y="191.5" text-anchor="middle">0.995</text>
-<rect class="ct-c" x="616" y="170" width="92" height="34" rx="6"/><text class="ct-v" x="662" y="191.5" text-anchor="middle">0.639</text>
-<text class="ct-h" x="20" y="246">catchpoint</text><text class="ct-s" x="20" y="263">stops at a request</text>
-<rect class="ct-c" x="200" y="230" width="92" height="34" rx="6"/><text class="ct-v" x="246" y="251.5" text-anchor="middle">0.725</text>
-<rect class="ct-c" x="304" y="230" width="92" height="34" rx="6"/><text class="ct-v" x="350" y="251.5" text-anchor="middle">0.753</text>
-<rect class="ct-x" x="408" y="230" width="92" height="34" rx="6"/><text class="ct-t" x="454" y="251.5" text-anchor="middle">stopped</text>
-<rect class="ct-e" x="512" y="230" width="92" height="34" rx="6"/>
-<rect class="ct-e" x="616" y="230" width="92" height="34" rx="6"/>
-</svg>
-<figcaption>Five picks at one site. A new seed changes the default stream of every site; the letters stand for values we did not record. A rule answers only the picks it names, here the third and fourth, and the default stream answers the rest, so the fifth pick is 0.639 again. A catchpoint changes no answer: the run stops at the third request, before it is answered.</figcaption>
-</figure>
-
-Changing the seed or adding a rule does not make the run any less reproducible. The run log keeps each seed and each rule at the point it was given, so a replay answers every decision the same way, and a branch inherits the seed and rules in effect at the point from which it branches. So changes we make on a branch do not affect its parent or other existing branches.
 
 ## Using the browser example
 
@@ -110,7 +56,7 @@ antithesis/bombadil+0xaebc36/784f0dd74ac97035        252  /nix/store/ii9fkhfwc1a
 Showing 3/3
 ```
 
-As we can see above, there are only three sites. To find the one that picks the action, we can count as we did in Part 1: one site draws once for every state Bombadil captured, except the last. The run has 281 events. Take away the SDK's announcement and the five assertion results, and 275 are state boundaries, so 275 states and 274 actions. The first site in the table, `antithesis/bombadil+0xad6acc/5473517a0bc6e308`, drew exactly 274 times. That is the site where Bombadil picks its next action, and its draws are the picks. The other two sites share a call location in Bombadil but are reached by two different call paths. Each draws once for every click, 252 times. A reload or a wait takes no additional draws beyond the pick. So 252 of the 274 actions were clicks. Not too surprising for a page with one button. The order of the decisions agrees. In the run's first four decisions, which we listed in Part 1, the first pick, a click, is followed by one draw at each of the other two sites before the next pick. In the branch we steer below, the reload and the wait are each followed directly by the next pick.
+As we can see above, there are only three sites. To find the one that picks the action, we can count as we did in Part 1: one site draws once for every state Bombadil captured, except the last. The run has 281 events. Take away the SDK's announcement and the five assertion results, and 275 are state boundaries, so 275 states and 274 actions. The first site in the table, `antithesis/bombadil+0xad6acc/5473517a0bc6e308`, drew exactly 274 times. That is the site where Bombadil picks its next action. We will call a draw at that site a **pick**, to tell it apart from the draws that supply an action's parameters. The other two sites share a call location in Bombadil but are reached by two different call paths. Each draws once for every click, 252 times. A reload or a wait takes no additional draws beyond the pick. So 252 of the 274 actions were clicks. Not too surprising for a page with one button. The order of the decisions agrees. In the run's first four decisions, which we listed in Part 1, the first pick, a click, is followed by one draw at each of the other two sites before the next pick. In the branch we steer below, the reload and the wait are each followed directly by the next pick.
 
 Here is where the 778 draws come from:
 
@@ -192,9 +138,67 @@ That is how Bombadil works! It reads the page's edge map when it captures a stat
 
 We cannot name the code behind each edge from these numbers. Bombadil numbers an edge by a hash of the block the script left and the block it entered, the same way [AFL](https://github.com/google/AFL) (American Fuzzy Lop), the coverage-guided fuzzer, numbers its edges.
 
+## From watching to controlling
+
+We now have the two things we need to steer Bombadil: the site at which it picks its next action, and a state from which we can branch before the failure. So how can we move from watching to controlling Bombadil's exploration?
+
+Say Bombadil has just captured a page, as it has at `events:2`, and is about to pick its next action. We can branch from that state and see what happens if it gets different random values. Since the default stream of values at each site is computed from the run's seed, the simplest way to do that is to give the branch a different seed. For example, if we call the branch `reseeded`, we can give it the seed 7:
+
+```
+$ machine decisions reseeded seed 7
+```
+
+This changes the default stream of every site from that point on. But what if we already know which action we want Bombadil to take? Rather than trying different seeds until it happens to pick that action, we can add a rule. A rule supplies our own answers to the decisions at a particular site, in place of the site's default stream. It takes a list of values and gives them in order, optionally skipping a number of decisions first (`--after`) or matching only a particular program or task (`--in`). Once the list is exhausted, that rule no longer matches and, in the absence of another matching rule, the site's default stream takes over. This is what we will do in our experiment.
+
+We can even wait for Bombadil to request a random value before deciding what that value should be. For this we can use a catchpoint. A catchpoint stops the run with the request made but not yet answered, so we can decide what answer to give before Bombadil continues. For example, here is how to catch the next pick, the next draw at the pick site we just found:
+
+```
+$ machine catch page add random antithesis/bombadil+0xad6acc/5473517a0bc6e308
+```
+
+When the catchpoint is hit, the run stops, and we can add a rule to answer the pending request for a random value (the decision). If we add none, the default stream answers it when the run continues. If we are more interested in what Bombadil finds than in what it asks, we can stop at events and new edges too, using the `catch add event` and `catch add coverage` commands.
+
+Here is how the three compare, using the first five picks of the original run:
+
+<figure class="post-figure">
+<svg viewBox="0 0 760 282" role="img" aria-labelledby="ct-title ct-desc" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;font-family:inherit">
+<title id="ct-title">A new seed, a rule and a catchpoint at one site</title>
+<desc id="ct-desc">Five picks at one site. With seed 0, the original run, the picks are 0.725, 0.753, 0.677, 0.297 and 0.639. A new seed changes the default stream of every site. A rule with --after 2 answers the third and fourth picks with 0.950 and 0.995, and the fifth is 0.639 again, from the default stream. A catchpoint stops the run at the third pick, before it is answered, and the run makes no later picks until it is continued.</desc>
+<style>.ct-c{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}.ct-r{fill:var(--tf-cta);fill-opacity:.15;stroke:var(--tf-cta);stroke-width:1.5}.ct-x{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-opacity:.8;stroke-width:1.6}.ct-e{fill:none;stroke:currentColor;stroke-opacity:.25;stroke-width:1.2;stroke-dasharray:4 4}.ct-v{fill:currentColor;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.ct-t{fill:currentColor;font-size:13px;font-weight:600}.ct-n{fill:currentColor;fill-opacity:.55;font-size:12px}.ct-h{fill:currentColor;font-size:15px;font-weight:700}.ct-s{fill:currentColor;fill-opacity:.65;font-size:12px;font-style:italic}</style>
+<text class="ct-n" x="246" y="36" text-anchor="middle">pick 1</text><text class="ct-n" x="350" y="36" text-anchor="middle">pick 2</text><text class="ct-n" x="454" y="36" text-anchor="middle">pick 3</text><text class="ct-n" x="558" y="36" text-anchor="middle">pick 4</text><text class="ct-n" x="662" y="36" text-anchor="middle">pick 5</text>
+<text class="ct-h" x="20" y="66">seed 0</text><text class="ct-s" x="20" y="83">the original run</text>
+<rect class="ct-c" x="200" y="50" width="92" height="34" rx="6"/><text class="ct-v" x="246" y="71.5" text-anchor="middle">0.725</text>
+<rect class="ct-c" x="304" y="50" width="92" height="34" rx="6"/><text class="ct-v" x="350" y="71.5" text-anchor="middle">0.753</text>
+<rect class="ct-c" x="408" y="50" width="92" height="34" rx="6"/><text class="ct-v" x="454" y="71.5" text-anchor="middle">0.677</text>
+<rect class="ct-c" x="512" y="50" width="92" height="34" rx="6"/><text class="ct-v" x="558" y="71.5" text-anchor="middle">0.297</text>
+<rect class="ct-c" x="616" y="50" width="92" height="34" rx="6"/><text class="ct-v" x="662" y="71.5" text-anchor="middle">0.639</text>
+<text class="ct-h" x="20" y="126">new seed</text><text class="ct-s" x="20" y="143">every site's stream</text>
+<rect class="ct-r" x="200" y="110" width="92" height="34" rx="6"/><text class="ct-v" x="246" y="131.5" text-anchor="middle">a</text>
+<rect class="ct-r" x="304" y="110" width="92" height="34" rx="6"/><text class="ct-v" x="350" y="131.5" text-anchor="middle">b</text>
+<rect class="ct-r" x="408" y="110" width="92" height="34" rx="6"/><text class="ct-v" x="454" y="131.5" text-anchor="middle">c</text>
+<rect class="ct-r" x="512" y="110" width="92" height="34" rx="6"/><text class="ct-v" x="558" y="131.5" text-anchor="middle">d</text>
+<rect class="ct-r" x="616" y="110" width="92" height="34" rx="6"/><text class="ct-v" x="662" y="131.5" text-anchor="middle">e</text>
+<text class="ct-h" x="20" y="186">rule</text><text class="ct-s" x="20" y="203">this site, --after 2</text>
+<rect class="ct-c" x="200" y="170" width="92" height="34" rx="6"/><text class="ct-v" x="246" y="191.5" text-anchor="middle">0.725</text>
+<rect class="ct-c" x="304" y="170" width="92" height="34" rx="6"/><text class="ct-v" x="350" y="191.5" text-anchor="middle">0.753</text>
+<rect class="ct-r" x="408" y="170" width="92" height="34" rx="6"/><text class="ct-v" x="454" y="191.5" text-anchor="middle">0.950</text>
+<rect class="ct-r" x="512" y="170" width="92" height="34" rx="6"/><text class="ct-v" x="558" y="191.5" text-anchor="middle">0.995</text>
+<rect class="ct-c" x="616" y="170" width="92" height="34" rx="6"/><text class="ct-v" x="662" y="191.5" text-anchor="middle">0.639</text>
+<text class="ct-h" x="20" y="246">catchpoint</text><text class="ct-s" x="20" y="263">stops at a request</text>
+<rect class="ct-c" x="200" y="230" width="92" height="34" rx="6"/><text class="ct-v" x="246" y="251.5" text-anchor="middle">0.725</text>
+<rect class="ct-c" x="304" y="230" width="92" height="34" rx="6"/><text class="ct-v" x="350" y="251.5" text-anchor="middle">0.753</text>
+<rect class="ct-x" x="408" y="230" width="92" height="34" rx="6"/><text class="ct-t" x="454" y="251.5" text-anchor="middle">stopped</text>
+<rect class="ct-e" x="512" y="230" width="92" height="34" rx="6"/>
+<rect class="ct-e" x="616" y="230" width="92" height="34" rx="6"/>
+</svg>
+<figcaption>Five picks at one site. A new seed changes the default stream of every site; the letters stand for values we did not record. A rule answers only the picks it names, here the third and fourth, and the default stream answers the rest, so the fifth pick is 0.639 again. A catchpoint changes no answer: the run stops at the third request, before it is answered.</figcaption>
+</figure>
+
+Changing the seed or adding a rule does not make the run any less reproducible. The run log keeps each seed and each rule at the point it was given, so a replay answers every decision the same way, and a branch inherits the seed and rules in effect at the point from which it branches. So changes we make on a branch do not affect its parent or other existing branches.
+
 ## Taking the wheel
 
-We now have both things we need for our steering experiment: the site at which Bombadil picks its next action and a state from which we can branch before the failure. Since the page reports an error on the third click, we wanted to see whether we could get Bombadil to reload the page and then wait, rather than click the button a third time. To keep the experiment simple, we changed just two decisions.
+Now we can put all of this together in our steering experiment. Since the page reports an error on the third click, we wanted to see whether we could get Bombadil to reload the page and then wait, rather than click the button a third time. To keep the experiment simple, we changed just two decisions.
 
 However, knowing the site is not quite enough. We also need to know what values to give Bombadil at that site to make it pick a reload and a wait. Specifically, the decisions we want to change are the picks at the `antithesis/bombadil+0xad6acc/5473517a0bc6e308` site. The SDK hands Bombadil each pick as a 64-bit value, and the `rand` crate inside Bombadil turns it into a number between 0 and 1, which amounts to approximately dividing it by 2<sup>64</sup>. Bombadil then gives each action a share of the range from 0 to 1 in proportion to its weight, and takes the action whose range the number falls in.
 

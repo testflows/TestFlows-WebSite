@@ -1,7 +1,11 @@
-https://testflows.com/blog/what-happens-when-bombadil-finds-libvoidstar/
-https://testflows.com/blog/what-happens-when-bombadil-finds-libvoidstar.md
+https://testflows.com/blog/why-run-bombadil-in-a-deterministic-hypervisor/
+https://testflows.com/blog/why-run-bombadil-in-a-deterministic-hypervisor.md
+https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful/
+https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful.md
 https://testflows.com/blog/taking-the-wheel-steering-bombadil-through-libvoidstar/
 https://testflows.com/blog/taking-the-wheel-steering-bombadil-through-libvoidstar.md
+https://testflows.com/blog/what-happens-when-bombadil-finds-libvoidstar/
+https://testflows.com/blog/what-happens-when-bombadil-finds-libvoidstar.md
 https://testflows.com/docs/machine/
 https://testflows.com/docs/machine.md
 https://testflows.com/docs/framework/
@@ -24,8 +28,6 @@ https://testflows.com/blog/using-atomic-propositions-and-equivalence-classes-par
 https://testflows.com/blog/using-atomic-propositions-and-equivalence-classes-part1.md
 https://testflows.com/blog/what-do-condition-proposition-predicate-property-and-invariant-really-mean/
 https://testflows.com/blog/what-do-condition-proposition-predicate-property-and-invariant-really-mean.md
-https://testflows.com/blog/why-run-bombadil-in-a-deterministic-hypervisor/
-https://testflows.com/blog/why-run-bombadil-in-a-deterministic-hypervisor.md
 https://testflows.com/blog/testing-super-mario-using-a-behavior-model-part1/
 https://testflows.com/blog/testing-super-mario-using-a-behavior-model-part1.md
 https://testflows.com/blog/how-to-break-your-tests-into-steps/
@@ -36,8 +38,6 @@ https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomous
 https://testflows.com/blog/testing-super-mario-using-a-behavior-model-autonomously-part1.md
 https://testflows.com/blog/working-with-requirements-just-like-with-code/
 https://testflows.com/blog/working-with-requirements-just-like-with-code.md
-https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful/
-https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful.md
 https://testflows.com/blog/a-deterministic-hypervisor-is-execution-really-deterministic/
 https://testflows.com/blog/a-deterministic-hypervisor-is-execution-really-deterministic.md
 https://testflows.com/blog/bdd-or-not-to-bdd-or-maybe-tdd-or-even-atdd/

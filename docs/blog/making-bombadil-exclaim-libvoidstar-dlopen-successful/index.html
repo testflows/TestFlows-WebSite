@@ -74,7 +74,7 @@
 <meta property="article:author" content="Vitaliy Zakaznikov">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Making Bombadil Exclaim: libvoidstar dlopen successful!","description":"Bombadil talks to the Antithesis fuzzer through libvoidstar.so. TestFlows Machine serves that library in every container, and Bombadil finds it, unmodified.","image":"https://testflows.com/images/making-bombadil-exclaim-libvoidstar-dlopen-successful-card.jpg","datePublished":"2026-12-03T00:00:00-05:00","dateModified":"2026-12-03T11:21:21-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Making Bombadil Exclaim: libvoidstar dlopen successful!","description":"Bombadil talks to the Antithesis fuzzer through libvoidstar.so. TestFlows Machine serves that library in every container, and Bombadil finds it, unmodified.","image":"https://testflows.com/images/making-bombadil-exclaim-libvoidstar-dlopen-successful-card.jpg","datePublished":"2026-12-03T00:00:00-05:00","dateModified":"2026-12-06T20:25:04-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful/"}</script>
 
   
   
@@ -93,40 +93,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796603224333" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796607051801" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796603224333" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796607051801" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796603224333" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796607051801" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796603224333" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796607051801" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796603224333" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796607051801" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796603224333" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796607051801" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796603224333" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796607051801" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796603224333" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796607051801" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796603224333" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796607051801" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796603224333" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796607051801" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796603224333" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796607051801" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796603224333" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796607051801" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796603224333" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796607051801" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796603224333" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796607051801" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796603224333" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796607051801" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796603224333" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796607051801" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -380,7 +380,8 @@
         </nav>
         
         <div class="post-content col-lg-9">
-            <p>Did you know that <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil">Bombadil</a> tries to reach for the star? Given the mysterious fellow he is, one would expect so. A voidstar, to be exact, and whether he reaches it depends on where he runs. When Bombadil starts, it tries to load a library, <code>/usr/lib/libvoidstar.so</code>. If the library is not there, Bombadil runs as it would locally on your laptop and makes every decision itself. If it is there, Bombadil draws its random values from the library, and tells it the moments when the program it tests reaches a new state and the results of the properties it checks. When it finds the library, Bombadil says so on its standard error with one line: <code>libvoidstar dlopen successful!</code> In <a href="/blog/why-run-bombadil-in-a-deterministic-hypervisor/">Why Run Bombadil in a Deterministic Hypervisor?</a>, it never printed that line. In this post, we look at what Bombadil does with the library, and how we got it to exclaim that line inside <a href="/machine/">TestFlows Machine</a>.<span id="more"></span></p>
+            <p>Did you know that <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil">Bombadil</a> tries to reach for the star? Given the mysterious fellow he is, one would expect so. A voidstar, to be exact, and whether he reaches it depends on where he runs. Bombadil is a property-based testing tool for web and terminal user interfaces, and when it starts, it tries to load a library, <code>/usr/lib/libvoidstar.so</code>. If the library is not there, Bombadil runs as it would locally on your laptop and makes every decision itself. If it is there, Bombadil draws its random values from the library, and tells it the moments when the program it tests reaches a new state and the results of the properties it checks.</p>
+<p>When it finds the library, Bombadil says so on its standard error with one line: <code>libvoidstar dlopen successful!</code> In <a href="/blog/why-run-bombadil-in-a-deterministic-hypervisor/">Why Run Bombadil in a Deterministic Hypervisor?</a>, it never printed that line. In this post, we look at what Bombadil does with the library, and how we got it to exclaim that line inside <a href="/machine/">TestFlows Machine</a>.<span id="more"></span></p>
 <p>If you want to jump into the code before reading, see the complete example in our public repository under <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples/compose/bombadil-antithesis">examples/compose/bombadil-antithesis</a>. Now, let’s see what Bombadil has in store for us.</p>
 <h2 id="how-bombadil-knows-where-it-is"><a href="#how-bombadil-knows-where-it-is" class="headerlink" title="How Bombadil knows where it is"></a>How Bombadil knows where it is</h2><p>Bombadil is an open-source project with core development supported by Antithesis, and <code>libvoidstar.so</code> is how programs talk to the Antithesis platform and its fuzzer. Inside Antithesis, that path holds the real library. Everywhere else, it usually holds nothing.</p>
 <p>Bombadil looks for two things. The first is the environment variable <code>ANTITHESIS_OUTPUT_DIR</code>. Its whole check fits in one line of <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/bombadil/src/antithesis.rs">antithesis.rs</a>:</p>
@@ -429,8 +430,8 @@
 </tbody></table>
 </div>
 
-<h3 id="random-values"><a href="#random-values" class="headerlink" title="Random values"></a>Random values</h3><p>The random values are the obvious part. In a terminal test, <code>AntithesisRng</code> picks the next action from the specification’s action tree, and then the action’s own values: the text to type, the rows and columns of a resize, the row and column of a click. Every one of them is a call to <code>fuzz_get_random</code>. The Antithesis <a target="_blank" rel="noopener external nofollow noreferrer" href="https://antithesis.com/docs/reference/sdk/generate_randomness/">documentation</a> explains that the SDK’s randomness lets the platform learn the input space, which is why you should never seed your own generator from it. And Bombadil doesn’t.</p>
-<h3 id="properties"><a href="#properties" class="headerlink" title="Properties"></a>Properties</h3><p>The properties are reported at every step. After each new state, Bombadil evaluates its properties and <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/bombadil/src/runner.rs#L188-L221">calls <code>assert_raw</code></a> for each one, as an <code>Always</code> assertion that must be hit. A property that holds, or is not decided yet, is reported with its condition true. A violated one is reported with its condition false and the violation in its details. The SDK <a target="_blank" rel="noopener external nofollow noreferrer" href="https://docs.rs/crate/antithesis_sdk/0.2.9/source/src/assert/mod.rs#195-219">passes on only the first of each</a>: a property’s first pass and its first violation reach the library, and the rest are counted and dropped.</p>
+<h3 id="random-values"><a href="#random-values" class="headerlink" title="Random values"></a>Random values</h3><p>The random values are the obvious part. In a terminal test, Bombadil uses <code>AntithesisRng</code> to pick the next action from the specification’s action tree, and then the action’s own values: the text to type, the rows and columns of a resize, the row and column of a click. Every one of them is a call to <code>fuzz_get_random</code>. The Antithesis <a target="_blank" rel="noopener external nofollow noreferrer" href="https://antithesis.com/docs/reference/sdk/generate_randomness/">documentation</a> explains that the SDK’s randomness lets the platform learn the input space, which is why you should never seed your own generator from it. And Bombadil doesn’t.</p>
+<h3 id="properties"><a href="#properties" class="headerlink" title="Properties"></a>Properties</h3><p>Bombadil checks its properties at every step. After each new state, Bombadil evaluates its properties and <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/bombadil/src/runner.rs#L188-L221">calls <code>assert_raw</code></a> for each one, as an <code>Always</code> assertion. Its condition is expected to hold every time it is checked, and the assertion must be hit, that is, reached at least once. A property that holds, or is not decided yet, is reported with its condition true. A violated one is reported with its condition false and the violation in its details. The SDK <a target="_blank" rel="noopener external nofollow noreferrer" href="https://docs.rs/crate/antithesis_sdk/0.2.9/source/src/assert/mod.rs#195-219">passes on only the first of each</a>: a property’s first pass and its first violation reach the library, and the rest are counted and dropped.</p>
 <blockquote>
 <p>The checks stay Bombadil’s own: Bombadil decides whether a property holds before it makes the call, and the assertion only reports that result. Bombadil reports its violations and exits with its own code, as it does locally.</p>
 </blockquote>
@@ -445,7 +446,7 @@
 <p>One thing we noticed while reading the shim: <code>init_coverage_module</code> returns the offset of the module in the coverage map. Bombadil’s Rust code <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/antithesis-fuzzer/src/lib.rs#L6-L9">declares it as returning a <code>usize</code></a>. The browser driver <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/bombadil-browser/src/driver.rs#L58-L61">keeps it</a> as <code>coverage_map_offset</code> and <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/bombadil-browser/src/driver.rs#L141-L143">adds it to every edge</a> it reports. But the shim’s <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/antithesis-fuzzer/src/libvoidstar_shim.c#L11-L12">typedef</a> for the real function and its own <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/antithesis-fuzzer/src/libvoidstar_shim.c#L63-L69">wrapper</a> both return <code>void</code>:</p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">typedef</span> <span class="title function_">void</span> <span class="params">(*init_coverage_module_fn)</span><span class="params">(<span class="type">size_t</span> edge_count,</span></span><br><span class="line"><span class="params">                                        <span class="type">const</span> <span class="type">char</span> *symbol_file_name)</span>;</span><br><span class="line">...</span><br><span class="line"><span class="type">void</span> <span class="title function_">antithesis_init_coverage_module</span><span class="params">(<span class="type">size_t</span> edge_count,</span></span><br><span class="line"><span class="params">                                     <span class="type">const</span> <span class="type">char</span> *symbol_file_name)</span> &#123;</span><br><span class="line">  libvoidstar_ensure_loaded();</span><br><span class="line">  <span class="keyword">if</span> (libvoidstar_loaded) &#123;</span><br><span class="line">    init_coverage_module_real(edge_count, symbol_file_name);</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<p>So, by the C source, the offset Rust reads is whatever is left in the return register. In the binary we ran, the compiler turned that call into a tail jump, so with the library loaded, Rust reads exactly the value the library returned. Without the library, the wrapper returns without setting the register, and the offset is whatever was left there. Only the browser driver uses the offset, so the terminal examples never meet it.</p>
+<p>So, by the C source, the offset Rust reads is whatever is left in the return register. In the binary we ran, the compiler turned that call into a tail jump, so with the library loaded, Rust reads exactly the value the library returned. That works, but the mismatched return types give us no guarantee that another build will behave the same way. Without the library, the wrapper returns without setting the register, and the offset is whatever was left there. Only the browser driver uses the offset, so the terminal examples never meet it.</p>
 <h3 id="everything-else"><a href="#everything-else" class="headerlink" title="Everything else"></a>Everything else</h3><p>Everything else stays the same. Even inside Antithesis, Bombadil picks actions with the same weights and writes the same trace as it does locally. Earlier versions did not: they ignored the action weights and wrote no trace inside Antithesis, until <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/pull/402">#402</a> removed both differences. The one thing it does refuse is its own <code>fuzz</code> mode, <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/bombadil-cli/src/terminal.rs#L377-L382">with</a> <code>bombadil fuzzing mode is not available in antithesis; use `test` or `test-external`</code>. That makes sense. When the platform does the fuzzing, Bombadil’s own fuzzer would only get in the way.</p>
 <h2 id="the-public-stub-is-not-enough"><a href="#the-public-stub-is-not-enough" class="headerlink" title="The public stub is not enough"></a>The public stub is not enough</h2><p>Antithesis publishes a stub of the <code>libvoidstar</code> library, <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/antithesis_stub">antithesis_stub</a>, MIT-licensed. Outside Antithesis, the stub answers <code>fuzz_get_random</code> from <code>getrandom</code>, and every output and coverage call does nothing. It is what an SDK is meant to find outside Antithesis.</p>
 <p>But look at the <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/blob/v0.8.0/lib/antithesis-fuzzer/src/libvoidstar_shim.c#L42-L55">list of symbols the shim requires</a>. The stub’s <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/antithesis_stub/blob/v2.0.0/libvoidstar.c">libvoidstar.c</a> exports <code>init_coverage_module</code> and <code>notify_coverage</code>, but not <code>fuzz_getchar</code>. So if you copy the stub to <code>/usr/lib/libvoidstar.so</code> and set <code>ANTITHESIS_OUTPUT_DIR</code>, Bombadil ends up only halfway to his desired star. The SDK finds its three calls and uses the stub for random values and assertions. But the shim finds two of its three calls and gives up with the <code>libvoidstar missing expected symbols; coverage calls will no-op</code> message.</p>
@@ -467,7 +468,7 @@
 
 <p>And there it is, on the very first line! That line is Bombadil’s own, printed by the shim when <code>bombadil --version</code> starts. The next lines are the example’s: the variable Bombadil reads, and the library it mapped. The run took 34.4 seconds of machine time and had 290,237 entries. The complete console of the run, with the entries that printed each line, is <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/blob/main/examples/compose/bombadil-antithesis/bombadil-antithesis.log">bombadil-antithesis.log</a> in the example.</p>
 <p><code>nano exited 1</code> is the nano example’s result. It does report violations of <code>hasStandardBindings</code>, the property about nano’s key bindings. As we showed in the <a href="/blog/why-run-bombadil-in-a-deterministic-hypervisor/">previous post</a>, those violations are a race between Bombadil’s sampling and nano’s repaint after a resize, not bugs in nano.</p>
-<h2 id="bombadil-finds-a-new-home"><a href="#bombadil-finds-a-new-home" class="headerlink" title="Bombadil finds a new home"></a>Bombadil finds a new home</h2><p>Bombadil now believes it is in Antithesis. It draws its random values from the library, and tells it its state boundaries and the results of its properties. Making it exclaim was the first step, and in our run these calls already mean something in the machine. Each of the 5,544 random values Bombadil drew is a decision the machine recorded. The first pass and the first violation of <code>hasStandardBindings</code> are events in the run, and so is each of the 2,210 state boundaries. The next step is to use them: answer a decision differently on a branch, and fork at a state boundary, which is exactly what Bombadil’s comment asks the fuzzer to do. So, while Bombadil believes he is home, it can be just one of many.</p>
+<h2 id="bombadil-finds-a-new-home"><a href="#bombadil-finds-a-new-home" class="headerlink" title="Bombadil finds a new home"></a>Bombadil finds a new home</h2><p>Bombadil now believes it is in Antithesis. It draws its random values from the library, and tells it its state boundaries and the results of its properties. Making it exclaim was the first step, and in our run these calls already mean something in the machine. Each of Bombadil’s 5,544 requests for a random value is a decision the machine recorded along with its answer. The first pass and the first violation of <code>hasStandardBindings</code> are events in the run, and so is each of the 2,210 state boundaries. The next step is to use them: answer a decision differently on a branch, and fork at a state boundary, which is exactly what Bombadil’s comment asks the fuzzer to do. We do both in the two posts that follow, <a href="/blog/what-happens-when-bombadil-finds-libvoidstar/">What Happens When Bombadil Finds libvoidstar?</a> and <a href="/blog/taking-the-wheel-steering-bombadil-through-libvoidstar/">Taking the Wheel: Steering Bombadil Through libvoidstar</a>. So, while Bombadil believes he is home, this may be just one of his many homes.</p>
 <div style="text-align: center; margin-bottom: 1.5rem">
 <img loading="lazy" decoding="async" alt="Bombadil laughing on the path to a cottage in a hillside, under a swirling sky with a bright star" style="width: 60%; display: block; margin: 0 auto 0.5rem" src="/images/making-bombadil-exclaim-libvoidstar-dlopen-successful-home.jpg">
 <em>And Bombadil laughed. His road was long, and he did miss his home, but the voidstar had led him to another, and he knew it would not be his last.</em>
@@ -1117,9 +1118,9 @@ In many cases, writing a good te...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796603224334"></script>
-<script src="/js/download-platforms.js?v=1796603224334"></script>
-<script src="/js/anchor-case.js?v=1796603224334"></script>
+<script src="/js/machine-hero-type.js?v=1796607051802"></script>
+<script src="/js/download-platforms.js?v=1796607051802"></script>
+<script src="/js/anchor-case.js?v=1796607051802"></script>
 
 
 
