@@ -4,7 +4,7 @@
 
 Published 2026-12-06 by Vitaliy Zakaznikov.
 
-In [What Happens When Bombadil Finds libvoidstar?](/blog/what-happens-when-bombadil-finds-libvoidstar.md), the first part of this two-part series, we looked at what the run records once [Bombadil](https://github.com/antithesishq/bombadil) finds the `libvoidstar.so` library. Every request Bombadil makes for a random value is a decision, which in this case we call a draw. Each decision has a site that identifies where in the program the request comes from, and the value the machine returns is the decision's answer. Every state boundary and property result Bombadil reports becomes an event, and every new edge it reports from a web page's script becomes a coverage record. Each of these records is a point in the run that we can branch from.
+In [What Happens When Bombadil Finds libvoidstar?](/blog/what-happens-when-bombadil-finds-libvoidstar.md) (Part 1) of this multi-part series, we looked at what the run records once [Bombadil](https://github.com/antithesishq/bombadil) finds the `libvoidstar.so` library. Every request Bombadil makes for a random value is a decision, which in this case we call a draw. Each decision has a site that identifies where in the program the request comes from, and the value the machine returns is the decision's answer. Every state boundary and property result Bombadil reports becomes an event, and every new edge it reports from a web page's script becomes a coverage record. Each of these records is a point in the run that we can branch from.
 
 In the terminal examples, we also found the one site at which Bombadil picks its next action. Now, in this second part, we want to use all of this to steer Bombadil's exploration: go back to a point where it is about to pick an action, answer that decision differently, and see where the run goes.<!-- more -->
 
@@ -45,7 +45,7 @@ coverage:   4
 rules:      none
 ```
 
-The seed is 0 and there are no rules, so every answer came from the default stream. The run recorded the values, so a replay gives Bombadil exactly the same ones. To change the choice of action on a branch, we first need to find the site responsible for that choice. We can do this using the `machine decisions <run> sites` command:
+The seed is 0 and there are no rules, so every answer came from the default stream of random values. The run recorded the values, so a replay gives Bombadil exactly the same ones. To change the choice of action on a branch, we first need to find the site responsible for that choice. We can do this using the `machine decisions <run> sites` command:
 
 ```
 $ machine decisions page sites
@@ -142,7 +142,7 @@ We cannot name the code behind each edge from these numbers. Bombadil numbers an
 
 We now have the two things we need to steer Bombadil: the site at which it picks its next action, and a state from which we can branch before the failure. So how can we move from watching to controlling Bombadil's exploration?
 
-Say Bombadil has just captured a page, as it has at `events:2`, and is about to pick its next action. We can branch from that state and see what happens if it gets different random values. Since the default stream of values at each site is computed from the run's seed, the simplest way to do that is to give the branch a different seed. For example, if we call the branch `reseeded`, we can give it the seed 7:
+Say Bombadil has just captured a page, as it has at `events:2`, and is about to pick its next action. We can branch from that state and see what happens if it gets different random values. Since the default stream of random values at each site is computed from the run's seed, the simplest way to do that is to give the branch a different seed. For example, if we call the branch `reseeded`, we can give it the seed 7:
 
 ```
 $ machine decisions reseeded seed 7
@@ -337,6 +337,6 @@ There is a broader picture here, and it has little to do with Bombadil in partic
 
 ## What's next
 
-Stay tuned for more adventures with Bombadil. Next we want to show how to walk Bombadil through a page one action at a time, with a catchpoint at the site where it picks its next action. We also want to see what happens when we fork from its state boundaries, reseed the branches and count the failures they find. And on a page with more than one button, we can follow the coverage with `--until coverage=+1`.
+Stay tuned for more adventures with Bombadil. In [Many Paths From One Run: Exploring Bombadil's Choices](/blog/many-paths-from-one-run-exploring-bombadils-choices.md) (Part 3), we walk Bombadil through a page one action at a time, with a catchpoint at the site where it picks its next action. We also see what happens when we fork from its state boundaries, reseed the branches and count the failures they find. And on a page with more than one button, we follow the coverage with `--until coverage=+1`.
 
 Doing all of this by hand would soon become tedious. But the same commands we used to steer Bombadil can be issued by a program, and the records we examined can be read by one. There is no reason for us to be the ones answering every decision or choosing every point to branch from. An AI agent could do much of this work for us. Before we give an agent the wheel, though, it would be nice to understand ourselves how the steering works. We hope these articles help with that.

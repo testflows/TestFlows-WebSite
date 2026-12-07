@@ -74,7 +74,7 @@
 <meta property="article:author" content="Vitaliy Zakaznikov">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Taking the Wheel: Steering Bombadil Through libvoidstar","description":"Part 2: we go back to a state before a failure, answer two of Bombadil's decisions differently through libvoidstar in TestFlows Machine, and steer it.","image":"https://testflows.com/images/taking-the-wheel-steering-bombadil-through-libvoidstar-card.jpg","datePublished":"2026-12-06T10:01:00-05:00","dateModified":"2026-12-06T20:50:48-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/taking-the-wheel-steering-bombadil-through-libvoidstar/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Taking the Wheel: Steering Bombadil Through libvoidstar","description":"Part 2: we go back to a state before a failure, answer two of Bombadil's decisions differently through libvoidstar in TestFlows Machine, and steer it.","image":"https://testflows.com/images/taking-the-wheel-steering-bombadil-through-libvoidstar-card.jpg","datePublished":"2026-12-06T10:01:00-05:00","dateModified":"2026-12-07T14:11:46-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/taking-the-wheel-steering-bombadil-through-libvoidstar/"}</script>
 
   
   
@@ -93,40 +93,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796608272603" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796675095935" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796608272603" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796675095935" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796608272603" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796675095935" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796608272603" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796675095935" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796608272603" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796675095935" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796608272603" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796675095935" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796608272603" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796675095935" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796608272603" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796675095935" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796608272603" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796675095935" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796608272603" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796675095935" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796608272603" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796675095935" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796608272603" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796675095935" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796608272603" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796675095935" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796608272603" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796675095935" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796608272603" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796675095935" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796608272603" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796675095935" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -380,7 +380,7 @@
         </nav>
         
         <div class="post-content col-lg-9">
-            <p>In <a href="/blog/what-happens-when-bombadil-finds-libvoidstar/">What Happens When Bombadil Finds libvoidstar?</a>, the first part of this two-part series, we looked at what the run records once <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil">Bombadil</a> finds the <code>libvoidstar.so</code> library. Every request Bombadil makes for a random value is a decision, which in this case we call a draw. Each decision has a site that identifies where in the program the request comes from, and the value the machine returns is the decision’s answer. Every state boundary and property result Bombadil reports becomes an event, and every new edge it reports from a web page’s script becomes a coverage record. Each of these records is a point in the run that we can branch from.</p>
+            <p>In <a href="/blog/what-happens-when-bombadil-finds-libvoidstar/">What Happens When Bombadil Finds libvoidstar?</a> (Part 1) of this multi-part series, we looked at what the run records once <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil">Bombadil</a> finds the <code>libvoidstar.so</code> library. Every request Bombadil makes for a random value is a decision, which in this case we call a draw. Each decision has a site that identifies where in the program the request comes from, and the value the machine returns is the decision’s answer. Every state boundary and property result Bombadil reports becomes an event, and every new edge it reports from a web page’s script becomes a coverage record. Each of these records is a point in the run that we can branch from.</p>
 <p>In the terminal examples, we also found the one site at which Bombadil picks its next action. Now, in this second part, we want to use all of this to steer Bombadil’s exploration: go back to a point where it is about to pick an action, answer that decision differently, and see where the run goes.<span id="more"></span></p>
 <p>For our steering example, we will use a small web page from Bombadil’s own <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/tree/v0.8.0/lib/bombadil-browser-integration-tests/tests">integration tests</a>, which provides us with coverage and a failure to steer around. And as before, we run everything inside <a href="/machine/">TestFlows Machine</a> without changing Bombadil or its specifications.</p>
 <h2 id="using-the-browser-example"><a href="#using-the-browser-example" class="headerlink" title="Using the browser example"></a>Using the browser example</h2><p>The terminal examples that we used in Part 1 told us that we can distinguish the draws that pick actions from the draws that supply their parameters. Now we needed an example where we could use that distinction to change the course of a test and see what happens to a property. It would also be nice to see coverage at the same time. For this we decided to use Bombadil’s own <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/tree/v0.8.0/lib/bombadil-browser-integration-tests/tests/console-error"><code>console-error</code></a> integration test page. This test page has only one button and a script that counts how many times it has been clicked. On the third click, the script writes <code>oh no you pressed too much</code> to the console. Reloading the page resets the count, which gives us a simple way to change when the failure occurs. Bombadil checks the page with its default properties, including <code>noConsoleErrors</code>, which expects the browser’s console to show no errors. With such a small page, it should be easy to see how a change in the choice of action affects the test.</p>
@@ -392,7 +392,7 @@
 <h3 id="decisions"><a href="#decisions" class="headerlink" title="Decisions"></a>Decisions</h3><p>Let’s first look at the decisions of the run:</p>
 <figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine decisions page</span><br><span class="line">seed:       0</span><br><span class="line">recorded:   yes</span><br><span class="line">decisions:  778</span><br><span class="line">off:        none</span><br><span class="line">intercept:  off</span><br><span class="line">events:     281</span><br><span class="line">coverage:   4</span><br><span class="line">rules:      none</span><br></pre></td></tr></table></figure>
 
-<p>The seed is 0 and there are no rules, so every answer came from the default stream. The run recorded the values, so a replay gives Bombadil exactly the same ones. To change the choice of action on a branch, we first need to find the site responsible for that choice. We can do this using the <code>machine decisions &lt;run&gt; sites</code> command:</p>
+<p>The seed is 0 and there are no rules, so every answer came from the default stream of random values. The run recorded the values, so a replay gives Bombadil exactly the same ones. To change the choice of action on a branch, we first need to find the site responsible for that choice. We can do this using the <code>machine decisions &lt;run&gt; sites</code> command:</p>
 <figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine decisions page sites</span><br><span class="line">SITE                                           DECISIONS  PROGRAM                                                                  CONTAINER      OPTIONS</span><br><span class="line">antithesis/bombadil+0xad6acc/5473517a0bc6e308        274  /nix/store/ii9fkhfwc1ac6ws0phz4sl5hnsgg5ckq-bombadil-0.8.0/bin/bombadil  compose-app-1  -</span><br><span class="line">antithesis/bombadil+0xaebc36/09d4f1fc90dec0b9        252  /nix/store/ii9fkhfwc1ac6ws0phz4sl5hnsgg5ckq-bombadil-0.8.0/bin/bombadil  compose-app-1  -</span><br><span class="line">antithesis/bombadil+0xaebc36/784f0dd74ac97035        252  /nix/store/ii9fkhfwc1ac6ws0phz4sl5hnsgg5ckq-bombadil-0.8.0/bin/bombadil  compose-app-1  -</span><br><span class="line">Showing 3/3</span><br></pre></td></tr></table></figure>
 
 <p>As we can see above, there are only three sites. To find the one that picks the action, we can count as we did in Part 1: one site draws once for every state Bombadil captured, except the last. The run has 281 events. Take away the SDK’s announcement and the five assertion results, and 275 are state boundaries, so 275 states and 274 actions. The first site in the table, <code>antithesis/bombadil+0xad6acc/5473517a0bc6e308</code>, drew exactly 274 times. That is the site where Bombadil picks its next action. We will call a draw at that site a <strong>pick</strong>, to tell it apart from the draws that supply an action’s parameters. The other two sites share a call location in Bombadil but are reached by two different call paths. Each draws once for every click, 252 times. A reload or a wait takes no additional draws beyond the pick. So 252 of the 274 actions were clicks. Not too surprising for a page with one button. The order of the decisions agrees. In the run’s first four decisions, which we listed in Part 1, the first pick, a click, is followed by one draw at each of the other two sites before the next pick. In the branch we steer below, the reload and the wait are each followed directly by the next pick.</p>
@@ -436,7 +436,7 @@
 <p>That is how Bombadil works! It reads the page’s edge map when it captures a state, so the coverage of an action arrives with the state after it. Each of the first four actions brought a new coverage record. On the third click, the script entered the body of the <code>if</code> for the first time, a new edge was reported at the resulting state (<code>events:9</code>), and the failure followed at <code>events:10</code>. After the fourth action, the other 270 actions brought no new coverage record. There was much activity in the rest of the run, but by this measure Bombadil was no longer exploring anything new.</p>
 <p>We cannot name the code behind each edge from these numbers. Bombadil numbers an edge by a hash of the block the script left and the block it entered, the same way <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/google/AFL">AFL</a> (American Fuzzy Lop), the coverage-guided fuzzer, numbers its edges.</p>
 <h2 id="from-watching-to-controlling"><a href="#from-watching-to-controlling" class="headerlink" title="From watching to controlling"></a>From watching to controlling</h2><p>We now have the two things we need to steer Bombadil: the site at which it picks its next action, and a state from which we can branch before the failure. So how can we move from watching to controlling Bombadil’s exploration?</p>
-<p>Say Bombadil has just captured a page, as it has at <code>events:2</code>, and is about to pick its next action. We can branch from that state and see what happens if it gets different random values. Since the default stream of values at each site is computed from the run’s seed, the simplest way to do that is to give the branch a different seed. For example, if we call the branch <code>reseeded</code>, we can give it the seed 7:</p>
+<p>Say Bombadil has just captured a page, as it has at <code>events:2</code>, and is about to pick its next action. We can branch from that state and see what happens if it gets different random values. Since the default stream of random values at each site is computed from the run’s seed, the simplest way to do that is to give the branch a different seed. For example, if we call the branch <code>reseeded</code>, we can give it the seed 7:</p>
 <figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine decisions reseeded seed 7</span><br></pre></td></tr></table></figure>
 
 <p>This changes the default stream of every site from that point on. But what if we already know which action we want Bombadil to take? Rather than trying different seeds until it happens to pick that action, we can add a rule. A rule supplies our own answers to the decisions at a particular site, in place of the site’s default stream. It takes a list of values and gives them in order, optionally skipping a number of decisions first (<code>--after</code>) or matching only a particular program or task (<code>--in</code>). Once the list is exhausted, that rule no longer matches and, in the absence of another matching rule, the site’s default stream takes over. This is what we will do in our experiment.</p>
@@ -594,7 +594,7 @@
 <em>Bombadil held the voidstar up to the light. Every question he asked of it, it answered, and it remembered every answer.</em>
 </div>
 
-<h2 id="what’s-next"><a href="#what’s-next" class="headerlink" title="What’s next"></a>What’s next</h2><p>Stay tuned for more adventures with Bombadil. Next we want to show how to walk Bombadil through a page one action at a time, with a catchpoint at the site where it picks its next action. We also want to see what happens when we fork from its state boundaries, reseed the branches and count the failures they find. And on a page with more than one button, we can follow the coverage with <code>--until coverage=+1</code>.</p>
+<h2 id="what’s-next"><a href="#what’s-next" class="headerlink" title="What’s next"></a>What’s next</h2><p>Stay tuned for more adventures with Bombadil. In <a href="/blog/many-paths-from-one-run-exploring-bombadils-choices/">Many Paths From One Run: Exploring Bombadil’s Choices</a> (Part 3), we walk Bombadil through a page one action at a time, with a catchpoint at the site where it picks its next action. We also see what happens when we fork from its state boundaries, reseed the branches and count the failures they find. And on a page with more than one button, we follow the coverage with <code>--until coverage=+1</code>.</p>
 <p>Doing all of this by hand would soon become tedious. But the same commands we used to steer Bombadil can be issued by a program, and the records we examined can be read by one. There is no reason for us to be the ones answering every decision or choosing every point to branch from. An AI agent could do much of this work for us. Before we give an agent the wheel, though, it would be nice to understand ourselves how the steering works. We hope these articles help with that.</p>
 
         </div>
@@ -696,6 +696,18 @@
                             <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
+                                    <a href="/blog/many-paths-from-one-run-exploring-bombadils-choices/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/many-paths-from-one-run-exploring-bombadils-choices-card-1200.jpg" class="card-img-top" alt="Many Paths From One Run: Exploring Bombadil&#39;s Choices">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Many Paths From One Run: Exploring Bombadil&#39;s Choices</h3>
+                                            <p class="card-text flex-grow-1">
+                                                In Taking the Wheel: Steering Bombadil Through libvoidstar (Part 2) of this multi-part series, we st...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
                                     <a href="/blog/what-happens-when-bombadil-finds-libvoidstar/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/what-happens-when-bombadil-finds-libvoidstar-card-1200.jpg" class="card-img-top" alt="What Happens When Bombadil Finds libvoidstar?">
                                         <div class="card-body d-flex flex-column">
@@ -706,6 +718,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful/" class="card read-next-card d-flex flex-column">
@@ -719,12 +737,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/why-run-bombadil-in-a-deterministic-hypervisor/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/why-run-bombadil-in-a-deterministic-hypervisor-card-1200.jpg" class="card-img-top" alt="Why Run Bombadil in a Deterministic Hypervisor?">
@@ -736,6 +748,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/so-we-did-write-a-deterministic-hypervisor/" class="card read-next-card d-flex flex-column">
@@ -749,12 +767,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/a-deterministic-hypervisor-how-many-vcpus-can-you-run/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/a-deterministic-hypervisor-how-many-vcpus-can-you-run-card-1200.jpg" class="card-img-top" alt="A Deterministic Hypervisor: How Many vCPUs Can You Run?">
@@ -766,6 +778,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/a-deterministic-hypervisor-is-execution-really-deterministic/" class="card read-next-card d-flex flex-column">
@@ -779,12 +797,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/is-it-really-fixed-confirming-a-juicefs-fix-in-a-deterministic-hypervisor/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/is-it-really-fixed-confirming-a-juicefs-fix-in-a-deterministic-hypervisor-card-1200.jpg" class="card-img-top" alt="Is It Really Fixed? Confirming a JuiceFS Fix in a Deterministic Hypervisor">
@@ -796,6 +808,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/running-jepsen-in-a-deterministic-hypervisor-a-stale-read-that-replays-exactly/" class="card read-next-card d-flex flex-column">
@@ -809,12 +827,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment-card-1200.jpg" class="card-img-top" alt="Introducing TestFlows Machine: Self-Service Deterministic Simulation Testing Environment">
@@ -826,6 +838,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/testing-super-mario-using-a-behavior-model-autonomously-part1/" class="card read-next-card d-flex flex-column">
@@ -839,12 +857,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/testing-super-mario-using-a-behavior-model-autonomously-part2/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/testing-super-mario-using-a-behavior-model-autonomously-part2-card-1200.jpg" class="card-img-top" alt="Testing Super Mario Using a Behavior Model Autonomously (Part 2)">
@@ -856,6 +868,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/testing-super-mario-using-a-behavior-model-part1/" class="card read-next-card d-flex flex-column">
@@ -869,12 +887,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/testing-super-mario-using-a-behavior-model-part2/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/testing-super-mario-using-a-behavior-model-part2-card-1200.jpg" class="card-img-top" alt="Testing Super Mario Using a Behavior Model (Part 2)">
@@ -886,6 +898,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/writing-test-programs-not-just-tests/" class="card read-next-card d-flex flex-column">
@@ -899,12 +917,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/stop-bashing-bugs-its-all-your-fault/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/stop-bashing-bugs-its-all-your-fault-card-1200.jpg" class="card-img-top" alt="Stop Bashing Bugs – It&#39;s All Your Fault!">
@@ -916,6 +928,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/what-do-condition-proposition-predicate-property-and-invariant-really-mean/" class="card read-next-card d-flex flex-column">
@@ -929,12 +947,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/transforming-testing-behavior-models-into-formal-models/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/transforming-testing-behavior-models-into-formal-models-card-1200.jpg" class="card-img-top" alt="Transforming Testing Behavior Models into Formal Models">
@@ -946,6 +958,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/testing-simple-train-control-system-using-formal-description/" class="card read-next-card d-flex flex-column">
@@ -959,12 +977,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/decoding-formal-description-simple-train-control-system/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/decoding-formal-description-simple-train-control-system-card-1200.jpg" class="card-img-top" alt="Decoding Formal Description of a Simple Train Control System">
@@ -976,6 +988,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/using-atomic-propositions-and-equivalence-classes-part1/" class="card read-next-card d-flex flex-column">
@@ -989,12 +1007,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/using-atomic-propositions-and-equivalence-classes-part2/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/using-atomic-propositions-and-equivalence-classes-part2-card-1200.jpg" class="card-img-top" alt="Using Atomic Propositions and Equivalence Classes (Part 2)">
@@ -1006,6 +1018,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/combinatorial-testing-behavior-model/" class="card read-next-card d-flex flex-column">
@@ -1019,12 +1037,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/sketching-combinations-for-combinatorial-tests/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/sketching-combinations-for-combinatorial-tests-card-1200.jpg" class="card-img-top" alt="Sketching Combinations for Combinatorial Tests">
@@ -1036,6 +1048,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/combinatorial-testing-the-introduction/" class="card read-next-card d-flex flex-column">
@@ -1049,12 +1067,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/bdd-or-not-to-bdd-or-maybe-tdd-or-even-atdd/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/bdd-or-not-to-bdd-or-maybe-tdd-or-even-atdd-card-1200.jpg" class="card-img-top" alt="BDD or Not to BDD, or TDD, or Even ATDD: How Does It Affect Your QA Team?">
@@ -1066,6 +1078,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/get-your-software-covered-using-covering-arrays/" class="card read-next-card d-flex flex-column">
@@ -1079,12 +1097,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/working-with-requirements-just-like-with-code/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/working-with-requirements-just-like-with-code-card-1200.jpg" class="card-img-top" alt="Working With Requirements Just Like With Code">
@@ -1096,6 +1108,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/how-to-break-your-tests-into-steps/" class="card read-next-card d-flex flex-column">
@@ -1237,9 +1255,9 @@ In many cases, writing a good te...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796608272604"></script>
-<script src="/js/download-platforms.js?v=1796608272604"></script>
-<script src="/js/anchor-case.js?v=1796608272604"></script>
+<script src="/js/machine-hero-type.js?v=1796675095936"></script>
+<script src="/js/download-platforms.js?v=1796675095936"></script>
+<script src="/js/anchor-case.js?v=1796675095936"></script>
 
 
 

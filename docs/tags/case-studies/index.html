@@ -83,40 +83,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796608272667" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796675095997" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796608272667" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796675095997" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796608272667" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796675095997" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796608272667" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796675095997" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796608272667" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796675095997" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796608272667" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796675095997" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796608272667" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796675095997" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796608272667" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796675095997" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796608272667" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796675095997" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796608272667" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796675095997" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796608272667" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796675095997" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796608272667" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796675095997" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796608272667" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796675095997" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796608272667" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796675095997" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796608272667" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796675095997" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796608272667" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796675095997" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -346,7 +346,7 @@
         <header class="blog-hero">
             <div class="blog-hero-text">
                 <h1>Case studies</h1>
-                <p class="blog-lead">6 posts on case studies.</p>
+                <p class="blog-lead">7 posts on case studies.</p>
             </div>
             
             <div class="blog-view-toggle" role="group" aria-label="View" hidden>
@@ -361,9 +361,9 @@
 
             <a class="blog-topic" href="/tags/deterministic-hypervisor/">Deterministic hypervisor <span class="blog-topic-count">3</span></a>
 
-            <a class="blog-topic" href="/tags/deterministic-simulation/">Deterministic simulation <span class="blog-topic-count">10</span></a>
+            <a class="blog-topic" href="/tags/deterministic-simulation/">Deterministic simulation <span class="blog-topic-count">11</span></a>
 
-            <a class="blog-topic active" href="/tags/case-studies/" aria-current="page">Case studies <span class="blog-topic-count">6</span></a>
+            <a class="blog-topic active" href="/tags/case-studies/" aria-current="page">Case studies <span class="blog-topic-count">7</span></a>
 
             <a class="blog-topic" href="/tags/behavior-models/">Behavior models <span class="blog-topic-count">6</span></a>
 
@@ -384,10 +384,37 @@
                 <div class="blog-card-copy">
                     <p class="post-eyebrow">Case studies</p>
                     <h2 class="blog-card-title">
+                        <a href="/blog/many-paths-from-one-run-exploring-bombadils-choices/">Many Paths From One Run: Exploring Bombadil's Choices</a>
+                    </h2>
+                    <div class="blog-card-excerpt">
+                        <p>In <a href="/blog/taking-the-wheel-steering-bombadil-through-libvoidstar/">Taking the Wheel: Steering Bombadil Through libvoidstar</a> (Part 2) of this multi-part series, we steered <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil">Bombadil</a> around a failure. We knew where we wanted it to go, a reload and a wait instead of a third click, so we worked out the two answers in advance. That works when we know the destination. Most of the time, we don’t.</p>
+<p>So in this third part, we explore without knowing where we will end up. We do it in the three ways we promised at the end of Part 2: walking Bombadil through a page one action at a time, forking many branches from its state boundaries with different seeds, and following new coverage from one discovery to the next. Each way answers a question the one before it leaves open, and the last raises one of its own: how much does a new edge really tell us about where to go next?</p>
+<p>The answer takes us to a lock with a twelve-letter code. Bombadil on its own, with nothing to guide it, would need, by our estimate, about 2.4 million actions to open it, about eight days of the machine’s time if it kept going past its usual time limit. By returning to the right points of a recorded run and using coverage to tell the right choices from the wrong ones, we open it in 36 branches of one action each, in about eight minutes of real time, without changing Bombadil or its specification.
+                    </div>
+                    <div class="blog-card-meta">
+                        <span class="blog-card-author">Vitaliy Zakaznikov</span>
+                        <time datetime="2026-12-07">December 7, 2026</time>
+                        <span class="blog-card-tags"><a class="blog-card-tag" href="/tags/deterministic-simulation/">Deterministic simulation</a></span>
+                    </div>
+                    <a class="blog-card-more" href="/blog/many-paths-from-one-run-exploring-bombadils-choices/">Read more <span class="fas fa-arrow-right" aria-hidden="true"></span></a>
+                </div>
+                
+                <div class="blog-card-media">
+                    <a href="/blog/many-paths-from-one-run-exploring-bombadils-choices/" tabindex="-1" aria-hidden="true">
+                        <img src="/images/many-paths-from-one-run-exploring-bombadils-choices-card-1200.jpg" alt="">
+                    </a>
+                </div>
+                
+            </article>
+
+            <article class="blog-card">
+                <div class="blog-card-copy">
+                    <p class="post-eyebrow">Case studies</p>
+                    <h2 class="blog-card-title">
                         <a href="/blog/taking-the-wheel-steering-bombadil-through-libvoidstar/">Taking the Wheel: Steering Bombadil Through libvoidstar</a>
                     </h2>
                     <div class="blog-card-excerpt">
-                        <p>In <a href="/blog/what-happens-when-bombadil-finds-libvoidstar/">What Happens When Bombadil Finds libvoidstar?</a>, the first part of this two-part series, we looked at what the run records once <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil">Bombadil</a> finds the <code>libvoidstar.so</code> library. Every request Bombadil makes for a random value is a decision, which in this case we call a draw. Each decision has a site that identifies where in the program the request comes from, and the value the machine returns is the decision’s answer. Every state boundary and property result Bombadil reports becomes an event, and every new edge it reports from a web page’s script becomes a coverage record. Each of these records is a point in the run that we can branch from.</p>
+                        <p>In <a href="/blog/what-happens-when-bombadil-finds-libvoidstar/">What Happens When Bombadil Finds libvoidstar?</a> (Part 1) of this multi-part series, we looked at what the run records once <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil">Bombadil</a> finds the <code>libvoidstar.so</code> library. Every request Bombadil makes for a random value is a decision, which in this case we call a draw. Each decision has a site that identifies where in the program the request comes from, and the value the machine returns is the decision’s answer. Every state boundary and property result Bombadil reports becomes an event, and every new edge it reports from a web page’s script becomes a coverage record. Each of these records is a point in the run that we can branch from.</p>
 <p>In the terminal examples, we also found the one site at which Bombadil picks its next action. Now, in this second part, we want to use all of this to steer Bombadil’s exploration: go back to a point where it is about to pick an action, answer that decision differently, and see where the run goes.
                     </div>
                     <div class="blog-card-meta">
@@ -539,6 +566,15 @@
         <ol class="blog-table">
 
             <li>
+                <a class="blog-table-row" href="/blog/many-paths-from-one-run-exploring-bombadils-choices/">
+                    <span class="blog-table-when"><time datetime="2026-12-07">Dec 7, 2026</time> · Case studies</span>
+                    <span class="blog-table-title">Many Paths From One Run: Exploring Bombadil's Choices</span>
+                    <span class="blog-table-author">Vitaliy Zakaznikov</span>
+                    <span class="blog-table-read">21m</span>
+                </a>
+            </li>
+
+            <li>
                 <a class="blog-table-row" href="/blog/taking-the-wheel-steering-bombadil-through-libvoidstar/">
                     <span class="blog-table-when"><time datetime="2026-12-06">Dec 6, 2026</time> · Case studies</span>
                     <span class="blog-table-title">Taking the Wheel: Steering Bombadil Through libvoidstar</span>
@@ -552,7 +588,7 @@
                     <span class="blog-table-when"><time datetime="2026-12-06">Dec 6, 2026</time> · Case studies</span>
                     <span class="blog-table-title">What Happens When Bombadil Finds libvoidstar?</span>
                     <span class="blog-table-author">Vitaliy Zakaznikov</span>
-                    <span class="blog-table-read">20m</span>
+                    <span class="blog-table-read">21m</span>
                 </a>
             </li>
 
@@ -689,9 +725,9 @@
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796608272667"></script>
-<script src="/js/download-platforms.js?v=1796608272667"></script>
-<script src="/js/anchor-case.js?v=1796608272667"></script>
+<script src="/js/machine-hero-type.js?v=1796675095997"></script>
+<script src="/js/download-platforms.js?v=1796675095997"></script>
+<script src="/js/anchor-case.js?v=1796675095997"></script>
 
 
 
