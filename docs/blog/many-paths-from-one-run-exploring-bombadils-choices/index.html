@@ -74,7 +74,7 @@
 <meta property="article:author" content="Vitaliy Zakaznikov">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Many Paths From One Run: Exploring Bombadil's Choices","description":"Exploring Bombadil's choices without knowing where to go: one action at a time, reseeded branches and new coverage, in the TestFlows Machine hypervisor.","image":"https://testflows.com/images/many-paths-from-one-run-exploring-bombadils-choices-card.jpg","datePublished":"2026-12-07T10:00:00-05:00","dateModified":"2026-12-07T15:24:44-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/many-paths-from-one-run-exploring-bombadils-choices/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Many Paths From One Run: Exploring Bombadil's Choices","description":"Exploring Bombadil's choices without knowing where to go: one action at a time, reseeded branches and new coverage, in the TestFlows Machine hypervisor.","image":"https://testflows.com/images/many-paths-from-one-run-exploring-bombadils-choices-card.jpg","datePublished":"2026-12-07T10:00:00-05:00","dateModified":"2026-12-07T15:30:29-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/many-paths-from-one-run-exploring-bombadils-choices/"}</script>
 
   
   
@@ -93,40 +93,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796675095933" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796675469869" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796675095933" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796675469869" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796675095933" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796675469869" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796675095933" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796675469869" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796675095933" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796675469869" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796675095933" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796675469869" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796675095933" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796675469869" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796675095933" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796675469869" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796675095933" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796675469869" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796675095933" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796675469869" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796675095933" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796675469869" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796675095933" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796675469869" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796675095933" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796675469869" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796675095933" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796675469869" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796675095933" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796675469869" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796675095933" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796675469869" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -380,9 +380,8 @@
         </nav>
         
         <div class="post-content col-lg-9">
-            <p>In <a href="/blog/taking-the-wheel-steering-bombadil-through-libvoidstar/">Taking the Wheel: Steering Bombadil Through libvoidstar</a> (Part 2) of this multi-part series, we steered <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil">Bombadil</a> around a failure. We knew where we wanted it to go, a reload and a wait instead of a third click, so we worked out the two answers in advance. That works when we know the destination. Most of the time, we don’t.</p>
-<p>So in this third part, we explore without knowing where we will end up. We do it in the three ways we promised at the end of Part 2: walking Bombadil through a page one action at a time, forking many branches from its state boundaries with different seeds, and following new coverage from one discovery to the next. Each way answers a question the one before it leaves open, and the last raises one of its own: how much does a new edge really tell us about where to go next?</p>
-<p>The answer takes us to a lock with a twelve-letter code. Bombadil on its own, with nothing to guide it, would need, by our estimate, about 2.4 million actions to open it, about eight days of the machine’s time if it kept going past its usual time limit. By returning to the right points of a recorded run and using coverage to tell the right choices from the wrong ones, we open it in 36 branches of one action each, in about eight minutes of real time, without changing Bombadil or its specification.<span id="more"></span></p>
+            <p>In <a href="/blog/taking-the-wheel-steering-bombadil-through-libvoidstar/">Taking the Wheel: Steering Bombadil Through libvoidstar</a> (Part 2) of this multi-part series, we steered <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil">Bombadil</a> around a failure. We knew where we wanted it to go, a reload and a wait instead of a third click, so we worked out the two answers in advance. That works when we know the destination. Most of the time, we don’t. So in this third part, we explore without knowing where we will end up. We do it in the three ways we promised at the end of Part 2: walking Bombadil through a page one action at a time, forking many branches from its state boundaries with different seeds, and following new coverage from one discovery to the next. Each way answers a question the one before it leaves open, and the last raises one of its own: how much does a new edge really tell us about where to go next?<span id="more"></span></p>
+<p>The answer takes us to a lock with a twelve-letter code. Bombadil on its own, with nothing to guide it, would need, by our estimate, about 2.4 million actions to open it, about eight days of the machine’s time if it kept going past its usual time limit. By returning to the right points of a recorded run and using coverage to tell the right choices from the wrong ones, we open it in 36 branches of one action each, in about eight minutes of real time, without changing Bombadil or its specification.</p>
 <p>We use the same setup as in Part 2: Bombadil’s <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/tree/v0.8.0/lib/bombadil-browser-integration-tests/tests/console-error"><code>console-error</code></a> test page, the recorded run <code>page</code>, and its pick site, <code>antithesis/bombadil+0xad6acc/5473517a0bc6e308</code>. That is the site where Bombadil draws the value that picks its next action, and we call each draw there a pick. For the lock, we add a page of our own, and as before, we run everything inside <a href="/machine/">TestFlows Machine</a>.</p>
 <h2 id="three-ways-through-one-run"><a href="#three-ways-through-one-run" class="headerlink" title="Three ways through one run"></a>Three ways through one run</h2><p>Before we try each way of exploring, here is how all three of them start from a recorded run and its state boundaries:</p>
 <figure class="post-figure">
@@ -1387,9 +1386,9 @@ In many cases, writing a good te...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796675095934"></script>
-<script src="/js/download-platforms.js?v=1796675095934"></script>
-<script src="/js/anchor-case.js?v=1796675095934"></script>
+<script src="/js/machine-hero-type.js?v=1796675469870"></script>
+<script src="/js/download-platforms.js?v=1796675469870"></script>
+<script src="/js/anchor-case.js?v=1796675469870"></script>
 
 
 

@@ -74,7 +74,7 @@
 <meta property="article:author" content="Vitaliy Zakaznikov">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Taking the Wheel: Steering Bombadil Through libvoidstar","description":"Part 2: we go back to a state before a failure, answer two of Bombadil's decisions differently through libvoidstar in TestFlows Machine, and steer it.","image":"https://testflows.com/images/taking-the-wheel-steering-bombadil-through-libvoidstar-card.jpg","datePublished":"2026-12-06T10:01:00-05:00","dateModified":"2026-12-07T14:11:46-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/taking-the-wheel-steering-bombadil-through-libvoidstar/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Taking the Wheel: Steering Bombadil Through libvoidstar","description":"Part 2: we go back to a state before a failure, answer two of Bombadil's decisions differently through libvoidstar in TestFlows Machine, and steer it.","image":"https://testflows.com/images/taking-the-wheel-steering-bombadil-through-libvoidstar-card.jpg","datePublished":"2026-12-06T10:01:00-05:00","dateModified":"2026-12-07T15:30:17-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/taking-the-wheel-steering-bombadil-through-libvoidstar/"}</script>
 
   
   
@@ -93,40 +93,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796675095935" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796675469871" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796675095935" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796675469871" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796675095935" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796675469871" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796675095935" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796675469871" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796675095935" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796675469871" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796675095935" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796675469871" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796675095935" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796675469871" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796675095935" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796675469871" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796675095935" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796675469871" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796675095935" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796675469871" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796675095935" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796675469871" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796675095935" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796675469871" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796675095935" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796675469871" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796675095935" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796675469871" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796675095935" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796675469871" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796675095935" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796675469871" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -380,8 +380,7 @@
         </nav>
         
         <div class="post-content col-lg-9">
-            <p>In <a href="/blog/what-happens-when-bombadil-finds-libvoidstar/">What Happens When Bombadil Finds libvoidstar?</a> (Part 1) of this multi-part series, we looked at what the run records once <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil">Bombadil</a> finds the <code>libvoidstar.so</code> library. Every request Bombadil makes for a random value is a decision, which in this case we call a draw. Each decision has a site that identifies where in the program the request comes from, and the value the machine returns is the decision’s answer. Every state boundary and property result Bombadil reports becomes an event, and every new edge it reports from a web page’s script becomes a coverage record. Each of these records is a point in the run that we can branch from.</p>
-<p>In the terminal examples, we also found the one site at which Bombadil picks its next action. Now, in this second part, we want to use all of this to steer Bombadil’s exploration: go back to a point where it is about to pick an action, answer that decision differently, and see where the run goes.<span id="more"></span></p>
+            <p>In <a href="/blog/what-happens-when-bombadil-finds-libvoidstar/">What Happens When Bombadil Finds libvoidstar?</a> (Part 1) of this multi-part series, we looked at what the run records once <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil">Bombadil</a> finds the <code>libvoidstar.so</code> library. Every request Bombadil makes for a random value is a decision, which in this case we call a draw. Each decision has a site that identifies where in the program the request comes from, and the value the machine returns is the decision’s answer. Every state boundary and property result Bombadil reports becomes an event, and every new edge it reports from a web page’s script becomes a coverage record. Each of these records is a point in the run that we can branch from. In the terminal examples, we also found the one site at which Bombadil picks its next action. Now, in this second part, we want to use all of this to steer Bombadil’s exploration: go back to a point where it is about to pick an action, answer that decision differently, and see where the run goes.<span id="more"></span></p>
 <p>For our steering example, we will use a small web page from Bombadil’s own <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/tree/v0.8.0/lib/bombadil-browser-integration-tests/tests">integration tests</a>, which provides us with coverage and a failure to steer around. And as before, we run everything inside <a href="/machine/">TestFlows Machine</a> without changing Bombadil or its specifications.</p>
 <h2 id="using-the-browser-example"><a href="#using-the-browser-example" class="headerlink" title="Using the browser example"></a>Using the browser example</h2><p>The terminal examples that we used in Part 1 told us that we can distinguish the draws that pick actions from the draws that supply their parameters. Now we needed an example where we could use that distinction to change the course of a test and see what happens to a property. It would also be nice to see coverage at the same time. For this we decided to use Bombadil’s own <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/tree/v0.8.0/lib/bombadil-browser-integration-tests/tests/console-error"><code>console-error</code></a> integration test page. This test page has only one button and a script that counts how many times it has been clicked. On the third click, the script writes <code>oh no you pressed too much</code> to the console. Reloading the page resets the count, which gives us a simple way to change when the failure occurs. Bombadil checks the page with its default properties, including <code>noConsoleErrors</code>, which expects the browser’s console to show no errors. With such a small page, it should be easy to see how a change in the choice of action affects the test.</p>
 <p>In our Compose environment, one service runs Bombadil from Antithesis’s <code>antithesishq/bombadil</code> image, which includes the Chromium browser, and another serves the page over HTTP. You can find this example in <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples/compose/bombadil-antithesis-browser"><code>examples/compose/bombadil-antithesis-browser</code></a>.</p>
@@ -1255,9 +1254,9 @@ In many cases, writing a good te...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796675095936"></script>
-<script src="/js/download-platforms.js?v=1796675095936"></script>
-<script src="/js/anchor-case.js?v=1796675095936"></script>
+<script src="/js/machine-hero-type.js?v=1796675469872"></script>
+<script src="/js/download-platforms.js?v=1796675469872"></script>
+<script src="/js/anchor-case.js?v=1796675469872"></script>
 
 
 
