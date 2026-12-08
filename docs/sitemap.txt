@@ -1,3 +1,5 @@
+https://testflows.com/blog/how-fast-can-bombadil-run-in-a-deterministic-hypervisor/
+https://testflows.com/blog/how-fast-can-bombadil-run-in-a-deterministic-hypervisor.md
 https://testflows.com/blog/many-paths-from-one-run-exploring-bombadils-choices/
 https://testflows.com/blog/many-paths-from-one-run-exploring-bombadils-choices.md
 https://testflows.com/blog/what-happens-when-bombadil-finds-libvoidstar/

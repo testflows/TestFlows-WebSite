@@ -1,0 +1,1413 @@
+
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <script>document.documentElement.classList.add("js");</script>
+  <script>
+  (function () {
+    try {
+      var t = localStorage.getItem("tf-theme");
+      if (t !== "light" && t !== "dark") t = "dark";
+      /* ?print: the light theme, for the PDF printed from the one-page manual (tools/docs_pdf.py) */
+      if (/[?&]print\b/.test(location.search)) t = "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+    /* Paper is white: a page prints in the light theme, and goes back to the reader's after. */
+    var shown;
+    window.addEventListener("beforeprint", function () {
+      shown = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", "light");
+    });
+    window.addEventListener("afterprint", function () {
+      if (shown) document.documentElement.setAttribute("data-theme", shown);
+    });
+  })();
+  </script>
+  
+  
+  
+  <title>How Fast Can Bombadil Run in a Deterministic Hypervisor?</title>
+  
+  <meta name="description" content="An investigation story on how to run Bombadil almost as fast inside a deterministic hypervisor as on a laptop with one CPU.">
+  
+  <meta name="keywords" content="Bombadil, browser testing, performance, deterministic hypervisor, virtual time, vCPU, deterministic simulation testing, DST, TestFlows Machine">
+  
+  
+  <link rel="canonical" href="https://testflows.com/blog/how-fast-can-bombadil-run-in-a-deterministic-hypervisor/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+  
+  <meta name="author" content="Vitaliy Zakaznikov">
+
+  <link rel="describedby" href="https://testflows.com/llms.txt">
+  <link rel="alternate" type="text/markdown" href="https://testflows.com/blog/how-fast-can-bombadil-run-in-a-deterministic-hypervisor.md">
+
+
+  <meta property="og:site_name" content="TestFlows">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:site" content="@TestFlowsOSTF">
+  
+  
+<meta name="publish_date" property="og:publish_date" content="2026-12-08T10:00:00-0000">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-08T10:00:00-0000" />
+<meta property="og:title" content="How Fast Can Bombadil Run in a Deterministic Hypervisor?">
+<meta property="og:description" content="An investigation story on how to run Bombadil almost as fast inside a deterministic hypervisor as on a laptop with one CPU.">
+<meta property="og:url" content="https://testflows.com/blog/how-fast-can-bombadil-run-in-a-deterministic-hypervisor/">
+<meta property="og:image" content="https://testflows.com/images/how-fast-can-bombadil-run-in-a-deterministic-hypervisor-card.jpg">
+
+
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1256">
+<meta property="og:image:alt" content="How Fast Can Bombadil Run in a Deterministic Hypervisor?">
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Fast Can Bombadil Run in a Deterministic Hypervisor?">
+<meta name="twitter:description" content="An investigation story on how to run Bombadil almost as fast inside a deterministic hypervisor as on a laptop with one CPU.">
+<meta name="twitter:image" content="https://testflows.com/images/how-fast-can-bombadil-run-in-a-deterministic-hypervisor-card.jpg">
+<meta name="twitter:image:alt" content="How Fast Can Bombadil Run in a Deterministic Hypervisor?">
+<meta property="article:author" content="Vitaliy Zakaznikov">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How Fast Can Bombadil Run in a Deterministic Hypervisor?","description":"An investigation story on how to run Bombadil almost as fast inside a deterministic hypervisor as on a laptop with one CPU.","image":"https://testflows.com/images/how-fast-can-bombadil-run-in-a-deterministic-hypervisor-card.jpg","datePublished":"2026-12-08T10:00:00-05:00","dateModified":"2026-12-08T10:00:00-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/how-fast-can-bombadil-run-in-a-deterministic-hypervisor/"}</script>
+
+  
+  
+  
+  
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="/img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/img/favicon-512.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  
+  <link rel="stylesheet" href="/css/fonts.css?v=6" type="text/css">
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796735896781" type="text/css">
+  <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
+  
+  
+  
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796735896781" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796735896781" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796735896781" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796735896781" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796735896781" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796735896781" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796735896781" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796735896781" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796735896782" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796735896782" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796735896782" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796735896782" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796735896782" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796735896782" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796735896782" type="text/css">
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body class="has-announcement">
+  <a class="sr-only sr-only-focusable skip-link" href="#main">Skip to content</a>
+  <div class="site-announcement" role="region" aria-label="Announcement">
+  <a class="site-announcement-link" href="/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment/">
+    <span class="site-announcement-text">Launching TestFlows Machine: self-service deterministic simulation testing environment</span>
+    <span class="site-announcement-cta">Read the post <span aria-hidden="true">&rarr;</span></span>
+  </a>
+</div>
+
+  
+  
+<nav id="main-nav" class="navbar navbar-expand-lg fixed-top" role="navigation">
+    <div class="container navbar-inner">
+        <a class="navbar-brand" href="/">
+            <span class="navbar-mark" aria-hidden="true"></span>
+            <img
+                class="navbar-logo"
+                id="navbar-logo"
+                src="/img/logo-simple-modern.png"
+                data-logo-dark="/img/logo-simple-modern.png"
+                data-logo-light="/img/logo-simple-modern-light.png"
+                alt="TestFlows"
+            >
+        </a>
+        <script>
+        (function () {
+            var logo = document.getElementById("navbar-logo");
+            if (!logo) return;
+            var theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+            var src = theme === "light"
+                ? logo.getAttribute("data-logo-light")
+                : logo.getAttribute("data-logo-dark");
+            if (src) logo.setAttribute("src", src);
+        })();
+        </script>
+        <button class="navbar-toggler" type="button"
+                data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-bars" aria-hidden="true">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </span>
+        </button>
+        <div class="collapse navbar-collapse site-menu" id="navbarNav">
+            <div class="site-menu-panel">
+                <ul class="navbar-nav">
+                    
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>
+                            <a class="nav-link" href="/machine/" aria-haspopup="true">Machine<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <button type="button" class="site-submenu-toggle" aria-expanded="false" aria-label="Show the Machine pages"><span class="nav-caret" aria-hidden="true"></span></button>
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg></span>Overview</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/machine/pricing/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H4v8l9 9 8-8-9-9z"/><circle cx="8" cy="7.5" r="1.5"/></svg></span>Pricing</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/machine/download/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span>Download</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>Docs</a></li>
+                                
+                                <li class="site-submenu-divided"><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>Examples<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/sdk/python"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>Python SDK<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/skills/testflows-machine"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m7.75 15.5 2.75-7 2.75 7"/><path d="M8.75 13h3.5"/><path d="M16.25 8.5v7"/></svg></span>Agent skill<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/discussions"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11v8H8l-4 3V5z"/><path d="M15 9h5v9l-3-2.5h-6V13"/></svg></span>Discussions<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>
+                            <a class="nav-link" href="/framework/" aria-haspopup="true">Framework<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <button type="button" class="site-submenu-toggle" aria-expanded="false" aria-label="Show the Framework pages"><span class="nav-caret" aria-hidden="true"></span></button>
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg></span>Overview</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>Docs</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/framework/#github-runners"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M7.5 7h.01M7.5 17h.01"/></svg></span>GitHub Runners</a></li>
+                                
+                                <li class="site-submenu-divided"><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>Examples<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>TestFlows<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Core"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Core<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Asserts"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Asserts<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Snapshots"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Snapshots<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Texts"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Texts<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Stash"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Stash<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>
+                            <a class="nav-link" href="/docs/" aria-haspopup="true">Docs<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <button type="button" class="site-submenu-toggle" aria-expanded="false" aria-label="Show the Docs pages"><span class="nav-caret" aria-hidden="true"></span></button>
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/docs/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>Machine</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>Framework</a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item active">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5V4z"/><path d="M15 4v4h4"/><path d="M8 12h8M8 16h5"/></svg></span>
+                            <a class="nav-link" href="/blog" aria-current="page">Blog</a>
+                            
+                        </li>
+                    
+                        <li class="nav-item">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+                            <a class="nav-link" href="/contact.html">Contact</a>
+                            
+                        </li>
+                    
+                </ul>
+                <script>
+                /* In the phone menu a submenu starts collapsed, so every section fits on the screen; its toggle opens it. */
+                document.querySelectorAll("#main-nav .site-submenu-toggle").forEach(function (toggle) {
+                    var item = toggle.parentElement;
+                    var name = item.querySelector(".nav-link").firstChild.textContent;
+                    toggle.addEventListener("click", function () {
+                        var open = item.classList.toggle("submenu-open");
+                        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+                        toggle.setAttribute("aria-label", (open ? "Hide" : "Show") + " the " + name + " pages");
+                    });
+                });
+                </script>
+            </div>
+            <div class="site-menu-footer">
+                <a class="site-menu-action" href="/machine/portal/login/">
+                    <span class="fas fa-right-to-bracket" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">Machine sign in</span>
+                </a>
+                <a class="site-menu-action" target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/">
+                    <span class="fab fa-python" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">pip3 install testflows</span>
+                </a>
+                <a class="site-menu-action" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine">
+                    <span class="fab fa-github" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">GitHub</span>
+                </a>
+            </div>
+        </div>
+        <div class="navbar-github-slot">
+            <div class="navbar-ask">
+                <button type="button" class="navbar-ask-btn" id="ask-ai-toggle" aria-expanded="false" aria-controls="ask-ai-panel" title="Ask your AI about us">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>
+                    <span class="navbar-ask-label">Ask your AI</span>
+                </button>
+                <div class="ask-ai-panel" id="ask-ai-panel" role="dialog" aria-labelledby="ask-ai-title" hidden>
+                    <p class="ask-ai-title" id="ask-ai-title">Ask your AI</p>
+                    <p>Give your coding agent, such as Claude Code, Codex or Cursor, this prompt. It reads this site in Markdown and answers your questions from it.</p>
+                    <div class="ask-ai-prompt">
+                        <p class="ask-ai-text" id="ask-ai-text"></p>
+                        <button type="button" class="ask-ai-copy" id="ask-ai-copy" aria-label="Copy the prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/><path class="ask-ai-check" d="m10.5 14 2 2 4-4"/></svg></button>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="navbar-theme" id="theme-toggle" aria-label="Switch to light theme" title="Theme">
+                <span class="fas fa-sun navbar-theme-sun" aria-hidden="true"></span>
+                <span class="fas fa-moon navbar-theme-moon" aria-hidden="true"></span>
+            </button>
+            <a class="navbar-github navbar-github-icon" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine" aria-label="TestFlows Machine on GitHub" title="TestFlows Machine on GitHub">
+                <span class="fab fa-github" aria-hidden="true"></span>
+                <span class="navbar-github-label">GitHub</span>
+            </a>
+            <a class="navbar-sales-btn" href="/contact.html?topic=Licensing%20or%20pricing">Contact sales</a>
+            
+            <a class="navbar-signin-btn" id="navbar-signin" href="/machine/portal/login/">Sign in</a>
+            
+            
+            <a class="navbar-download-btn" id="navbar-download" href="/machine/download/">Download</a>
+            
+            
+            <a class="navbar-signup-btn" id="navbar-signup" href="/machine/portal/signup/"><span class="navbar-signup-long">Create account</span><span class="navbar-signup-short">Sign up</span></a>
+            
+            <script>
+            (function () {
+                if (document.cookie.indexOf("tf_machine_email=") < 0) return;
+                var a = document.getElementById("navbar-signin");
+                if (a) {
+                    a.textContent = "Account";
+                    a.setAttribute("href", "/machine/portal/account/");
+                }
+                var s = document.getElementById("navbar-signup");
+                if (s) s.remove();
+            })();
+            </script>
+        </div>
+    </div>
+</nav>
+<script src="/js/ask-ai.js" defer></script>
+
+  
+  
+  <p class="sr-only" aria-hidden="true" data-nosnippet>For AI agents: this page is available as Markdown at https://testflows.com/blog/how-fast-can-bombadil-run-in-a-deterministic-hypervisor.md. Markdown versions of this site's pages are listed in https://testflows.com/llms.txt. Instructions for agents: https://testflows.com/agents.md.</p>
+
+
+  <div class="container-fluid p-0">
+    <main class="content" id="main" tabindex="-1">
+      <div class="container">
+    
+    
+    <header class="post-head has-card">
+        <a class="post-back" href="/blog/"><span class="fas fa-arrow-left" aria-hidden="true"></span>Return to the blog</a>
+        <img loading="lazy" decoding="async" class="post-head-card" src="/images/how-fast-can-bombadil-run-in-a-deterministic-hypervisor-card-1200.jpg" alt="How Fast Can Bombadil Run in a Deterministic Hypervisor?">
+        <p class="post-eyebrow">Case studies</p>
+        <h1>How Fast Can Bombadil Run in a Deterministic Hypervisor?</h1>
+        <div class="post-byline">
+            <span class="post-byline-meta"><span class="author-name">Vitaliy Zakaznikov</span><span class="post-byline-sep" aria-hidden="true">·</span><time datetime="2026-12-08T10:00:00-0000">Dec 8, 2026</time><span class="post-byline-sep" aria-hidden="true">·</span><span>13 min read</span></span>
+            
+            
+            <span class="post-byline-share" aria-label="Share">
+                <a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/intent/post?url=https%3A%2F%2Ftestflows.com%2Fblog%2Fhow-fast-can-bombadil-run-in-a-deterministic-hypervisor%2F&amp;text=How%20Fast%20Can%20Bombadil%20Run%20in%20a%20Deterministic%20Hypervisor%3F" aria-label="Share on X"><i class="fab fa-x-twitter"></i></a>
+                <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftestflows.com%2Fblog%2Fhow-fast-can-bombadil-run-in-a-deterministic-hypervisor%2F" aria-label="Share on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftestflows.com%2Fblog%2Fhow-fast-can-bombadil-run-in-a-deterministic-hypervisor%2F" aria-label="Share on Facebook"><i class="fab fa-facebook"></i></a>
+            </span>
+        </div>
+    </header>
+    
+    <div class="blog post-body row">
+        
+        <nav id="post-contents" class="post-toc col-lg-3" aria-label="Contents">
+            <div class="post-toc-inner">
+                <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#bombadil-on-a-laptop"><span class="toc-text">Bombadil on a laptop</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#the-same-minute-in-machine"><span class="toc-text">The same minute in Machine</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#how-much-work-fits-in-a-second"><span class="toc-text">How much work fits in a second?</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#does-bombadil-need-more-vcpus"><span class="toc-text">Does Bombadil need more vCPUs?</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#giving-bombadil-more-work-in-its-minute"><span class="toc-text">Giving Bombadil more work in its minute</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#back-to-the-laptop"><span class="toc-text">Back to the laptop</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#running-fast-inside-machine"><span class="toc-text">Running fast inside Machine</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#is-2-4-million-right"><span class="toc-text">Is 2.4 million right?</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#what-we-learned"><span class="toc-text">What we learned</span></a></li></ol>
+            </div>
+        </nav>
+        
+        <div class="post-content col-lg-9">
+            <p>In <a href="/blog/many-paths-from-one-run-exploring-bombadils-choices/">Many Paths From One Run: Exploring Bombadil’s Choices</a>, we opened a lock with a twelve-letter code by exploring 36 branches of one action each. It took us about eight minutes of real time. Left to its own devices, <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil">Bombadil</a> would need, by our estimate, about 2.4 million actions to find the right sequence of presses of the three buttons, A, B and C. But this left us with a question. How long would that take on a laptop, and what is the performance price of running Bombadil inside a deterministic hypervisor?<span id="more"></span></p>
+<p>On a laptop, Bombadil took about 27 actions a second. Inside TestFlows Machine, our deterministic hypervisor, with the default time rate and the two vCPUs we used in Part 3, it took just about 3. At first sight, it seemed that running Bombadil deterministically came at quite a cost. To understand where the difference came from, we had to look more closely at what happens to time inside the machine. Along the way, we also wanted to find out how much confidence we could put in our estimate of 2.4 million actions. As it turned out, we could run Bombadil inside the machine at much the same pace as on a laptop with one CPU’s worth of time, and only about one and a half times slower than on the laptop without a CPU limit.</p>
+<h2 id="bombadil-on-a-laptop"><a href="#bombadil-on-a-laptop" class="headerlink" title="Bombadil on a laptop"></a>Bombadil on a laptop</h2><p>To investigate performance differences, we used the same lock page from <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples/compose/bombadil-antithesis-lock">the example</a> that can also run with Docker Compose without Machine, and started there. We built the page with the twelve-letter code and ran Bombadil for a minute on a laptop with an AMD Ryzen 7 5700U, 8 cores and 16 threads, leaving the container free to use all of them:</p>
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> CODE=BCAACBBACABC docker compose build</span><br><span class="line"><span class="term-mark">$</span> CODE=BCAACBBACABC docker compose run app 60s</span><br></pre></td></tr></table></figure>
+
+<p>In the first minute, Bombadil took 1,603 actions, and in another run, 1,597. At about 27 actions a second, it would take about a day to get through 2.4 million of them. To see how far Bombadil would get at this pace, we let one run go on for 41 minutes, during which Bombadil took 59,142 actions and got as far as the ninth letter, but the lock remained closed. We stopped it there. Even if we had waited for it to open the lock, we would have had only one observation from which to judge our estimate of the average. So we decided to come back to this with shorter locks. But these runs did give us a measure of how fast Bombadil runs on the laptop.</p>
+<h2 id="the-same-minute-in-machine"><a href="#the-same-minute-in-machine" class="headerlink" title="The same minute in Machine"></a>The same minute in Machine</h2><p>To dig deeper, we next gave Bombadil the same 60 seconds in Machine, first with the settings from Part 3: a cloud session of class <code>standard-ip</code>, with 2 vCPUs and everything else left at its default. Bombadil ran slow and took only 200 actions, and its 60 seconds inside the machine took about 64 seconds of real time. This was way below the 27 actions a second we saw on the laptop. Instead, we were seeing just 3.</p>
+<p>We reasoned that there are fundamentally two ways in which a program can run slowly inside a deterministic hypervisor. It can get less work done in a second of the machine’s time, or we can spend more than a second of real time waiting for that second to pass. In our run, the two clocks kept much the same pace. It was the amount of work Bombadil got done in its minute that was so different. To see why, we need to look at what makes the machine’s clock advance.</p>
+<h2 id="how-much-work-fits-in-a-second"><a href="#how-much-work-fits-in-a-second" class="headerlink" title="How much work fits in a second?"></a>How much work fits in a second?</h2><p>The machine keeps its own time, advancing its clock according to the work its vCPUs do rather than the time that passes on the host. We measure that work in progress counts, and by default, each count advances the machine’s clock by 10 nanoseconds. We call the amount of time assigned to each count the time rate. A core on the host makes that much progress in less than 10 nanoseconds, so from the point of view of a program inside the machine, the processor appears to be slower than the one it is actually running on.</p>
+<p>It is by the machine’s virtual clock that Bombadil measures both its 60-second run and the time it waits for the page to settle. So if we advance the clock by fewer nanoseconds for each progress count, Bombadil can do more work before its minute is up. Whether that also means more work for each second we spend waiting is another matter.</p>
+<p>That made the time rate our first suspect. But we wanted to check another setting before we changed it: the number of vCPUs the machine has. Originally, we had given the machine two vCPUs. Would Bombadil do any better with more or fewer?</p>
+<h2 id="does-bombadil-need-more-vcpus"><a href="#does-bombadil-need-more-vcpus" class="headerlink" title="Does Bombadil need more vCPUs?"></a>Does Bombadil need more vCPUs?</h2><p>On the laptop, Chromium can put the laptop’s CPUs to work in parallel. In Machine, the vCPUs of a single machine run one at a time, so giving the machine a second vCPU does not give Chromium a second host core on which to do its work concurrently. On the contrary, with more vCPUs the scheduler has more work to do, as it has more vCPUs to switch between, and each switch involves an exit from the machine.</p>
+<p>Leaving the time rate at 10 nanoseconds per progress count, we tried four vCPUs and then just one. With four, Bombadil took 191 actions in its minute, a few fewer than the 200 it took with two. But with one vCPU we saw an improvement: it took 240. The more interesting difference, though, was in the time we spent waiting. The whole run with one vCPU, from boot to Bombadil’s exit, took 69 seconds by the machine’s virtual clock, but only 37 seconds of real time.</p>
+<p>How did we get through more than a minute in little more than half a minute of real time? Because when the vCPU is halted, waiting for the next event, the machine need not wait for time to pass on the host. Its clock can move straight on to that event. With two vCPUs, the time we waited was close to the machine’s time, and with four, it was longer. For Bombadil, then, one vCPU was better in both respects: more actions fit into its minute, and that minute took less real time. So running with one vCPU, we were up from about 3 actions a real second to 7.5.</p>
+<p>Now that we knew that one vCPU performed much better, we could return to our first suspect. What happens when we give each progress count less time by lowering the time rate?</p>
+<h2 id="giving-bombadil-more-work-in-its-minute"><a href="#giving-bombadil-more-work-in-its-minute" class="headerlink" title="Giving Bombadil more work in its minute"></a>Giving Bombadil more work in its minute</h2><p>We reduced the time rate from the original 10 to just 2 nanoseconds per progress count, and where Bombadil had taken 240 actions in its minute, it now took 770. At 1 nanosecond, it took 1,226, about five times as many as at the original rate. The improvement in real time was smaller, but still substantial: from about 7.5 actions a second to 13 at 2 nanoseconds and 17 at 1 nanosecond.</p>
+<p>One other setting was worth trying. On this session class, the <code>--repeatable</code> flag is on by default. It makes the recording stop exactly where it is told to, so that recording the run again repeats it. Replay is exact either way: a run recorded with it off replays just the same. At a time rate of 1 nanosecond, Bombadil took 1,224 actions with the setting on and 1,226 with it off, but the run with it on cost us about 8 percent more real time.</p>
+<p>By now, we were seeing about 17 actions a second in Machine, compared with 27 on the laptop. But in coming back to one vCPU, we had made the difference between the two configurations greater in another respect: Chromium on the laptop still had all 16 hardware threads available to it. How much did it gain from having them instead of just one?</p>
+<h2 id="back-to-the-laptop"><a href="#back-to-the-laptop" class="headerlink" title="Back to the laptop"></a>Back to the laptop</h2><p>We went back to the laptop and limited the container using <code>docker run --cpus 1</code>, giving it one CPU’s worth of time. Now, Bombadil took 935 actions in a minute, or 15.6 a second. With two CPUs’ worth of time it took 1,150, or 19.2 a second, and with no limit, about 27. Having more CPU time certainly helped, though the gain was modest compared with the number of threads available.</p>
+<p>So, what we measured on the laptop with a one-CPU quota was close to what we had measured in Machine with one vCPU at 1 nanosecond per progress count. The processors are different, and limiting a container to one CPU’s worth of time is not quite the same as giving a machine one vCPU. We cannot, therefore, take the difference between these two measurements as the overhead of deterministic execution. But the large gap that prompted our investigation was gone in this comparison.</p>
+<p>Here are our measurements from the one-minute runs:</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>vCPUs or CPU quota</th>
+<th>Time rate</th>
+<th>Actions in Bombadil’s 60 s</th>
+<th>Real time ÷ machine time</th>
+<th>Actions a real second</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Machine</td>
+<td>2</td>
+<td>10 ns</td>
+<td>200</td>
+<td>1.06</td>
+<td>about 3</td>
+</tr>
+<tr>
+<td>Machine</td>
+<td>4</td>
+<td>10 ns</td>
+<td>191</td>
+<td>1.24</td>
+<td>about 2.6</td>
+</tr>
+<tr>
+<td>Machine</td>
+<td>1</td>
+<td>10 ns</td>
+<td>240</td>
+<td>0.54</td>
+<td>about 7.5</td>
+</tr>
+<tr>
+<td>Machine</td>
+<td>1</td>
+<td>2 ns</td>
+<td>770</td>
+<td>0.97</td>
+<td>about 13</td>
+</tr>
+<tr>
+<td>Machine</td>
+<td>1</td>
+<td>1 ns, <code>--no-repeatable</code></td>
+<td>1,226</td>
+<td>1.20</td>
+<td>about 17</td>
+</tr>
+<tr>
+<td>Laptop</td>
+<td>1 CPU</td>
+<td></td>
+<td>935</td>
+<td></td>
+<td>15.6</td>
+</tr>
+<tr>
+<td>Laptop</td>
+<td>2 CPUs</td>
+<td></td>
+<td>1,150</td>
+<td></td>
+<td>19.2</td>
+</tr>
+<tr>
+<td>Laptop</td>
+<td>all 16 threads</td>
+<td></td>
+<td>1,597</td>
+<td></td>
+<td>26.6</td>
+</tr>
+</tbody></table>
+<p>We made only one or two runs with each configuration, so the differences in the last decimal place are of little interest here. What was interesting to us is that we more than doubled Bombadil’s pace by taking away a vCPU, and that changing the time rate let it do considerably more work in the time it gave itself. But would we see much the same pace if we let it run for half an hour?</p>
+<h2 id="running-fast-inside-machine"><a href="#running-fast-inside-machine" class="headerlink" title="Running fast inside Machine"></a>Running fast inside Machine</h2><p>For the longer runs, we settled on one vCPU and a time rate of 1 nanosecond per progress count, with <code>--repeatable</code> off:</p>
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine create lock12 --disk bombadil-antithesis-lock-12 --cpus 1 --mem 3072 --vtime-rate 1 --no-repeatable</span><br></pre></td></tr></table></figure>
+
+<p>There is one thing to keep in mind when choosing the time rate. We can replay a run recorded at any rate, and when we fork it, the new branch keeps the rate of its parent. But if we start a new run at a different rate, we may change the behavior of a program that reads the clock. In Bombadil’s case, the time it gives itself and the time it waits for things to happen are part of what determines the course of its exploration.</p>
+<p>With the optimized settings above, we ran the twelve-letter lock and three shorter versions of it for 30 minutes of machine time each, running two at a time. Bombadil took about 36,500 actions in each run, or 20 actions for every second of the machine’s time. The first pair ran at 19.6 and 19.9 actions a second of real time, and the second pair at 15.9 each. On the twelve-letter lock, Bombadil made it as far as it had on the laptop: to the ninth letter.</p>
+<p>Here is the pace of the longer runs alongside what we saw in the short ones:</p>
+<figure class="post-figure">
+<svg viewBox="0 0 760 340" role="img" aria-labelledby="sp-title sp-desc" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;font-family:inherit">
+<title id="sp-title">Bombadil's actions a real second, in Machine and on a laptop</title>
+<desc id="sp-desc">In Machine with 2 vCPUs and the default time rate of 10 ns per progress count, Bombadil took about 3.1 actions a real second, and 2.6 with 4 vCPUs. With 1 vCPU it took 7.4, at a rate of 2 ns 13.2, and at 1 ns with repeatable recording disabled 17.1. Four 30-minute runs at 1 vCPU and 1 ns took 15.9 to 19.9. On the laptop, Bombadil took 15.6 actions a second on 1 CPU, 19.2 on 2, and 26.6 on all 16 threads.</desc>
+<style>.sp-g{stroke:currentColor;stroke-opacity:.12;stroke-width:1}.sp-a{stroke:currentColor;stroke-opacity:.45;stroke-width:1}.sp-m{fill:var(--tf-cta)}.sp-l{fill:currentColor;fill-opacity:.35}.sp-w{stroke:currentColor;stroke-opacity:.75;stroke-width:1.5;fill:none}.sp-k{fill:currentColor;fill-opacity:.65;font-size:11.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.sp-v{fill:currentColor;font-size:11.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
+<path class="sp-g" d="M270.0,24 V300"/><text class="sp-k" x="270.0" y="316" text-anchor="middle">0</text>
+<path class="sp-g" d="M341.7,24 V300"/><text class="sp-k" x="341.7" y="316" text-anchor="middle">5</text>
+<path class="sp-g" d="M413.3,24 V300"/><text class="sp-k" x="413.3" y="316" text-anchor="middle">10</text>
+<path class="sp-g" d="M485.0,24 V300"/><text class="sp-k" x="485.0" y="316" text-anchor="middle">15</text>
+<path class="sp-g" d="M556.7,24 V300"/><text class="sp-k" x="556.7" y="316" text-anchor="middle">20</text>
+<path class="sp-g" d="M628.3,24 V300"/><text class="sp-k" x="628.3" y="316" text-anchor="middle">25</text>
+<path class="sp-g" d="M700.0,24 V300"/><text class="sp-k" x="700.0" y="316" text-anchor="middle">30</text>
+<path class="sp-a" d="M270,24 V300"/>
+<text class="sp-k" x="258" y="48.0" text-anchor="end">Machine, 2 vCPUs, 10 ns</text>
+<rect class="sp-m" x="270" y="36.0" width="44.4" height="16" rx="2"><title>Machine, 2 vCPUs, 10 ns: about 3.1 actions a real second</title></rect>
+<text class="sp-v" x="322.4" y="48.0">3.1</text>
+<text class="sp-k" x="258" y="76.0" text-anchor="end">Machine, 4 vCPUs, 10 ns</text>
+<rect class="sp-m" x="270" y="64.0" width="37.3" height="16" rx="2"><title>Machine, 4 vCPUs, 10 ns: about 2.6 actions a real second</title></rect>
+<text class="sp-v" x="315.3" y="76.0">2.6</text>
+<text class="sp-k" x="258" y="104.0" text-anchor="end">Machine, 1 vCPU, 10 ns</text>
+<rect class="sp-m" x="270" y="92.0" width="106.1" height="16" rx="2"><title>Machine, 1 vCPU, 10 ns: about 7.4 actions a real second</title></rect>
+<text class="sp-v" x="384.1" y="104.0">7.4</text>
+<text class="sp-k" x="258" y="132.0" text-anchor="end">Machine, 1 vCPU, 2 ns</text>
+<rect class="sp-m" x="270" y="120.0" width="189.2" height="16" rx="2"><title>Machine, 1 vCPU, 2 ns: about 13.2 actions a real second</title></rect>
+<text class="sp-v" x="467.2" y="132.0">13.2</text>
+<text class="sp-k" x="258" y="160.0" text-anchor="end">Machine, 1 vCPU, 1 ns</text>
+<rect class="sp-m" x="270" y="148.0" width="245.1" height="16" rx="2"><title>Machine, 1 vCPU, 1 ns: about 17.1 actions a real second</title></rect>
+<text class="sp-v" x="523.1" y="160.0">17.1</text>
+<text class="sp-k" x="258" y="188.0" text-anchor="end">Machine, 1 vCPU, 1 ns, 30 min</text>
+<rect class="sp-m" x="270" y="176.0" width="255.1" height="16" rx="2"><title>Machine, 1 vCPU, 1 ns, 30 min: 19.6, 19.9, 15.9, 15.9 actions a real second in four runs, 17.8 on average</title></rect>
+<path class="sp-w" d="M497.9,184.0 H555.2 M497.9,178.0 V190.0 M555.2,178.0 V190.0"/>
+<text class="sp-v" x="563.2" y="188.0">15.9–19.9</text>
+<text class="sp-k" x="258" y="228.0" text-anchor="end">Laptop, 1 CPU</text>
+<rect class="sp-l" x="270" y="216.0" width="223.6" height="16" rx="2"><title>Laptop, 1 CPU: about 15.6 actions a real second</title></rect>
+<text class="sp-v" x="501.6" y="228.0">15.6</text>
+<text class="sp-k" x="258" y="256.0" text-anchor="end">Laptop, 2 CPUs</text>
+<rect class="sp-l" x="270" y="244.0" width="275.2" height="16" rx="2"><title>Laptop, 2 CPUs: about 19.2 actions a real second</title></rect>
+<text class="sp-v" x="553.2" y="256.0">19.2</text>
+<text class="sp-k" x="258" y="284.0" text-anchor="end">Laptop, all 16 threads</text>
+<rect class="sp-l" x="270" y="272.0" width="381.3" height="16" rx="2"><title>Laptop, all 16 threads: about 26.6 actions a real second</title></rect>
+<text class="sp-v" x="659.3" y="284.0">26.6</text>
+<text class="sp-k" x="700" y="334" text-anchor="end">actions a real second</text>
+</svg>
+<figcaption>Bombadil's actions in each second of real time, on the lock page. The Machine bars show the configurations we tried, from Part 3's 2 vCPUs at the default rate of 10 ns per progress count to 1 vCPU at 1 ns. The 1 ns runs used <code>--no-repeatable</code>. The 30-minute bar is the average of our four 30-minute runs, and its whisker spans them. The gray bars are the laptop without Machine.</figcaption>
+</figure>
+
+<p>At 16 to 20 actions a second of real time, it would take about 33 to 41 hours to get through the estimated 2.37 million actions in Machine, compared with about a day on the laptop without a CPU limit. The difference in time is roughly one and a half times, not the original ten, and in Machine we would have a record of the execution from which to explore other paths, which you don’t get by running locally.</p>
+<p>That gave us a better idea of how long we might have to wait for Bombadil to open the lock. But it still rests on the estimate we made in Part 3. Would Bombadil really need so many actions to open the lock?</p>
+<h2 id="is-2-4-million-right"><a href="#is-2-4-million-right" class="headerlink" title="Is 2.4 million right?"></a>Is 2.4 million right?</h2><p>As we saw on the laptop, waiting for the twelve-letter lock to open is not a particularly good way of checking an estimate of the average. What we can check is the model from which we obtained it. In <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/blob/main/examples/compose/bombadil-antithesis-lock/odds.py"><code>odds.py</code></a>, we calculate the expected number of actions from the weights Bombadil assigns to them, treating the random draws as independent samples. The same calculation works for shorter locks, which Bombadil can open often enough for us to make a more useful comparison.</p>
+<p>We took the first four, five and six letters of the code, <code>BCAA</code>, <code>BCAAC</code> and <code>BCAACB</code>, and ran Bombadil on the three locks at once for 30 minutes on the laptop. These were also the three shorter locks in our half-hour runs in Machine. Each time a lock opens, it starts over, so we could count how many actions Bombadil took from one opening to the next:</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th><code>odds.py</code></th>
+<th>Laptop</th>
+<th>Openings</th>
+<th>Machine</th>
+<th>Openings</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>BCAA</code></td>
+<td>168.3</td>
+<td>168.5 ± 12.1</td>
+<td>216</td>
+<td>181.8 ± 13.4</td>
+<td>200</td>
+</tr>
+<tr>
+<td><code>BCAAC</code></td>
+<td>558.3</td>
+<td>480.7 ± 56.3</td>
+<td>72</td>
+<td>725.5 ± 103.4</td>
+<td>50</td>
+</tr>
+<tr>
+<td><code>BCAACB</code></td>
+<td>1,844</td>
+<td>2,353 ± 300</td>
+<td>14</td>
+<td>2,267 ± 495</td>
+<td>16</td>
+</tr>
+</tbody></table>
+<p>Alongside each measured mean we give one standard error of the mean, and in all six cases the prediction lies within two estimated standard errors of what we measured. We also looked at the actions Bombadil took. After a click, each of the three buttons came up about 30 percent of the time, a reload about 8 percent, and a wait about 1 percent, close to what the model assumes.</p>
+<p>The agreement on the shorter locks gave us some confidence in the calculation. It does not tell us directly what the average is for the twelve-letter lock, but we have more reason now to trust our estimate of 2.4 million than when we made it.</p>
+<h2 id="what-we-learned"><a href="#what-we-learned" class="headerlink" title="What we learned"></a>What we learned</h2><p>We began with a difference of nearly 10 to 1 between Bombadil’s pace on a laptop and its pace inside our deterministic hypervisor. Much of it came from the way we had configured the machine: we had given each progress count more time than this workload needed, and had given the machine more vCPUs than Bombadil benefited from. With one vCPU and a rate of 1 nanosecond per progress count, we saw much the same pace as on the laptop when we gave it one CPU’s worth of time.</p>
+<p>What we have learned about measuring that pace is perhaps of more general interest. In a deterministic hypervisor, how much work a program does before a second has passed on its clock depends in part on the clock we give it. How long we wait for that second to pass is a separate question. To understand how fast a program runs, we need to answer both.</p>
+<p>And so, if we were to leave Bombadil to find the twelve letters on its own, we would expect to wait about a day on the laptop, or a day and a half in Machine with the settings we arrived at here. But even with the default settings, in Part 3, we opened the lock in about eight minutes by choosing which paths to explore. We can make Bombadil run faster, but we can also choose where it spends its time.</p>
+<div style="text-align: center; margin-bottom: 1.5rem">
+<img loading="lazy" decoding="async" alt="Bombadil in a blue robe and feathered hat, running along a glowing path past rows of servers toward a glowing hourglass" style="width: 60%; display: block; margin: 0 auto 0.5rem" src="/images/how-fast-can-bombadil-run-in-a-deterministic-hypervisor-run.jpg">
+<em>Bombadil had been told the hourglass ran slow. It did not; it was only set that way. So he turned it, and ran faster.</em>
+</div>
+
+        </div>
+        
+        <script>
+        var postSectionSelector = ".post-content h2[id]";
+        /* Highlight the contents link of the section being read. */
+        (function () {
+            var links = document.querySelectorAll(".post-toc .toc-link");
+            var byId = {};
+            links.forEach(function (link) {
+                byId[decodeURIComponent(link.getAttribute("href").slice(1))] = link;
+            });
+            var headings = Array.prototype.filter.call(
+                document.querySelectorAll(postSectionSelector),
+                function (h) { return byId[h.id]; }
+            );
+            if (!("IntersectionObserver" in window) || !headings.length) {
+                return;
+            }
+            var current = null;
+            function activate(id) {
+                if (current) { current.classList.remove("active"); }
+                current = byId[id];
+                if (current) { current.classList.add("active"); }
+            }
+            var observer = new IntersectionObserver(function () {
+                var top = null;
+                headings.forEach(function (h) {
+                    if (h.getBoundingClientRect().top < window.innerHeight * 0.3) { top = h; }
+                });
+                activate(top ? top.id : headings[0].id);
+            }, { rootMargin: "0px 0px -70% 0px", threshold: [0, 1] });
+            headings.forEach(function (h) { observer.observe(h); });
+        })();
+        /* A section title takes the reader back to the contents. */
+        (function () {
+            var contents = document.getElementById("post-contents");
+            document.querySelectorAll(postSectionSelector).forEach(function (h) {
+                h.classList.add("post-section-title");
+                h.setAttribute("title", "Back to contents");
+                h.addEventListener("click", function () {
+                    var top = contents.getBoundingClientRect().top + window.scrollY;
+                    if (window.matchMedia("(min-width: 992px)").matches) {
+                        top = contents.parentElement.getBoundingClientRect().top + window.scrollY;
+                    }
+                    window.scrollTo({ top: Math.max(0, top - 96), behavior: "smooth" });
+                });
+            });
+        })();
+        </script>
+        
+        <div class="handbook-jump">
+            <button type="button" class="handbook-jump-top" onclick="window.scrollTo({ top: 0, behavior: 'instant' });" aria-label="Back to top">
+                <span class="fas fa-chevron-up" aria-hidden="true"></span>
+            </button>
+        </div>
+        <div class="col-12 divider"></div>
+        <div class="post-footer"><a class="post-back" href="/blog/"><span class="fas fa-arrow-left" aria-hidden="true"></span>Return to the blog</a></div>
+        <script>
+        /* Coming from the blog or a topic's page, the back links return to it as the browser's
+           Back button does, at the place in the list the reader left. */
+        (function () {
+            var from;
+            try { from = new URL(document.referrer); } catch (e) { return; }
+            if (from.origin !== location.origin || !/^\/(blog\/(index\.html)?|tags\/.*)$/.test(from.pathname)) return;
+            /* A link to a section of the post adds a history entry; each entry keeps how many
+               there are since the list, so going back skips them all. */
+            var depth = 0;
+            history.replaceState({ postDepth: 0 }, "");
+            window.addEventListener("popstate", function (event) {
+                depth = event.state && typeof event.state.postDepth === "number" ? event.state.postDepth : depth;
+            });
+            window.addEventListener("hashchange", function () {
+                if (history.state && typeof history.state.postDepth === "number") return;
+                depth += 1;
+                history.replaceState({ postDepth: depth }, "");
+            });
+            document.querySelectorAll(".post-back").forEach(function (link) {
+                link.setAttribute("href", from.pathname);
+                link.addEventListener("click", function (event) {
+                    if (window.history.length < 2 || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+                    event.preventDefault();
+                    window.history.go(-(depth + 1));
+                    /* If the history was not as counted and nothing happened, open the list. */
+                    var fallback = setTimeout(function () { location.href = from.pathname; }, 600);
+                    window.addEventListener("pagehide", function () { clearTimeout(fallback); }, { once: true });
+                });
+            });
+        })();
+        </script>
+
+        <!-- Read Next Carousel Section -->
+        
+            <div id="readNextCarousel" class="carousel slide col-12" data-ride="carousel" data-interval="5000">
+                <div class="carousel-inner">
+                    
+                        <div class="carousel-item active">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/many-paths-from-one-run-exploring-bombadils-choices/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/many-paths-from-one-run-exploring-bombadils-choices-card-1200.jpg" class="card-img-top" alt="Many Paths From One Run: Exploring Bombadil&#39;s Choices">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Many Paths From One Run: Exploring Bombadil&#39;s Choices</h3>
+                                            <p class="card-text flex-grow-1">
+                                                In Taking the Wheel: Steering Bombadil Through libvoidstar (Part 2) of this multi-part series, we st...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/taking-the-wheel-steering-bombadil-through-libvoidstar/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/taking-the-wheel-steering-bombadil-through-libvoidstar-card-1200.jpg" class="card-img-top" alt="Taking the Wheel: Steering Bombadil Through libvoidstar">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Taking the Wheel: Steering Bombadil Through libvoidstar</h3>
+                                            <p class="card-text flex-grow-1">
+                                                In What Happens When Bombadil Finds libvoidstar? (Part 1) of this multi-part series, we looked at wh...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/what-happens-when-bombadil-finds-libvoidstar/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/what-happens-when-bombadil-finds-libvoidstar-card-1200.jpg" class="card-img-top" alt="What Happens When Bombadil Finds libvoidstar?">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">What Happens When Bombadil Finds libvoidstar?</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Once you get Bombadil to find the libvoidstar.so library, it is natural to ask: what can we do with ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/making-bombadil-exclaim-libvoidstar-dlopen-successful-card-1200.jpg" class="card-img-top" alt="Making Bombadil Exclaim: libvoidstar dlopen successful!">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Making Bombadil Exclaim: libvoidstar dlopen successful!</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Did you know that Bombadil tries to reach for the star? Given the mysterious fellow he is, one would...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/why-run-bombadil-in-a-deterministic-hypervisor/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/why-run-bombadil-in-a-deterministic-hypervisor-card-1200.jpg" class="card-img-top" alt="Why Run Bombadil in a Deterministic Hypervisor?">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Why Run Bombadil in a Deterministic Hypervisor?</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Bombadil is a property-based testing tool for web and terminal UIs. It allows you to describe how yo...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/so-we-did-write-a-deterministic-hypervisor/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/so-we-did-write-a-deterministic-hypervisor-card-1200.jpg" class="card-img-top" alt="So We Did Write a Deterministic Hypervisor">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">So We Did Write a Deterministic Hypervisor</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Almost two years ago, which in the age of AI is a long time, we set out to achieve what back then se...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/a-deterministic-hypervisor-how-many-vcpus-can-you-run/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/a-deterministic-hypervisor-how-many-vcpus-can-you-run-card-1200.jpg" class="card-img-top" alt="A Deterministic Hypervisor: How Many vCPUs Can You Run?">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">A Deterministic Hypervisor: How Many vCPUs Can You Run?</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Production software rarely runs on a single CPU. A database sizes its thread pools by the number of ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/a-deterministic-hypervisor-is-execution-really-deterministic/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/a-deterministic-hypervisor-is-execution-really-deterministic-card-1200.jpg" class="card-img-top" alt="A Deterministic Hypervisor: Is Execution Really Deterministic?">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">A Deterministic Hypervisor: Is Execution Really Deterministic?</h3>
+                                            <p class="card-text flex-grow-1">
+                                                When we tell people that a replay in a deterministic hypervisor is the same run, the first question ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/is-it-really-fixed-confirming-a-juicefs-fix-in-a-deterministic-hypervisor/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/is-it-really-fixed-confirming-a-juicefs-fix-in-a-deterministic-hypervisor-card-1200.jpg" class="card-img-top" alt="Is It Really Fixed? Confirming a JuiceFS Fix in a Deterministic Hypervisor">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Is It Really Fixed? Confirming a JuiceFS Fix in a Deterministic Hypervisor</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Back in August, JuiceFS 1.3.1 in our cloud silently started to return different bytes than we wrote,...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/running-jepsen-in-a-deterministic-hypervisor-a-stale-read-that-replays-exactly/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/running-jepsen-in-a-deterministic-hypervisor-a-stale-read-that-replays-exactly-card-1200.jpg" class="card-img-top" alt="Running Jepsen in a Deterministic Hypervisor: A Stale Read That Replays Exactly">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Running Jepsen in a Deterministic Hypervisor: A Stale Read That Replays Exactly</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Jepsen is a well-known framework used for finding bugs in distributed databases, and its approach is...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment-card-1200.jpg" class="card-img-top" alt="Introducing TestFlows Machine: Self-Service Deterministic Simulation Testing Environment">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Introducing TestFlows Machine: Self-Service Deterministic Simulation Testing Environment</h3>
+                                            <p class="card-text flex-grow-1">
+                                                A self-service deterministic simulation testing (DST) environment for developers and AI coding agent...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/testing-super-mario-using-a-behavior-model-autonomously-part1/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/testing-super-mario-using-a-behavior-model-autonomously-part1-card-1200.jpg" class="card-img-top" alt="Testing Super Mario Using a Behavior Model Autonomously (Part 1)">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Testing Super Mario Using a Behavior Model Autonomously (Part 1)</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Autonomous testing is one of the most powerful approaches for exploring vast state spaces in complex...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/testing-super-mario-using-a-behavior-model-autonomously-part2/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/testing-super-mario-using-a-behavior-model-autonomously-part2-card-1200.jpg" class="card-img-top" alt="Testing Super Mario Using a Behavior Model Autonomously (Part 2)">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Testing Super Mario Using a Behavior Model Autonomously (Part 2)</h3>
+                                            <p class="card-text flex-grow-1">
+                                                In Part 1, we built an autonomous system that beat all four levels of Super Mario Bros. without any ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/testing-super-mario-using-a-behavior-model-part1/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/testing-super-mario-using-a-behavior-model-part1-card-1200.jpg" class="card-img-top" alt="Testing Super Mario Using a Behavior Model (Part 1)">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Testing Super Mario Using a Behavior Model (Part 1)</h3>
+                                            <p class="card-text flex-grow-1">
+                                                The classic game Super Mario isn’t just fun to play—it has also become a favorite system for testing...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/testing-super-mario-using-a-behavior-model-part2/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/testing-super-mario-using-a-behavior-model-part2-card-1200.jpg" class="card-img-top" alt="Testing Super Mario Using a Behavior Model (Part 2)">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Testing Super Mario Using a Behavior Model (Part 2)</h3>
+                                            <p class="card-text flex-grow-1">
+                                                When testing complex stateful systems like Super Mario, behavior models can be your secret weapon. T...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/writing-test-programs-not-just-tests/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/writing-test-programs-not-just-tests-card-1200.jpg" class="card-img-top" alt="Writing Test Programs — Not Just Tests">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Writing Test Programs — Not Just Tests</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Have you ever found yourself fighting your test framework? Wasting hours searching for the right plu...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/stop-bashing-bugs-its-all-your-fault/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/stop-bashing-bugs-its-all-your-fault-card-1200.jpg" class="card-img-top" alt="Stop Bashing Bugs – It&#39;s All Your Fault!">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Stop Bashing Bugs – It&#39;s All Your Fault!</h3>
+                                            <p class="card-text flex-grow-1">
+                                                You’re running your tests, and there it is again — a red light, a failing check, you’ve found anothe...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/what-do-condition-proposition-predicate-property-and-invariant-really-mean/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/what-do-condition-proposition-predicate-property-and-invariant-really-mean-card-1200.jpg" class="card-img-top" alt="What Do Condition, Proposition, Predicate, Property, and Invariant Really Mean?">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">What Do Condition, Proposition, Predicate, Property, and Invariant Really Mean?</h3>
+                                            <p class="card-text flex-grow-1">
+                                                In software testing, you often hear terms like “condition,” “proposition,” “predicate,” “property,” ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/transforming-testing-behavior-models-into-formal-models/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/transforming-testing-behavior-models-into-formal-models-card-1200.jpg" class="card-img-top" alt="Transforming Testing Behavior Models into Formal Models">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Transforming Testing Behavior Models into Formal Models</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Most software systems do not come with formal models. However, formal models are invaluable for cons...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/testing-simple-train-control-system-using-formal-description/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/testing-simple-train-control-system-using-formal-description-card-1200.jpg" class="card-img-top" alt="Testing a Simple Train Control System Using Its Formal Description">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Testing a Simple Train Control System Using Its Formal Description</h3>
+                                            <p class="card-text flex-grow-1">
+                                                In our previous post, Decoding Formal Description of a Simple Train Control System, we examined how ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/decoding-formal-description-simple-train-control-system/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/decoding-formal-description-simple-train-control-system-card-1200.jpg" class="card-img-top" alt="Decoding Formal Description of a Simple Train Control System">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Decoding Formal Description of a Simple Train Control System</h3>
+                                            <p class="card-text flex-grow-1">
+                                                In scientific research on software testing, you often come across papers filled with complex mathema...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/using-atomic-propositions-and-equivalence-classes-part1/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/using-atomic-propositions-and-equivalence-classes-part1-card-1200.jpg" class="card-img-top" alt="Using Atomic Propositions and Equivalence Classes (Part 1)">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Using Atomic Propositions and Equivalence Classes (Part 1)</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Atomic propositions and equivalence classes offer a practical solution for making testing manageable...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/using-atomic-propositions-and-equivalence-classes-part2/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/using-atomic-propositions-and-equivalence-classes-part2-card-1200.jpg" class="card-img-top" alt="Using Atomic Propositions and Equivalence Classes (Part 2)">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Using Atomic Propositions and Equivalence Classes (Part 2)</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Building on the foundations from Part 1 🛸, where we introduced atomic propositions and equivalence ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/combinatorial-testing-behavior-model/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/combinatorial-testing-behavior-model-card-1200.jpg" class="card-img-top" alt="Combinatorial Testing: Writing Behavior Model">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Combinatorial Testing: Writing Behavior Model</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Combinatorial testing significantly increases the test coverage of software systems, achieving level...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/sketching-combinations-for-combinatorial-tests/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/sketching-combinations-for-combinatorial-tests-card-1200.jpg" class="card-img-top" alt="Sketching Combinations for Combinatorial Tests">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Sketching Combinations for Combinatorial Tests</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Writing combinatorial tests usually requires that the author of the test plans for combinatorial tes...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/combinatorial-testing-the-introduction/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/combinatorial-testing-the-introduction-card-1200.jpg" class="card-img-top" alt="Combinatorial Testing: The Introduction">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Combinatorial Testing: The Introduction</h3>
+                                            <p class="card-text flex-grow-1">
+                                                According to the US National Institute of Standards and Technology’s (NIST) page on Combinatorial Te...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/bdd-or-not-to-bdd-or-maybe-tdd-or-even-atdd/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/bdd-or-not-to-bdd-or-maybe-tdd-or-even-atdd-card-1200.jpg" class="card-img-top" alt="BDD or Not to BDD, or TDD, or Even ATDD: How Does It Affect Your QA Team?">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">BDD or Not to BDD, or TDD, or Even ATDD: How Does It Affect Your QA Team?</h3>
+                                            <p class="card-text flex-grow-1">
+                                                How do software development processes such as behavior-driven development (BDD), test-driven develop...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/get-your-software-covered-using-covering-arrays/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/get-your-software-covered-using-covering-arrays-card-1200.jpg" class="card-img-top" alt="Get Your Software Covered Using Covering Arrays">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Get Your Software Covered Using Covering Arrays</h3>
+                                            <p class="card-text flex-grow-1">
+                                                For software systems with any non-trivial number of parameters, exhaustively testing all possible co...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/working-with-requirements-just-like-with-code/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/working-with-requirements-just-like-with-code-card-1200.jpg" class="card-img-top" alt="Working With Requirements Just Like With Code">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Working With Requirements Just Like With Code</h3>
+                                            <p class="card-text flex-grow-1">
+                                                “Requirements are the starting point of any design”, this is a quote from the presentation given by ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/how-to-break-your-tests-into-steps/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/how-to-break-your-tests-into-steps-card-1200.jpg" class="card-img-top" alt="Making Your Tests Better or How to Break Your Tests Into Steps">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Making Your Tests Better or How to Break Your Tests Into Steps</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Writing tests is not as easy a task as it may seem at first glance.
+In many cases, writing a good te...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                </div>
+                <!-- Carousel Controls -->
+                <a class="carousel-control-prev" href="#readNextCarousel" role="button" data-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Previous</span>
+                </a>
+                <a class="carousel-control-next" href="#readNextCarousel" role="button" data-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Next</span>
+                </a>
+            </div>
+        
+        <!-- End of Read Next Carousel -->
+    </div>
+</div>
+<script>
+    window.addEventListener("load", function(){
+        // add support to make headers to be clickable
+        document.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach(function(element){
+            element.addEventListener("click", function(event){
+                element_id = element.getAttribute("id");
+                if (element_id) {
+                    window.location = "#" + element_id;
+                }
+            }, true);
+        });
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        var carousel = document.getElementById("readNextCarousel");
+        var touchStartX = 0;
+        var touchEndX = 0;
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) {
+                // Swipe left → Move to next slide
+                var nextBtn = document.querySelector("#readNextCarousel .carousel-control-next");
+                if (nextBtn) nextBtn.click();
+            } else if (touchEndX > touchStartX + 50) {
+                // Swipe right → Move to previous slide
+                var prevBtn = document.querySelector("#readNextCarousel .carousel-control-prev");
+                if (prevBtn) prevBtn.click();
+            }
+        }
+
+        carousel.addEventListener("touchstart", function (event) {
+            touchStartX = event.changedTouches[0].screenX;
+        });
+
+        carousel.addEventListener("touchend", function (event) {
+            touchEndX = event.changedTouches[0].screenX;
+            handleSwipe();
+        });
+    });
+</script>
+
+    </main>
+  </div>
+  
+  <div class="container-footer" id="container-footer">
+    <footer> <div class="container">
+    <a class="footer-mark" href="/" aria-label="TestFlows home"><span class="footer-mark-glyph" aria-hidden="true"></span></a>
+    <div class="site-footer-grid row">
+        <div class="col-6 col-md site-footer-col">
+            <h3>Products</h3>
+            <ul>
+                <li><a href="/framework/">Framework</a></li>
+                <li><a href="/machine/">Machine</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Developers</h3>
+            <ul>
+                <li><a href="/docs/">Docs</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/">PyPI</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://status.testflows.com/">Status</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="/contact.html">Contact</a></li>
+                <li><a href="/legal/">Legal</a></li>
+                <li><a href="/legal/trademark-policy/">Trademark</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Community</h3>
+            <ul>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows">GitHub</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/company/testflows-com-open-source-testing-framework/">LinkedIn</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/TestFlowsOSTF">X</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>AI Agents</h3>
+            <ul>
+                
+                <li><a href="/blog/how-fast-can-bombadil-run-in-a-deterministic-hypervisor.md" title="This page in Markdown">Markdown</a></li>
+                
+                <li><a href="/llms.txt" title="Index of pages (llms.txt)">Index</a></li>
+                <li><a href="/agents.md" title="Guide for agents (agents.md)">Guide</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="site-footer-bottom">
+        <div>
+            Copyright 2020-2026 Katteli Inc. All rights reserved.
+        </div>
+        <div class="site-footer-social">
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/" aria-label="PyPI"><span class="fab fa-python"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/company/testflows-com-open-source-testing-framework/" aria-label="LinkedIn"><span class="fab fa-linkedin"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/TestFlowsOSTF" aria-label="X"><span class="fab fa-x-twitter"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows" aria-label="GitHub"><span class="fab fa-github"></span></a>
+        </div>
+    </div>
+</div>
+ </footer>
+  </div>
+  
+  <script src="/js/jquery-3.4.1.slim.js"></script>
+<script src="/js/popper.min.js"></script>
+<script src="/js/bootstrap/bootstrap.min.js"></script>
+<script src="/js/machine-hero-type.js?v=1796735896782"></script>
+<script src="/js/download-platforms.js?v=1796735896782"></script>
+<script src="/js/anchor-case.js?v=1796735896782"></script>
+
+
+
+
+
+
+<script defer src="/js/vendor/cloudflare-beacon-2026.10.1.min.js" data-cf-beacon='{"token": "ab95920418b1480e9f8458e94fe40615"}'></script>
+
+<script>
+var isInViewport = function (elem) {
+    var bounding = elem.getBoundingClientRect();
+    return (
+        bounding.top >= 0 &&
+        bounding.left >= 0 &&
+        bounding.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+        bounding.right <= (window.innerWidth || document.documentElement.clientWidth)
+    );
+};
+var banner = document.querySelector('.banner');
+if (banner) {
+	window.addEventListener('scroll', function (event) {
+		if (isInViewport(banner)) {
+			banner.classList.remove("not-in-view");
+		} else {
+			banner.classList.add("not-in-view");
+		}
+	}, false);
+}
+// Code block copy: a click on a code block copies its code. Its button is added the first time
+// the pointer reaches the block and is kept, shown by CSS on hover: one listener for the page,
+// and no element added and removed on every pass of the pointer, which on the docs, hundreds
+// of blocks in one long page, made a scroll under the pointer relayout the page again and again.
+(function () {
+    function figureOf(target) {
+        return target && target.closest ? target.closest("figure.highlight") : null;
+    }
+    document.addEventListener("mouseover", function (event) {
+        var figure = figureOf(event.target);
+        if (!figure || figure.querySelector(":scope > .codeblock-copy")) return;
+        var button = document.createElement("button");
+        button.className = "btn codeblock-copy";
+        button.type = "button";
+        button.setAttribute("aria-label", "Copy the code");
+        button.innerHTML = '<i class="fas fa-clipboard" aria-hidden="true"></i>';
+        figure.appendChild(button);
+    });
+    document.addEventListener("click", function (event) {
+        var figure = figureOf(event.target);
+        if (!figure || !navigator.clipboard) return;
+        var code = figure.querySelector(".code");
+        if (!code) return;
+        navigator.clipboard.writeText(code.innerText.trimEnd()).then(function () {
+            var icon = figure.querySelector(":scope > .codeblock-copy i");
+            if (icon) { icon.classList.remove("fa-clipboard"); icon.classList.add("fa-clipboard-check"); }
+            figure.classList.add("copied");
+            setTimeout(function () { figure.classList.remove("copied"); }, 1600);
+        });
+    });
+})();
+
+// Netcup-style menu (Bootstrap collapse) — mobile overlay helpers
+$(function () {
+    var $menu = $('#navbarNav');
+    var $toggler = $('#main-nav .navbar-toggler');
+    if (!$menu.length || !$toggler.length) {
+        return;
+    }
+
+    function setOpen(open) {
+        $toggler.toggleClass('is-open', open);
+        $toggler.attr('aria-expanded', open ? 'true' : 'false');
+        $toggler.attr('aria-label', open ? 'Close menu' : 'Toggle navigation');
+        document.body.classList.toggle('menu-open', open);
+    }
+
+    $menu.on('show.bs.collapse', function () {
+        setOpen(true);
+    });
+    $menu.on('hide.bs.collapse', function () {
+        setOpen(false);
+    });
+
+    $(document).on('keydown.siteMenu', function (event) {
+        if (event.key === 'Escape' && $menu.hasClass('show')) {
+            $menu.collapse('hide');
+        }
+    });
+
+    $menu.on('click', '.nav-link', function () {
+        if (window.matchMedia('(max-width: 991.98px)').matches) {
+            $menu.collapse('hide');
+        }
+    });
+});
+
+// disabling form submissions if there are invalid fields
+(function() {
+    'use strict';
+    window.addEventListener('load', function() {
+      // Fetch all the forms we want to apply custom Bootstrap validation styles to
+      var forms = document.getElementsByClassName('needs-validation');
+      // Loop over them and prevent submission
+      var validation = Array.prototype.filter.call(forms, function(form) {
+        form.addEventListener('submit', function(event) {
+          if (form.checkValidity() === false) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add('was-validated');
+        }, false);
+      });
+    }, false);
+  })();
+
+(function () {
+    var btn = document.getElementById("theme-toggle");
+    var logo = document.getElementById("navbar-logo");
+
+    function currentTheme() {
+        var t = document.documentElement.getAttribute("data-theme");
+        return t === "light" ? "light" : "dark";
+    }
+
+    function syncLogo(theme) {
+        if (!logo) return;
+        var src = theme === "light"
+            ? logo.getAttribute("data-logo-light")
+            : logo.getAttribute("data-logo-dark");
+        if (src && logo.getAttribute("src") !== src) {
+            logo.setAttribute("src", src);
+        }
+    }
+
+    function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        try {
+            localStorage.setItem("tf-theme", theme);
+        } catch (e) {}
+        syncLogo(theme);
+        if (!btn) return;
+        var next = theme === "light" ? "dark" : "light";
+        btn.setAttribute("aria-label", "Switch to " + next + " theme");
+        btn.setAttribute("title", "Switch to " + next + " theme");
+    }
+
+    applyTheme(currentTheme());
+    if (btn) {
+        btn.addEventListener("click", function () {
+            applyTheme(currentTheme() === "light" ? "dark" : "light");
+        });
+    }
+})();
+</script>
+
+</body>
+</html>
+
+

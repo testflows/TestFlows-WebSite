@@ -8,7 +8,8 @@ In the articles, `{% katex %}` and `{% endkatex %}` wrap LaTeX math, `{% html %}
 
 ## Articles, newest first
 
-- [Many Paths From One Run: Exploring Bombadil's Choices](https://testflows.com/blog/many-paths-from-one-run-exploring-bombadils-choices.md): Exploring Bombadil's choices without knowing where to go: one action at a time, reseeded branches and new coverage, in the TestFlows Machine hypervisor.
+- [How Fast Can Bombadil Run in a Deterministic Hypervisor?](https://testflows.com/blog/how-fast-can-bombadil-run-in-a-deterministic-hypervisor.md): An investigation story on how to run Bombadil almost as fast inside a deterministic hypervisor as on a laptop with one CPU. (2026-12-08)
+- [Many Paths From One Run: Exploring Bombadil's Choices](https://testflows.com/blog/many-paths-from-one-run-exploring-bombadils-choices.md): Exploring Bombadil's choices without knowing where to go: one action at a time, reseeded branches and new coverage, in the TestFlows Machine hypervisor. (2026-12-07)
 - [Taking the Wheel: Steering Bombadil Through libvoidstar](https://testflows.com/blog/taking-the-wheel-steering-bombadil-through-libvoidstar.md): Part 2: we go back to a state before a failure, answer two of Bombadil's decisions differently through libvoidstar in TestFlows Machine, and steer it. (2026-12-06)
 - [What Happens When Bombadil Finds libvoidstar?](https://testflows.com/blog/what-happens-when-bombadil-finds-libvoidstar.md): Part 1: with libvoidstar in TestFlows Machine, the run records Bombadil's decisions, events and coverage, and every record is a point in the run to branch from. (2026-12-06)
 - [Making Bombadil Exclaim: libvoidstar dlopen successful!](https://testflows.com/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful.md): Bombadil talks to the Antithesis fuzzer through /usr/lib/libvoidstar.so. We made TestFlows Machine serve that library in every container, and Bombadil found it, unmodified, as it does in Antithesis. (2026-12-03)
