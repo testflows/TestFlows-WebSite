@@ -74,7 +74,7 @@
 <meta property="article:author" content="Vitaliy Zakaznikov">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Many Paths From One Run: Exploring Bombadil's Choices","description":"Exploring Bombadil's choices without knowing where to go: one action at a time, reseeded branches and new coverage, in the TestFlows Machine hypervisor.","image":"https://testflows.com/images/many-paths-from-one-run-exploring-bombadils-choices-card.jpg","datePublished":"2026-12-07T10:00:00-05:00","dateModified":"2026-12-07T15:30:29-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/many-paths-from-one-run-exploring-bombadils-choices/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Many Paths From One Run: Exploring Bombadil's Choices","description":"Exploring Bombadil's choices without knowing where to go: one action at a time, reseeded branches and new coverage, in the TestFlows Machine hypervisor.","image":"https://testflows.com/images/many-paths-from-one-run-exploring-bombadils-choices-card.jpg","datePublished":"2026-12-07T10:00:00-05:00","dateModified":"2026-12-07T19:53:02-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/many-paths-from-one-run-exploring-bombadils-choices/"}</script>
 
   
   
@@ -93,40 +93,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796675557174" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796691187158" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796675557174" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796691187158" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796675557174" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796691187158" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796675557174" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796691187158" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796675557174" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796691187158" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796675557174" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796691187158" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796675557174" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796691187158" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796675557174" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796691187158" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796675557174" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796691187158" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796675557174" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796691187158" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796675557174" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796691187158" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796675557174" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796691187158" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796675557174" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796691187158" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796675557174" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796691187158" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796675557175" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796691187158" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796675557175" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796691187158" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -381,7 +381,7 @@
         
         <div class="post-content col-lg-9">
             <p>In <a href="/blog/taking-the-wheel-steering-bombadil-through-libvoidstar/">Taking the Wheel: Steering Bombadil Through libvoidstar</a> (Part 2) of this multi-part series, we steered <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil">Bombadil</a> around a failure. We knew where we wanted it to go, a reload and a wait instead of a third click, so we worked out the two answers in advance. That works when we know the destination. Most of the time, we don’t. So in this third part, we explore without knowing where we will end up. We do it in the three ways we promised at the end of Part 2: walking Bombadil through a page one action at a time, forking many branches from its state boundaries with different seeds, and following new coverage from one discovery to the next. Each way answers a question the one before it leaves open, and the last raises one of its own: how much does a new edge really tell us about where to go next?<span id="more"></span></p>
-<p>The answer takes us to a lock with a twelve-letter code. Bombadil on its own, with nothing to guide it, would need, by our estimate, about 2.4 million actions to open it, about eight days of the machine’s time if it kept going past its usual time limit. By returning to the right points of a recorded run and using coverage to tell the right choices from the wrong ones, we open it in 36 branches of one action each, in about eight minutes of real time, without changing Bombadil or its specification.</p>
+<p>The answer takes us to a lock with a twelve-letter code. Bombadil on its own, with nothing to guide it, would need, by our estimate, about 2.4 million actions to open it, about a day of running it on a laptop if it kept going past its usual time limit. By returning to the right points of a recorded run and using coverage to tell the right choices from the wrong ones, we open it in 36 branches of one action each, in about eight minutes of real time, without changing Bombadil or its specification.</p>
 <p>We use the same setup as in Part 2: Bombadil’s <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/antithesishq/bombadil/tree/v0.8.0/lib/bombadil-browser-integration-tests/tests/console-error"><code>console-error</code></a> test page, the recorded run <code>page</code>, and its pick site, <code>antithesis/bombadil+0xad6acc/5473517a0bc6e308</code>. That is the site where Bombadil draws the value that picks its next action, and we call each draw there a pick. For the lock, we add a page of our own, and as before, we run everything inside <a href="/machine/">TestFlows Machine</a>.</p>
 <h2 id="three-ways-through-one-run"><a href="#three-ways-through-one-run" class="headerlink" title="Three ways through one run"></a>Three ways through one run</h2><p>Before we try each way of exploring, here is how all three of them start from a recorded run and its state boundaries:</p>
 <figure class="post-figure">
@@ -704,12 +704,12 @@
 <h3 id="twelve-letters-instead-of-three"><a href="#twelve-letters-instead-of-three" class="headerlink" title="Twelve letters instead of three"></a>Twelve letters instead of three</h3><p>Three letters are easy for Bombadil on its own. To see how far this goes, we gave the same page a twelve-letter code, <code>BCAACBBACABC</code>. The example’s <code>lock.py</code> writes the page for any code, with a branch of its own for each letter, and the code is a build argument. We wrote the check out one branch per letter on purpose, so that each step leaves an edge of its own. Written as a loop over the code, or as a single comparison of the whole code, the right letters would not each get an edge of their own, and the new edges would no longer show each step of progress:</p>
 <figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> CODE=BCAACBBACABC docker compose build</span><br><span class="line"><span class="term-mark">$</span> machine disks build --compose . bombadil-antithesis-lock-12</span><br><span class="line"><span class="term-mark">$</span> machine create lock12 --disk bombadil-antithesis-lock-12 --cpus 2 --mem 3072</span><br></pre></td></tr></table></figure>
 
-<p>Now there are 531,441 ways to press twelve buttons, and one of them opens the lock. By the same calculation, with nothing to guide it, Bombadil would need about 2.4 million actions on average to open it on its own. At the pace of our runs, 201 actions in each minute of the machine’s time, that is about eight days of the machine’s time, if we let Bombadil go on past its 60-second limit. We did not run it for eight days.</p>
+<p>Now there are 531,441 ways to press twelve buttons, and one of them opens the lock. By the same calculation, with nothing to guide it, Bombadil would need about 2.4 million actions on average to open it on its own. Run on a laptop with Docker Compose, the way anyone would run it, Bombadil takes about 27 actions a second with all 16 threads, so that is about 25 hours, if we let Bombadil go on past its 60-second limit. We did not wait a day for it.</p>
 <p>Instead, we searched for the code one letter at a time. We stopped the run at Bombadil’s first pick with a catchpoint, and forked three branches from the entry where it stopped, one for each button, each answering the pick with a one-value rule. A branch keeps its parent’s catchpoint, so each one stopped at its own next pick.</p>
 <p>To tell which button was right, we did not look for more new edges but for different ones. This relies on how the lock is built: at each step, exactly one of the three presses advances it, and the other two fall into the same <code>else</code>. In the coverage Bombadil reported for this page, the two wrong presses reached the same new edges, and the right press reached different ones, sometimes fewer. The three branches share all their history and differ only in the answer to one pick, so we compared the sets of newly discovered edge IDs each one reported after its press. Without knowing how the lock is built, a press with edges of its own could just as well be a new failure, or a reset by another path. The branch that differed from the other two became the point to search the next letter from:</p>
 <figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine catch lock12 add random antithesis/bombadil+0xad6acc/5473517a0bc6e308</span><br><span class="line"><span class="term-mark">$</span> machine run lock12</span><br><span class="line"><span class="term-mark">✔</span> Stopped at catchpoint 1: random, in tid 423</span><br><span class="line"><span class="term-mark">$</span> machine stop lock12</span><br><span class="line"><span class="term-mark">$</span> machine state lock12</span><br><span class="line">  vtime: 19.697489302s+3  entry: 103928</span><br><span class="line"><span class="term-mark">$</span> machine fork lock12 --at &#x27;#103928&#x27; --name 1c</span><br><span class="line"><span class="term-mark">$</span> machine decisions lock12/1c add random antithesis/bombadil+0xad6acc/5473517a0bc6e308 \</span><br><span class="line">    --values 2767011611056432640</span><br><span class="line"><span class="term-mark">$</span> machine run lock12/1c --within 30s</span><br><span class="line"><span class="term-mark">✔</span> Stopped at catchpoint 1: random, in tid 423</span><br></pre></td></tr></table></figure>
 
-<p>Thirty-six branches later, one action each, the search had spelled out the code, <code>BCAACBBACABC</code>, and the last branch failed <code>noConsoleErrors</code> with the message <code>unlocked</code>. The search script, <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/blob/main/examples/compose/bombadil-antithesis-lock/search.py"><code>search.py</code></a> in the example, was not given the code. What it knew was how to tell a right press from a wrong one by comparing the coverage of the three branches. It ran the same commands we typed, at about 13 seconds of real time a branch, eight minutes in all once the run had reached its first pick, most of it spent forking and starting branches. The two times are on different clocks: eight days is the machine’s time Bombadil would need, and eight minutes is the real time the search took.</p>
+<p>Thirty-six branches later, one action each, the search had spelled out the code, <code>BCAACBBACABC</code>, and the last branch failed <code>noConsoleErrors</code> with the message <code>unlocked</code>. The search script, <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/blob/main/examples/compose/bombadil-antithesis-lock/search.py"><code>search.py</code></a> in the example, was not given the code. What it knew was how to tell a right press from a wrong one by comparing the coverage of the three branches. It ran the same commands we typed, at about 13 seconds of real time a branch, eight minutes in all once the run had reached its first pick, most of it spent forking and starting branches. Both times are real time: about a day for Bombadil on its own, and eight minutes for the search.</p>
 <p>We ran the script again on a second, fresh run of the same lock, <code>lock12b</code>, and it found the same code. Here is its output, the button it kept at each letter and the new edges that set that branch apart:</p>
 <figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> python3 search.py lock12b</span><br><span class="line">letter 1: B, new edges [33428]</span><br><span class="line">letter 2: C, new edges [21386, 51912]</span><br><span class="line">letter 3: A, new edges [20426, 32524, 44810]</span><br><span class="line">...</span><br><span class="line">letter 11: B, new edges [13000, 13833, 61706]</span><br><span class="line">letter 12: C, new edges [4744, 6474, 63627]</span><br><span class="line">code: BCAACBBACABC</span><br></pre></td></tr></table></figure>
 
@@ -1386,9 +1386,9 @@ In many cases, writing a good te...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796675557176"></script>
-<script src="/js/download-platforms.js?v=1796675557176"></script>
-<script src="/js/anchor-case.js?v=1796675557176"></script>
+<script src="/js/machine-hero-type.js?v=1796691187159"></script>
+<script src="/js/download-platforms.js?v=1796691187159"></script>
+<script src="/js/anchor-case.js?v=1796691187159"></script>
 
 
 
