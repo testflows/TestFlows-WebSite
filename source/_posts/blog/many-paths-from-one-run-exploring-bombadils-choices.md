@@ -403,7 +403,7 @@ $ machine disks build --compose . bombadil-antithesis-lock-12
 $ machine create lock12 --disk bombadil-antithesis-lock-12 --cpus 2 --mem 3072
 ```
 
-Now there are 531,441 ways to press twelve buttons, and one of them opens the lock. By the same calculation, with nothing to guide it, Bombadil would need about 2.4 million actions on average to open it on its own. Run on a laptop with Docker Compose, the way anyone would run it, Bombadil takes about 27 actions a second with all 16 threads, so that is about a day, if we let Bombadil go on past its 60-second limit. We did not wait that long.
+Now there are 531,441 ways to press twelve buttons, and one of them opens the lock. By the same calculation, with nothing to guide it, Bombadil would need about 2.4 million actions on average to open it on its own. Run on a laptop with Docker Compose, the way anyone would run it, Bombadil takes about 27 actions a second with all 16 threads, so that is about a day, if we let Bombadil go on past its 60-second limit. We did not wait that long, but we did measure how fast Bombadil runs on a laptop and in Machine in [How Fast Can Bombadil Run in a Deterministic Hypervisor?](/blog/how-fast-can-bombadil-run-in-a-deterministic-hypervisor/)
 
 Instead, we searched for the code one letter at a time. We stopped the run at Bombadil's first pick with a catchpoint, and forked three branches from the entry where it stopped, one for each button, each answering the pick with a one-value rule. A branch keeps its parent's catchpoint, so each one stopped at its own next pick.
 

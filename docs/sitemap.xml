@@ -3,23 +3,6 @@
   
   
   <url>
-    <loc>https://testflows.com/blog/how-fast-can-bombadil-run-in-a-deterministic-hypervisor/</loc>
-    
-    <lastmod>2026-12-08</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://testflows.com/blog/how-fast-can-bombadil-run-in-a-deterministic-hypervisor.md</loc>
-    
-    <lastmod>2026-12-08</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://testflows.com/blog/many-paths-from-one-run-exploring-bombadils-choices/</loc>
     
     <lastmod>2026-12-08</lastmod>
@@ -29,6 +12,23 @@
   </url>
   <url>
     <loc>https://testflows.com/blog/many-paths-from-one-run-exploring-bombadils-choices.md</loc>
+    
+    <lastmod>2026-12-08</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://testflows.com/blog/how-fast-can-bombadil-run-in-a-deterministic-hypervisor/</loc>
+    
+    <lastmod>2026-12-08</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://testflows.com/blog/how-fast-can-bombadil-run-in-a-deterministic-hypervisor.md</loc>
     
     <lastmod>2026-12-08</lastmod>
     
@@ -1564,37 +1564,37 @@
   </url>
   <url>
     <loc>https://testflows.com/agents.md</loc>
-    <lastmod>2026-12-08T13:18:15.798Z</lastmod>
+    <lastmod>2026-12-08T13:19:13.150Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/manual.md</loc>
-    <lastmod>2026-12-08T13:18:15.798Z</lastmod>
+    <lastmod>2026-12-08T13:19:13.150Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/framework/references.md</loc>
-    <lastmod>2026-12-08T13:18:15.798Z</lastmod>
+    <lastmod>2026-12-08T13:19:13.150Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/docs/machine/manual.md</loc>
-    <lastmod>2026-12-08T13:18:15.798Z</lastmod>
+    <lastmod>2026-12-08T13:19:13.150Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/install.md</loc>
-    <lastmod>2026-12-08T13:18:15.798Z</lastmod>
+    <lastmod>2026-12-08T13:19:13.150Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://testflows.com/machine/skill.md</loc>
-    <lastmod>2026-12-08T13:18:15.798Z</lastmod>
+    <lastmod>2026-12-08T13:19:13.150Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
