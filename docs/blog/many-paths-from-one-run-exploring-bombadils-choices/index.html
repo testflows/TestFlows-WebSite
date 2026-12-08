@@ -74,7 +74,7 @@
 <meta property="article:author" content="Vitaliy Zakaznikov">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Many Paths From One Run: Exploring Bombadil's Choices","description":"Exploring Bombadil's choices without knowing where to go: one action at a time, reseeded branches and new coverage, in the TestFlows Machine hypervisor.","image":"https://testflows.com/images/many-paths-from-one-run-exploring-bombadils-choices-card.jpg","datePublished":"2026-12-07T10:00:00-05:00","dateModified":"2026-12-07T19:53:02-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/many-paths-from-one-run-exploring-bombadils-choices/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Many Paths From One Run: Exploring Bombadil's Choices","description":"Exploring Bombadil's choices without knowing where to go: one action at a time, reseeded branches and new coverage, in the TestFlows Machine hypervisor.","image":"https://testflows.com/images/many-paths-from-one-run-exploring-bombadils-choices-card.jpg","datePublished":"2026-12-07T10:00:00-05:00","dateModified":"2026-12-08T08:16:40-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/many-paths-from-one-run-exploring-bombadils-choices/"}</script>
 
   
   
@@ -93,40 +93,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796691187158" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796735805623" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796691187158" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796735805623" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796691187158" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796735805623" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796691187158" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796735805623" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796691187158" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796735805623" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796691187158" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796735805623" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796691187158" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796735805623" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796691187158" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796735805623" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796691187158" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796735805623" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796691187158" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796735805623" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796691187158" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796735805623" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796691187158" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796735805623" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796691187158" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796735805623" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796691187158" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796735805623" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796691187158" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796735805623" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796691187158" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796735805623" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -704,7 +704,7 @@
 <h3 id="twelve-letters-instead-of-three"><a href="#twelve-letters-instead-of-three" class="headerlink" title="Twelve letters instead of three"></a>Twelve letters instead of three</h3><p>Three letters are easy for Bombadil on its own. To see how far this goes, we gave the same page a twelve-letter code, <code>BCAACBBACABC</code>. The example’s <code>lock.py</code> writes the page for any code, with a branch of its own for each letter, and the code is a build argument. We wrote the check out one branch per letter on purpose, so that each step leaves an edge of its own. Written as a loop over the code, or as a single comparison of the whole code, the right letters would not each get an edge of their own, and the new edges would no longer show each step of progress:</p>
 <figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> CODE=BCAACBBACABC docker compose build</span><br><span class="line"><span class="term-mark">$</span> machine disks build --compose . bombadil-antithesis-lock-12</span><br><span class="line"><span class="term-mark">$</span> machine create lock12 --disk bombadil-antithesis-lock-12 --cpus 2 --mem 3072</span><br></pre></td></tr></table></figure>
 
-<p>Now there are 531,441 ways to press twelve buttons, and one of them opens the lock. By the same calculation, with nothing to guide it, Bombadil would need about 2.4 million actions on average to open it on its own. Run on a laptop with Docker Compose, the way anyone would run it, Bombadil takes about 27 actions a second with all 16 threads, so that is about 25 hours, if we let Bombadil go on past its 60-second limit. We did not wait a day for it.</p>
+<p>Now there are 531,441 ways to press twelve buttons, and one of them opens the lock. By the same calculation, with nothing to guide it, Bombadil would need about 2.4 million actions on average to open it on its own. Run on a laptop with Docker Compose, the way anyone would run it, Bombadil takes about 27 actions a second with all 16 threads, so that is about a day, if we let Bombadil go on past its 60-second limit. We did not wait that long.</p>
 <p>Instead, we searched for the code one letter at a time. We stopped the run at Bombadil’s first pick with a catchpoint, and forked three branches from the entry where it stopped, one for each button, each answering the pick with a one-value rule. A branch keeps its parent’s catchpoint, so each one stopped at its own next pick.</p>
 <p>To tell which button was right, we did not look for more new edges but for different ones. This relies on how the lock is built: at each step, exactly one of the three presses advances it, and the other two fall into the same <code>else</code>. In the coverage Bombadil reported for this page, the two wrong presses reached the same new edges, and the right press reached different ones, sometimes fewer. The three branches share all their history and differ only in the answer to one pick, so we compared the sets of newly discovered edge IDs each one reported after its press. Without knowing how the lock is built, a press with edges of its own could just as well be a new failure, or a reset by another path. The branch that differed from the other two became the point to search the next letter from:</p>
 <figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine catch lock12 add random antithesis/bombadil+0xad6acc/5473517a0bc6e308</span><br><span class="line"><span class="term-mark">$</span> machine run lock12</span><br><span class="line"><span class="term-mark">✔</span> Stopped at catchpoint 1: random, in tid 423</span><br><span class="line"><span class="term-mark">$</span> machine stop lock12</span><br><span class="line"><span class="term-mark">$</span> machine state lock12</span><br><span class="line">  vtime: 19.697489302s+3  entry: 103928</span><br><span class="line"><span class="term-mark">$</span> machine fork lock12 --at &#x27;#103928&#x27; --name 1c</span><br><span class="line"><span class="term-mark">$</span> machine decisions lock12/1c add random antithesis/bombadil+0xad6acc/5473517a0bc6e308 \</span><br><span class="line">    --values 2767011611056432640</span><br><span class="line"><span class="term-mark">$</span> machine run lock12/1c --within 30s</span><br><span class="line"><span class="term-mark">✔</span> Stopped at catchpoint 1: random, in tid 423</span><br></pre></td></tr></table></figure>
@@ -1386,9 +1386,9 @@ In many cases, writing a good te...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796691187159"></script>
-<script src="/js/download-platforms.js?v=1796691187159"></script>
-<script src="/js/anchor-case.js?v=1796691187159"></script>
+<script src="/js/machine-hero-type.js?v=1796735805624"></script>
+<script src="/js/download-platforms.js?v=1796735805624"></script>
+<script src="/js/anchor-case.js?v=1796735805624"></script>
 
 
 
