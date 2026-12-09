@@ -185,12 +185,14 @@ tag_map:
   Combinatorial testing: combinatorial-testing
   Formal methods: formal-methods
   Test design: test-design
+  Bombadil: bombadil
 # The order of the topic tabs on the blog and of the topics on the front page.
 # A tag not listed here follows these, the most used first.
 blog_topics:
   - Deterministic hypervisor
   - Deterministic simulation
   - Case studies
+  - Bombadil
   - Behavior models
   - Combinatorial testing
   - Formal methods

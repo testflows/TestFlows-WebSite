@@ -5,7 +5,7 @@ seo_title: "Making Bombadil Exclaim: libvoidstar dlopen successful!"
 description: "Bombadil talks to the Antithesis fuzzer through libvoidstar.so. TestFlows Machine serves that library in every container, and Bombadil finds it, unmodified."
 date: 2026-12-03
 author: Vitaliy Zakaznikov
-tags: [Case studies, Deterministic simulation]
+tags: [Case studies, Deterministic simulation, Bombadil]
 keywords: Bombadil, Antithesis, libvoidstar, property-based testing, terminal UI testing, deterministic simulation testing, DST, deterministic hypervisor, TestFlows Machine
 card_art: _card_art/making-bombadil-exclaim-libvoidstar-dlopen-successful.jpg
 card_art_x: 32%

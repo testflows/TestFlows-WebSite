@@ -2,6 +2,7 @@
 Deterministic hypervisor: How TestFlows Machine, a deterministic hypervisor, runs real Linux software so every run replays exactly, and what it takes to build one.
 Deterministic simulation: Deterministic simulation testing in practice, reproducing rare bugs on purpose, replaying them exactly and proving the fix.
 Case studies: Real software tested in a deterministic hypervisor, Jepsen, JuiceFS and Bombadil among them, with the bugs found and replayed.
+Bombadil: Antithesis's Bombadil, a property-based browser tester, run in a deterministic hypervisor, replayed, steered, explored and measured.
 Behavior models: Behavior models that compute expected results in every state, from a memory function to autonomously testing Super Mario.
 Combinatorial testing: Combinatorial testing with TestFlows, from the Cartesian product to covering arrays, combinatorial sketches and behavior models.
 Formal methods: Formal methods for testers, Kripke structures, atomic propositions and equivalence classes, applied to real test suites.

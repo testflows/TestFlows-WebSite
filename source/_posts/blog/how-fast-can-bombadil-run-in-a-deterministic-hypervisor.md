@@ -5,7 +5,7 @@ seo_title: "How Fast Can Bombadil Run in a Deterministic Hypervisor?"
 description: "An investigation story on how to run Bombadil almost as fast inside a deterministic hypervisor as on a laptop with one CPU."
 date: 2026-12-08 10:00:00
 author: Vitaliy Zakaznikov
-tags: [Case studies, Deterministic simulation]
+tags: [Case studies, Deterministic simulation, Bombadil]
 keywords: Bombadil, browser testing, performance, deterministic hypervisor, virtual time, vCPU, deterministic simulation testing, DST, TestFlows Machine
 card_art: _card_art/how-fast-can-bombadil-run-in-a-deterministic-hypervisor.jpg
 card_art_x: 40%

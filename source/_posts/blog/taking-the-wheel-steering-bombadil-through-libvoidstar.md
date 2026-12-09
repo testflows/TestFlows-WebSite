@@ -5,7 +5,7 @@ seo_title: "Taking the Wheel: Steering Bombadil Through libvoidstar"
 description: "Part 2: we go back to a state before a failure, answer two of Bombadil's decisions differently through libvoidstar in TestFlows Machine, and steer it."
 date: 2026-12-06 10:01:00
 author: Vitaliy Zakaznikov
-tags: [Case studies, Deterministic simulation]
+tags: [Case studies, Deterministic simulation, Bombadil]
 keywords: Bombadil, property-based testing, browser testing, Antithesis SDK, libvoidstar, decisions, rules, catchpoints, branching, steering exploration, deterministic simulation testing, DST, deterministic hypervisor, TestFlows Machine
 card_art: _card_art/taking-the-wheel-steering-bombadil-through-libvoidstar.jpg
 icon: fas fa-glasses pt-5 pb-5

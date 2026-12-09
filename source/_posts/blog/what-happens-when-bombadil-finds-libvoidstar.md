@@ -5,7 +5,7 @@ seo_title: "What Happens When Bombadil Finds libvoidstar?"
 description: "Part 1: with libvoidstar in TestFlows Machine, the run records Bombadil's decisions, events and coverage, and every record is a point in the run to branch from."
 date: 2026-12-06 10:00:00
 author: Vitaliy Zakaznikov
-tags: [Case studies, Deterministic simulation]
+tags: [Case studies, Deterministic simulation, Bombadil]
 keywords: Bombadil, property-based testing, browser testing, terminal UI testing, Antithesis SDK, libvoidstar, decisions, events, coverage, deterministic simulation testing, DST, deterministic hypervisor, TestFlows Machine
 card_art: _card_art/what-happens-when-bombadil-finds-libvoidstar.jpg
 icon: fas fa-glasses pt-5 pb-5

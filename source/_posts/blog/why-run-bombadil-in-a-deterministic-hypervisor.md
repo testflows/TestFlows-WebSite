@@ -5,7 +5,7 @@ seo_title: "Why Run Bombadil in a Deterministic Hypervisor?"
 description: "We ran Bombadil's terminal examples, nano, btop, tetris and the TigerBeetle REPL among them, unchanged in TestFlows Machine, and replayed each run exactly."
 date: 2026-12-01
 author: Vitaliy Zakaznikov
-tags: [Case studies, Deterministic simulation]
+tags: [Case studies, Deterministic simulation, Bombadil]
 keywords: Bombadil, property-based testing, terminal UI testing, TigerBeetle, deterministic simulation testing, DST, record and replay, deterministic hypervisor, TestFlows Machine
 card_art: _card_art/why-run-bombadil-in-a-deterministic-hypervisor.jpg
 icon: fas fa-glasses pt-5 pb-5

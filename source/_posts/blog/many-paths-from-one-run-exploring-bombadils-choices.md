@@ -5,7 +5,7 @@ seo_title: "Many Paths From One Run: Exploring Bombadil's Choices"
 description: "Exploring Bombadil's choices without knowing where to go: one action at a time, reseeded branches and new coverage, in the TestFlows Machine hypervisor."
 date: 2026-12-07 10:00:00
 author: Vitaliy Zakaznikov
-tags: [Case studies, Deterministic simulation]
+tags: [Case studies, Deterministic simulation, Bombadil]
 keywords: Bombadil, property-based testing, browser testing, Antithesis SDK, libvoidstar, catchpoints, seeds, branching, coverage-guided exploration, deterministic simulation testing, DST, deterministic hypervisor, TestFlows Machine
 card_art: _card_art/many-paths-from-one-run-exploring-bombadils-choices.jpg
 card_art_x: 25%
