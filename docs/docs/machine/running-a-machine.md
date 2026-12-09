@@ -537,6 +537,7 @@ driving. [Bounding a drive](python-sdk.md#bounding-a-drive) shows both.
 | [`machine state app`](commands.md#machine-state) | its state and where it stands; a run with no machine reads `stopped` |
 | [`machine now app`](commands.md#machine-now) | the last entry it recorded, and the time on the machine's clock |
 | [`machine output app`](commands.md#machine-output) | what the machine printed (`-f` follows, `-n -20` shows the last 20 lines, `--source` reads another source than the console) |
+| [`machine output app screen`](commands.md#machine-output-screen) | the screen a program drew on a source, as a terminal shows it; see [Screens](#screens) |
 | [`machine entries app`](commands.md#machine-entries) | the entries in its log |
 | [`machine ops`](commands.md#machine-ops) | operations on runs and how each ended, newest first: checkpoint, branch, fork, switch, rewind, start, replay, delete and each `run --until`; one you interrupted with Ctrl-C is still listed |
 | [`machine debug log app`](commands.md#machine-debug-log) | the debug output of a run ([`machine debug err`](commands.md#machine-debug-err) shows its error and crash log) |
@@ -813,6 +814,76 @@ the commands that make a run, and a run keeps them for its whole life.
 
 What is stored never changes what the machine executes, so a branch that
 keeps more still reproduces the recording.
+
+### Screens
+
+A program that draws a screen on a serial port, such as a game or an editor,
+writes the codes of a terminal. It moves the cursor and redraws only what
+changed, so its output read as lines is hard to follow.
+[`machine output app screen`](commands.md#machine-output-screen) shows what a
+terminal attached to the source would show instead: the screen it is left with,
+one line for each row.
+
+A run keeps the screen of each source its screen list names, so a screen reads
+quickly at any point of the run. Give the list with `--screen` to `create`,
+`fork`, `detach` or `go`. A name is a device such as `ttyS1`, a path under
+`/output`, a pattern, or `none`. A screen has 24 rows of 80 columns unless the
+name gives its size, as `--screen ttyS1=40x120` does. A branch has its parent's
+list, an option on the fork replaces it, and
+[`machine describe`](commands.md#machine-describe) shows it.
+
+Here is a game of NetHack that plays on `ttyS1`, in a run created with
+`--screen ttyS1`, read at its checkpoint `start`:
+
+```
+$ machine output fate screen --source ttyS1 --at ^start
+ttyS1 at #26655, last updated at #26653
+Velkommen Hero, welcome to NetHack!  You are a lawful dwarven Valkyrie.
+
+
+
+
+                                   ------------
+                                   |..?........
+                                   -.......f..|
+                                   |........@..
+                                   ------------
+```
+
+The line above the screen names two points. The first is the entry where the
+screen was read. The second is its last update, the last entry that changed
+it. Both are points, so `go`, `fork`, `rewind` and `--at` take either. A source
+nothing has written yet reads `nothing written yet` in place of the second.
+
+Without `--at`, the screen is the one at the run's last entry. `-f` prints each
+new screen as the program draws it, and `-o json` gives the rows with the two
+points, as `point` and `last_update`. `--from` attaches a fresh terminal at a
+point for that read alone, and ignores the bytes before it.
+
+A screen is of one source. A pattern, `all` and a directory are refused.
+`console` reads the run's console device.
+
+The screen starts at the first byte the source stored. A program that draws its
+screen anew, such as one started again, can start it fresh with
+[`machine screen app reset`](commands.md#machine-screen-reset). The terminal
+starts empty at the run's next entry, or, with `--from`, preloaded with what
+the source stored from that point on. The run records the reset, so a replay
+resets at the same point:
+
+```bash
+machine screen app reset --source ttyS1
+machine screen app reset --source ttyS1 --from ^started
+```
+
+From Python, `run.output.screen` returns a screen, and `run.output.screens`
+yields each new one as the program draws it. A screen's `point` and
+`last_update` are points that `fork` and `go` take:
+
+```python
+screen = run.output.screen(source="ttyS1")
+if "You die..." in screen:
+    branch = run.fork(at=screen.point)
+```
 
 ## Sending input
 

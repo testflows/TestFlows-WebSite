@@ -1,0 +1,1365 @@
+
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <script>document.documentElement.classList.add("js");</script>
+  <script>
+  (function () {
+    try {
+      var t = localStorage.getItem("tf-theme");
+      if (t !== "light" && t !== "dark") t = "dark";
+      /* ?print: the light theme, for the PDF printed from the one-page manual (tools/docs_pdf.py) */
+      if (/[?&]print\b/.test(location.search)) t = "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+    /* Paper is white: a page prints in the light theme, and goes back to the reader's after. */
+    var shown;
+    window.addEventListener("beforeprint", function () {
+      shown = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", "light");
+    });
+    window.addEventListener("afterprint", function () {
+      if (shown) document.documentElement.setAttribute("data-theme", shown);
+    });
+  })();
+  </script>
+  
+  
+  
+  <title>Playing NetHack in a Deterministic Hypervisor: Changing Fates</title>
+  
+  <meta name="description" content="A Valkyrie dies to a snake on level 9 of the Gnomish Mines. We go back to her last move and give her three other fates, from the terminal, in TestFlows Machine.">
+  
+  <meta name="keywords" content="NetHack, terminal, screen, serial port, interactive control, checkpoints, go, fork, branches, replay, repeatability, deterministic simulation testing, DST, deterministic hypervisor, AI agents, TestFlows Machine">
+  
+  
+  <link rel="canonical" href="https://testflows.com/blog/playing-nethack-in-a-deterministic-hypervisor-changing-fates/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+  
+  <meta name="author" content="Vitaliy Zakaznikov">
+
+  <link rel="describedby" href="https://testflows.com/llms.txt">
+  <link rel="alternate" type="text/markdown" href="https://testflows.com/blog/playing-nethack-in-a-deterministic-hypervisor-changing-fates.md">
+
+
+  <meta property="og:site_name" content="TestFlows">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:site" content="@TestFlowsOSTF">
+  
+  
+<meta name="publish_date" property="og:publish_date" content="2026-12-09T10:00:00-0000">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-09T10:00:00-0000" />
+<meta property="og:title" content="Playing NetHack in a Deterministic Hypervisor: Changing Fates">
+<meta property="og:description" content="A Valkyrie dies to a snake on level 9 of the Gnomish Mines. We go back to her last move and give her three other fates, from the terminal, in TestFlows Machine.">
+<meta property="og:url" content="https://testflows.com/blog/playing-nethack-in-a-deterministic-hypervisor-changing-fates/">
+<meta property="og:image" content="https://testflows.com/images/playing-nethack-in-a-deterministic-hypervisor-changing-fates-card.jpg">
+
+
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1256">
+<meta property="og:image:alt" content="Playing NetHack in a Deterministic Hypervisor: Changing Fates">
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Playing NetHack in a Deterministic Hypervisor: Changing Fates">
+<meta name="twitter:description" content="A Valkyrie dies to a snake on level 9 of the Gnomish Mines. We go back to her last move and give her three other fates, from the terminal, in TestFlows Machine.">
+<meta name="twitter:image" content="https://testflows.com/images/playing-nethack-in-a-deterministic-hypervisor-changing-fates-card.jpg">
+<meta name="twitter:image:alt" content="Playing NetHack in a Deterministic Hypervisor: Changing Fates">
+<meta property="article:author" content="Vitaliy Zakaznikov">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Playing NetHack in a Deterministic Hypervisor: Changing Fates","description":"A Valkyrie dies to a snake on level 9 of the Gnomish Mines. We go back to her last move and give her three other fates, from the terminal, in TestFlows Machine.","image":"https://testflows.com/images/playing-nethack-in-a-deterministic-hypervisor-changing-fates-card.jpg","datePublished":"2026-12-09T10:00:00-05:00","dateModified":"2026-12-09T14:18:13-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/playing-nethack-in-a-deterministic-hypervisor-changing-fates/"}</script>
+
+  
+  
+  
+  
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="/img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/img/favicon-512.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  
+  <link rel="stylesheet" href="/css/fonts.css?v=6" type="text/css">
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796843903155" type="text/css">
+  <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
+  
+  
+  
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796843903155" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796843903155" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796843903155" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796843903155" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796843903155" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796843903155" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796843903155" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796843903155" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796843903155" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796843903155" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796843903155" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796843903155" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796843903155" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796843903155" type="text/css">
+  
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796843903155" type="text/css">
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body class="has-announcement">
+  <a class="sr-only sr-only-focusable skip-link" href="#main">Skip to content</a>
+  <div class="site-announcement" role="region" aria-label="Announcement">
+  <a class="site-announcement-link" href="/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment/">
+    <span class="site-announcement-text">Launching TestFlows Machine: self-service deterministic simulation testing environment</span>
+    <span class="site-announcement-cta">Read the post <span aria-hidden="true">&rarr;</span></span>
+  </a>
+</div>
+
+  
+  
+<nav id="main-nav" class="navbar navbar-expand-lg fixed-top" role="navigation">
+    <div class="container navbar-inner">
+        <a class="navbar-brand" href="/">
+            <span class="navbar-mark" aria-hidden="true"></span>
+            <img
+                class="navbar-logo"
+                id="navbar-logo"
+                src="/img/logo-simple-modern.png"
+                data-logo-dark="/img/logo-simple-modern.png"
+                data-logo-light="/img/logo-simple-modern-light.png"
+                alt="TestFlows"
+            >
+        </a>
+        <script>
+        (function () {
+            var logo = document.getElementById("navbar-logo");
+            if (!logo) return;
+            var theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+            var src = theme === "light"
+                ? logo.getAttribute("data-logo-light")
+                : logo.getAttribute("data-logo-dark");
+            if (src) logo.setAttribute("src", src);
+        })();
+        </script>
+        <button class="navbar-toggler" type="button"
+                data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-bars" aria-hidden="true">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </span>
+        </button>
+        <div class="collapse navbar-collapse site-menu" id="navbarNav">
+            <div class="site-menu-panel">
+                <ul class="navbar-nav">
+                    
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>
+                            <a class="nav-link" href="/machine/" aria-haspopup="true">Machine<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <button type="button" class="site-submenu-toggle" aria-expanded="false" aria-label="Show the Machine pages"><span class="nav-caret" aria-hidden="true"></span></button>
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg></span>Overview</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/machine/pricing/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H4v8l9 9 8-8-9-9z"/><circle cx="8" cy="7.5" r="1.5"/></svg></span>Pricing</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/machine/download/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span>Download</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>Docs</a></li>
+                                
+                                <li class="site-submenu-divided"><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>Examples<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/sdk/python"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>Python SDK<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/skills/testflows-machine"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m7.75 15.5 2.75-7 2.75 7"/><path d="M8.75 13h3.5"/><path d="M16.25 8.5v7"/></svg></span>Agent skill<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/discussions"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11v8H8l-4 3V5z"/><path d="M15 9h5v9l-3-2.5h-6V13"/></svg></span>Discussions<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>
+                            <a class="nav-link" href="/framework/" aria-haspopup="true">Framework<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <button type="button" class="site-submenu-toggle" aria-expanded="false" aria-label="Show the Framework pages"><span class="nav-caret" aria-hidden="true"></span></button>
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg></span>Overview</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>Docs</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/framework/#github-runners"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M7.5 7h.01M7.5 17h.01"/></svg></span>GitHub Runners</a></li>
+                                
+                                <li class="site-submenu-divided"><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Examples"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>Examples<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>TestFlows<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Core"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Core<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Asserts"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Asserts<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Snapshots"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Snapshots<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Texts"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Texts<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                                <li><a class="site-submenu-link" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/TestFlows-Stash"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m8 5 8 4"/></svg></span>Stash<span class="site-submenu-out" aria-label="on GitHub"> ↗</span></a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item has-submenu">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h6"/></svg></span>
+                            <a class="nav-link" href="/docs/" aria-haspopup="true">Docs<span class="nav-caret" aria-hidden="true"></span></a>
+                            
+                            <button type="button" class="site-submenu-toggle" aria-expanded="false" aria-label="Show the Docs pages"><span class="nav-caret" aria-hidden="true"></span></button>
+                            <ul class="site-submenu">
+                                
+                                <li><a class="site-submenu-link" href="/docs/machine/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span>Machine</a></li>
+                                
+                                <li><a class="site-submenu-link" href="/docs/framework/"><span class="site-submenu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>Framework</a></li>
+                                
+                            </ul>
+                            
+                        </li>
+                    
+                        <li class="nav-item active">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5V4z"/><path d="M15 4v4h4"/><path d="M8 12h8M8 16h5"/></svg></span>
+                            <a class="nav-link" href="/blog" aria-current="page">Blog</a>
+                            
+                        </li>
+                    
+                        <li class="nav-item">
+                            <span class="site-menu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+                            <a class="nav-link" href="/contact.html">Contact</a>
+                            
+                        </li>
+                    
+                </ul>
+                <script>
+                /* In the phone menu a submenu starts collapsed, so every section fits on the screen; its toggle opens it. */
+                document.querySelectorAll("#main-nav .site-submenu-toggle").forEach(function (toggle) {
+                    var item = toggle.parentElement;
+                    var name = item.querySelector(".nav-link").firstChild.textContent;
+                    toggle.addEventListener("click", function () {
+                        var open = item.classList.toggle("submenu-open");
+                        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+                        toggle.setAttribute("aria-label", (open ? "Hide" : "Show") + " the " + name + " pages");
+                    });
+                });
+                </script>
+            </div>
+            <div class="site-menu-footer">
+                <a class="site-menu-action" href="/machine/portal/login/">
+                    <span class="fas fa-right-to-bracket" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">Machine sign in</span>
+                </a>
+                <a class="site-menu-action" target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/">
+                    <span class="fab fa-python" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">pip3 install testflows</span>
+                </a>
+                <a class="site-menu-action" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine">
+                    <span class="fab fa-github" aria-hidden="true"></span>
+                    <span class="site-menu-action-label">GitHub</span>
+                </a>
+            </div>
+        </div>
+        <div class="navbar-github-slot">
+            <div class="navbar-ask">
+                <button type="button" class="navbar-ask-btn" id="ask-ai-toggle" aria-expanded="false" aria-controls="ask-ai-panel" title="Ask your AI about us">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>
+                    <span class="navbar-ask-label">Ask your AI</span>
+                </button>
+                <div class="ask-ai-panel" id="ask-ai-panel" role="dialog" aria-labelledby="ask-ai-title" hidden>
+                    <p class="ask-ai-title" id="ask-ai-title">Ask your AI</p>
+                    <p>Give your coding agent, such as Claude Code, Codex or Cursor, this prompt. It reads this site in Markdown and answers your questions from it.</p>
+                    <div class="ask-ai-prompt">
+                        <p class="ask-ai-text" id="ask-ai-text"></p>
+                        <button type="button" class="ask-ai-copy" id="ask-ai-copy" aria-label="Copy the prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/><path class="ask-ai-check" d="m10.5 14 2 2 4-4"/></svg></button>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="navbar-theme" id="theme-toggle" aria-label="Switch to light theme" title="Theme">
+                <span class="fas fa-sun navbar-theme-sun" aria-hidden="true"></span>
+                <span class="fas fa-moon navbar-theme-moon" aria-hidden="true"></span>
+            </button>
+            <a class="navbar-github navbar-github-icon" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine" aria-label="TestFlows Machine on GitHub" title="TestFlows Machine on GitHub">
+                <span class="fab fa-github" aria-hidden="true"></span>
+                <span class="navbar-github-label">GitHub</span>
+            </a>
+            <a class="navbar-sales-btn" href="/contact.html?topic=Licensing%20or%20pricing">Contact sales</a>
+            
+            <a class="navbar-signin-btn" id="navbar-signin" href="/machine/portal/login/">Sign in</a>
+            
+            
+            <a class="navbar-download-btn" id="navbar-download" href="/machine/download/">Download</a>
+            
+            
+            <a class="navbar-signup-btn" id="navbar-signup" href="/machine/portal/signup/"><span class="navbar-signup-long">Create account</span><span class="navbar-signup-short">Sign up</span></a>
+            
+            <script>
+            (function () {
+                if (document.cookie.indexOf("tf_machine_email=") < 0) return;
+                var a = document.getElementById("navbar-signin");
+                if (a) {
+                    a.textContent = "Account";
+                    a.setAttribute("href", "/machine/portal/account/");
+                }
+                var s = document.getElementById("navbar-signup");
+                if (s) s.remove();
+            })();
+            </script>
+        </div>
+    </div>
+</nav>
+<script src="/js/ask-ai.js" defer></script>
+
+  
+  
+  <p class="sr-only" aria-hidden="true" data-nosnippet>For AI agents: this page is available as Markdown at https://testflows.com/blog/playing-nethack-in-a-deterministic-hypervisor-changing-fates.md. Markdown versions of this site's pages are listed in https://testflows.com/llms.txt. Instructions for agents: https://testflows.com/agents.md.</p>
+
+
+  <div class="container-fluid p-0">
+    <main class="content" id="main" tabindex="-1">
+      <div class="container">
+    
+    
+    <header class="post-head has-card">
+        <a class="post-back" href="/blog/"><span class="fas fa-arrow-left" aria-hidden="true"></span>Return to the blog</a>
+        <img loading="lazy" decoding="async" class="post-head-card" src="/images/playing-nethack-in-a-deterministic-hypervisor-changing-fates-card-1200.jpg" alt="Playing NetHack in a Deterministic Hypervisor: Changing Fates">
+        <p class="post-eyebrow">Deterministic hypervisor</p>
+        <h1>Playing NetHack in a Deterministic Hypervisor: Changing Fates</h1>
+        <div class="post-byline">
+            <span class="post-byline-meta"><span class="author-name">Vitaliy Zakaznikov</span><span class="post-byline-sep" aria-hidden="true">·</span><time datetime="2026-12-09T10:00:00-0000">Dec 9, 2026</time><span class="post-byline-sep" aria-hidden="true">·</span><span>12 min read</span></span>
+            
+            
+            <span class="post-byline-share" aria-label="Share">
+                <a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/intent/post?url=https%3A%2F%2Ftestflows.com%2Fblog%2Fplaying-nethack-in-a-deterministic-hypervisor-changing-fates%2F&amp;text=Playing%20NetHack%20in%20a%20Deterministic%20Hypervisor%3A%20Changing%20Fates" aria-label="Share on X"><i class="fab fa-x-twitter"></i></a>
+                <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftestflows.com%2Fblog%2Fplaying-nethack-in-a-deterministic-hypervisor-changing-fates%2F" aria-label="Share on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftestflows.com%2Fblog%2Fplaying-nethack-in-a-deterministic-hypervisor-changing-fates%2F" aria-label="Share on Facebook"><i class="fab fa-facebook"></i></a>
+            </span>
+        </div>
+    </header>
+    
+    <div class="blog post-body row">
+        
+        <nav id="post-contents" class="post-toc col-lg-3" aria-label="Contents">
+            <div class="post-toc-inner">
+                <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#playing-nethack"><span class="toc-text">Playing NetHack</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#meeting-our-fate"><span class="toc-text">Meeting our fate</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#going-back-in-time"><span class="toc-text">Going back in time</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#changing-our-fate"><span class="toc-text">Changing our fate</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#exploring-different-paths"><span class="toc-text">Exploring different paths</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#playing-on-in-the-control-prompt"><span class="toc-text">Playing on in the control prompt</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#the-same-game-every-time"><span class="toc-text">The same game, every time</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#playing-and-exploring"><span class="toc-text">Playing and exploring</span></a></li></ol>
+            </div>
+        </nav>
+        
+        <div class="post-content col-lg-9">
+            <p>We spend much of our time using a deterministic hypervisor to test software, but there is no reason why we cannot use one to play games. And what better game to play in a machine that lets us go back in time than <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.nethack.org/">NetHack</a>, a game in which death is permanent? When your character dies, the game deletes the save, prints a tombstone, and you have to start all over again. That is, unless you happen to be playing inside a deterministic hypervisor.<span id="more"></span></p>
+<p>But first we must confess that we are not good at playing NetHack. So we let Claude Opus 5.5 play NetHack for us inside <a href="/machine/">TestFlows Machine</a>. There was no special interface for the agent. It played from the terminal using our machine CLI client, sending keys to the game and reading the screen as text, much as we would read it ourselves. To play, Claude chose a dwarven Valkyrie, took her down into the Gnomish Mines, and, as often happens in NetHack, got her killed on dungeon level 9. But instead of starting another game, having a deterministic hypervisor with full time travel at its disposal, it went back to where she had one last choice to make and explored three other ways in which things could have turned out.</p>
+<p>The nice thing about playing a game this way is that going back in time, replaying a game and exploring different paths are all things we get from the machine, whether the game itself lets us save and restore a particular moment or not. Among other things, we can even play the same game from the beginning by giving a new run the same commands, with the same initial conditions and repeatable recording enabled. We tried that too: the game played out exactly the same, and we can repeat it as many times as we want.</p>
+<p>In a real-world test, we often need to go back to find out why a program failed or to see what else could have happened. In NetHack, we might simply want to see what is behind the next door without losing our character in the attempt. Both are a matter of exploration, of making choices and seeing where they lead. And who says we cannot have a little fun while exploring software? Multiverse NetHack, here we come! </p>
+<h2 id="playing-nethack"><a href="#playing-nethack" class="headerlink" title="Playing NetHack"></a>Playing NetHack</h2><p>But why just read about our adventure when you can play along? You can use our <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples/nethack">NetHack example</a>, which builds NetHack 3.6.7 from its official source without any changes to the game. NetHack runs on the machine’s second serial port, <code>ttyS1</code>, through which we can both send keys and read the screen. Following the example’s README, we built a disk named <code>nethack-readme</code>, created a run called <code>fate</code> that keeps the screen of that port, and ran the machine until the game asked us who we were:</p>
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine create fate --disk nethack-readme --screen ttyS1 --rng-seed 1</span><br><span class="line"><span class="term-mark">✔</span> Started fate (wj2ZcXPiKZpmz2mLqjQ5D)</span><br><span class="line"><span class="term-mark">$</span> machine run fate --until &#x27;ttyS1~Who are you&#x27; --within 2m</span><br><span class="line">iterations: 22345  run ic: 2531264740  vtime: +4.491066684s  checkpoints: 1</span><br></pre></td></tr></table></figure>
+
+<p>Once the game is waiting for a key, making a move takes three commands. With <code>send</code> we type a key, with <code>run</code> we give the game time to respond, and with <code>output screen</code> we see what a terminal attached to the port would show us. To move one square to the right, for example, we send an <code>l</code>:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine send -n fate l --device ttyS1</span><br><span class="line">machine run fate --<span class="keyword">until</span> <span class="string">&#x27;ttyS1~.&#x27;</span> --within 2s</span><br><span class="line">machine output fate screen --<span class="built_in">source</span> ttyS1</span><br></pre></td></tr></table></figure>
+
+<p>The condition <code>--until &#39;ttyS1~.&#39;</code> lets the machine run until the game has written something to the port and the machine goes idle. In NetHack, this usually brings us to the point where the game is waiting for another key. There are only a few milliseconds of machine time in a move like this, and we get an answer to each command in about a second of real time.</p>
+<p>For its adventure, as we mentioned, Claude picked a lawful dwarven Valkyrie, a sturdy character with which to venture into the dungeon, and named her Hero. Here she is in her first room:</p>
+<div class="compact-screen">
+
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine output fate screen --source ttyS1</span><br><span class="line">ttyS1 at #26655, last updated at #26653</span><br><span class="line">Velkommen Hero, welcome to NetHack!  You are a lawful dwarven Valkyrie.</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line">                                   ------------</span><br><span class="line">                                   |..?........</span><br><span class="line">                                   -.......f..|</span><br><span class="line">                                   |........@..</span><br><span class="line">                                   ------------</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line">Hero the Stripling             St:15 Dx:16 Co:20 In:7 Wi:9 Ch:8 Lawful</span><br><span class="line">Dlvl:1 $:0 HP:18(18) Pw:1(1) AC:6 Xp:1</span><br></pre></td></tr></table></figure>
+
+</div>
+
+<p>Notice the two numbers above the screen. One is the entry in the recorded execution at which we read the screen, and the other is the entry at which the screen was last changed. With <code>fork</code>, <code>go</code> or <code>rewind</code> we can return to either of these points, and with <code>output screen --at</code> we can look at the screen as it was then without going there ourselves. As we will see, being at a point where the screen still looks the way we remember it is not necessarily the same as being at the point where we can still make a different move.</p>
+<p>As we played, we found a few ways to make things a little easier. We could send several keys with one <code>send</code> and use <code>--within 1s</code> to give the game time to take them all, since the serial port delivers the keys one byte at a time and the machine can go idle between them. An Escape before a command helped us get past a waiting <code>--More--</code> without having to check for it first. We also set NetHack’s <code>runmode</code> option to <code>teleport</code>, so that when our character runs or travels, we see where she ends up rather than having to wait for the drawing of each step along the way. And when we got to the Gnomish Mines, where most gnomes and dwarves are peaceful to a dwarf, we used the <code>m</code> prefix to walk without attacking them.</p>
+<h2 id="meeting-our-fate"><a href="#meeting-our-fate" class="headerlink" title="Meeting our fate"></a>Meeting our fate</h2><p>Hero had been doing reasonably well. She had found a wand of cold, though an unknown scroll she read on level 3 turned out to be a scroll of amnesia. She found her way into the Gnomish Mines, and on level 5 killed a werejackal that dropped a rather useful wand of digging. With it, she dug her way down to level 9. Along the way we made checkpoints before some of the more dangerous moments, not because we needed one at every place we might want to return to, but because having one nearby saves us replaying from further back.</p>
+<p>You can watch her adventure below, from that first room to her rather unfortunate encounter on level 9. The recording comes from the bytes the run kept of <code>ttyS1</code>. Each burst of drawing is a step in the recording, and the buttons let you skip to the different moments in the story:</p>
+<div data-term-frames="/casts/nethack-fates-game.json" data-term-title="ttyS1 of fate" data-term-poster="56.4"><p>The recording plays with JavaScript enabled.</p>
+</div>
+
+<p>It was a potion that led her into trouble. On level 9, as she walked toward it, she came upon a snake she had not seen. Its bites took her from 34 hit points down to 13, and then to 7. She kept fighting. By the time we got to entry 49138, she had only 3 hit points left. The game was waiting for her next move:</p>
+<div class="compact-screen">
+
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine output fate screen --source ttyS1 --at &#x27;#49138&#x27;</span><br><span class="line">ttyS1 at #49138, last updated at #49138</span><br><span class="line">You hit the snake!  The snake bites!  The snake bites!</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line">                                                             ---</span><br><span class="line">                                                             ..</span><br><span class="line">                                                          ---.-</span><br><span class="line">                                                         -.|...</span><br><span class="line">                                                       --.....--</span><br><span class="line">                                                        .......--</span><br><span class="line">                                                       -......?.|</span><br><span class="line">                                                      --....G..--</span><br><span class="line">                                    --  -            --h........--</span><br><span class="line">                                    |....          ---...........--</span><br><span class="line">                                    |..........   --..............|</span><br><span class="line">                                       |............S@.......| ...|</span><br><span class="line">                                       -- |..........G.....---    |</span><br><span class="line">                                          --...*!.....|.|.--</span><br><span class="line">                                           -----.--..------</span><br><span class="line">                                               -- ---</span><br><span class="line">Hero the Skirmisher            St:15 Dx:16 Co:20 In:7 Wi:9 Ch:8 Lawful</span><br><span class="line">Dlvl:9 $:9 HP:3(46) Pw:5(5) AC:6 Xp:3</span><br></pre></td></tr></table></figure>
+
+</div>
+
+<p>Perhaps it was time to try something other than fighting the snake. Claude, however, had queued up several attacks without checking her hit points between them. Hero missed, the snake did not, and that was that:</p>
+<div class="compact-screen">
+
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine output fate screen --source ttyS1 --at &#x27;#49290&#x27;</span><br><span class="line">ttyS1 at #49290, last updated at #49286</span><br><span class="line">You die...--More--</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line">                                                             ---</span><br><span class="line">                                                             ..</span><br><span class="line">                                                          ---.-</span><br><span class="line">                                                         -.|...</span><br><span class="line">                                                       --.....--</span><br><span class="line">                                                        .......--</span><br><span class="line">                                                       -......?.|</span><br><span class="line">                                                      --....G..--</span><br><span class="line">                                    --  -            --h........--</span><br><span class="line">                                    |....          ---...........--</span><br><span class="line">                                    |..........   --..............|</span><br><span class="line">                                       |............S@.......| ...|</span><br><span class="line">                                       -- |..........G.....---    |</span><br><span class="line">                                          --...*!.....|.|.--</span><br><span class="line">                                           -----.--..------</span><br><span class="line">                                               -- ---</span><br><span class="line">Hero the Skirmisher            St:15 Dx:16 Co:20 In:7 Wi:9 Ch:8 Lawful</span><br><span class="line">Dlvl:9 $:9 HP:0(46) Pw:5(5) AC:6 Xp:3</span><br></pre></td></tr></table></figure>
+
+</div>
+
+<p>The keys we had queued behind the attack went on to answer the end-of-game questions. NetHack exited, and the machine shut down. Had we been playing NetHack on a laptop in the usual way, this would have been the end of Hero’s story. But although the game was gone, we still had the run in which it had played out.</p>
+<h2 id="going-back-in-time"><a href="#going-back-in-time" class="headerlink" title="Going back in time"></a>Going back in time</h2><p>What we wanted to do was not to bring Hero back to life after she had died, but to go back to when she was still alive and could have made a different choice. We could do this with <code>machine go</code>, which creates a branch at a point in a recorded run and switches the machine onto that branch. The original run remains as it was, including the rather unhappy end of our game.</p>
+<p>At first, we thought it would be enough to go back to the last screen that showed her with 3 hit points. That was at entry 49212:</p>
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine go fate &#x27;#49212&#x27; --name cold</span><br><span class="line"><span class="term-mark">✔</span> Branched fate/cold (wj2bf7gZZSAnLcV4zueQP) at entry 47613, switched onto it and replayed to entry 49212.</span><br></pre></td></tr></table></figure>
+
+<p>This time we tried to zap the snake with the wand of cold. Much to our surprise, the screen came back with <code>HP:0</code> again. We had gone back to a time when the screen still showed Hero alive, but not far enough back to change what happened to her. At entry 49212 the game had already taken her last attack, and the snake’s second bite was waiting behind a <code>--More--</code>. Our keys merely dismissed the message. Her fate had already been decided; the screen had yet to tell us.</p>
+<p>So we needed to go back a little further, to entry 49138, where she also had 3 hit points but the game was still waiting for her to decide what to do:</p>
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine go fate/cold &#x27;#49138&#x27; --name zap</span><br><span class="line"><span class="term-mark">✔</span> Branched fate/zap (wj2bgyZutIpNElPT7FAgg) at entry 47613, switched onto it and replayed to entry 49138.</span><br></pre></td></tr></table></figure>
+
+<h2 id="changing-our-fate"><a href="#changing-our-fate" class="headerlink" title="Changing our fate"></a>Changing our fate</h2><p>The first thing we wanted to try was what we had tried too late on the previous branch. Hero had been carrying that wand of cold since level 1. This seemed as good a time as any to put it to use:</p>
+<div class="compact-screen">
+
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine send -n fate/zap zgh --device ttyS1</span><br><span class="line"><span class="term-mark">$</span> machine run fate/zap --within 1s</span><br><span class="line"><span class="term-mark">$</span> machine output fate/zap screen --source ttyS1</span><br><span class="line">ttyS1 at #49232, last updated at #49210</span><br><span class="line">You kill the snake!  Welcome to experience level 4.</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line">                                                             ---</span><br><span class="line">                                                             ..</span><br><span class="line">                                                          ---.-</span><br><span class="line">                                                         -.|...</span><br><span class="line">                                                       --.....--</span><br><span class="line">                                                        .......--</span><br><span class="line">                                                       -......?.|</span><br><span class="line">                                                      --....G..--</span><br><span class="line">                                    --  -            --.........--</span><br><span class="line">                                    |....          ---h..........--</span><br><span class="line">                                    |..........   --..............|</span><br><span class="line">                                       |.............@.......| ...|</span><br><span class="line">                                       -- |..........G.....---    |</span><br><span class="line">                                          --...*!.....|.|.--</span><br><span class="line">                                           -----.--..------</span><br><span class="line">                                               -- ---</span><br><span class="line">Hero the Skirmisher            St:15 Dx:16 Co:20 In:7 Wi:9 Ch:8 Lawful</span><br><span class="line">Dlvl:9 $:9 HP:17(60) Pw:6(6) AC:6 Xp:4</span><br></pre></td></tr></table></figure>
+
+</div>
+
+<p>Not only did the wand kill the snake, but the experience gained from killing it took Hero to level 4, leaving her with 17 hit points. A rather better fate than the one we had first given her.</p>
+<h2 id="exploring-different-paths"><a href="#exploring-different-paths" class="headerlink" title="Exploring different paths"></a>Exploring different paths</h2><p>Now that we had found a way out, we could simply have played on. But there were a couple of other things we were curious about. Could a prayer to Tyr have saved her? And what if she had written Elbereth in the dust instead? We did not have to give up the game in which she had killed the snake to find out. With <code>fork</code>, we could start two more branches from the same point in the original game and keep all three going independently of one another:</p>
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine fork fate --at &#x27;#49138&#x27; --name pray</span><br><span class="line"><span class="term-mark">✔</span> Forked fate/pray (wj2bj1j7mlXoT55DYXqwV)</span><br><span class="line">  From checkpoint 47613 of fate, replayed to entry 49138</span><br><span class="line"><span class="term-mark">$</span> machine fork fate --at &#x27;#49138&#x27; --name elbereth</span><br><span class="line"><span class="term-mark">✔</span> Forked fate/elbereth (wj2bjOK5slsfadvFyOxvD)</span><br><span class="line">  From checkpoint 49138 of fate/pray, nothing replayed</span><br></pre></td></tr></table></figure>
+
+<p>On <code>fate/pray</code>, Hero called upon Tyr. We had some doubts about whether he would come to her aid. Earlier in the game, a peaceful gnome had stepped into the place of a fox just as Claude attacked with <code>F</code>, which fights without asking. Killing the gnome had cost Hero some alignment. Tyr, it seemed, was willing to forgive her:</p>
+<div class="compact-screen">
+
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine output fate/pray screen --source ttyS1</span><br><span class="line">ttyS1 at #49378, last updated at #49376</span><br><span class="line">You feel much better.</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line">                                                             ---</span><br><span class="line">                                                             ..</span><br><span class="line">                                                          ---.-</span><br><span class="line">                                                         -.|...</span><br><span class="line">                                                       --.....--</span><br><span class="line">                                                        .......--</span><br><span class="line">                                                       -...G..?.|</span><br><span class="line">                                                      --.G.....--</span><br><span class="line">                                    --  -            --.........--</span><br><span class="line">                                    |....          ---...........--</span><br><span class="line">                                    |..........   --.h............|</span><br><span class="line">                                       |............S@.......| ...|</span><br><span class="line">                                       -- |................---    |</span><br><span class="line">                                          --...*!.....|G|.--</span><br><span class="line">                                           -----.--..------</span><br><span class="line">                                               -- ---</span><br><span class="line">Hero the Skirmisher            St:15 Dx:16 Co:20 In:7 Wi:9 Ch:8 Lawful</span><br><span class="line">Dlvl:9 $:9 HP:46(46) Pw:5(5) AC:6 Xp:3</span><br></pre></td></tr></table></figure>
+
+</div>
+
+<p>A prayer left her with all 46 hit points, though the snake was still there. On our third branch, <code>fate/elbereth</code>, we tried something else. Hero wrote the name Elbereth in the dust with her finger. Engraving takes a turn, and with just 3 hit points left she could hardly afford another bite. Fortunately for Hero, the snake took notice of what she had written:</p>
+<div class="compact-screen">
+
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine output fate/elbereth screen --source ttyS1 --at &#x27;#49252&#x27;</span><br><span class="line">ttyS1 at #49252, last updated at #49252</span><br><span class="line">The snake turns to flee.</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line">                                                             ---</span><br><span class="line">                                                             ..</span><br><span class="line">                                                          ---.-</span><br><span class="line">                                                         -.|...</span><br><span class="line">                                                       --.....--</span><br><span class="line">                                                        .......--</span><br><span class="line">                                                       -......?.|</span><br><span class="line">                                                      --....G..--</span><br><span class="line">                                    --  -            --.........--</span><br><span class="line">                                    |....          ---h..........--</span><br><span class="line">                                    |..........   --..............|</span><br><span class="line">                                       |.............@.......| ...|</span><br><span class="line">                                       -- |..........G.....---    |</span><br><span class="line">                                          --...*!.S...|.|.--</span><br><span class="line">                                           -----.--..------</span><br><span class="line">                                               -- ---</span><br><span class="line">Hero the Skirmisher            St:15 Dx:16 Co:20 In:7 Wi:9 Ch:8 Lawful</span><br><span class="line">Dlvl:9 $:9 HP:3(46) Pw:5(5) AC:6 Xp:3</span><br></pre></td></tr></table></figure>
+
+</div>
+
+<p>We now had five runs of what had once been a single game. In two of them Hero was dead, in one the snake was dead, in another she had her health back, and in the last the snake was fleeing. Here are all the runs as Machine sees them:</p>
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine runs fate</span><br><span class="line">NAME           STATE       CPUS  MEMORY  DISK            OPTIONS     SESSION  CREATED       ID</span><br><span class="line">fate/elbereth  ● running   1     256M    nethack-readme  daemon|rng  fates    Dec 09 12:13  wj2bjOK5</span><br><span class="line">fate/pray      ● running   1     256M    nethack-readme  daemon|rng  fates    Dec 09 12:13  wj2bj1j7</span><br><span class="line">fate/zap       ● running   1     256M    nethack-readme  daemon|rng  fates    Dec 09 12:13  wj2bgyZu</span><br><span class="line">fate/cold      ● switched  1     256M    nethack-readme  daemon|rng  fates    Dec 09 12:12  wj2bf7gZ</span><br><span class="line">fate           ● switched  1     256M    nethack-readme  daemon|rng  fates    Dec 09 11:38  wj2ZcXPi</span><br></pre></td></tr></table></figure>
+
+<div class="styled-table"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>At 3 hit points, she</th>
+<th>Fate</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>fate</code></td>
+<td>attacks again</td>
+<td>dies at entry 49290</td>
+</tr>
+<tr>
+<td><code>fate/cold</code></td>
+<td>tries to zap the wand, too late to change her move</td>
+<td>dies</td>
+</tr>
+<tr>
+<td><code>fate/zap</code></td>
+<td>zaps the wand of cold</td>
+<td>kills the snake, reaches experience level 4</td>
+</tr>
+<tr>
+<td><code>fate/pray</code></td>
+<td>prays to Tyr</td>
+<td>is healed to 46 of 46</td>
+</tr>
+<tr>
+<td><code>fate/elbereth</code></td>
+<td>writes Elbereth</td>
+<td>the snake flees</td>
+</tr>
+</tbody></table>
+</div>
+
+<h2 id="playing-on-in-the-control-prompt"><a href="#playing-on-in-the-control-prompt" class="headerlink" title="Playing on in the control prompt"></a>Playing on in the control prompt</h2><p>Having given Hero three ways out of her predicament, we still had that potion to pick up. By now, typing <code>machine</code> and the name of the run before every command was getting a little tiresome. With <code>machine control</code> we can open a prompt on one of the runs, where the same commands are available as slash commands and we no longer need to name the run each time. So we opened one on <code>fate/zap</code>, made a checkpoint with the snake out of the way, and finally walked over to pick up the potion. Here is how it looked at the control prompt:</p>
+<div data-term-frames="/casts/nethack-fates-control.json" data-term-title="machine control fate/zap" data-term-poster="33.5"><p>The recording plays with JavaScript enabled.</p>
+</div>
+
+<p>Between commands, the prompt tells us where we are in the run, giving its entry and the machine’s time, along with how much memory and disk space the machine is using. The rule above that line shows how long the last command took. All the commands here answered in a second or less, and we shortened pauses between commands longer than 1.5 seconds in the recording. As for the potion, it came with a bugbear. There is always something else in NetHack!</p>
+<h2 id="the-same-game-every-time"><a href="#the-same-game-every-time" class="headerlink" title="The same game, every time"></a>The same game, every time</h2><p>All our changes of fate so far relied on having a recording of the game. When we go back to a point in a run, we replay the recorded execution to get there. But suppose we had no such recording and only knew the commands we had typed while playing. Could we start a new machine, type them all again, and find ourselves in the same dungeon, with the same Valkyrie facing the same snake?</p>
+<p>We had kept the commands that made up our first game, from creating the machine to the death of our Valkyrie, in the order we typed them. There are 676 in all: one <code>create</code>, 286 sends, 382 runs and 7 checkpoints. You can find them in <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/blob/main/examples/nethack/changing-fates.sh">changing-fates.sh</a>, beside the NetHack example, should you wish to relive Hero’s first adventure. The first few are:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">machine create fate --disk nethack-readme --screen ttyS1 --rng-seed 1</span><br><span class="line">machine run fate --<span class="keyword">until</span> ttyS1~Who\ are\ you --within 2m</span><br><span class="line">machine send fate Hero --device ttyS1</span><br><span class="line">machine run fate --<span class="keyword">until</span> ttyS1~. --within 2s</span><br><span class="line">machine send -n fate n --device ttyS1</span><br></pre></td></tr></table></figure>
+
+<p>We gave all 676 commands to a new run, named <code>again</code>, in the same session. Sure enough, at every point where we compared their screens, from the first room to the rather less pleasant <code>You die...</code>, the two games looked the same. And it was not just the screens: both machines shut down at the same entry, with the same machine time and state hash:</p>
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine now fate</span><br><span class="line">vtime=353.092395308s  entry=50483  vcpu=0  rip=0xffffffff8103f4fc  EXIT_SHUTDOWN  hash=0xdb5e8c0a11c75873</span><br><span class="line"><span class="term-mark">$</span> machine now again</span><br><span class="line">vtime=353.092395308s  entry=50483  vcpu=0  rip=0xffffffff8103f4fc  EXIT_SHUTDOWN  hash=0xdb5e8c0a11c75873</span><br></pre></td></tr></table></figure>
+
+<p>The reason we can do this without NetHack itself having to know anything about repeatability is that it lives in the machine. The randomness it gets from the machine depends on the run’s seed, and the time it sees is the machine’s own time. So we need more than just the same keys to play the same game: we also need to start with the same machine configuration. A different <code>--rng-seed</code> gives us a different game, as one might expect. But so can a different time rate. We tried creating a run with <code>--vtime-rate 1</code> and the same seed and found ourselves with a Valkyrie whose attributes were different.</p>
+<p>There is also a distinction between replaying a recording and making the same recording again. For the latter, we need our commands to stop the machine at the same instruction each time. On the <code>standard-ip</code> session class we used, repeatable recording is enabled by default; on other classes we can ask for it with <code>create --repeatable</code>. However, exact replay of a recorded run does not depend on this setting.</p>
+<h2 id="playing-and-exploring"><a href="#playing-and-exploring" class="headerlink" title="Playing and exploring"></a>Playing and exploring</h2><p>While we did not get very far by NetHack standards, we had rather more fun with the snake than we would have had if it had simply ended our game. And in trying to save Hero, we came across something that is familiar from testing software. When we first went back, the screen looked as though there was still a choice to make, but we were already too late to make it. It was only by going back further that we could change the outcome. Once we found that point, we could try several things and see what difference each made, without having to find our way through nine dungeon levels again.</p>
+<p>And the same is true when we are investigating a bug. Where we first see a failure may not be where things went wrong, and replaying the failure is not always enough to tell us why it happened. Sometimes we want to go back to an earlier point and see what happens if we do something differently. A game gives us a rather enjoyable way of thinking about this. There are many paths through the dungeon, just as there are many paths through a program, and what we learn on one may help us decide which of the others to explore.</p>
+<p>What is also interesting about this little adventure is that Claude played it with the very same commands we use when working with Machine ourselves. It read the screen, chose what to do, made mistakes and went back to try other choices. We did not need to teach NetHack about Machine, or build a special interface to the game for the agent. In the next post, if we ever find our way out of the dungeon, we want to look more closely at how an agent might use these controls not just to play a game, but to explore it.</p>
+<p>For now, though, Hero is still alive in three different futures, and somewhere in the Gnomish Mines there is still a bugbear to deal with.</p>
+<p>If you would like to take on the Mines yourself, <a href="/machine/portal/signup/">sign up</a> for the Free 60-day plan, build the disk from our <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples/nethack">NetHack example</a>, and see how far your own character gets. And when it meets a snake of its own, you will know what to do.</p>
+
+        </div>
+        
+        <script>
+        var postSectionSelector = ".post-content h2[id]";
+        /* Highlight the contents link of the section being read. */
+        (function () {
+            var links = document.querySelectorAll(".post-toc .toc-link");
+            var byId = {};
+            links.forEach(function (link) {
+                byId[decodeURIComponent(link.getAttribute("href").slice(1))] = link;
+            });
+            var headings = Array.prototype.filter.call(
+                document.querySelectorAll(postSectionSelector),
+                function (h) { return byId[h.id]; }
+            );
+            if (!("IntersectionObserver" in window) || !headings.length) {
+                return;
+            }
+            var current = null;
+            function activate(id) {
+                if (current) { current.classList.remove("active"); }
+                current = byId[id];
+                if (current) { current.classList.add("active"); }
+            }
+            var observer = new IntersectionObserver(function () {
+                var top = null;
+                headings.forEach(function (h) {
+                    if (h.getBoundingClientRect().top < window.innerHeight * 0.3) { top = h; }
+                });
+                activate(top ? top.id : headings[0].id);
+            }, { rootMargin: "0px 0px -70% 0px", threshold: [0, 1] });
+            headings.forEach(function (h) { observer.observe(h); });
+        })();
+        /* A section title takes the reader back to the contents. */
+        (function () {
+            var contents = document.getElementById("post-contents");
+            document.querySelectorAll(postSectionSelector).forEach(function (h) {
+                h.classList.add("post-section-title");
+                h.setAttribute("title", "Back to contents");
+                h.addEventListener("click", function () {
+                    var top = contents.getBoundingClientRect().top + window.scrollY;
+                    if (window.matchMedia("(min-width: 992px)").matches) {
+                        top = contents.parentElement.getBoundingClientRect().top + window.scrollY;
+                    }
+                    window.scrollTo({ top: Math.max(0, top - 96), behavior: "smooth" });
+                });
+            });
+        })();
+        </script>
+        
+        <div class="handbook-jump">
+            <button type="button" class="handbook-jump-top" onclick="window.scrollTo({ top: 0, behavior: 'instant' });" aria-label="Back to top">
+                <span class="fas fa-chevron-up" aria-hidden="true"></span>
+            </button>
+        </div>
+        <div class="col-12 divider"></div>
+        <div class="post-footer"><a class="post-back" href="/blog/"><span class="fas fa-arrow-left" aria-hidden="true"></span>Return to the blog</a></div>
+        <script>
+        /* Coming from the blog or a topic's page, the back links return to it as the browser's
+           Back button does, at the place in the list the reader left. */
+        (function () {
+            var from;
+            try { from = new URL(document.referrer); } catch (e) { return; }
+            if (from.origin !== location.origin || !/^\/(blog\/(index\.html)?|tags\/.*)$/.test(from.pathname)) return;
+            /* A link to a section of the post adds a history entry; each entry keeps how many
+               there are since the list, so going back skips them all. */
+            var depth = 0;
+            history.replaceState({ postDepth: 0 }, "");
+            window.addEventListener("popstate", function (event) {
+                depth = event.state && typeof event.state.postDepth === "number" ? event.state.postDepth : depth;
+            });
+            window.addEventListener("hashchange", function () {
+                if (history.state && typeof history.state.postDepth === "number") return;
+                depth += 1;
+                history.replaceState({ postDepth: depth }, "");
+            });
+            document.querySelectorAll(".post-back").forEach(function (link) {
+                link.setAttribute("href", from.pathname);
+                link.addEventListener("click", function (event) {
+                    if (window.history.length < 2 || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+                    event.preventDefault();
+                    window.history.go(-(depth + 1));
+                    /* If the history was not as counted and nothing happened, open the list. */
+                    var fallback = setTimeout(function () { location.href = from.pathname; }, 600);
+                    window.addEventListener("pagehide", function () { clearTimeout(fallback); }, { once: true });
+                });
+            });
+        })();
+        </script>
+
+        <!-- Read Next Carousel Section -->
+        
+            <div id="readNextCarousel" class="carousel slide col-12" data-ride="carousel" data-interval="5000">
+                <div class="carousel-inner">
+                    
+                        <div class="carousel-item active">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/how-fast-can-bombadil-run-in-a-deterministic-hypervisor/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/how-fast-can-bombadil-run-in-a-deterministic-hypervisor-card-1200.jpg" class="card-img-top" alt="How Fast Can Bombadil Run in a Deterministic Hypervisor?">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">How Fast Can Bombadil Run in a Deterministic Hypervisor?</h3>
+                                            <p class="card-text flex-grow-1">
+                                                In Many Paths From One Run: Exploring Bombadil’s Choices, we opened a lock with a twelve-letter code...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/many-paths-from-one-run-exploring-bombadils-choices/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/many-paths-from-one-run-exploring-bombadils-choices-card-1200.jpg" class="card-img-top" alt="Many Paths From One Run: Exploring Bombadil&#39;s Choices">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Many Paths From One Run: Exploring Bombadil&#39;s Choices</h3>
+                                            <p class="card-text flex-grow-1">
+                                                In Taking the Wheel: Steering Bombadil Through libvoidstar (Part 2) of this multi-part series, we st...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/taking-the-wheel-steering-bombadil-through-libvoidstar/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/taking-the-wheel-steering-bombadil-through-libvoidstar-card-1200.jpg" class="card-img-top" alt="Taking the Wheel: Steering Bombadil Through libvoidstar">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Taking the Wheel: Steering Bombadil Through libvoidstar</h3>
+                                            <p class="card-text flex-grow-1">
+                                                In What Happens When Bombadil Finds libvoidstar? (Part 1) of this multi-part series, we looked at wh...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/what-happens-when-bombadil-finds-libvoidstar/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/what-happens-when-bombadil-finds-libvoidstar-card-1200.jpg" class="card-img-top" alt="What Happens When Bombadil Finds libvoidstar?">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">What Happens When Bombadil Finds libvoidstar?</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Once you get Bombadil to find the libvoidstar.so library, it is natural to ask: what can we do with ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/making-bombadil-exclaim-libvoidstar-dlopen-successful-card-1200.jpg" class="card-img-top" alt="Making Bombadil Exclaim: libvoidstar dlopen successful!">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Making Bombadil Exclaim: libvoidstar dlopen successful!</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Did you know that Bombadil tries to reach for the star? Given the mysterious fellow he is, one would...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/why-run-bombadil-in-a-deterministic-hypervisor/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/why-run-bombadil-in-a-deterministic-hypervisor-card-1200.jpg" class="card-img-top" alt="Why Run Bombadil in a Deterministic Hypervisor?">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Why Run Bombadil in a Deterministic Hypervisor?</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Bombadil is a property-based testing tool for web and terminal UIs. It allows you to describe how yo...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/so-we-did-write-a-deterministic-hypervisor/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/so-we-did-write-a-deterministic-hypervisor-card-1200.jpg" class="card-img-top" alt="So We Did Write a Deterministic Hypervisor">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">So We Did Write a Deterministic Hypervisor</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Almost two years ago, which in the age of AI is a long time, we set out to achieve what back then se...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/a-deterministic-hypervisor-how-many-vcpus-can-you-run/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/a-deterministic-hypervisor-how-many-vcpus-can-you-run-card-1200.jpg" class="card-img-top" alt="A Deterministic Hypervisor: How Many vCPUs Can You Run?">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">A Deterministic Hypervisor: How Many vCPUs Can You Run?</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Production software rarely runs on a single CPU. A database sizes its thread pools by the number of ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/a-deterministic-hypervisor-is-execution-really-deterministic/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/a-deterministic-hypervisor-is-execution-really-deterministic-card-1200.jpg" class="card-img-top" alt="A Deterministic Hypervisor: Is Execution Really Deterministic?">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">A Deterministic Hypervisor: Is Execution Really Deterministic?</h3>
+                                            <p class="card-text flex-grow-1">
+                                                When we tell people that a replay in a deterministic hypervisor is the same run, the first question ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/is-it-really-fixed-confirming-a-juicefs-fix-in-a-deterministic-hypervisor/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/is-it-really-fixed-confirming-a-juicefs-fix-in-a-deterministic-hypervisor-card-1200.jpg" class="card-img-top" alt="Is It Really Fixed? Confirming a JuiceFS Fix in a Deterministic Hypervisor">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Is It Really Fixed? Confirming a JuiceFS Fix in a Deterministic Hypervisor</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Back in August, JuiceFS 1.3.1 in our cloud silently started to return different bytes than we wrote,...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/running-jepsen-in-a-deterministic-hypervisor-a-stale-read-that-replays-exactly/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/running-jepsen-in-a-deterministic-hypervisor-a-stale-read-that-replays-exactly-card-1200.jpg" class="card-img-top" alt="Running Jepsen in a Deterministic Hypervisor: A Stale Read That Replays Exactly">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Running Jepsen in a Deterministic Hypervisor: A Stale Read That Replays Exactly</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Jepsen is a well-known framework used for finding bugs in distributed databases, and its approach is...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment-card-1200.jpg" class="card-img-top" alt="Introducing TestFlows Machine: Self-Service Deterministic Simulation Testing Environment">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Introducing TestFlows Machine: Self-Service Deterministic Simulation Testing Environment</h3>
+                                            <p class="card-text flex-grow-1">
+                                                A self-service deterministic simulation testing (DST) environment for developers and AI coding agent...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/testing-super-mario-using-a-behavior-model-autonomously-part1/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/testing-super-mario-using-a-behavior-model-autonomously-part1-card-1200.jpg" class="card-img-top" alt="Testing Super Mario Using a Behavior Model Autonomously (Part 1)">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Testing Super Mario Using a Behavior Model Autonomously (Part 1)</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Autonomous testing is one of the most powerful approaches for exploring vast state spaces in complex...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/testing-super-mario-using-a-behavior-model-autonomously-part2/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/testing-super-mario-using-a-behavior-model-autonomously-part2-card-1200.jpg" class="card-img-top" alt="Testing Super Mario Using a Behavior Model Autonomously (Part 2)">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Testing Super Mario Using a Behavior Model Autonomously (Part 2)</h3>
+                                            <p class="card-text flex-grow-1">
+                                                In Part 1, we built an autonomous system that beat all four levels of Super Mario Bros. without any ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/testing-super-mario-using-a-behavior-model-part1/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/testing-super-mario-using-a-behavior-model-part1-card-1200.jpg" class="card-img-top" alt="Testing Super Mario Using a Behavior Model (Part 1)">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Testing Super Mario Using a Behavior Model (Part 1)</h3>
+                                            <p class="card-text flex-grow-1">
+                                                The classic game Super Mario isn’t just fun to play—it has also become a favorite system for testing...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/testing-super-mario-using-a-behavior-model-part2/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/testing-super-mario-using-a-behavior-model-part2-card-1200.jpg" class="card-img-top" alt="Testing Super Mario Using a Behavior Model (Part 2)">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Testing Super Mario Using a Behavior Model (Part 2)</h3>
+                                            <p class="card-text flex-grow-1">
+                                                When testing complex stateful systems like Super Mario, behavior models can be your secret weapon. T...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/writing-test-programs-not-just-tests/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/writing-test-programs-not-just-tests-card-1200.jpg" class="card-img-top" alt="Writing Test Programs — Not Just Tests">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Writing Test Programs — Not Just Tests</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Have you ever found yourself fighting your test framework? Wasting hours searching for the right plu...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/stop-bashing-bugs-its-all-your-fault/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/stop-bashing-bugs-its-all-your-fault-card-1200.jpg" class="card-img-top" alt="Stop Bashing Bugs – It&#39;s All Your Fault!">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Stop Bashing Bugs – It&#39;s All Your Fault!</h3>
+                                            <p class="card-text flex-grow-1">
+                                                You’re running your tests, and there it is again — a red light, a failing check, you’ve found anothe...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/what-do-condition-proposition-predicate-property-and-invariant-really-mean/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/what-do-condition-proposition-predicate-property-and-invariant-really-mean-card-1200.jpg" class="card-img-top" alt="What Do Condition, Proposition, Predicate, Property, and Invariant Really Mean?">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">What Do Condition, Proposition, Predicate, Property, and Invariant Really Mean?</h3>
+                                            <p class="card-text flex-grow-1">
+                                                In software testing, you often hear terms like “condition,” “proposition,” “predicate,” “property,” ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/transforming-testing-behavior-models-into-formal-models/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/transforming-testing-behavior-models-into-formal-models-card-1200.jpg" class="card-img-top" alt="Transforming Testing Behavior Models into Formal Models">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Transforming Testing Behavior Models into Formal Models</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Most software systems do not come with formal models. However, formal models are invaluable for cons...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/testing-simple-train-control-system-using-formal-description/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/testing-simple-train-control-system-using-formal-description-card-1200.jpg" class="card-img-top" alt="Testing a Simple Train Control System Using Its Formal Description">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Testing a Simple Train Control System Using Its Formal Description</h3>
+                                            <p class="card-text flex-grow-1">
+                                                In our previous post, Decoding Formal Description of a Simple Train Control System, we examined how ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/decoding-formal-description-simple-train-control-system/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/decoding-formal-description-simple-train-control-system-card-1200.jpg" class="card-img-top" alt="Decoding Formal Description of a Simple Train Control System">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Decoding Formal Description of a Simple Train Control System</h3>
+                                            <p class="card-text flex-grow-1">
+                                                In scientific research on software testing, you often come across papers filled with complex mathema...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/using-atomic-propositions-and-equivalence-classes-part1/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/using-atomic-propositions-and-equivalence-classes-part1-card-1200.jpg" class="card-img-top" alt="Using Atomic Propositions and Equivalence Classes (Part 1)">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Using Atomic Propositions and Equivalence Classes (Part 1)</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Atomic propositions and equivalence classes offer a practical solution for making testing manageable...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/using-atomic-propositions-and-equivalence-classes-part2/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/using-atomic-propositions-and-equivalence-classes-part2-card-1200.jpg" class="card-img-top" alt="Using Atomic Propositions and Equivalence Classes (Part 2)">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Using Atomic Propositions and Equivalence Classes (Part 2)</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Building on the foundations from Part 1 🛸, where we introduced atomic propositions and equivalence ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/combinatorial-testing-behavior-model/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/combinatorial-testing-behavior-model-card-1200.jpg" class="card-img-top" alt="Combinatorial Testing: Writing Behavior Model">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Combinatorial Testing: Writing Behavior Model</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Combinatorial testing significantly increases the test coverage of software systems, achieving level...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/sketching-combinations-for-combinatorial-tests/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/sketching-combinations-for-combinatorial-tests-card-1200.jpg" class="card-img-top" alt="Sketching Combinations for Combinatorial Tests">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Sketching Combinations for Combinatorial Tests</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Writing combinatorial tests usually requires that the author of the test plans for combinatorial tes...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/combinatorial-testing-the-introduction/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/combinatorial-testing-the-introduction-card-1200.jpg" class="card-img-top" alt="Combinatorial Testing: The Introduction">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Combinatorial Testing: The Introduction</h3>
+                                            <p class="card-text flex-grow-1">
+                                                According to the US National Institute of Standards and Technology’s (NIST) page on Combinatorial Te...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/bdd-or-not-to-bdd-or-maybe-tdd-or-even-atdd/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/bdd-or-not-to-bdd-or-maybe-tdd-or-even-atdd-card-1200.jpg" class="card-img-top" alt="BDD or Not to BDD, or TDD, or Even ATDD: How Does It Affect Your QA Team?">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">BDD or Not to BDD, or TDD, or Even ATDD: How Does It Affect Your QA Team?</h3>
+                                            <p class="card-text flex-grow-1">
+                                                How do software development processes such as behavior-driven development (BDD), test-driven develop...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/get-your-software-covered-using-covering-arrays/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/get-your-software-covered-using-covering-arrays-card-1200.jpg" class="card-img-top" alt="Get Your Software Covered Using Covering Arrays">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Get Your Software Covered Using Covering Arrays</h3>
+                                            <p class="card-text flex-grow-1">
+                                                For software systems with any non-trivial number of parameters, exhaustively testing all possible co...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/working-with-requirements-just-like-with-code/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/working-with-requirements-just-like-with-code-card-1200.jpg" class="card-img-top" alt="Working With Requirements Just Like With Code">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Working With Requirements Just Like With Code</h3>
+                                            <p class="card-text flex-grow-1">
+                                                “Requirements are the starting point of any design”, this is a quote from the presentation given by ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
+                                
+                                <div class="col-md-6 d-flex">
+                                    <a href="/blog/how-to-break-your-tests-into-steps/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/how-to-break-your-tests-into-steps-card-1200.jpg" class="card-img-top" alt="Making Your Tests Better or How to Break Your Tests Into Steps">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Making Your Tests Better or How to Break Your Tests Into Steps</h3>
+                                            <p class="card-text flex-grow-1">
+                                                Writing tests is not as easy a task as it may seem at first glance.
+In many cases, writing a good te...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    
+                </div>
+                <!-- Carousel Controls -->
+                <a class="carousel-control-prev" href="#readNextCarousel" role="button" data-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Previous</span>
+                </a>
+                <a class="carousel-control-next" href="#readNextCarousel" role="button" data-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Next</span>
+                </a>
+            </div>
+        
+        <!-- End of Read Next Carousel -->
+    </div>
+</div>
+<script>
+    window.addEventListener("load", function(){
+        // add support to make headers to be clickable
+        document.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach(function(element){
+            element.addEventListener("click", function(event){
+                element_id = element.getAttribute("id");
+                if (element_id) {
+                    window.location = "#" + element_id;
+                }
+            }, true);
+        });
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        var carousel = document.getElementById("readNextCarousel");
+        var touchStartX = 0;
+        var touchEndX = 0;
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) {
+                // Swipe left → Move to next slide
+                var nextBtn = document.querySelector("#readNextCarousel .carousel-control-next");
+                if (nextBtn) nextBtn.click();
+            } else if (touchEndX > touchStartX + 50) {
+                // Swipe right → Move to previous slide
+                var prevBtn = document.querySelector("#readNextCarousel .carousel-control-prev");
+                if (prevBtn) prevBtn.click();
+            }
+        }
+
+        carousel.addEventListener("touchstart", function (event) {
+            touchStartX = event.changedTouches[0].screenX;
+        });
+
+        carousel.addEventListener("touchend", function (event) {
+            touchEndX = event.changedTouches[0].screenX;
+            handleSwipe();
+        });
+    });
+</script>
+
+    </main>
+  </div>
+  
+  <div class="container-footer" id="container-footer">
+    <footer> <div class="container">
+    <a class="footer-mark" href="/" aria-label="TestFlows home"><span class="footer-mark-glyph" aria-hidden="true"></span></a>
+    <div class="site-footer-grid row">
+        <div class="col-6 col-md site-footer-col">
+            <h3>Products</h3>
+            <ul>
+                <li><a href="/framework/">Framework</a></li>
+                <li><a href="/machine/">Machine</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Developers</h3>
+            <ul>
+                <li><a href="/docs/">Docs</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/">PyPI</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://status.testflows.com/">Status</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="/contact.html">Contact</a></li>
+                <li><a href="/legal/">Legal</a></li>
+                <li><a href="/legal/trademark-policy/">Trademark</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>Community</h3>
+            <ul>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows">GitHub</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/company/testflows-com-open-source-testing-framework/">LinkedIn</a></li>
+                <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/TestFlowsOSTF">X</a></li>
+            </ul>
+        </div>
+        <div class="col-6 col-md site-footer-col">
+            <h3>AI Agents</h3>
+            <ul>
+                
+                <li><a href="/blog/playing-nethack-in-a-deterministic-hypervisor-changing-fates.md" title="This page in Markdown">Markdown</a></li>
+                
+                <li><a href="/llms.txt" title="Index of pages (llms.txt)">Index</a></li>
+                <li><a href="/agents.md" title="Guide for agents (agents.md)">Guide</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="site-footer-bottom">
+        <div>
+            Copyright 2020-2026 Katteli Inc. All rights reserved.
+        </div>
+        <div class="site-footer-social">
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://pypi.org/project/testflows/" aria-label="PyPI"><span class="fab fa-python"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.linkedin.com/company/testflows-com-open-source-testing-framework/" aria-label="LinkedIn"><span class="fab fa-linkedin"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://x.com/TestFlowsOSTF" aria-label="X"><span class="fab fa-x-twitter"></span></a>
+            <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows" aria-label="GitHub"><span class="fab fa-github"></span></a>
+        </div>
+    </div>
+</div>
+ </footer>
+  </div>
+  
+  <script src="/js/jquery-3.4.1.slim.js"></script>
+<script src="/js/popper.min.js"></script>
+<script src="/js/bootstrap/bootstrap.min.js"></script>
+<script src="/js/machine-hero-type.js?v=1796843903157"></script>
+<script src="/js/download-platforms.js?v=1796843903157"></script>
+<script src="/js/anchor-case.js?v=1796843903157"></script>
+
+
+
+
+
+<script src="/js/term-player.js?v=1796843903157"></script>
+
+
+<script defer src="/js/vendor/cloudflare-beacon-2026.10.1.min.js" data-cf-beacon='{"token": "ab95920418b1480e9f8458e94fe40615"}'></script>
+
+<script>
+var isInViewport = function (elem) {
+    var bounding = elem.getBoundingClientRect();
+    return (
+        bounding.top >= 0 &&
+        bounding.left >= 0 &&
+        bounding.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+        bounding.right <= (window.innerWidth || document.documentElement.clientWidth)
+    );
+};
+var banner = document.querySelector('.banner');
+if (banner) {
+	window.addEventListener('scroll', function (event) {
+		if (isInViewport(banner)) {
+			banner.classList.remove("not-in-view");
+		} else {
+			banner.classList.add("not-in-view");
+		}
+	}, false);
+}
+// Code block copy: a click on a code block copies its code. Its button is added the first time
+// the pointer reaches the block and is kept, shown by CSS on hover: one listener for the page,
+// and no element added and removed on every pass of the pointer, which on the docs, hundreds
+// of blocks in one long page, made a scroll under the pointer relayout the page again and again.
+(function () {
+    function figureOf(target) {
+        return target && target.closest ? target.closest("figure.highlight") : null;
+    }
+    document.addEventListener("mouseover", function (event) {
+        var figure = figureOf(event.target);
+        if (!figure || figure.querySelector(":scope > .codeblock-copy")) return;
+        var button = document.createElement("button");
+        button.className = "btn codeblock-copy";
+        button.type = "button";
+        button.setAttribute("aria-label", "Copy the code");
+        button.innerHTML = '<i class="fas fa-clipboard" aria-hidden="true"></i>';
+        figure.appendChild(button);
+    });
+    document.addEventListener("click", function (event) {
+        var figure = figureOf(event.target);
+        if (!figure || !navigator.clipboard) return;
+        var code = figure.querySelector(".code");
+        if (!code) return;
+        navigator.clipboard.writeText(code.innerText.trimEnd()).then(function () {
+            var icon = figure.querySelector(":scope > .codeblock-copy i");
+            if (icon) { icon.classList.remove("fa-clipboard"); icon.classList.add("fa-clipboard-check"); }
+            figure.classList.add("copied");
+            setTimeout(function () { figure.classList.remove("copied"); }, 1600);
+        });
+    });
+})();
+
+// Netcup-style menu (Bootstrap collapse) — mobile overlay helpers
+$(function () {
+    var $menu = $('#navbarNav');
+    var $toggler = $('#main-nav .navbar-toggler');
+    if (!$menu.length || !$toggler.length) {
+        return;
+    }
+
+    function setOpen(open) {
+        $toggler.toggleClass('is-open', open);
+        $toggler.attr('aria-expanded', open ? 'true' : 'false');
+        $toggler.attr('aria-label', open ? 'Close menu' : 'Toggle navigation');
+        document.body.classList.toggle('menu-open', open);
+    }
+
+    $menu.on('show.bs.collapse', function () {
+        setOpen(true);
+    });
+    $menu.on('hide.bs.collapse', function () {
+        setOpen(false);
+    });
+
+    $(document).on('keydown.siteMenu', function (event) {
+        if (event.key === 'Escape' && $menu.hasClass('show')) {
+            $menu.collapse('hide');
+        }
+    });
+
+    $menu.on('click', '.nav-link', function () {
+        if (window.matchMedia('(max-width: 991.98px)').matches) {
+            $menu.collapse('hide');
+        }
+    });
+});
+
+// disabling form submissions if there are invalid fields
+(function() {
+    'use strict';
+    window.addEventListener('load', function() {
+      // Fetch all the forms we want to apply custom Bootstrap validation styles to
+      var forms = document.getElementsByClassName('needs-validation');
+      // Loop over them and prevent submission
+      var validation = Array.prototype.filter.call(forms, function(form) {
+        form.addEventListener('submit', function(event) {
+          if (form.checkValidity() === false) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add('was-validated');
+        }, false);
+      });
+    }, false);
+  })();
+
+(function () {
+    var btn = document.getElementById("theme-toggle");
+    var logo = document.getElementById("navbar-logo");
+
+    function currentTheme() {
+        var t = document.documentElement.getAttribute("data-theme");
+        return t === "light" ? "light" : "dark";
+    }
+
+    function syncLogo(theme) {
+        if (!logo) return;
+        var src = theme === "light"
+            ? logo.getAttribute("data-logo-light")
+            : logo.getAttribute("data-logo-dark");
+        if (src && logo.getAttribute("src") !== src) {
+            logo.setAttribute("src", src);
+        }
+    }
+
+    function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        try {
+            localStorage.setItem("tf-theme", theme);
+        } catch (e) {}
+        syncLogo(theme);
+        if (!btn) return;
+        var next = theme === "light" ? "dark" : "light";
+        btn.setAttribute("aria-label", "Switch to " + next + " theme");
+        btn.setAttribute("title", "Switch to " + next + " theme");
+    }
+
+    applyTheme(currentTheme());
+    if (btn) {
+        btn.addEventListener("click", function () {
+            applyTheme(currentTheme() === "light" ? "dark" : "light");
+        });
+    }
+})();
+</script>
+
+</body>
+</html>
+
+

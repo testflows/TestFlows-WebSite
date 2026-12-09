@@ -234,7 +234,7 @@ The `--events` option writes the timestamp and machine entry for every action an
 
 Here is the recording of nano from our run, the 1,323 screens Bombadil sampled. It opens on the first violation, and each button below it shows the screen of one of the six violations:
 
-{% html div data-term-frames="/casts/why-run-bombadil-nano.json" data-term-title="nano.screen.log" data-term-offset="1.115" data-term-poster="3.507" %}
+{% html div data-term-frames="/casts/why-run-bombadil-nano.json" data-term-title="nano.screen.log" data-term-offset="1.115" data-term-poster="3.507" data-term-mark-name="Violation" %}
 The recording plays with JavaScript enabled.
 {% endhtml %}
 

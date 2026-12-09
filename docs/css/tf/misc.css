@@ -21,6 +21,12 @@
 }
 
 .term-player-window {
+    /* The screen's sizes are measured against the window. */
+    container-type: inline-size;
+    --term-line: 1.35;
+    --term-max: 65vh;
+    --term-pad-y: 1rem;
+    --term-pad-x: 1.4rem;
     position: relative;
     border: 1px solid var(--tf-card-border);
     border-radius: var(--tf-radius);
@@ -44,11 +50,23 @@
     border-bottom: 1px solid color-mix(in srgb, var(--tf-accent) 50%, transparent);
 }
 
+/* The screen is as tall as the recording's rows. Its font fits the widest
+   row to the window, and the rows to 65vh of the page: a monospace character is 0.6em wide, and 0.62 leaves room for fonts
+   a little wider. The font is never smaller than 0.55rem, so a recording
+   too tall for that, such as a 99-row one, scrolls instead. */
 .term-player-screen {
-    container-type: inline-size;
-    height: 60vh;
+    font-family: var(--tf-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: min(
+        0.8rem,
+        calc((100cqw - 2 * var(--term-pad-x)) / (var(--term-cols, 80) * 0.62)),
+        max(0.55rem, calc((var(--term-max) - 2 * var(--term-pad-y)) / (var(--term-rows, 24) * var(--term-line))))
+    );
+    /* The heights are of the rows, the padding outside them. */
+    box-sizing: content-box;
+    height: calc(var(--term-rows, 24) * var(--term-line) * 1em);
+    max-height: calc(var(--term-max) - 2 * var(--term-pad-y));
     overflow: auto;
-    padding: 1rem 1.4rem;
+    padding: var(--term-pad-y) var(--term-pad-x);
     scrollbar-width: none;
 }
 
@@ -60,11 +78,8 @@
     margin: 0;
     color: inherit;
     background: none;
-    font-family: var(--tf-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-    /* The widest row fits the window: a monospace character is 0.6em wide,
-       and 0.62 leaves room for fonts a little wider. */
-    font-size: min(0.8rem, calc(100cqw / (var(--term-cols, 80) * 0.62)));
-    line-height: 1.35;
+    font: inherit;
+    line-height: var(--term-line);
     white-space: pre;
 }
 

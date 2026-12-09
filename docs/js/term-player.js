@@ -7,7 +7,10 @@
  * pause, a scrubber, and a button for each marker that shows its screen.
  * The clock shows the recording's time plus data-term-offset, in seconds,
  * so it can read the program's own times. data-term-poster is the time, on
- * that clock, of the screen shown first.
+ * that clock, of the screen shown first. A marker's button shows its label;
+ * data-term-mark-name numbers them under that name instead. The first play
+ * starts at the beginning, by Play or when the player first comes into
+ * view.
  */
 (function () {
   "use strict";
@@ -48,6 +51,7 @@
     this.index = -1;
     this.time = 0;
     this.playing = false;
+    this.started = false;
     this.build(box);
   }
 
@@ -57,8 +61,10 @@
     win.appendChild(el("div", "term-player-title", box.getAttribute("data-term-title") || "terminal"));
     var screen = el("div", "term-player-screen");
     this.pre = el("pre", "term-player-rows");
-    // misc.css sizes the font so the widest row fits the window.
-    this.pre.style.setProperty("--term-cols", Math.max(1, widestRow(this.data.frames)));
+    // misc.css sizes the screen's font and height from the widest row and
+    // the recording's rows.
+    win.style.setProperty("--term-cols", Math.max(1, widestRow(this.data.frames)));
+    win.style.setProperty("--term-rows", Math.max(1, this.data.rows));
     screen.appendChild(this.pre);
     win.appendChild(screen);
 
@@ -76,6 +82,7 @@
     this.scrub.setAttribute("aria-label", "Time in the recording");
     this.scrub.addEventListener("input", function () {
       self.pause();
+      self.started = true;
       self.seek(parseFloat(self.scrub.value));
     });
     var track = el("div", "term-player-track");
@@ -93,12 +100,16 @@
 
     var marks = el("div", "term-player-marks");
     this.markButtons = [];
+    // A button shows its marker's label, or, with data-term-mark-name, that
+    // name and a number: for labels too long for a button.
+    var markName = box.getAttribute("data-term-mark-name");
     this.data.marks.forEach(function (mark, i) {
-      var b = el("button", "term-player-mark", "Violation " + (i + 1));
+      var b = el("button", "term-player-mark", markName ? markName + " " + (i + 1) : mark[1]);
       b.type = "button";
       b.title = mark[1] + ", at " + (mark[0] + self.offset).toFixed(3) + " s";
       b.addEventListener("click", function () {
         self.pause();
+        self.started = true;
         self.seek(mark[0]);
       });
       marks.appendChild(b);
@@ -164,9 +175,13 @@
       fmt(this.time + this.offset) + " / " + fmt(this.data.duration + this.offset);
   };
 
+  /* The first play starts at the beginning: the poster is a still, not a
+     place to resume from. After the reader has moved the recording, play
+     goes on from where it is. */
   Player.prototype.play = function () {
     var self = this;
-    if (this.time >= this.data.duration) this.seek(0);
+    if (!this.started || this.time >= this.data.duration) this.seek(0);
+    this.started = true;
     this.playing = true;
     this.button.textContent = "Pause";
     var last = performance.now();
@@ -185,6 +200,21 @@
     this.button.textContent = "Play";
   };
 
+  /* The first time half the player is in view, it plays from the beginning,
+     unless the reader has already started it or asks for reduced motion. */
+  var AUTOPLAY_IN_VIEW = 0.5;
+  Player.prototype.autoplay = function (box) {
+    var self = this;
+    if (!("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var seen = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (e) { return e.isIntersecting; })) return;
+      seen.disconnect();
+      if (!self.started) self.play();
+    }, { threshold: AUTOPLAY_IN_VIEW });
+    seen.observe(box);
+  };
+
   document.querySelectorAll("[data-term-frames]").forEach(function (box) {
     fetch(box.getAttribute("data-term-frames"))
       .then(function (r) {
@@ -195,6 +225,7 @@
         var offset = parseFloat(box.getAttribute("data-term-offset") || "0");
         var player = new Player(box, data, offset);
         player.seek(parseFloat(box.getAttribute("data-term-poster") || "0") - offset);
+        player.autoplay(box);
       })
       .catch(function () {
         box.textContent = "The recording could not be loaded.";

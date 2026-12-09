@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796735954287" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796843903335" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796735954287" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796843903335" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796735954287" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796843903335" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796735954287" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796843903335" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796735954287" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796843903335" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796735954287" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796843903335" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796735954287" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796843903335" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796735954287" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796843903335" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796735954287" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796843903335" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796735954287" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796843903335" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796735954287" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796843903335" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796735954287" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796843903335" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796735954287" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796843903335" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796735954287" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796843903335" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796735954287" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796843903335" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796735954287" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796843903335" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -673,6 +673,10 @@ does. A build takes the same sources: <code>binary</code>, <code>from_</code>, <
 <tr>
 <td><code>run.output.sources()</code>, <code>run.output(source=&quot;ttyS1&quot;)</code>, <code>run.output.lines(source=&quot;all&quot;)</code></td>
 <td>lists the sources that printed, reads one, and reads them all with the source of each line</td>
+</tr>
+<tr>
+<td><code>run.output.screen(source=&quot;ttyS1&quot;, at=...)</code>, <code>run.output.screens(source=&quot;ttyS1&quot;)</code>, <code>run.screen.reset(source=&quot;ttyS1&quot;)</code></td>
+<td>the screen a program drew on a source, with its <code>point</code> and <code>last_update</code>, each new screen as it is drawn, and a fresh terminal; see <a href="/docs/machine/running-a-machine/#screens">Screens</a></td>
 </tr>
 <tr>
 <td><code>run.decisions()</code>, <code>run.decisions.add(&quot;random&quot;, values=[1, 2], site=&quot;level1/boss&quot;)</code>, <code>run.decisions.sites()</code>, <code>run.decisions(intercept=True)</code>, <code>run.decisions.functions.add(&quot;rand&quot;, at=412)</code></td>
@@ -1469,9 +1473,9 @@ and is not part of the SDK. It comes with the client, under the
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796735954288"></script>
-<script src="/js/download-platforms.js?v=1796735954288"></script>
-<script src="/js/anchor-case.js?v=1796735954288"></script>
+<script src="/js/machine-hero-type.js?v=1796843903336"></script>
+<script src="/js/download-platforms.js?v=1796843903336"></script>
+<script src="/js/anchor-case.js?v=1796843903336"></script>
 
 
 

@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796735954255" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796843903294" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796735954255" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796843903294" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796735954255" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796843903294" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796735954255" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796843903294" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796735954255" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796843903294" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796735954255" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796843903294" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796735954255" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796843903294" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796735954255" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796843903294" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796735954255" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796843903294" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796735954255" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796843903294" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796735954255" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796843903294" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796735954255" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796843903294" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796735954255" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796843903294" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796735954255" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796843903294" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796735954255" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796843903294" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796735954255" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796843903294" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -935,6 +935,10 @@ driving. <a href="/docs/machine/python-sdk/#bounding-a-drive">Bounding a drive</
 <td>what the machine printed (<code>-f</code> follows, <code>-n -20</code> shows the last 20 lines, <code>--source</code> reads another source than the console)</td>
 </tr>
 <tr>
+<td><a href="/docs/machine/commands/inspect/#machine-output-screen"><code>machine output app screen</code></a></td>
+<td>the screen a program drew on a source, as a terminal shows it; see <a href="#screens">Screens</a></td>
+</tr>
+<tr>
 <td><a href="/docs/machine/commands/history/#machine-entries"><code>machine entries app</code></a></td>
 <td>the entries in its log</td>
 </tr>
@@ -1146,6 +1150,48 @@ directories say.</li>
 </ul>
 <p>What is stored never changes what the machine executes, so a branch that
 keeps more still reproduces the recording.</p>
+<h3 id="screens"><a href="#screens" class="headerlink" title="Screens"></a>Screens</h3><p>A program that draws a screen on a serial port, such as a game or an editor,
+writes the codes of a terminal. It moves the cursor and redraws only what
+changed, so its output read as lines is hard to follow.
+<a href="/docs/machine/commands/inspect/#machine-output-screen"><code>machine output app screen</code></a> shows what a
+terminal attached to the source would show instead: the screen it is left with,
+one line for each row.</p>
+<p>A run keeps the screen of each source its screen list names, so a screen reads
+quickly at any point of the run. Give the list with <code>--screen</code> to <code>create</code>,
+<code>fork</code>, <code>detach</code> or <code>go</code>. A name is a device such as <code>ttyS1</code>, a path under
+<code>/output</code>, a pattern, or <code>none</code>. A screen has 24 rows of 80 columns unless the
+name gives its size, as <code>--screen ttyS1=40x120</code> does. A branch has its parent’s
+list, an option on the fork replaces it, and
+<a href="/docs/machine/commands/inspect/#machine-describe"><code>machine describe</code></a> shows it.</p>
+<p>Here is a game of NetHack that plays on <code>ttyS1</code>, in a run created with
+<code>--screen ttyS1</code>, read at its checkpoint <code>start</code>:</p>
+<figure class="highlight plaintext session"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="term-mark">$</span> machine output fate screen --source ttyS1 --at ^start</span><br><span class="line">ttyS1 at #26655, last updated at #26653</span><br><span class="line">Velkommen Hero, welcome to NetHack!  You are a lawful dwarven Valkyrie.</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line">                                   ------------</span><br><span class="line">                                   |..?........</span><br><span class="line">                                   -.......f..|</span><br><span class="line">                                   |........@..</span><br><span class="line">                                   ------------</span><br></pre></td></tr></table></figure>
+
+<p>The line above the screen names two points. The first is the entry where the
+screen was read. The second is its last update, the last entry that changed
+it. Both are points, so <code>go</code>, <code>fork</code>, <code>rewind</code> and <code>--at</code> take either. A source
+nothing has written yet reads <code>nothing written yet</code> in place of the second.</p>
+<p>Without <code>--at</code>, the screen is the one at the run’s last entry. <code>-f</code> prints each
+new screen as the program draws it, and <code>-o json</code> gives the rows with the two
+points, as <code>point</code> and <code>last_update</code>. <code>--from</code> attaches a fresh terminal at a
+point for that read alone, and ignores the bytes before it.</p>
+<p>A screen is of one source. A pattern, <code>all</code> and a directory are refused.
+<code>console</code> reads the run’s console device.</p>
+<p>The screen starts at the first byte the source stored. A program that draws its
+screen anew, such as one started again, can start it fresh with
+<a href="/docs/machine/commands/inspect/#machine-screen-reset"><code>machine screen app reset</code></a>. The terminal
+starts empty at the run’s next entry, or, with <code>--from</code>, preloaded with what
+the source stored from that point on. The run records the reset, so a replay
+resets at the same point:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine screen app reset --<span class="built_in">source</span> ttyS1</span><br><span class="line">machine screen app reset --<span class="built_in">source</span> ttyS1 --from ^started</span><br></pre></td></tr></table></figure>
+
+<p>From Python, <code>run.output.screen</code> returns a screen, and <code>run.output.screens</code>
+yields each new one as the program draws it. A screen’s <code>point</code> and
+<code>last_update</code> are points that <code>fork</code> and <code>go</code> take:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">screen = run.output.screen(source=<span class="string">&quot;ttyS1&quot;</span>)</span><br><span class="line"><span class="keyword">if</span> <span class="string">&quot;You die...&quot;</span> <span class="keyword">in</span> screen:</span><br><span class="line">    branch = run.fork(at=screen.point)</span><br></pre></td></tr></table></figure>
+
+
+
 </section>
 
 <section class="handbook-part">
@@ -1840,9 +1886,9 @@ kills machines that have been orphaned.</p>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796735954256"></script>
-<script src="/js/download-platforms.js?v=1796735954256"></script>
-<script src="/js/anchor-case.js?v=1796735954256"></script>
+<script src="/js/machine-hero-type.js?v=1796843903295"></script>
+<script src="/js/download-platforms.js?v=1796843903295"></script>
+<script src="/js/anchor-case.js?v=1796843903295"></script>
 
 
 

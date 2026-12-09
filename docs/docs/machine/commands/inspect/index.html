@@ -32,7 +32,7 @@
   
   <title>Inspect commands · Machine Docs</title>
   
-  <meta name="description" content="Inspect commands: machine runs, machine describe, machine state, machine now, machine output, machine events, machine dump, machine hash, machine vcpu…">
+  <meta name="description" content="Inspect commands: machine runs, machine describe, machine state, machine now, machine output, machine screen, machine events, machine dump, machine hash…">
   
   <meta name="keywords" content="deterministic simulation testing, DST, documentation, fault injection, record and replay, Python SDK, AI coding agents">
   
@@ -55,7 +55,7 @@
   
   <meta property="og:type" content="website">
   <meta property="og:title" content="Inspect commands · Machine Docs">
-  <meta property="og:description" content="Inspect commands: machine runs, machine describe, machine state, machine now, machine output, machine events, machine dump, machine hash, machine vcpu…">
+  <meta property="og:description" content="Inspect commands: machine runs, machine describe, machine state, machine now, machine output, machine screen, machine events, machine dump, machine hash…">
   <meta property="og:url" content="https://testflows.com/docs/machine/commands/inspect/">
   
   <meta property="og:image" content="https://testflows.com/images/site-card-machine.jpg">
@@ -64,7 +64,7 @@
   <meta property="og:image:alt" content="Inspect commands · Machine Docs">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Inspect commands · Machine Docs">
-  <meta name="twitter:description" content="Inspect commands: machine runs, machine describe, machine state, machine now, machine output, machine events, machine dump, machine hash, machine vcpu…">
+  <meta name="twitter:description" content="Inspect commands: machine runs, machine describe, machine state, machine now, machine output, machine screen, machine events, machine dump, machine hash…">
   <meta name="twitter:image" content="https://testflows.com/images/site-card-machine.jpg">
   <meta name="twitter:image:alt" content="Inspect commands · Machine Docs">
   
@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796735954281" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796843903328" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796735954281" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796843903328" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796735954281" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796843903328" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796735954281" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796843903328" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796735954281" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796843903328" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796735954281" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796843903328" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796735954281" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796843903328" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796735954281" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796843903328" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796735954281" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796843903328" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796735954281" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796843903328" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796735954281" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796843903328" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796735954281" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796843903328" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796735954281" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796843903328" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796735954281" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796843903328" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796735954281" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796843903328" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796735954281" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796843903328" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -468,6 +468,10 @@
 <tr>
 <td><a href="#machine-output"><code>machine output</code></a></td>
 <td>Show the output of a run</td>
+</tr>
+<tr>
+<td><a href="#machine-screen"><code>machine screen</code></a></td>
+<td>Reset the screen of a source</td>
 </tr>
 <tr>
 <td><a href="#machine-events"><code>machine events</code></a></td>
@@ -876,13 +880,16 @@ output of the ancestors of the run is counted.</p>
 <h3 id="machine-output-bytes"><a href="#machine-output-bytes" class="headerlink" title="machine output bytes"></a>machine output bytes</h3><p>Write the bytes a source printed, exactly as printed.</p>
 <p>The command writes the bytes to standard output and changes none. Use it for an
 output file that is not text.</p>
+<p>A program that draws a screen on a serial port writes the codes of a terminal.
+The screen subcommand shows the screen they draw. Pipe the bytes to a terminal
+emulator of your own instead to see it there.</p>
 <p>With the json format the command prints a row for each write instead of the
 bytes. A row has the entry that wrote, the source, the offset and the length.
-The offset counts within the output of the source of the row. A row also names
-the task that wrote.</p>
+The offset counts within the bytes read, from <code>--from</code> or from the first. A row
+also names the task that wrote.</p>
 <p>The bytes are read where the output is kept. The output of the ancestors of the
 run comes first.</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine output run bytes [-h] [--source name]</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine output run bytes [-h] [-f] [--from point [point ...]] [--to point [point ...]]</span><br><span class="line">                         [--source name]</span><br></pre></td></tr></table></figure>
 
 <table>
 <thead>
@@ -892,12 +899,24 @@ run comes first.</p>
 </tr>
 </thead>
 <tbody><tr>
+<td><code>-f, --follow</code></td>
+<td>Go on with the bytes written next (like tail -f)</td>
+</tr>
+<tr>
+<td><code>--from point [point ...]</code></td>
+<td>Point the bytes begin at: ^checkpoint, #entry, -N for N entries back, a time such as 10ms or -10ms, console~regex, console:N where line N was printed, parent [n], root, or %mark (default: the first byte)</td>
+</tr>
+<tr>
+<td><code>--to point [point ...]</code></td>
+<td>Point the bytes end at, as <code>--from</code> takes one (default: the last byte)</td>
+</tr>
+<tr>
 <td><code>--source name</code></td>
 <td>Source to read: console, all, ttyS0 to ttyS3, hvc0, debugcon, events, or the path of an output file or directory under /output (default: console)</td>
 </tr>
 </tbody></table>
 <p>Examples:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine output run1 bytes --source /output/keep/app/a.bin  a file</span><br><span class="line">machine -o json output run1 bytes --source /output/keep    each write</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">machine output run1 bytes --source /output/keep/app/a.bin  a file</span><br><span class="line">machine -o json output run1 bytes --source /output/keep    each write</span><br><span class="line">machine output run1 bytes --source ttyS1 -f                follow them</span><br><span class="line">machine output run1 bytes --source ttyS1 --to ^start       up to a point</span><br></pre></td></tr></table></figure>
 
 <p>Prints:</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">text  the bytes, unchanged</span><br><span class="line">json  entry_id source offset length tgid tid task</span><br><span class="line">      a row for each write, with the task that wrote it</span><br></pre></td></tr></table></figure>
@@ -905,8 +924,62 @@ run comes first.</p>
 <p>See also:</p>
 <ul>
 <li><a href="#machine-output"><code>machine output</code></a></li>
+<li><a href="#machine-output-screen"><code>machine output screen</code></a></li>
 <li><a href="#machine-output-sources"><code>machine output sources</code></a></li>
 <li><a href="#machine-output-entry"><code>machine output entry</code></a></li>
+</ul>
+<h3 id="machine-output-screen"><a href="#machine-output-screen" class="headerlink" title="machine output screen"></a>machine output screen</h3><p>Show the screen a program drew on a source.</p>
+<p>A program that draws a screen on a serial port writes the codes of a terminal.
+The session feeds the bytes of the source to a terminal emulator. The command
+prints the screen it is left with. Each row is a line of text.</p>
+<p>The command prints two points above the screen. The first is where the screen
+was read. The second is the last update, the last entry that changed the screen.
+Use either with go, fork and rewind.</p>
+<p>Use <code>--at</code> to see the screen at a point of the run. Use -f to print each new
+screen the program draws.</p>
+<p>The terminal reads the source from its first stored byte, and starts fresh at
+each screen reset of the run. Use <code>--from</code> to attach a fresh terminal at a point
+for this read alone. The bytes before it are ignored.</p>
+<p>The screen has the size the run’s screen list gives the source, or 24 rows of 80
+columns.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine output run screen [-h] [--at point [point ...]] [--from point [point ...]] [-f]</span><br><span class="line">                          [--source name]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--at point [point ...]</code></td>
+<td>Point to show the screen at: ^checkpoint, #entry, -N for N entries back, a time such as 10ms or -10ms, console~regex, console:N where line N was printed, parent [n], root, or %mark (default: the run’s last entry)</td>
+</tr>
+<tr>
+<td><code>--from point [point ...]</code></td>
+<td>Point a fresh terminal is attached at, as <code>--at</code> takes one (default: the first byte)</td>
+</tr>
+<tr>
+<td><code>-f, --follow</code></td>
+<td>Print each new screen as the program draws it</td>
+</tr>
+<tr>
+<td><code>--source name</code></td>
+<td>Source to read: console, all, ttyS0 to ttyS3, hvc0, debugcon, events, or the path of an output file or directory under /output (default: console)</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">machine output run1 screen --source ttyS1              the screen now</span><br><span class="line">machine output run1 screen --source ttyS1 --at ^start  at a point</span><br><span class="line">machine output run1 screen --from ^started --at ^done  fresh from a point</span><br><span class="line">machine output run1 screen --source ttyS1 -f           each new screen</span><br><span class="line">machine -o json output run1 screen --source ttyS1      rows and entry</span><br></pre></td></tr></table></figure>
+
+<p>Prints:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">text  the point read at and of the last update, then the rows</span><br><span class="line">json  entry_id point last_update_entry_id last_update source rows</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-output-bytes"><code>machine output bytes</code></a></li>
+<li><a href="/docs/machine/commands/branches/#machine-fork"><code>machine fork</code></a></li>
+<li><a href="/docs/machine/commands/branches/#machine-go"><code>machine go</code></a></li>
+<li><a href="/docs/machine/commands/branches/#machine-rewind"><code>machine rewind</code></a></li>
 </ul>
 <h3 id="machine-output-search"><a href="#machine-output-search" class="headerlink" title="machine output search"></a>machine output search</h3><p>Find a pattern in the output and the entry of each match.
 See <a href="/docs/machine/running-a-machine/#finding-a-line">Finding a line</a>.</p>
@@ -981,6 +1054,72 @@ other commands that take a point.</p>
 <li><a href="#machine-output-entry"><code>machine output entry</code></a></li>
 <li><a href="/docs/machine/commands/branches/#machine-go"><code>machine go</code></a></li>
 <li><a href="/docs/machine/commands/running/#machine-wait"><code>machine wait</code></a></li>
+</ul>
+<h2 id="machine-screen"><a href="#machine-screen" class="headerlink" title="machine screen"></a>machine screen</h2><p>Reset the screen of a source.</p>
+<p>A source’s screen is the one a terminal shows after the bytes the source stored.
+The terminal reads the source from its first stored byte. Use reset to start a
+source’s terminal fresh at the run’s next entry.</p>
+<p>Use <code>--from</code> to preload the fresh terminal with what the source stored from a
+point on. That is the point where the program drew its whole screen. Without
+<code>--from</code> the terminal starts empty.</p>
+<p>The run records the reset, and a replay resets at the same point. Every screen
+read of the run and its branches starts fresh there. Use output screen <code>--from</code>
+to try a point before recording it.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine screen [-h] run command ...</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run</code></td>
+<td>Run name</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine screen run1 reset --source ttyS1                  an empty terminal</span><br><span class="line">machine screen run1 reset --source ttyS1 --from ^started  preloaded</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-screen-reset"><code>machine screen reset</code></a></li>
+<li><a href="#machine-output-screen"><code>machine output screen</code></a></li>
+<li><a href="#machine-output-bytes"><code>machine output bytes</code></a></li>
+</ul>
+<h3 id="machine-screen-reset"><a href="#machine-screen-reset" class="headerlink" title="machine screen reset"></a>machine screen reset</h3><p>Start the terminal of a source fresh.</p>
+<p>The run records the reset at its next entry. A source the name covers shows a
+fresh screen from there, preloaded with what it stored from <code>--from</code> on.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine screen run reset [-h] --source name [--from point [point ...]]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--source name</code></td>
+<td>Source to reset: a device such as ttyS1, a path under /output, or a pattern</td>
+</tr>
+<tr>
+<td><code>--from point [point ...]</code></td>
+<td>Point the fresh terminal is preloaded from (default: none, an empty terminal)</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine screen run1 reset --source ttyS1                  an empty terminal</span><br><span class="line">machine screen run1 reset --source ttyS1 --from ^started  preloaded</span><br></pre></td></tr></table></figure>
+
+<p>Prints:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">text  the entry the reset was recorded at</span><br><span class="line">json  entry_id point source</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-output-screen"><code>machine output screen</code></a></li>
+<li><a href="#machine-output-bytes"><code>machine output bytes</code></a></li>
+<li><a href="/docs/machine/commands/lifecycle/#machine-create"><code>machine create</code></a></li>
 </ul>
 <h2 id="machine-events"><a href="#machine-events" class="headerlink" title="machine events"></a>machine events</h2><p>Show the events a program reported.</p>
 <p>A program reports assertions, its setup and events of its own through the
@@ -1625,9 +1764,9 @@ See <a href="/docs/machine/running-a-machine/#inspecting-a-run">Inspecting a run
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796735954282"></script>
-<script src="/js/download-platforms.js?v=1796735954282"></script>
-<script src="/js/anchor-case.js?v=1796735954282"></script>
+<script src="/js/machine-hero-type.js?v=1796843903329"></script>
+<script src="/js/download-platforms.js?v=1796843903329"></script>
+<script src="/js/anchor-case.js?v=1796843903329"></script>
 
 
 

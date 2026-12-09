@@ -74,7 +74,7 @@
 <meta property="article:author" content="Vitaliy Zakaznikov">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Why Run Bombadil in a Deterministic Hypervisor?","description":"We ran Bombadil's terminal examples, nano, btop, tetris and the TigerBeetle REPL among them, unchanged in TestFlows Machine, and replayed each run exactly.","image":"https://testflows.com/images/why-run-bombadil-in-a-deterministic-hypervisor-card.jpg","datePublished":"2026-12-01T00:00:00-05:00","dateModified":"2026-12-06T20:29:08-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/why-run-bombadil-in-a-deterministic-hypervisor/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Why Run Bombadil in a Deterministic Hypervisor?","description":"We ran Bombadil's terminal examples, nano, btop, tetris and the TigerBeetle REPL among them, unchanged in TestFlows Machine, and replayed each run exactly.","image":"https://testflows.com/images/why-run-bombadil-in-a-deterministic-hypervisor-card.jpg","datePublished":"2026-12-01T00:00:00-05:00","dateModified":"2026-12-09T13:24:58-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/why-run-bombadil-in-a-deterministic-hypervisor/"}</script>
 
   
   
@@ -93,40 +93,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796735954136" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1796843903169" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796735954136" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796843903169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796735954136" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1796843903169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796735954136" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1796843903169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796735954136" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1796843903169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796735954136" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1796843903169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796735954136" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1796843903169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796735954136" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1796843903169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796735954136" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1796843903169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796735954136" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1796843903169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796735954136" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1796843903169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796735954136" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1796843903169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796735954136" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1796843903169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796735954136" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1796843903169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796735954136" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1796843903169" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796735954136" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1796843903169" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -589,7 +589,7 @@
 <p>Pick any of the fork commands and you get a new branch of the run starting at that violation, with nano in exactly the state it was in at the time. You can inspect it, attach a debugger or try different input from there. The original run stays as it was.</p>
 <p>The <code>--events</code> option writes the timestamp and machine entry for every action and violation, while the <code>--cast</code> option produces an <a target="_blank" rel="noopener external nofollow noreferrer" href="https://asciinema.org/">asciinema</a> recording of the screens with a marker at each violation. When we see a violation in the recording, we can look it up in the event log and go straight to that point in the machine’s execution.</p>
 <p>Here is the recording of nano from our run, the 1,323 screens Bombadil sampled. It opens on the first violation, and each button below it shows the screen of one of the six violations:</p>
-<div data-term-frames="/casts/why-run-bombadil-nano.json" data-term-title="nano.screen.log" data-term-offset="1.115" data-term-poster="3.507"><p>The recording plays with JavaScript enabled.</p>
+<div data-term-frames="/casts/why-run-bombadil-nano.json" data-term-title="nano.screen.log" data-term-offset="1.115" data-term-poster="3.507" data-term-mark-name="Violation"><p>The recording plays with JavaScript enabled.</p>
 </div>
 
 <p>Here is what is wrong in each of the six violations:</p>
@@ -710,6 +710,18 @@
                             <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
+                                    <a href="/blog/playing-nethack-in-a-deterministic-hypervisor-changing-fates/" class="card read-next-card d-flex flex-column">
+                                        <img loading="lazy" decoding="async" src="/images/playing-nethack-in-a-deterministic-hypervisor-changing-fates-card-1200.jpg" class="card-img-top" alt="Playing NetHack in a Deterministic Hypervisor: Changing Fates">
+                                        <div class="card-body d-flex flex-column">
+                                            <h3 class="card-title">Playing NetHack in a Deterministic Hypervisor: Changing Fates</h3>
+                                            <p class="card-text flex-grow-1">
+                                                We spend much of our time using a deterministic hypervisor to test software, but there is no reason ...
+                                            </p>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-6 d-flex">
                                     <a href="/blog/how-fast-can-bombadil-run-in-a-deterministic-hypervisor/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/how-fast-can-bombadil-run-in-a-deterministic-hypervisor-card-1200.jpg" class="card-img-top" alt="How Fast Can Bombadil Run in a Deterministic Hypervisor?">
                                         <div class="card-body d-flex flex-column">
@@ -720,6 +732,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/many-paths-from-one-run-exploring-bombadils-choices/" class="card read-next-card d-flex flex-column">
@@ -733,12 +751,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/taking-the-wheel-steering-bombadil-through-libvoidstar/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/taking-the-wheel-steering-bombadil-through-libvoidstar-card-1200.jpg" class="card-img-top" alt="Taking the Wheel: Steering Bombadil Through libvoidstar">
@@ -750,6 +762,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/what-happens-when-bombadil-finds-libvoidstar/" class="card read-next-card d-flex flex-column">
@@ -763,12 +781,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/making-bombadil-exclaim-libvoidstar-dlopen-successful/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/making-bombadil-exclaim-libvoidstar-dlopen-successful-card-1200.jpg" class="card-img-top" alt="Making Bombadil Exclaim: libvoidstar dlopen successful!">
@@ -780,6 +792,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/so-we-did-write-a-deterministic-hypervisor/" class="card read-next-card d-flex flex-column">
@@ -793,12 +811,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/a-deterministic-hypervisor-how-many-vcpus-can-you-run/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/a-deterministic-hypervisor-how-many-vcpus-can-you-run-card-1200.jpg" class="card-img-top" alt="A Deterministic Hypervisor: How Many vCPUs Can You Run?">
@@ -810,6 +822,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/a-deterministic-hypervisor-is-execution-really-deterministic/" class="card read-next-card d-flex flex-column">
@@ -823,12 +841,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/is-it-really-fixed-confirming-a-juicefs-fix-in-a-deterministic-hypervisor/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/is-it-really-fixed-confirming-a-juicefs-fix-in-a-deterministic-hypervisor-card-1200.jpg" class="card-img-top" alt="Is It Really Fixed? Confirming a JuiceFS Fix in a Deterministic Hypervisor">
@@ -840,6 +852,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/running-jepsen-in-a-deterministic-hypervisor-a-stale-read-that-replays-exactly/" class="card read-next-card d-flex flex-column">
@@ -853,12 +871,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment-card-1200.jpg" class="card-img-top" alt="Introducing TestFlows Machine: Self-Service Deterministic Simulation Testing Environment">
@@ -870,6 +882,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/testing-super-mario-using-a-behavior-model-autonomously-part1/" class="card read-next-card d-flex flex-column">
@@ -883,12 +901,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/testing-super-mario-using-a-behavior-model-autonomously-part2/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/testing-super-mario-using-a-behavior-model-autonomously-part2-card-1200.jpg" class="card-img-top" alt="Testing Super Mario Using a Behavior Model Autonomously (Part 2)">
@@ -900,6 +912,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/testing-super-mario-using-a-behavior-model-part1/" class="card read-next-card d-flex flex-column">
@@ -913,12 +931,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/testing-super-mario-using-a-behavior-model-part2/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/testing-super-mario-using-a-behavior-model-part2-card-1200.jpg" class="card-img-top" alt="Testing Super Mario Using a Behavior Model (Part 2)">
@@ -930,6 +942,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/writing-test-programs-not-just-tests/" class="card read-next-card d-flex flex-column">
@@ -943,12 +961,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/stop-bashing-bugs-its-all-your-fault/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/stop-bashing-bugs-its-all-your-fault-card-1200.jpg" class="card-img-top" alt="Stop Bashing Bugs – It&#39;s All Your Fault!">
@@ -960,6 +972,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/what-do-condition-proposition-predicate-property-and-invariant-really-mean/" class="card read-next-card d-flex flex-column">
@@ -973,12 +991,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/transforming-testing-behavior-models-into-formal-models/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/transforming-testing-behavior-models-into-formal-models-card-1200.jpg" class="card-img-top" alt="Transforming Testing Behavior Models into Formal Models">
@@ -990,6 +1002,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/testing-simple-train-control-system-using-formal-description/" class="card read-next-card d-flex flex-column">
@@ -1003,12 +1021,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/decoding-formal-description-simple-train-control-system/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/decoding-formal-description-simple-train-control-system-card-1200.jpg" class="card-img-top" alt="Decoding Formal Description of a Simple Train Control System">
@@ -1020,6 +1032,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/using-atomic-propositions-and-equivalence-classes-part1/" class="card read-next-card d-flex flex-column">
@@ -1033,12 +1051,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/using-atomic-propositions-and-equivalence-classes-part2/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/using-atomic-propositions-and-equivalence-classes-part2-card-1200.jpg" class="card-img-top" alt="Using Atomic Propositions and Equivalence Classes (Part 2)">
@@ -1050,6 +1062,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/combinatorial-testing-behavior-model/" class="card read-next-card d-flex flex-column">
@@ -1063,12 +1081,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/sketching-combinations-for-combinatorial-tests/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/sketching-combinations-for-combinatorial-tests-card-1200.jpg" class="card-img-top" alt="Sketching Combinations for Combinatorial Tests">
@@ -1080,6 +1092,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/combinatorial-testing-the-introduction/" class="card read-next-card d-flex flex-column">
@@ -1093,12 +1111,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/bdd-or-not-to-bdd-or-maybe-tdd-or-even-atdd/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/bdd-or-not-to-bdd-or-maybe-tdd-or-even-atdd-card-1200.jpg" class="card-img-top" alt="BDD or Not to BDD, or TDD, or Even ATDD: How Does It Affect Your QA Team?">
@@ -1110,6 +1122,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/get-your-software-covered-using-covering-arrays/" class="card read-next-card d-flex flex-column">
@@ -1123,12 +1141,6 @@
                                     </a>
                                 </div>
                                 
-                            </div>
-                        </div>
-                    
-                        <div class="carousel-item ">
-                            <div class="row">
-                                
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/working-with-requirements-just-like-with-code/" class="card read-next-card d-flex flex-column">
                                         <img loading="lazy" decoding="async" src="/images/working-with-requirements-just-like-with-code-card-1200.jpg" class="card-img-top" alt="Working With Requirements Just Like With Code">
@@ -1140,6 +1152,12 @@
                                         </div>
                                     </a>
                                 </div>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="carousel-item ">
+                            <div class="row">
                                 
                                 <div class="col-md-6 d-flex">
                                     <a href="/blog/how-to-break-your-tests-into-steps/" class="card read-next-card d-flex flex-column">
@@ -1281,15 +1299,15 @@ In many cases, writing a good te...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796735954137"></script>
-<script src="/js/download-platforms.js?v=1796735954137"></script>
-<script src="/js/anchor-case.js?v=1796735954137"></script>
+<script src="/js/machine-hero-type.js?v=1796843903170"></script>
+<script src="/js/download-platforms.js?v=1796843903170"></script>
+<script src="/js/anchor-case.js?v=1796843903170"></script>
 
 
 
 
 
-<script src="/js/term-player.js?v=1796735954137"></script>
+<script src="/js/term-player.js?v=1796843903170"></script>
 
 
 <script defer src="/js/vendor/cloudflare-beacon-2026.10.1.min.js" data-cf-beacon='{"token": "ab95920418b1480e9f8458e94fe40615"}'></script>
