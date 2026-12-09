@@ -535,6 +535,31 @@ blockquote::-webkit-scrollbar {
 .post-body .scroll-output figure.highlight table,
 .post-body figure.highlight.session table {
     max-height: calc(12 * 1.7em);
+}
+/* A terminal screen, a fenced block wrapped in <div class="compact-screen">
+   with a blank line on each side: its 80 columns, with room for the prompt,
+   fit the block's width, and every row shows. The font size is the width
+   over the columns, a monospace character being 0.62em wide as misc.css's
+   terminal player takes it, and at most 0.75em. Rows touch, as on a
+   terminal, so the map reads as one picture.
+   The table is laid out fixed at the block's width: as a block, its row
+   shrank to less than the screen needs and the line scrolled inside the
+   cell. Nothing in a screen scrolls. */
+.post-body .compact-screen figure.highlight {
+    --screen-cols: 82;
+    --mono-advance: 0.62;
+    container-type: inline-size;
+    line-height: 1;
+}
+.post-body .compact-screen figure.highlight table {
+    font-size: min(0.75em, calc(100cqi / (var(--screen-cols) * var(--mono-advance))));
+    display: table;
+    table-layout: fixed;
+    width: 100%;
+    max-height: none;
+}
+.post-body .compact-screen figure.highlight pre {
+    overflow: visible;
 }.post-body figure.highlight::before,
 .post-body figure.highlight::after {
     position: absolute;
