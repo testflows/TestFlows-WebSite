@@ -172,6 +172,7 @@ These are the calls used most often:
 | `run.output(...)` | reads what it printed |
 | `run.output.search(pattern, from_=..., to=...)`, `run.output.find(pattern)`, `run.output.entry(offset)` | finds text in what it printed, between two points if you like; each match has the entry that printed it and a `place` to go to |
 | `run.output.sources()`, `run.output(source="ttyS1")`, `run.output.lines(source="all")` | lists the sources that printed, reads one, and reads them all with the source of each line |
+| `run.output.screen(source="ttyS1", at=...)`, `run.output.screens(source="ttyS1")`, `run.screen.reset(source="ttyS1")` | the screen a program drew on a source, with its `point` and `last_update`, each new screen as it is drawn, and a fresh terminal; see [Screens](running-a-machine.md#screens) |
 | `run.decisions()`, `run.decisions.add("random", values=[1, 2], site="level1/boss")`, `run.decisions.sites()`, `run.decisions(intercept=True)`, `run.decisions.functions.add("rand", at=412)` | reads the program's decisions and answers them with rules, as [`machine decisions`](commands.md#machine-decisions) does |
 | `run.events()`, `run.events(outcome=["failed"])`, `run.events.search(pattern)`, `run.events.sources()` | lists the events the program reported, as [`machine events`](commands.md#machine-events) does |
 | `run.coverage()`, `run.coverage.edges(1)` | lists the coverage modules and a module's edges reached, as [`machine coverage`](commands.md#machine-coverage) does |

@@ -2596,7 +2596,7 @@ once the request is accepted.
 
 ```
 machine create [-h] [--like run] [--label name=value] [--no-wait] [--keep-output name]
-               [--drop-output name] [--disk disk] [--mem size] [--cpus n]
+               [--drop-output name] [--screen name] [--disk disk] [--mem size] [--cpus n]
                [--console {serial,virtio}] [--mem-type {auto,hugepages}]
                [--mem-mode {auto,map,lazy}] [--fs-sync | --no-fs-sync]
                [--fs-dirsync | --no-fs-dirsync] [--fb type] [--rng | --no-rng]
@@ -2623,6 +2623,7 @@ machine create [-h] [--like run] [--label name=value] [--no-wait] [--keep-output
 | `--no-wait` | Return without waiting |
 | `--keep-output name` | Source that the run stores though it is dropped: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
 | `--drop-output name` | Source that the run does not store: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
+| `--screen name` | Source that the run keeps a terminal's screen of, as name or name=ROWSxCOLS: a device such as ttyS1, a path under /output, a pattern, or none (repeatable) |
 | `--disk disk` | Disk to create the run from |
 | `--mem size` | Memory, MB or with a K/M/G/T suffix (default: 256) |
 | `--cpus n` | Number of CPUs (default: 1) |
@@ -3900,7 +3901,7 @@ machine fork [-h] [--at point [point ...]] [--from point [point ...]] [--name na
              [--instr-margin n] [--dispatch-bound duration] [--fast-backstop n]
              [--irq-wait n] [--disk-hash | --no-disk-hash] [--rng-seed n]
              [--decisions | --no-decisions] [--events | --no-events] [--keep-output name]
-             [--drop-output name] [--no-wait] [--daemon | --no-daemon]
+             [--drop-output name] [--screen name] [--no-wait] [--daemon | --no-daemon]
              [--single-step | --no-single-step] [--limit n] [--backstop-limit n]
              [--pin-cpu n]
              run
@@ -3935,6 +3936,7 @@ machine fork [-h] [--at point [point ...]] [--from point [point ...]] [--name na
 | `--events, --no-events` | Write the program's events; `--no-events` writes none |
 | `--keep-output name` | Source that the run stores though it is dropped: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
 | `--drop-output name` | Source that the run does not store: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
+| `--screen name` | Source that the run keeps a terminal's screen of, as name or name=ROWSxCOLS: a device such as ttyS1, a path under /output, a pattern, or none (repeatable) |
 | `--no-wait` | Return without waiting |
 | `--daemon, --no-daemon` | Wait for commands instead of running to completion (default: the run's) |
 | `--single-step, --no-single-step` | Run in step mode, with `--no-daemon`. A run that waits for commands takes its mode from machine run `--mode` (default: the run's) |
@@ -4056,6 +4058,7 @@ machine go [options] <run> <point>
 | `--events, --no-events` | Write the program's events; `--no-events` writes none |
 | `--keep-output name` | Source that the run stores though it is dropped: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
 | `--drop-output name` | Source that the run does not store: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
+| `--screen name` | Source that the run keeps a terminal's screen of, as name or name=ROWSxCOLS: a device such as ttyS1, a path under /output, a pattern, or none (repeatable) |
 | `--no-wait` | Return without waiting |
 
 Examples:
@@ -4224,8 +4227,9 @@ machine detach [-h] [--at point [point ...]] [--from point [point ...]] [--name 
                [--dispatch-bound duration] [--fast-backstop n] [--irq-wait n]
                [--disk-hash | --no-disk-hash] [--rng-seed n] [--decisions | --no-decisions]
                [--events | --no-events] [--keep-output name] [--drop-output name]
-               [--no-wait] [--daemon | --no-daemon] [--single-step | --no-single-step]
-               [--limit n] [--backstop-limit n] [--pin-cpu n]
+               [--screen name] [--no-wait] [--daemon | --no-daemon]
+               [--single-step | --no-single-step] [--limit n] [--backstop-limit n]
+               [--pin-cpu n]
                run
 ```
 
@@ -4255,6 +4259,7 @@ machine detach [-h] [--at point [point ...]] [--from point [point ...]] [--name 
 | `--events, --no-events` | Write the program's events; `--no-events` writes none |
 | `--keep-output name` | Source that the run stores though it is dropped: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
 | `--drop-output name` | Source that the run does not store: a path under /output, a device such as ttyS1, a pattern, or none (repeatable) |
+| `--screen name` | Source that the run keeps a terminal's screen of, as name or name=ROWSxCOLS: a device such as ttyS1, a path under /output, a pattern, or none (repeatable) |
 | `--no-wait` | Return without waiting |
 | `--daemon, --no-daemon` | Wait for commands instead of running to completion (default: the run's) |
 | `--single-step, --no-single-step` | Run in step mode, with `--no-daemon`. A run that waits for commands takes its mode from machine run `--mode` (default: the run's) |
@@ -4601,6 +4606,7 @@ See also:
 | [`machine state`](#machine-state) | Show the state of a run and of its machine |
 | [`machine now`](#machine-now) | Show where a run is |
 | [`machine output`](#machine-output) | Show the output of a run |
+| [`machine screen`](#machine-screen) | Reset the screen of a source |
 | [`machine events`](#machine-events) | Show the events a program reported |
 | [`machine dump`](#machine-dump) | Dump the state of a machine |
 | [`machine hash`](#machine-hash) | Show the state hashes of the machine |
@@ -5013,20 +5019,28 @@ Write the bytes a source printed, exactly as printed.
 The command writes the bytes to standard output and changes none. Use it for an
 output file that is not text.
 
+A program that draws a screen on a serial port writes the codes of a terminal.
+The screen subcommand shows the screen they draw. Pipe the bytes to a terminal
+emulator of your own instead to see it there.
+
 With the json format the command prints a row for each write instead of the
 bytes. A row has the entry that wrote, the source, the offset and the length.
-The offset counts within the output of the source of the row. A row also names
-the task that wrote.
+The offset counts within the bytes read, from `--from` or from the first. A row
+also names the task that wrote.
 
 The bytes are read where the output is kept. The output of the ancestors of the
 run comes first.
 
 ```
-machine output run bytes [-h] [--source name]
+machine output run bytes [-h] [-f] [--from point [point ...]] [--to point [point ...]]
+                         [--source name]
 ```
 
 | Option | Does |
 |---|---|
+| `-f, --follow` | Go on with the bytes written next (like tail -f) |
+| `--from point [point ...]` | Point the bytes begin at: ^checkpoint, #entry, -N for N entries back, a time such as 10ms or -10ms, console\~regex, console:N where line N was printed, parent [n], root, or %mark (default: the first byte) |
+| `--to point [point ...]` | Point the bytes end at, as `--from` takes one (default: the last byte) |
 | `--source name` | Source to read: console, all, ttyS0 to ttyS3, hvc0, debugcon, events, or the path of an output file or directory under /output (default: console) |
 
 Examples:
@@ -5034,6 +5048,8 @@ Examples:
 ```
 machine output run1 bytes --source /output/keep/app/a.bin  a file
 machine -o json output run1 bytes --source /output/keep    each write
+machine output run1 bytes --source ttyS1 -f                follow them
+machine output run1 bytes --source ttyS1 --to ^start       up to a point
 ```
 
 Prints:
@@ -5047,8 +5063,67 @@ json  entry_id source offset length tgid tid task
 See also:
 
 - [`machine output`](#machine-output)
+- [`machine output screen`](#machine-output-screen)
 - [`machine output sources`](#machine-output-sources)
 - [`machine output entry`](#machine-output-entry)
+
+#### machine output screen
+
+Show the screen a program drew on a source.
+
+A program that draws a screen on a serial port writes the codes of a terminal.
+The session feeds the bytes of the source to a terminal emulator. The command
+prints the screen it is left with. Each row is a line of text.
+
+The command prints two points above the screen. The first is where the screen
+was read. The second is the last update, the last entry that changed the screen.
+Use either with go, fork and rewind.
+
+Use `--at` to see the screen at a point of the run. Use -f to print each new
+screen the program draws.
+
+The terminal reads the source from its first stored byte, and starts fresh at
+each screen reset of the run. Use `--from` to attach a fresh terminal at a point
+for this read alone. The bytes before it are ignored.
+
+The screen has the size the run's screen list gives the source, or 24 rows of 80
+columns.
+
+```
+machine output run screen [-h] [--at point [point ...]] [--from point [point ...]] [-f]
+                          [--source name]
+```
+
+| Option | Does |
+|---|---|
+| `--at point [point ...]` | Point to show the screen at: ^checkpoint, #entry, -N for N entries back, a time such as 10ms or -10ms, console\~regex, console:N where line N was printed, parent [n], root, or %mark (default: the run's last entry) |
+| `--from point [point ...]` | Point a fresh terminal is attached at, as `--at` takes one (default: the first byte) |
+| `-f, --follow` | Print each new screen as the program draws it |
+| `--source name` | Source to read: console, all, ttyS0 to ttyS3, hvc0, debugcon, events, or the path of an output file or directory under /output (default: console) |
+
+Examples:
+
+```
+machine output run1 screen --source ttyS1              the screen now
+machine output run1 screen --source ttyS1 --at ^start  at a point
+machine output run1 screen --from ^started --at ^done  fresh from a point
+machine output run1 screen --source ttyS1 -f           each new screen
+machine -o json output run1 screen --source ttyS1      rows and entry
+```
+
+Prints:
+
+```
+text  the point read at and of the last update, then the rows
+json  entry_id point last_update_entry_id last_update source rows
+```
+
+See also:
+
+- [`machine output bytes`](#machine-output-bytes)
+- [`machine fork`](#machine-fork)
+- [`machine go`](#machine-go)
+- [`machine rewind`](#machine-rewind)
 
 #### machine output search
 
@@ -5133,6 +5208,79 @@ See also:
 - [`machine output entry`](#machine-output-entry)
 - [`machine go`](#machine-go)
 - [`machine wait`](#machine-wait)
+
+### machine screen
+
+Reset the screen of a source.
+
+A source's screen is the one a terminal shows after the bytes the source stored.
+The terminal reads the source from its first stored byte. Use reset to start a
+source's terminal fresh at the run's next entry.
+
+Use `--from` to preload the fresh terminal with what the source stored from a
+point on. That is the point where the program drew its whole screen. Without
+`--from` the terminal starts empty.
+
+The run records the reset, and a replay resets at the same point. Every screen
+read of the run and its branches starts fresh there. Use output screen `--from`
+to try a point before recording it.
+
+```
+machine screen [-h] run command ...
+```
+
+| Argument | Does |
+|---|---|
+| `run` | Run name |
+
+Examples:
+
+```
+machine screen run1 reset --source ttyS1                  an empty terminal
+machine screen run1 reset --source ttyS1 --from ^started  preloaded
+```
+
+See also:
+
+- [`machine screen reset`](#machine-screen-reset)
+- [`machine output screen`](#machine-output-screen)
+- [`machine output bytes`](#machine-output-bytes)
+
+#### machine screen reset
+
+Start the terminal of a source fresh.
+
+The run records the reset at its next entry. A source the name covers shows a
+fresh screen from there, preloaded with what it stored from `--from` on.
+
+```
+machine screen run reset [-h] --source name [--from point [point ...]]
+```
+
+| Option | Does |
+|---|---|
+| `--source name` | Source to reset: a device such as ttyS1, a path under /output, or a pattern |
+| `--from point [point ...]` | Point the fresh terminal is preloaded from (default: none, an empty terminal) |
+
+Examples:
+
+```
+machine screen run1 reset --source ttyS1                  an empty terminal
+machine screen run1 reset --source ttyS1 --from ^started  preloaded
+```
+
+Prints:
+
+```
+text  the entry the reset was recorded at
+json  entry_id point source
+```
+
+See also:
+
+- [`machine output screen`](#machine-output-screen)
+- [`machine output bytes`](#machine-output-bytes)
+- [`machine create`](#machine-create)
 
 ### machine events
 
