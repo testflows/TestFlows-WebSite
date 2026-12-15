@@ -32,7 +32,7 @@
   
   <title>Branches commands · Machine Docs</title>
   
-  <meta name="description" content="Branches commands: machine checkpoint, machine fork, machine go, machine switch, machine rewind, machine detach.">
+  <meta name="description" content="Branches commands: machine checkpoint, machine fork, machine go, machine switch, machine rewind, machine detach, machine publish.">
   
   <meta name="keywords" content="deterministic simulation testing, DST, documentation, fault injection, record and replay, Python SDK, AI coding agents">
   
@@ -55,7 +55,7 @@
   
   <meta property="og:type" content="website">
   <meta property="og:title" content="Branches commands · Machine Docs">
-  <meta property="og:description" content="Branches commands: machine checkpoint, machine fork, machine go, machine switch, machine rewind, machine detach.">
+  <meta property="og:description" content="Branches commands: machine checkpoint, machine fork, machine go, machine switch, machine rewind, machine detach, machine publish.">
   <meta property="og:url" content="https://testflows.com/docs/machine/commands/branches/">
   
   <meta property="og:image" content="https://testflows.com/images/site-card-machine.jpg">
@@ -64,7 +64,7 @@
   <meta property="og:image:alt" content="Branches commands · Machine Docs">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Branches commands · Machine Docs">
-  <meta name="twitter:description" content="Branches commands: machine checkpoint, machine fork, machine go, machine switch, machine rewind, machine detach.">
+  <meta name="twitter:description" content="Branches commands: machine checkpoint, machine fork, machine go, machine switch, machine rewind, machine detach, machine publish.">
   <meta name="twitter:image" content="https://testflows.com/images/site-card-machine.jpg">
   <meta name="twitter:image:alt" content="Branches commands · Machine Docs">
   
@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796843903322" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1797359281808" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796843903322" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1797359281808" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796843903322" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1797359281808" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796843903322" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1797359281808" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796843903322" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1797359281808" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796843903322" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1797359281808" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796843903322" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1797359281808" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796843903322" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1797359281808" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796843903322" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1797359281808" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796843903322" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1797359281808" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796843903322" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1797359281808" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796843903322" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1797359281808" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796843903322" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1797359281808" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796843903322" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1797359281808" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796843903322" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1797359281808" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796843903322" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1797359281808" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -473,6 +473,10 @@
 <td><a href="#machine-detach"><code>machine detach</code></a></td>
 <td>Detach a new root from a run and start it</td>
 </tr>
+<tr>
+<td><a href="#machine-publish"><code>machine publish</code></a></td>
+<td>Publish a branch the session keeps alone</td>
+</tr>
 </tbody></table>
 <h2 id="machine-checkpoint"><a href="#machine-checkpoint" class="headerlink" title="machine checkpoint"></a>machine checkpoint</h2><p>Create a checkpoint of the machine’s state.
 See <a href="/docs/machine/checkpoints-and-branches/#checkpoints">Checkpoints</a>.</p>
@@ -540,7 +544,7 @@ keeps the source. Of two patterns, the kept one decides.</p>
 where the run would have the names of another run.</p>
 <p>The command waits until the branch accepts commands. Use <code>--no-wait</code> to return
 once the request is accepted.</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">machine fork [-h] [--at point [point ...]] [--from point [point ...]] [--name name]</span><br><span class="line">             [--rebase] [--depth n] [--lean] [--no-start] [--side-dump | --no-side-dump]</span><br><span class="line">             [--side-trace | --no-side-trace] [--mem-hash | --no-mem-hash]</span><br><span class="line">             [--repeatable | --no-repeatable] [--limit-margin n] [--timer-slack duration]</span><br><span class="line">             [--instr-margin n] [--dispatch-bound duration] [--fast-backstop n]</span><br><span class="line">             [--irq-wait n] [--disk-hash | --no-disk-hash] [--rng-seed n]</span><br><span class="line">             [--decisions | --no-decisions] [--events | --no-events] [--keep-output name]</span><br><span class="line">             [--drop-output name] [--screen name] [--no-wait] [--daemon | --no-daemon]</span><br><span class="line">             [--single-step | --no-single-step] [--limit n] [--backstop-limit n]</span><br><span class="line">             [--pin-cpu n]</span><br><span class="line">             run</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">machine fork [-h] [--at point [point ...]] [--from point [point ...]] [--name name]</span><br><span class="line">             [--rebase] [--depth n] [--lean] [--no-start] [--unpublished]</span><br><span class="line">             [--side-dump | --no-side-dump] [--side-trace | --no-side-trace]</span><br><span class="line">             [--mem-hash | --no-mem-hash] [--repeatable | --no-repeatable]</span><br><span class="line">             [--limit-margin n] [--timer-slack duration] [--instr-margin n]</span><br><span class="line">             [--dispatch-bound duration] [--fast-backstop n] [--irq-wait n]</span><br><span class="line">             [--disk-hash | --no-disk-hash] [--rng-seed n] [--decisions | --no-decisions]</span><br><span class="line">             [--events | --no-events] [--keep-output name] [--drop-output name]</span><br><span class="line">             [--screen name] [--no-wait] [--daemon | --no-daemon]</span><br><span class="line">             [--single-step | --no-single-step] [--limit n] [--backstop-limit n]</span><br><span class="line">             [--pin-cpu n]</span><br><span class="line">             run</span><br></pre></td></tr></table></figure>
 
 <table>
 <thead>
@@ -588,6 +592,10 @@ once the request is accepted.</p>
 <tr>
 <td><code>--no-start</code></td>
 <td>Create the new run without starting it</td>
+</tr>
+<tr>
+<td><code>--unpublished</code></td>
+<td>Keep the new run in this session alone until machine publish</td>
 </tr>
 <tr>
 <td><code>--side-dump, --no-side-dump</code></td>
@@ -778,6 +786,10 @@ where the run would have the names of another run.</p>
 <tr>
 <td><code>--lean</code></td>
 <td>With <code>--rebase</code>, keep no history shared with the ancestors, so they can be deleted</td>
+</tr>
+<tr>
+<td><code>--unpublished</code></td>
+<td>Keep the new run in this session alone until machine publish</td>
 </tr>
 <tr>
 <td><code>--side-dump, --no-side-dump</code></td>
@@ -1124,6 +1136,37 @@ where the run would have the names of another run.</p>
 <li><a href="#machine-go"><code>machine go</code></a></li>
 <li><a href="/docs/machine/commands/lifecycle/#machine-delete"><code>machine delete</code></a></li>
 </ul>
+<h2 id="machine-publish"><a href="#machine-publish" class="headerlink" title="machine publish"></a>machine publish</h2><p>Publish a branch the session keeps alone.</p>
+<p>A branch forked with <code>--unpublished</code> is kept by its session alone. No other
+session sees it. Nothing of it is saved to shared storage. It is lost when the
+session ends.</p>
+<p>Publishing makes it a branch like any other. Its unpublished ancestors are
+published first. A branch whose name is already in use is given the next free
+branch name of its tree.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine publish [-h] run</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run</code></td>
+<td>Run name</td>
+</tr>
+</tbody></table>
+<p>Examples:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">machine publish run1/branch1  make it a branch like any other</span><br></pre></td></tr></table></figure>
+
+<p>See also:</p>
+<ul>
+<li><a href="#machine-fork"><code>machine fork</code></a></li>
+<li><a href="#machine-go"><code>machine go</code></a></li>
+<li><a href="/docs/machine/commands/inspect/#machine-runs"><code>machine runs</code></a></li>
+<li><a href="/docs/machine/commands/lifecycle/#machine-delete"><code>machine delete</code></a></li>
+</ul>
 </section>
 
 
@@ -1254,9 +1297,9 @@ where the run would have the names of another run.</p>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796843903322"></script>
-<script src="/js/download-platforms.js?v=1796843903322"></script>
-<script src="/js/anchor-case.js?v=1796843903322"></script>
+<script src="/js/machine-hero-type.js?v=1797359281808"></script>
+<script src="/js/download-platforms.js?v=1797359281808"></script>
+<script src="/js/anchor-case.js?v=1797359281808"></script>
 
 
 

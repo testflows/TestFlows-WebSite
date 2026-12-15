@@ -117,8 +117,12 @@ A session is idle while it serves no command. Your plan sets its idle time:
 10 minutes on Free, 30 on Starter and on Free with usage credits, 45 on Plus,
 and 60 on Pro.
 `machine account show` shows yours. When a session reaches its idle time, it
-stops, and so do its runs. The runs are kept. Start one again in any session
-with `machine start <run>`.
+stops, and so do its runs. The runs are kept, and you start one again in any
+session with `machine start <run>`. The exception is an unpublished branch:
+the session alone keeps it, so it is lost when the session stops. Publish the
+unpublished branches you want to keep with `machine publish` before you step
+away, as [Unpublished branches](checkpoints-and-branches.md#unpublished-branches)
+describes.
 
 Every command sent to the session resets the idle time, from any terminal, the
 SDK or the control prompt. To step away without the session stopping, keep

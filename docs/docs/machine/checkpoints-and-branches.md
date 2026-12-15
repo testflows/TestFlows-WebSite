@@ -24,8 +24,10 @@ Machine also takes checkpoints of its own, at the interval `create` sets, and
 names them after the entry they were taken at (like `10000`), so [`machine checkpoints app`](commands.md#machine-checkpoints) lists yours next to those.
 
 The DURABLE column says whether a checkpoint is in your account's storage or
-only in the session. A new checkpoint shows `no` until the run is published,
-with [`machine sync app`](commands.md#machine-sync) or by stopping the machine. On a branch, the listing
+only in the session. A new checkpoint shows `no` until it is saved to your
+account's storage, with [`machine sync app`](commands.md#machine-sync) or by
+stopping the machine. The checkpoints of an [unpublished branch](#unpublished-branches)
+stay in its session until the branch is published. On a branch, the listing
 includes its ancestors' checkpoints, named in the ANCESTOR column. The point a
 branch was forked at is listed once, as its ancestor's checkpoint, because
 that is the one a fork there starts from.
@@ -122,6 +124,63 @@ slower than a fork, so use it only when you want to delete the original.
 If you only want a branch to have its own copy of the data, run
 [`machine fork --rebase`](commands.md#machine-fork), which is quicker. Add `--lean` and the branch keeps no
 history shared with its ancestors, so they can be deleted.
+
+## Unpublished branches
+
+A branch is published when it is created: every session of your account lists
+it, and stopping its machine saves the run to your account's storage. An
+unpublished branch is kept by the session that forked it, and by that session
+alone. No other session sees it, nothing of it is saved to your account's
+storage, and it is lost when the session ends. Forking one does not add it to
+your account's runs, and stopping or deleting one saves nothing to your
+account's storage, so these commands return sooner. Use unpublished branches when you fork
+many branches to explore and keep only the ones that find something.
+
+Add `--unpublished` to [`machine fork`](commands.md#machine-fork) or
+[`machine go`](commands.md#machine-go). Without it, a branch is published.
+
+```bash
+machine fork app --at ^booted --name try-1 --unpublished
+machine go app ^booted --unpublished
+```
+
+A branch forked from an unpublished branch is unpublished too.
+[`machine runs`](commands.md#machine-runs) lists unpublished branches with the
+other runs and shows `unpublished` in their OPTIONS column, and
+`machine runs --published` leaves them out. An unpublished branch always shares
+its parent's history, so `fork` and `go` refuse `--unpublished` together with
+`--rebase` or `--depth`, and `detach` refuses an unpublished branch.
+
+### Publishing a branch
+
+[`machine publish`](commands.md#machine-publish) makes an unpublished branch a
+branch like any other. Its unpublished ancestors are published with it,
+starting from the one nearest the root, so stop the branch and any of its
+unpublished ancestors that are running. If a machine is still running,
+`machine publish` names the run to stop. If another run of the tree already has
+the branch's name, the branch is given the next free branch name of its tree,
+and the command prints the name it was given.
+
+```bash
+machine stop app/try-1
+machine publish app/try-1
+```
+
+A mark is unique within its tree. When another run of the tree took a mark
+while the branch was unpublished, the published branch does not keep it, and
+`machine publish` warns about the conflicting marks it finds, such as
+`Mark crashed not kept: another run of the tree has it`.
+
+If `publish` is interrupted, for example because the connection to the session
+dropped, run the same command again to finish it. Until it finishes, the branch
+can't be deleted. When the session can't tell whether the branch was
+published, it also refuses every command that changes the branch, such as
+`start`, `fork`, `rewind` and `switch`, with
+`The run's publish did not finish: publish it again`.
+
+When `publish` prints `Not in shared storage yet. Its next push puts it there.`,
+the branch is published but its data is still only in the session. Run
+`machine publish` again before you end the session.
 
 ## The tree
 

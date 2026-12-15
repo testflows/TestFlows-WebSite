@@ -1137,8 +1137,12 @@ A session is idle while it serves no command. Your plan sets its idle time:
 10 minutes on Free, 30 on Starter and on Free with usage credits, 45 on Plus,
 and 60 on Pro.
 `machine account show` shows yours. When a session reaches its idle time, it
-stops, and so do its runs. The runs are kept. Start one again in any session
-with `machine start <run>`.
+stops, and so do its runs. The runs are kept, and you start one again in any
+session with `machine start <run>`. The exception is an unpublished branch:
+the session alone keeps it, so it is lost when the session stops. Publish the
+unpublished branches you want to keep with `machine publish` before you step
+away, as [Unpublished branches](checkpoints-and-branches.md#unpublished-branches)
+describes.
 
 Every command sent to the session resets the idle time, from any terminal, the
 SDK or the control prompt. To step away without the session stopping, keep
@@ -2665,6 +2669,19 @@ a branch that repeats, with a smaller timer slack than the default, as
 are. `/switch app/exact` moves onto it, and `/describe:app/exact` shows
 `Repeatable: true` and `Timer Slack: 5ms`.
 
+`/fork` and `/go to` also take the word `unpublished`, which forks a branch
+that this session alone keeps, as
+[Unpublished branches](checkpoints-and-branches.md#unpublished-branches)
+describes. `/publish` takes the name of a stopped branch and publishes it with
+its unpublished ancestors. It never publishes the run you are on, because that
+run's machine is running. A branch created with `no-start` has no machine, so
+it can be published at once, unless an unpublished ancestor of it is running:
+
+```text
+/fork at ^booted name probe unpublished no-start
+/publish probe
+```
+
 `-c` runs a single slash command and exits, as in
 [`machine control app -c '/state'`](commands.md#machine-control), and [`machine control log app`](commands.md#machine-control) lists the
 commands that changed the run.
@@ -2724,6 +2741,7 @@ options of commands that act written as words. These differ:
 | `/go to ^42` | `machine go app ^42` |
 | `/go up`, `/go down`, `/go back`, `/history` | none: the prompt's own record of the branches you visited |
 | `/delete try-1 recursive force` | `machine delete app/try-1 -r -f`; the prompt refuses the branch you are on |
+| `/publish probe` | `machine publish app/probe`; the prompt publishes a stopped branch, never the one you are on |
 | `/mark good`, `/mark -good`, `/marks` | `machine marks add`, `remove`, `list` |
 | `/vcpu=1` | `machine vcpu app --vcpu 1` |
 | `/d regs` | `machine dump app --show regs` |
@@ -2876,8 +2894,10 @@ Machine also takes checkpoints of its own, at the interval `create` sets, and
 names them after the entry they were taken at (like `10000`), so [`machine checkpoints app`](commands.md#machine-checkpoints) lists yours next to those.
 
 The DURABLE column says whether a checkpoint is in your account's storage or
-only in the session. A new checkpoint shows `no` until the run is published,
-with [`machine sync app`](commands.md#machine-sync) or by stopping the machine. On a branch, the listing
+only in the session. A new checkpoint shows `no` until it is saved to your
+account's storage, with [`machine sync app`](commands.md#machine-sync) or by
+stopping the machine. The checkpoints of an [unpublished branch](#unpublished-branches)
+stay in its session until the branch is published. On a branch, the listing
 includes its ancestors' checkpoints, named in the ANCESTOR column. The point a
 branch was forked at is listed once, as its ancestor's checkpoint, because
 that is the one a fork there starts from.
@@ -2974,6 +2994,63 @@ slower than a fork, so use it only when you want to delete the original.
 If you only want a branch to have its own copy of the data, run
 [`machine fork --rebase`](commands.md#machine-fork), which is quicker. Add `--lean` and the branch keeps no
 history shared with its ancestors, so they can be deleted.
+
+## Unpublished branches
+
+A branch is published when it is created: every session of your account lists
+it, and stopping its machine saves the run to your account's storage. An
+unpublished branch is kept by the session that forked it, and by that session
+alone. No other session sees it, nothing of it is saved to your account's
+storage, and it is lost when the session ends. Forking one does not add it to
+your account's runs, and stopping or deleting one saves nothing to your
+account's storage, so these commands return sooner. Use unpublished branches when you fork
+many branches to explore and keep only the ones that find something.
+
+Add `--unpublished` to [`machine fork`](commands.md#machine-fork) or
+[`machine go`](commands.md#machine-go). Without it, a branch is published.
+
+```bash
+machine fork app --at ^booted --name try-1 --unpublished
+machine go app ^booted --unpublished
+```
+
+A branch forked from an unpublished branch is unpublished too.
+[`machine runs`](commands.md#machine-runs) lists unpublished branches with the
+other runs and shows `unpublished` in their OPTIONS column, and
+`machine runs --published` leaves them out. An unpublished branch always shares
+its parent's history, so `fork` and `go` refuse `--unpublished` together with
+`--rebase` or `--depth`, and `detach` refuses an unpublished branch.
+
+### Publishing a branch
+
+[`machine publish`](commands.md#machine-publish) makes an unpublished branch a
+branch like any other. Its unpublished ancestors are published with it,
+starting from the one nearest the root, so stop the branch and any of its
+unpublished ancestors that are running. If a machine is still running,
+`machine publish` names the run to stop. If another run of the tree already has
+the branch's name, the branch is given the next free branch name of its tree,
+and the command prints the name it was given.
+
+```bash
+machine stop app/try-1
+machine publish app/try-1
+```
+
+A mark is unique within its tree. When another run of the tree took a mark
+while the branch was unpublished, the published branch does not keep it, and
+`machine publish` warns about the conflicting marks it finds, such as
+`Mark crashed not kept: another run of the tree has it`.
+
+If `publish` is interrupted, for example because the connection to the session
+dropped, run the same command again to finish it. Until it finishes, the branch
+can't be deleted. When the session can't tell whether the branch was
+published, it also refuses every command that changes the branch, such as
+`start`, `fork`, `rewind` and `switch`, with
+`The run's publish did not finish: publish it again`.
+
+When `publish` prints `Not in shared storage yet. Its next push puts it there.`,
+the branch is published but its data is still only in the session. Run
+`machine publish` again before you end the session.
 
 ## The tree
 
@@ -10500,6 +10577,7 @@ See also:
 | [`machine switch`](#machine-switch) | Switch a running machine onto a branch that exists |
 | [`machine rewind`](#machine-rewind) | Put a run back at a point and discard what follows |
 | [`machine detach`](#machine-detach) | Detach a new root from a run and start it |
+| [`machine publish`](#machine-publish) | Publish a branch the session keeps alone |
 
 ### machine checkpoint
 
@@ -10584,13 +10662,14 @@ once the request is accepted.
 
 ```
 machine fork [-h] [--at point [point ...]] [--from point [point ...]] [--name name]
-             [--rebase] [--depth n] [--lean] [--no-start] [--side-dump | --no-side-dump]
-             [--side-trace | --no-side-trace] [--mem-hash | --no-mem-hash]
-             [--repeatable | --no-repeatable] [--limit-margin n] [--timer-slack duration]
-             [--instr-margin n] [--dispatch-bound duration] [--fast-backstop n]
-             [--irq-wait n] [--disk-hash | --no-disk-hash] [--rng-seed n]
-             [--decisions | --no-decisions] [--events | --no-events] [--keep-output name]
-             [--drop-output name] [--screen name] [--no-wait] [--daemon | --no-daemon]
+             [--rebase] [--depth n] [--lean] [--no-start] [--unpublished]
+             [--side-dump | --no-side-dump] [--side-trace | --no-side-trace]
+             [--mem-hash | --no-mem-hash] [--repeatable | --no-repeatable]
+             [--limit-margin n] [--timer-slack duration] [--instr-margin n]
+             [--dispatch-bound duration] [--fast-backstop n] [--irq-wait n]
+             [--disk-hash | --no-disk-hash] [--rng-seed n] [--decisions | --no-decisions]
+             [--events | --no-events] [--keep-output name] [--drop-output name]
+             [--screen name] [--no-wait] [--daemon | --no-daemon]
              [--single-step | --no-single-step] [--limit n] [--backstop-limit n]
              [--pin-cpu n]
              run
@@ -10609,6 +10688,7 @@ machine fork [-h] [--at point [point ...]] [--from point [point ...]] [--name na
 | `--depth n` | With `--rebase`, how many root-side ancestors to keep (default 1: the root) |
 | `--lean` | With `--rebase`, keep no history shared with the ancestors, so they can be deleted |
 | `--no-start` | Create the new run without starting it |
+| `--unpublished` | Keep the new run in this session alone until machine publish |
 | `--side-dump, --no-side-dump` | Record a per-entry debug dump, whatever the run it comes from records |
 | `--side-trace, --no-side-trace` | Record the hypervisor's trace of each entry, for diagnosis, whatever the run it comes from records |
 | `--mem-hash, --no-mem-hash` | Hash the machine's memory at every entry, whatever the run it comes from records |
@@ -10731,6 +10811,7 @@ machine go [options] <run> <point>
 | `--rebase` | Copy the ancestors' data into the new branch instead of sharing it |
 | `--depth n` | With `--rebase`, how many root-side ancestors to keep (default 1: the root) |
 | `--lean` | With `--rebase`, keep no history shared with the ancestors, so they can be deleted |
+| `--unpublished` | Keep the new run in this session alone until machine publish |
 | `--side-dump, --no-side-dump` | Record a per-entry debug dump, whatever the run it comes from records |
 | `--side-trace, --no-side-trace` | Record the hypervisor's trace of each entry, for diagnosis, whatever the run it comes from records |
 | `--mem-hash, --no-mem-hash` | Hash the machine's memory at every entry, whatever the run it comes from records |
@@ -10968,6 +11049,39 @@ See also:
 
 - [`machine fork`](#machine-fork)
 - [`machine go`](#machine-go)
+- [`machine delete`](#machine-delete)
+
+### machine publish
+
+Publish a branch the session keeps alone.
+
+A branch forked with `--unpublished` is kept by its session alone. No other
+session sees it. Nothing of it is saved to shared storage. It is lost when the
+session ends.
+
+Publishing makes it a branch like any other. Its unpublished ancestors are
+published first. A branch whose name is already in use is given the next free
+branch name of its tree.
+
+```
+machine publish [-h] run
+```
+
+| Argument | Does |
+|---|---|
+| `run` | Run name |
+
+Examples:
+
+```
+machine publish run1/branch1  make it a branch like any other
+```
+
+See also:
+
+- [`machine fork`](#machine-fork)
+- [`machine go`](#machine-go)
+- [`machine runs`](#machine-runs)
 - [`machine delete`](#machine-delete)
 
 ## History
@@ -11315,10 +11429,10 @@ a run limits the listing to its tree. Use `--roots` for one row per tree, and
 `--wide` for more columns.
 
 ```
-machine runs [-h] [--state [^]state] [--running] [--roots] [--label name=value]
-             [--flag name[=value]] [--disk name|id] [--parents mode] [--synced |
-             --not-synced] [--since date|age] [--until date|age] [--sort field] [--reverse]
-             [--limit n] [--offset n] [--no-trunc] [--wide] [--size] [-w]
+machine runs [-h] [--state [^]state] [--running] [--published] [--roots]
+             [--label name=value] [--flag name[=value]] [--disk name|id] [--parents mode]
+             [--synced | --not-synced] [--since date|age] [--until date|age] [--sort field]
+             [--reverse] [--limit n] [--offset n] [--no-trunc] [--wide] [--size] [-w]
              [root]
 ```
 
@@ -11330,6 +11444,7 @@ machine runs [-h] [--state [^]state] [--running] [--roots] [--label name=value]
 |---|---|
 | `--state [^]state` | Filter by state: running, paused, recovering, read-only, stopped, killed, terminated, died, failed (repeat = OR; ^ excludes) |
 | `--running` | Show only running runs, the same as `--state` running |
+| `--published` | Leave out the branches this session keeps unpublished |
 | `--roots` | One row per tree instead of every run, with its running N/M |
 | `--label name=value` | Filter by a label (repeatable; matches all) |
 | `--flag name[=value]` | Filter by an option the run was created with, such as daemon or rng; name=0 for one it was not (repeatable; matches all) |

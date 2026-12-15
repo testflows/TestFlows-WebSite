@@ -1493,6 +1493,19 @@ a branch that repeats, with a smaller timer slack than the default, as
 are. `/switch app/exact` moves onto it, and `/describe:app/exact` shows
 `Repeatable: true` and `Timer Slack: 5ms`.
 
+`/fork` and `/go to` also take the word `unpublished`, which forks a branch
+that this session alone keeps, as
+[Unpublished branches](checkpoints-and-branches.md#unpublished-branches)
+describes. `/publish` takes the name of a stopped branch and publishes it with
+its unpublished ancestors. It never publishes the run you are on, because that
+run's machine is running. A branch created with `no-start` has no machine, so
+it can be published at once, unless an unpublished ancestor of it is running:
+
+```text
+/fork at ^booted name probe unpublished no-start
+/publish probe
+```
+
 `-c` runs a single slash command and exits, as in
 [`machine control app -c '/state'`](commands.md#machine-control), and [`machine control log app`](commands.md#machine-control) lists the
 commands that changed the run.
@@ -1552,6 +1565,7 @@ options of commands that act written as words. These differ:
 | `/go to ^42` | `machine go app ^42` |
 | `/go up`, `/go down`, `/go back`, `/history` | none: the prompt's own record of the branches you visited |
 | `/delete try-1 recursive force` | `machine delete app/try-1 -r -f`; the prompt refuses the branch you are on |
+| `/publish probe` | `machine publish app/probe`; the prompt publishes a stopped branch, never the one you are on |
 | `/mark good`, `/mark -good`, `/marks` | `machine marks add`, `remove`, `list` |
 | `/vcpu=1` | `machine vcpu app --vcpu 1` |
 | `/d regs` | `machine dump app --show regs` |

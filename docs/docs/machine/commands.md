@@ -3811,6 +3811,7 @@ See also:
 | [`machine switch`](#machine-switch) | Switch a running machine onto a branch that exists |
 | [`machine rewind`](#machine-rewind) | Put a run back at a point and discard what follows |
 | [`machine detach`](#machine-detach) | Detach a new root from a run and start it |
+| [`machine publish`](#machine-publish) | Publish a branch the session keeps alone |
 
 ### machine checkpoint
 
@@ -3895,13 +3896,14 @@ once the request is accepted.
 
 ```
 machine fork [-h] [--at point [point ...]] [--from point [point ...]] [--name name]
-             [--rebase] [--depth n] [--lean] [--no-start] [--side-dump | --no-side-dump]
-             [--side-trace | --no-side-trace] [--mem-hash | --no-mem-hash]
-             [--repeatable | --no-repeatable] [--limit-margin n] [--timer-slack duration]
-             [--instr-margin n] [--dispatch-bound duration] [--fast-backstop n]
-             [--irq-wait n] [--disk-hash | --no-disk-hash] [--rng-seed n]
-             [--decisions | --no-decisions] [--events | --no-events] [--keep-output name]
-             [--drop-output name] [--screen name] [--no-wait] [--daemon | --no-daemon]
+             [--rebase] [--depth n] [--lean] [--no-start] [--unpublished]
+             [--side-dump | --no-side-dump] [--side-trace | --no-side-trace]
+             [--mem-hash | --no-mem-hash] [--repeatable | --no-repeatable]
+             [--limit-margin n] [--timer-slack duration] [--instr-margin n]
+             [--dispatch-bound duration] [--fast-backstop n] [--irq-wait n]
+             [--disk-hash | --no-disk-hash] [--rng-seed n] [--decisions | --no-decisions]
+             [--events | --no-events] [--keep-output name] [--drop-output name]
+             [--screen name] [--no-wait] [--daemon | --no-daemon]
              [--single-step | --no-single-step] [--limit n] [--backstop-limit n]
              [--pin-cpu n]
              run
@@ -3920,6 +3922,7 @@ machine fork [-h] [--at point [point ...]] [--from point [point ...]] [--name na
 | `--depth n` | With `--rebase`, how many root-side ancestors to keep (default 1: the root) |
 | `--lean` | With `--rebase`, keep no history shared with the ancestors, so they can be deleted |
 | `--no-start` | Create the new run without starting it |
+| `--unpublished` | Keep the new run in this session alone until machine publish |
 | `--side-dump, --no-side-dump` | Record a per-entry debug dump, whatever the run it comes from records |
 | `--side-trace, --no-side-trace` | Record the hypervisor's trace of each entry, for diagnosis, whatever the run it comes from records |
 | `--mem-hash, --no-mem-hash` | Hash the machine's memory at every entry, whatever the run it comes from records |
@@ -4042,6 +4045,7 @@ machine go [options] <run> <point>
 | `--rebase` | Copy the ancestors' data into the new branch instead of sharing it |
 | `--depth n` | With `--rebase`, how many root-side ancestors to keep (default 1: the root) |
 | `--lean` | With `--rebase`, keep no history shared with the ancestors, so they can be deleted |
+| `--unpublished` | Keep the new run in this session alone until machine publish |
 | `--side-dump, --no-side-dump` | Record a per-entry debug dump, whatever the run it comes from records |
 | `--side-trace, --no-side-trace` | Record the hypervisor's trace of each entry, for diagnosis, whatever the run it comes from records |
 | `--mem-hash, --no-mem-hash` | Hash the machine's memory at every entry, whatever the run it comes from records |
@@ -4279,6 +4283,39 @@ See also:
 
 - [`machine fork`](#machine-fork)
 - [`machine go`](#machine-go)
+- [`machine delete`](#machine-delete)
+
+### machine publish
+
+Publish a branch the session keeps alone.
+
+A branch forked with `--unpublished` is kept by its session alone. No other
+session sees it. Nothing of it is saved to shared storage. It is lost when the
+session ends.
+
+Publishing makes it a branch like any other. Its unpublished ancestors are
+published first. A branch whose name is already in use is given the next free
+branch name of its tree.
+
+```
+machine publish [-h] run
+```
+
+| Argument | Does |
+|---|---|
+| `run` | Run name |
+
+Examples:
+
+```
+machine publish run1/branch1  make it a branch like any other
+```
+
+See also:
+
+- [`machine fork`](#machine-fork)
+- [`machine go`](#machine-go)
+- [`machine runs`](#machine-runs)
 - [`machine delete`](#machine-delete)
 
 ## History
@@ -4626,10 +4663,10 @@ a run limits the listing to its tree. Use `--roots` for one row per tree, and
 `--wide` for more columns.
 
 ```
-machine runs [-h] [--state [^]state] [--running] [--roots] [--label name=value]
-             [--flag name[=value]] [--disk name|id] [--parents mode] [--synced |
-             --not-synced] [--since date|age] [--until date|age] [--sort field] [--reverse]
-             [--limit n] [--offset n] [--no-trunc] [--wide] [--size] [-w]
+machine runs [-h] [--state [^]state] [--running] [--published] [--roots]
+             [--label name=value] [--flag name[=value]] [--disk name|id] [--parents mode]
+             [--synced | --not-synced] [--since date|age] [--until date|age] [--sort field]
+             [--reverse] [--limit n] [--offset n] [--no-trunc] [--wide] [--size] [-w]
              [root]
 ```
 
@@ -4641,6 +4678,7 @@ machine runs [-h] [--state [^]state] [--running] [--roots] [--label name=value]
 |---|---|
 | `--state [^]state` | Filter by state: running, paused, recovering, read-only, stopped, killed, terminated, died, failed (repeat = OR; ^ excludes) |
 | `--running` | Show only running runs, the same as `--state` running |
+| `--published` | Leave out the branches this session keeps unpublished |
 | `--roots` | One row per tree instead of every run, with its running N/M |
 | `--label name=value` | Filter by a label (repeatable; matches all) |
 | `--flag name[=value]` | Filter by an option the run was created with, such as daemon or rng; name=0 for one it was not (repeatable; matches all) |

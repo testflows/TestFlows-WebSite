@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1796843903328" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1797359281811" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1796843903328" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1797359281811" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1796843903328" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1797359281811" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1796843903328" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1797359281811" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1796843903328" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1797359281811" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1796843903328" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1797359281811" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1796843903328" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1797359281811" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1796843903328" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1797359281811" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1796843903328" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1797359281811" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1796843903328" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1797359281811" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1796843903328" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1797359281811" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1796843903328" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1797359281811" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1796843903328" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1797359281811" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1796843903328" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1797359281811" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1796843903328" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1797359281811" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1796843903328" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1797359281811" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -504,7 +504,7 @@ See <a href="/docs/machine/running-a-machine/#inspecting-a-run">Inspecting a run
 <p>The listing shows the newest 25. Use <code>--limit</code> for a different page size. Naming
 a run limits the listing to its tree. Use <code>--roots</code> for one row per tree, and
 <code>--wide</code> for more columns.</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">machine runs [-h] [--state [^]state] [--running] [--roots] [--label name=value]</span><br><span class="line">             [--flag name[=value]] [--disk name|id] [--parents mode] [--synced |</span><br><span class="line">             --not-synced] [--since date|age] [--until date|age] [--sort field] [--reverse]</span><br><span class="line">             [--limit n] [--offset n] [--no-trunc] [--wide] [--size] [-w]</span><br><span class="line">             [root]</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">machine runs [-h] [--state [^]state] [--running] [--published] [--roots]</span><br><span class="line">             [--label name=value] [--flag name[=value]] [--disk name|id] [--parents mode]</span><br><span class="line">             [--synced | --not-synced] [--since date|age] [--until date|age] [--sort field]</span><br><span class="line">             [--reverse] [--limit n] [--offset n] [--no-trunc] [--wide] [--size] [-w]</span><br><span class="line">             [root]</span><br></pre></td></tr></table></figure>
 
 <table>
 <thead>
@@ -532,6 +532,10 @@ a run limits the listing to its tree. Use <code>--roots</code> for one row per t
 <tr>
 <td><code>--running</code></td>
 <td>Show only running runs, the same as <code>--state</code> running</td>
+</tr>
+<tr>
+<td><code>--published</code></td>
+<td>Leave out the branches this session keeps unpublished</td>
 </tr>
 <tr>
 <td><code>--roots</code></td>
@@ -1764,9 +1768,9 @@ See <a href="/docs/machine/running-a-machine/#inspecting-a-run">Inspecting a run
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1796843903329"></script>
-<script src="/js/download-platforms.js?v=1796843903329"></script>
-<script src="/js/anchor-case.js?v=1796843903329"></script>
+<script src="/js/machine-hero-type.js?v=1797359281813"></script>
+<script src="/js/download-platforms.js?v=1797359281813"></script>
+<script src="/js/anchor-case.js?v=1797359281813"></script>
 
 
 
