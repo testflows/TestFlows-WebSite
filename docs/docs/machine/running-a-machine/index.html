@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1797384512426" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1797385101810" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1797384512426" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1797385101810" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1797384512426" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1797385101810" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1797384512426" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1797385101810" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1797384512426" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1797385101810" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1797384512426" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1797385101810" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1797384512426" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1797385101810" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1797384512426" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1797385101810" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1797384512426" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1797385101810" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1797384512426" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1797385101810" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1797384512426" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1797385101810" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1797384512426" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1797385101810" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1797384512426" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1797385101810" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1797384512426" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1797385101810" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1797384512426" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1797385101810" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1797384512426" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1797385101810" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -1582,11 +1582,9 @@ are. <code>/switch app/exact</code> moves onto it, and <code>/describe:app/exact
 that this session alone keeps, as
 <a href="/docs/machine/checkpoints-and-branches/#unpublished-branches">Unpublished branches</a>
 describes. <code>/publish</code> publishes the named branch and its unpublished
-ancestors. On the stable runtime all of them must be stopped. On the
-<code>next</code> runtime they can keep running. Use <code>machine publish --status</code>
-with the branch name in a terminal to check when the data reaches shared
-storage. The following example forks from a published run and works on
-both runtimes.</p>
+ancestors. They can keep running. If the prompt reports <code>Push deferred</code>,
+see <a href="/docs/machine/checkpoints-and-branches/#publishing-while-the-machine-runs">Publishing while the machine runs</a>
+before ending the session.</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">/fork at ^booted name probe unpublished no-start</span><br><span class="line">/publish probe</span><br></pre></td></tr></table></figure>
 
 <p><code>-c</code> runs a single slash command and exits, as in
@@ -1666,7 +1664,7 @@ options of commands that act written as words. These differ:</p>
 </tr>
 <tr>
 <td><code>/publish probe</code></td>
-<td><code>machine publish app/probe</code>; on the stable runtime, stop the branch and its unpublished ancestors first</td>
+<td><code>machine publish app/probe</code></td>
 </tr>
 <tr>
 <td><code>/mark good</code>, <code>/mark -good</code>, <code>/marks</code></td>
@@ -1903,9 +1901,9 @@ kills machines that have been orphaned.</p>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1797384512427"></script>
-<script src="/js/download-platforms.js?v=1797384512427"></script>
-<script src="/js/anchor-case.js?v=1797384512427"></script>
+<script src="/js/machine-hero-type.js?v=1797385101811"></script>
+<script src="/js/download-platforms.js?v=1797385101811"></script>
+<script src="/js/anchor-case.js?v=1797385101811"></script>
 
 
 

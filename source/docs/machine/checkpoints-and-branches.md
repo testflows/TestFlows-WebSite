@@ -127,72 +127,62 @@ history shared with its ancestors, so they can be deleted.
 
 ## Unpublished branches
 
-A branch is published when it is created: every session of your account lists
-it, and stopping its machine saves the run to your account's storage. An
-unpublished branch is kept by the session that forked it, and by that session
-alone. No other session sees it, nothing of it is saved to your account's
-storage, and it is lost when the session ends. Forking one does not add it to
-your account's runs, and stopping or deleting one saves nothing to your
-account's storage, so these commands return sooner. Use unpublished branches when you fork
-many branches to explore and keep only the ones that find something.
+Use unpublished branches to explore many alternatives and keep only the
+ones you need. An unpublished branch belongs to the session that forked it.
+Stopping its machine keeps the branch in that session. Ending the session
+loses it. Other sessions cannot see it.
 
-Add `--unpublished` to [`machine fork`](commands.md#machine-fork) or
-[`machine go`](commands.md#machine-go). A fork of a published run is published by default.
+A fork of a published run is published by default. To keep the branch in
+this session alone, add `--unpublished` to
+[`machine fork`](commands.md#machine-fork) or
+[`machine go`](commands.md#machine-go).
 
 ```bash
 machine fork app --at ^booted --name try-1 --unpublished
 machine go app ^booted --unpublished
 ```
 
-A branch forked from an unpublished branch is unpublished too.
-[`machine runs`](commands.md#machine-runs) lists unpublished branches with the
-other runs and shows `unpublished` in their OPTIONS column, and
-`machine runs --published` leaves them out. An unpublished branch always shares
-its parent's history, so `fork` and `go` refuse `--unpublished` together with
-`--rebase` or `--depth`, and `detach` refuses an unpublished branch.
+A fork of an unpublished branch is always unpublished. The session can
+create the branch and choose its name without contacting the account
+catalog. It checks the account's storage limit when you publish. An
+unpublished branch shares its parent's history, so you cannot detach it
+or combine `--unpublished` with `--rebase` or `--depth`.
+
+[`machine runs`](commands.md#machine-runs) shows `unpublished` in the
+OPTIONS column. Use `machine runs --published` to leave those branches out.
 
 ### Publishing a branch
 
 [`machine publish`](commands.md#machine-publish) adds the branch to your
-account's runs. It publishes any unpublished ancestors first, starting with
-the one nearest the root. Siblings stay unpublished. If the name is taken,
-the command prints the new name. Use that name in later commands.
-
-On the stable runtime, stop the branch and any running unpublished ancestors
-before publishing. If a machine is still running, the command names it.
-For a branch forked from a published run, use
+account's runs. It publishes the branch's unpublished ancestors first,
+starting with the one nearest the root. Other unpublished branches stay
+in the session. The branch and its ancestors can keep running.
 
 ```bash
-machine stop app/try-1
 machine publish app/try-1
 ```
 
-A mark is unique within its tree. When another run of the tree took a mark
-while the branch was unpublished, the published branch does not keep it, and
-`machine publish` warns about the conflicting marks it finds, such as
-`Mark crashed not kept: another run of the tree has it`.
-
-If the connection drops on the stable runtime, repeat `machine publish` to
-finish the operation. A warning that the branch is still waiting for shared
-storage means its data could be lost if the session ends.
+Use the name the command prints. If another run in the tree already has
+the requested name, the branch gets the next free name. A mark already
+held by another run stays with that run. The command warns you about
+each mark the branch could not keep.
 
 ### Publishing while the machine runs
 
-On the `next` runtime, the branch and its unpublished ancestors can keep
-running while you publish. With client `20261216-0108` or later, use
-`--no-wait` to start the operation and `--status` to check it in the same
-session. A status check never starts a publish.
+To continue exploring without waiting for publication, start it with
+`--no-wait`. The session continues the operation if you disconnect.
+Check progress in the same session with `--status`.
 
 ```bash
 machine publish app/try-1 --no-wait
 machine publish app/try-1 --status
 ```
 
-The session continues publishing if you disconnect. Once the branch appears
-in your account, its files can still be in the session alone. If you see
-`Push deferred`, stop any running ancestors included in the operation, then
-stop the branch and check again. A session whose filesystem cannot make a
-snapshot of a running machine needs this step.
+**A published branch can still have its only copy in the session.**
+If the session cannot take a snapshot while the machine runs, the command
+reports `Push deferred`. Stop the running ancestors included in the
+publication and the branch itself to finish saving them. For a branch
+forked directly from a published run, stop just the branch.
 
 ```bash
 machine stop app/try-1
@@ -200,10 +190,14 @@ machine publish app/try-1 --status
 machine checkpoints app/try-1
 ```
 
-Before ending the session, check that the entry reported by `Durable through
-entry` covers the checkpoint you want to keep. The DURABLE column of
-`machine checkpoints` shows which checkpoints are in shared storage.
-Changes made after the reported entry still need to be saved.
+Before ending the session, check that the entry reported by
+`Durable through entry` covers the checkpoint you want. The DURABLE
+column of `machine checkpoints` shows which checkpoints are in shared
+storage. Later entries still need to be saved.
+
+Sessions created before live publishing was available keep their original
+runtime. If `machine publish` asks you to stop a run, stop it and repeat
+the command. Those sessions do not support `--no-wait` or `--status`.
 
 ## The tree
 

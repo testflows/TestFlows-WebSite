@@ -1497,11 +1497,9 @@ are. `/switch app/exact` moves onto it, and `/describe:app/exact` shows
 that this session alone keeps, as
 [Unpublished branches](checkpoints-and-branches.md#unpublished-branches)
 describes. `/publish` publishes the named branch and its unpublished
-ancestors. On the stable runtime all of them must be stopped. On the
-`next` runtime they can keep running. Use `machine publish --status`
-with the branch name in a terminal to check when the data reaches shared
-storage. The following example forks from a published run and works on
-both runtimes.
+ancestors. They can keep running. If the prompt reports `Push deferred`,
+see [Publishing while the machine runs](checkpoints-and-branches.md#publishing-while-the-machine-runs)
+before ending the session.
 
 ```text
 /fork at ^booted name probe unpublished no-start
@@ -1567,7 +1565,7 @@ options of commands that act written as words. These differ:
 | `/go to ^42` | `machine go app ^42` |
 | `/go up`, `/go down`, `/go back`, `/history` | none: the prompt's own record of the branches you visited |
 | `/delete try-1 recursive force` | `machine delete app/try-1 -r -f`; the prompt refuses the branch you are on |
-| `/publish probe` | `machine publish app/probe`; on the stable runtime, stop the branch and its unpublished ancestors first |
+| `/publish probe` | `machine publish app/probe` |
 | `/mark good`, `/mark -good`, `/marks` | `machine marks add`, `remove`, `list` |
 | `/vcpu=1` | `machine vcpu app --vcpu 1` |
 | `/d regs` | `machine dump app --show regs` |
