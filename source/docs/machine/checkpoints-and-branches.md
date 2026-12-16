@@ -137,7 +137,7 @@ account's storage, so these commands return sooner. Use unpublished branches whe
 many branches to explore and keep only the ones that find something.
 
 Add `--unpublished` to [`machine fork`](commands.md#machine-fork) or
-[`machine go`](commands.md#machine-go). Without it, a branch is published.
+[`machine go`](commands.md#machine-go). A fork of a published run is published by default.
 
 ```bash
 machine fork app --at ^booted --name try-1 --unpublished
@@ -153,13 +153,14 @@ its parent's history, so `fork` and `go` refuse `--unpublished` together with
 
 ### Publishing a branch
 
-[`machine publish`](commands.md#machine-publish) makes an unpublished branch a
-branch like any other. Its unpublished ancestors are published with it,
-starting from the one nearest the root, so stop the branch and any of its
-unpublished ancestors that are running. If a machine is still running,
-`machine publish` names the run to stop. If another run of the tree already has
-the branch's name, the branch is given the next free branch name of its tree,
-and the command prints the name it was given.
+[`machine publish`](commands.md#machine-publish) adds the branch to your
+account's runs. It publishes any unpublished ancestors first, starting with
+the one nearest the root. Siblings stay unpublished. If the name is taken,
+the command prints the new name. Use that name in later commands.
+
+On the stable runtime, stop the branch and any running unpublished ancestors
+before publishing. If a machine is still running, the command names it.
+For a branch forked from a published run, use
 
 ```bash
 machine stop app/try-1
@@ -171,16 +172,38 @@ while the branch was unpublished, the published branch does not keep it, and
 `machine publish` warns about the conflicting marks it finds, such as
 `Mark crashed not kept: another run of the tree has it`.
 
-If `publish` is interrupted, for example because the connection to the session
-dropped, run the same command again to finish it. Until it finishes, the branch
-can't be deleted. When the session can't tell whether the branch was
-published, it also refuses every command that changes the branch, such as
-`start`, `fork`, `rewind` and `switch`, with
-`The run's publish did not finish: publish it again`.
+If the connection drops on the stable runtime, repeat `machine publish` to
+finish the operation. A warning that the branch is still waiting for shared
+storage means its data could be lost if the session ends.
 
-When `publish` prints `Not in shared storage yet. Its next push puts it there.`,
-the branch is published but its data is still only in the session. Run
-`machine publish` again before you end the session.
+### Publishing while the machine runs
+
+On the `next` runtime, the branch and its unpublished ancestors can keep
+running while you publish. With client `20261216-0108` or later, use
+`--no-wait` to start the operation and `--status` to check it in the same
+session. A status check never starts a publish.
+
+```bash
+machine publish app/try-1 --no-wait
+machine publish app/try-1 --status
+```
+
+The session continues publishing if you disconnect. Once the branch appears
+in your account, its files can still be in the session alone. If you see
+`Push deferred`, stop any running ancestors included in the operation, then
+stop the branch and check again. A session whose filesystem cannot make a
+snapshot of a running machine needs this step.
+
+```bash
+machine stop app/try-1
+machine publish app/try-1 --status
+machine checkpoints app/try-1
+```
+
+Before ending the session, check that the entry reported by `Durable through
+entry` covers the checkpoint you want to keep. The DURABLE column of
+`machine checkpoints` shows which checkpoints are in shared storage.
+Changes made after the reported entry still need to be saved.
 
 ## The tree
 

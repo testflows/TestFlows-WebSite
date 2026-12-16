@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1797359281764" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1797384512428" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1797359281764" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1797384512428" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1797359281764" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1797384512428" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1797359281764" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1797384512428" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1797359281764" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1797384512428" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1797359281765" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1797384512428" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1797359281765" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1797384512428" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1797359281765" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1797384512428" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1797359281765" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1797384512428" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1797359281765" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1797384512428" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1797359281765" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1797384512428" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1797359281765" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1797384512428" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1797359281765" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1797384512428" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1797359281765" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1797384512428" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1797359281765" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1797384512428" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1797359281765" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1797384512428" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -563,7 +563,7 @@ your account’s runs, and stopping or deleting one saves nothing to your
 account’s storage, so these commands return sooner. Use unpublished branches when you fork
 many branches to explore and keep only the ones that find something.</p>
 <p>Add <code>--unpublished</code> to <a href="/docs/machine/commands/branches/#machine-fork"><code>machine fork</code></a> or
-<a href="/docs/machine/commands/branches/#machine-go"><code>machine go</code></a>. Without it, a branch is published.</p>
+<a href="/docs/machine/commands/branches/#machine-go"><code>machine go</code></a>. A fork of a published run is published by default.</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine fork app --at ^booted --name try-1 --unpublished</span><br><span class="line">machine go app ^booted --unpublished</span><br></pre></td></tr></table></figure>
 
 <p>A branch forked from an unpublished branch is unpublished too.
@@ -572,28 +572,38 @@ other runs and shows <code>unpublished</code> in their OPTIONS column, and
 <code>machine runs --published</code> leaves them out. An unpublished branch always shares
 its parent’s history, so <code>fork</code> and <code>go</code> refuse <code>--unpublished</code> together with
 <code>--rebase</code> or <code>--depth</code>, and <code>detach</code> refuses an unpublished branch.</p>
-<h3 id="publishing-a-branch"><a href="#publishing-a-branch" class="headerlink" title="Publishing a branch"></a>Publishing a branch</h3><p><a href="/docs/machine/commands/branches/#machine-publish"><code>machine publish</code></a> makes an unpublished branch a
-branch like any other. Its unpublished ancestors are published with it,
-starting from the one nearest the root, so stop the branch and any of its
-unpublished ancestors that are running. If a machine is still running,
-<code>machine publish</code> names the run to stop. If another run of the tree already has
-the branch’s name, the branch is given the next free branch name of its tree,
-and the command prints the name it was given.</p>
+<h3 id="publishing-a-branch"><a href="#publishing-a-branch" class="headerlink" title="Publishing a branch"></a>Publishing a branch</h3><p><a href="/docs/machine/commands/branches/#machine-publish"><code>machine publish</code></a> adds the branch to your
+account’s runs. It publishes any unpublished ancestors first, starting with
+the one nearest the root. Siblings stay unpublished. If the name is taken,
+the command prints the new name. Use that name in later commands.</p>
+<p>On the stable runtime, stop the branch and any running unpublished ancestors
+before publishing. If a machine is still running, the command names it.
+For a branch forked from a published run, use</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine stop app/try-1</span><br><span class="line">machine publish app/try-1</span><br></pre></td></tr></table></figure>
 
 <p>A mark is unique within its tree. When another run of the tree took a mark
 while the branch was unpublished, the published branch does not keep it, and
 <code>machine publish</code> warns about the conflicting marks it finds, such as
 <code>Mark crashed not kept: another run of the tree has it</code>.</p>
-<p>If <code>publish</code> is interrupted, for example because the connection to the session
-dropped, run the same command again to finish it. Until it finishes, the branch
-can’t be deleted. When the session can’t tell whether the branch was
-published, it also refuses every command that changes the branch, such as
-<code>start</code>, <code>fork</code>, <code>rewind</code> and <code>switch</code>, with
-<code>The run&#39;s publish did not finish: publish it again</code>.</p>
-<p>When <code>publish</code> prints <code>Not in shared storage yet. Its next push puts it there.</code>,
-the branch is published but its data is still only in the session. Run
-<code>machine publish</code> again before you end the session.</p>
+<p>If the connection drops on the stable runtime, repeat <code>machine publish</code> to
+finish the operation. A warning that the branch is still waiting for shared
+storage means its data could be lost if the session ends.</p>
+<h3 id="publishing-while-the-machine-runs"><a href="#publishing-while-the-machine-runs" class="headerlink" title="Publishing while the machine runs"></a>Publishing while the machine runs</h3><p>On the <code>next</code> runtime, the branch and its unpublished ancestors can keep
+running while you publish. With client <code>20261216-0108</code> or later, use
+<code>--no-wait</code> to start the operation and <code>--status</code> to check it in the same
+session. A status check never starts a publish.</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">machine publish app/try-1 --no-wait</span><br><span class="line">machine publish app/try-1 --status</span><br></pre></td></tr></table></figure>
+
+<p>The session continues publishing if you disconnect. Once the branch appears
+in your account, its files can still be in the session alone. If you see
+<code>Push deferred</code>, stop any running ancestors included in the operation, then
+stop the branch and check again. A session whose filesystem cannot make a
+snapshot of a running machine needs this step.</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">machine stop app/try-1</span><br><span class="line">machine publish app/try-1 --status</span><br><span class="line">machine checkpoints app/try-1</span><br></pre></td></tr></table></figure>
+
+<p>Before ending the session, check that the entry reported by <code>Durable through entry</code> covers the checkpoint you want to keep. The DURABLE column of
+<code>machine checkpoints</code> shows which checkpoints are in shared storage.
+Changes made after the reported entry still need to be saved.</p>
 </section>
 
 <section class="handbook-part">
@@ -743,9 +753,9 @@ takes the mark off, and <code>client.marks.list()</code> lists every mark.</p>
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1797359281766"></script>
-<script src="/js/download-platforms.js?v=1797359281766"></script>
-<script src="/js/anchor-case.js?v=1797359281766"></script>
+<script src="/js/machine-hero-type.js?v=1797384512429"></script>
+<script src="/js/download-platforms.js?v=1797384512429"></script>
+<script src="/js/anchor-case.js?v=1797384512429"></script>
 
 
 

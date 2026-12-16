@@ -1140,9 +1140,9 @@ and 60 on Pro.
 stops, and so do its runs. The runs are kept, and you start one again in any
 session with `machine start <run>`. The exception is an unpublished branch:
 the session alone keeps it, so it is lost when the session stops. Publish the
-unpublished branches you want to keep with `machine publish` before you step
-away, as [Unpublished branches](checkpoints-and-branches.md#unpublished-branches)
-describes.
+unpublished branches you want to keep with `machine publish`. Before you
+step away, check the DURABLE column of `machine checkpoints` for each
+checkpoint you need. See [Unpublished branches](checkpoints-and-branches.md#unpublished-branches).
 
 Every command sent to the session resets the idle time, from any terminal, the
 SDK or the control prompt. To step away without the session stopping, keep
@@ -2672,10 +2672,12 @@ are. `/switch app/exact` moves onto it, and `/describe:app/exact` shows
 `/fork` and `/go to` also take the word `unpublished`, which forks a branch
 that this session alone keeps, as
 [Unpublished branches](checkpoints-and-branches.md#unpublished-branches)
-describes. `/publish` takes the name of a stopped branch and publishes it with
-its unpublished ancestors. It never publishes the run you are on, because that
-run's machine is running. A branch created with `no-start` has no machine, so
-it can be published at once, unless an unpublished ancestor of it is running:
+describes. `/publish` publishes the named branch and its unpublished
+ancestors. On the stable runtime all of them must be stopped. On the
+`next` runtime they can keep running. Use `machine publish --status`
+with the branch name in a terminal to check when the data reaches shared
+storage. The following example forks from a published run and works on
+both runtimes.
 
 ```text
 /fork at ^booted name probe unpublished no-start
@@ -2741,7 +2743,7 @@ options of commands that act written as words. These differ:
 | `/go to ^42` | `machine go app ^42` |
 | `/go up`, `/go down`, `/go back`, `/history` | none: the prompt's own record of the branches you visited |
 | `/delete try-1 recursive force` | `machine delete app/try-1 -r -f`; the prompt refuses the branch you are on |
-| `/publish probe` | `machine publish app/probe`; the prompt publishes a stopped branch, never the one you are on |
+| `/publish probe` | `machine publish app/probe`; on the stable runtime, stop the branch and its unpublished ancestors first |
 | `/mark good`, `/mark -good`, `/marks` | `machine marks add`, `remove`, `list` |
 | `/vcpu=1` | `machine vcpu app --vcpu 1` |
 | `/d regs` | `machine dump app --show regs` |
@@ -2850,7 +2852,9 @@ machine delete --cleanup -a --dry-run
 machine delete --cleanup -a
 ```
 
-To continue a run in a different session, publish it first from the session that has it.
+To continue an [unpublished branch](checkpoints-and-branches.md#unpublished-branches)
+in another session, publish it first and check that the checkpoint you need
+is durable. To save a published run to shared storage, use
 
 ```bash
 machine sync app
@@ -3007,7 +3011,7 @@ account's storage, so these commands return sooner. Use unpublished branches whe
 many branches to explore and keep only the ones that find something.
 
 Add `--unpublished` to [`machine fork`](commands.md#machine-fork) or
-[`machine go`](commands.md#machine-go). Without it, a branch is published.
+[`machine go`](commands.md#machine-go). A fork of a published run is published by default.
 
 ```bash
 machine fork app --at ^booted --name try-1 --unpublished
@@ -3023,13 +3027,14 @@ its parent's history, so `fork` and `go` refuse `--unpublished` together with
 
 ### Publishing a branch
 
-[`machine publish`](commands.md#machine-publish) makes an unpublished branch a
-branch like any other. Its unpublished ancestors are published with it,
-starting from the one nearest the root, so stop the branch and any of its
-unpublished ancestors that are running. If a machine is still running,
-`machine publish` names the run to stop. If another run of the tree already has
-the branch's name, the branch is given the next free branch name of its tree,
-and the command prints the name it was given.
+[`machine publish`](commands.md#machine-publish) adds the branch to your
+account's runs. It publishes any unpublished ancestors first, starting with
+the one nearest the root. Siblings stay unpublished. If the name is taken,
+the command prints the new name. Use that name in later commands.
+
+On the stable runtime, stop the branch and any running unpublished ancestors
+before publishing. If a machine is still running, the command names it.
+For a branch forked from a published run, use
 
 ```bash
 machine stop app/try-1
@@ -3041,16 +3046,38 @@ while the branch was unpublished, the published branch does not keep it, and
 `machine publish` warns about the conflicting marks it finds, such as
 `Mark crashed not kept: another run of the tree has it`.
 
-If `publish` is interrupted, for example because the connection to the session
-dropped, run the same command again to finish it. Until it finishes, the branch
-can't be deleted. When the session can't tell whether the branch was
-published, it also refuses every command that changes the branch, such as
-`start`, `fork`, `rewind` and `switch`, with
-`The run's publish did not finish: publish it again`.
+If the connection drops on the stable runtime, repeat `machine publish` to
+finish the operation. A warning that the branch is still waiting for shared
+storage means its data could be lost if the session ends.
 
-When `publish` prints `Not in shared storage yet. Its next push puts it there.`,
-the branch is published but its data is still only in the session. Run
-`machine publish` again before you end the session.
+### Publishing while the machine runs
+
+On the `next` runtime, the branch and its unpublished ancestors can keep
+running while you publish. With client `20261216-0108` or later, use
+`--no-wait` to start the operation and `--status` to check it in the same
+session. A status check never starts a publish.
+
+```bash
+machine publish app/try-1 --no-wait
+machine publish app/try-1 --status
+```
+
+The session continues publishing if you disconnect. Once the branch appears
+in your account, its files can still be in the session alone. If you see
+`Push deferred`, stop any running ancestors included in the operation, then
+stop the branch and check again. A session whose filesystem cannot make a
+snapshot of a running machine needs this step.
+
+```bash
+machine stop app/try-1
+machine publish app/try-1 --status
+machine checkpoints app/try-1
+```
+
+Before ending the session, check that the entry reported by `Durable through
+entry` covers the checkpoint you want to keep. The DURABLE column of
+`machine checkpoints` shows which checkpoints are in shared storage.
+Changes made after the reported entry still need to be saved.
 
 ## The tree
 
@@ -11064,12 +11091,17 @@ published first. A branch whose name is already in use is given the next free
 branch name of its tree.
 
 ```
-machine publish [-h] run
+machine publish [-h] [--no-wait | --status] run
 ```
 
 | Argument | Does |
 |---|---|
 | `run` | Run name |
+
+| Option | Does |
+|---|---|
+| `--no-wait` | Return the operation ID immediately |
+| `--status` | Show the latest publication without starting one |
 
 Examples:
 

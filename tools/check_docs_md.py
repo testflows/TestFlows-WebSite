@@ -306,7 +306,7 @@ def check_built(p, order, extra_pairs):
             problems.append(f"{dst} is not built; run npx hexo generate")
         elif src.exists() and src.read_text() != dst.read_text():
             problems.append(f"{dst} differs from {src}; run npx hexo generate")
-    page = out / "index.html"
+    page = out / "manual" / "index.html"
     if not page.exists():
         return problems + [f"{page} is missing: the page did not render"]
     html = page.read_text()

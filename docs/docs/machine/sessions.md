@@ -120,9 +120,9 @@ and 60 on Pro.
 stops, and so do its runs. The runs are kept, and you start one again in any
 session with `machine start <run>`. The exception is an unpublished branch:
 the session alone keeps it, so it is lost when the session stops. Publish the
-unpublished branches you want to keep with `machine publish` before you step
-away, as [Unpublished branches](checkpoints-and-branches.md#unpublished-branches)
-describes.
+unpublished branches you want to keep with `machine publish`. Before you
+step away, check the DURABLE column of `machine checkpoints` for each
+checkpoint you need. See [Unpublished branches](checkpoints-and-branches.md#unpublished-branches).
 
 Every command sent to the session resets the idle time, from any terminal, the
 SDK or the control prompt. To step away without the session stopping, keep

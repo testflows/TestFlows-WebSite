@@ -4298,12 +4298,17 @@ published first. A branch whose name is already in use is given the next free
 branch name of its tree.
 
 ```
-machine publish [-h] run
+machine publish [-h] [--no-wait | --status] run
 ```
 
 | Argument | Does |
 |---|---|
 | `run` | Run name |
+
+| Option | Does |
+|---|---|
+| `--no-wait` | Return the operation ID immediately |
+| `--status` | Show the latest publication without starting one |
 
 Examples:
 
