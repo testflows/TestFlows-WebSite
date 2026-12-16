@@ -84,40 +84,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1797359281819" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1797385905332" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1797359281819" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1797385905332" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1797359281819" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1797385905332" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1797359281819" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1797385905332" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1797359281819" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1797385905332" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1797359281819" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1797385905332" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1797359281819" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1797385905332" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1797359281819" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1797385905332" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1797359281819" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1797385905332" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1797359281819" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1797385905332" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1797359281819" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1797385905332" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1797359281820" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1797385905332" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1797359281820" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1797385905332" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1797359281820" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1797385905332" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1797359281820" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1797385905332" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1797359281820" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1797385905332" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -900,6 +900,22 @@ else drives, such as another program or a run stopping in the background, use
 <p><code>for_</code> takes the predicates <code>machine wait</code> does: <code>ready</code>, <code>stopped</code>,
 <code>halted</code>, <code>entry&gt;=N</code>, <code>vtime&gt;=T</code>, <code>console~REGEX</code>, or a task event such as
 <code>/app:exit</code>.</p>
+<h3 id="unpublished-branches-in-python"><a href="#unpublished-branches-in-python" class="headerlink" title="Unpublished branches in Python"></a>Unpublished branches in Python</h3><p><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/releases/tag/python-sdk/v0.6.0">Python SDK 0.6.0</a>
+requires the core installed with client <code>20261216-0108</code> or later.
+Use <code>unpublished=True</code> with <code>run.fork</code> or <code>run.go</code> to keep a branch in
+the session while you explore. Ending the session loses any
+<a href="/docs/machine/checkpoints-and-branches/#unpublished-branches">unpublished branches</a>.</p>
+<p>For a published run with a checkpoint named <code>booted</code>, the following example
+forks a branch, runs it for 20 iterations and saves it.</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">branch = run.fork(at=<span class="string">&quot;^booted&quot;</span>, unpublished=<span class="literal">True</span>)</span><br><span class="line">branch.run(iters=<span class="number">20</span>)</span><br><span class="line">publication = branch.publish()</span><br><span class="line"><span class="keyword">if</span> publication.state == <span class="string">&quot;deferred&quot;</span>:</span><br><span class="line">    branch.stop()</span><br><span class="line">    publication.wait(timeout=<span class="number">60</span>)</span><br><span class="line"><span class="built_in">print</span>(publication.name, publication.durable_through)</span><br></pre></td></tr></table></figure>
+
+<p>To keep exploring while the session publishes, use
+<code>publication = branch.publish(wait=False)</code>. Call <code>publication.done()</code> to
+refresh the state. The branch appears in your account once
+<code>publication.committed</code> is true. Check <code>publication.durable_through</code>
+to see which entry reached shared storage. If you forked from an
+unpublished branch, publication includes its unpublished ancestors.
+You may need to stop those machines too before a deferred upload can finish.</p>
 <h3 id="scheduling-from-python"><a href="#scheduling-from-python" class="headerlink" title="Scheduling from Python"></a>Scheduling from Python</h3><p>Every option of <code>machine run</code> is a keyword. The draws that
 <a href="/docs/machine/running-a-machine/#schedules">Schedules</a> describes look like this in
 Python. The run’s program was focused with <code>run.focus.add(&quot;/app&quot;)</code> before the
@@ -1473,9 +1489,9 @@ and is not part of the SDK. It comes with the client, under the
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1797359281820"></script>
-<script src="/js/download-platforms.js?v=1797359281820"></script>
-<script src="/js/anchor-case.js?v=1797359281820"></script>
+<script src="/js/machine-hero-type.js?v=1797385905333"></script>
+<script src="/js/download-platforms.js?v=1797385905333"></script>
+<script src="/js/anchor-case.js?v=1797385905333"></script>
 
 
 

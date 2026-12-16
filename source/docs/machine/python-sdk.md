@@ -268,6 +268,35 @@ run.wait(for_="stopped", timeout=60)
 `halted`, `entry>=N`, `vtime>=T`, `console~REGEX`, or a task event such as
 `/app:exit`.
 
+### Unpublished branches in Python
+
+[Python SDK 0.6.0](https://github.com/testflows/Machine/releases/tag/python-sdk/v0.6.0)
+requires the core installed with client `20261216-0108` or later.
+Use `unpublished=True` with `run.fork` or `run.go` to keep a branch in
+the session while you explore. Ending the session loses any
+[unpublished branches](checkpoints-and-branches.md#unpublished-branches).
+
+For a published run with a checkpoint named `booted`, the following example
+forks a branch, runs it for 20 iterations and saves it.
+
+```python
+branch = run.fork(at="^booted", unpublished=True)
+branch.run(iters=20)
+publication = branch.publish()
+if publication.state == "deferred":
+    branch.stop()
+    publication.wait(timeout=60)
+print(publication.name, publication.durable_through)
+```
+
+To keep exploring while the session publishes, use
+`publication = branch.publish(wait=False)`. Call `publication.done()` to
+refresh the state. The branch appears in your account once
+`publication.committed` is true. Check `publication.durable_through`
+to see which entry reached shared storage. If you forked from an
+unpublished branch, publication includes its unpublished ancestors.
+You may need to stop those machines too before a deferred upload can finish.
+
 ### Scheduling from Python
 
 Every option of `machine run` is a keyword. The draws that
