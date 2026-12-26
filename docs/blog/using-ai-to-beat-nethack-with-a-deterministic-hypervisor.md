@@ -10,13 +10,11 @@ So, why NetHack? Give a Valkyrie, one of the characters you can play in NetHack,
 
 In the course of a game she'll have to make quite a few such decisions on her way down into the dungeon to retrieve the Amulet of Yendor, and more on her way back up. Even then, she still has to cross the four Elemental Planes and offer the Amulet to her god on the Astral Plane. That's how you win the game, or ascend, as it's called in NetHack. And if you die along the way, you get to start all over in a new dungeon.
 
-Given this complexity, it's no wonder people have used NetHack to study [how well a language model can play it](https://arxiv.org/html/2403.00690v1). The team at Antithesis described how they [used a fuzzer to find a path to ascension](https://antithesis.com/blog/2026/nethack/). We also knew that [GPT-6 Astra had already won](https://github.com/kenforthewin/nethack_astra) playing NetHack 3.6.7 through a remote terminal on Hardfought in 37,140 turns.
+Given this complexity, it's no wonder people have used NetHack to study [how well a language model can play it](https://arxiv.org/html/2403.00690v1). The team at Antithesis also described how they [used a fuzzer to find a path to ascension](https://antithesis.com/blog/2026/nethack/), and [GPT-6 Astra had already won](https://github.com/kenforthewin/nethack_astra) playing NetHack 3.6.7 through a remote terminal on Hardfought in 37,140 turns.
 
-We were curious to see what an agent could do with a second chance. Suppose it decides to zap the monster with that wand and, in the process, gets our Valkyrie killed. By the time the agent finds out what the wand does, it's a little late to make use of that knowledge. Or is it? With a deterministic hypervisor we can put our Valkyrie back in the same room with the same monster and the same wand. Only now the agent knows what the wand does.
+So naturally, we were curious to see what an agent could do if we gave it the power of deterministic execution and a second chance. Suppose it decides to zap the monster with that wand and, in the process, gets our Valkyrie killed. By the time the agent finds out what the wand does, it's a little late to make use of that knowledge. Or is it? With a deterministic hypervisor we can put our Valkyrie back in the same room with the same monster and the same wand. Only now the agent knows what the wand does. And we'd already tried something of the sort in [our first adventure](/blog/playing-nethack-in-a-deterministic-hypervisor-changing-fates.md), when a snake killed our Valkyrie, Hero. We let Claude go back and try three other ways of dealing with the snake, and by the time we finished the article, Hero was alive in all three timelines.
 
-We'd already tried something of the sort in [our first adventure](/blog/playing-nethack-in-a-deterministic-hypervisor-changing-fates.md), when a snake killed our Valkyrie, Hero. We let Claude go back and try three other ways of dealing with the snake, and by the time we finished the article, Hero was alive in all three timelines.
-
-What we left unanswered was which of the three games to keep playing. This time we wanted to find a way for the program to keep making that choice throughout the game, until we found a path to ascension.
+What we left unanswered there was which of the three games to keep playing. So this time we wanted to find a way for the program to keep making that choice throughout the game, until we found a path to ascension.
 
 <figure class="post-figure game-quote">
 <a href="/images/using-ai-to-beat-nethack-with-a-deterministic-hypervisor.webp"><img loading="eager" src="/images/using-ai-to-beat-nethack-with-a-deterministic-hypervisor.webp" width="1254" height="1254" alt="Hero raises the Amulet of Yendor in the golden light of the Astral Plane."></a>
@@ -27,15 +25,15 @@ What we left unanswered was which of the three games to keep playing. This time 
 </figcaption>
 </figure>
 
-And on December 23, 2026, we got our first ascension with GPT-6.3 Astra through Codex and [TestFlows Machine](/machine.md). Once again we played a lawful dwarven Valkyrie called Hero, helping the agent when it got stuck and changing the program as we learned more about the game. Since we were playing inside a deterministic hypervisor, we could try each improvement on the very game that had given us trouble.
+And on December 23, 2026, we got our first ascension with GPT-6.3 Astra through Codex using our [TestFlows Machine](/machine.md). Once again we played a lawful dwarven Valkyrie called Hero, helping the agent when it got stuck and changing the program as we learned more about the game. And since we were playing inside a deterministic hypervisor, we could try each improvement on the very game that had given us trouble.
 
-Here are the 20,675 turns of our winning game condensed into 85 seconds of highlights. If you follow the `@`, which is our Hero, you'll see her sit on a throne and get a wish about ten seconds into the recording. If you miss it, select *A throne wish*.
+The result? Here are the 20,675 turns of our winning game condensed into 85 seconds of highlights. If you follow the `@`, which is our Hero, you'll see her sit on a throne and get a wish about ten seconds into the recording. If you miss it, select *A throne wish*.
 
 {% html div data-term-frames="/casts/using-ai-to-beat-nethack-with-a-deterministic-hypervisor.json" data-term-title="NetHack · Highlights" data-term-poster="9.583" %}
 The recording plays with JavaScript enabled.
 {% endhtml %}
 
-So, how lucky can you get?
+At that speed it's easy to miss just how lucky Hero was. Let's take a closer look at that throne.
 
 ## Controlling your luck
 
@@ -62,13 +60,13 @@ Now, this is where playing NetHack inside a deterministic hypervisor gets partic
 What we need to do is give NetHack an opportunity to use up a few random numbers before Hero sits down again. And what could be simpler than having her spend a few turns searching? While she's busy searching, the monsters can go about their business, giving the game ample opportunity to do just that.
 So we gave the agent a [throne action](https://github.com/testflows/Machine/blob/main/examples/nethack/actions/agent.py#L1336-L1473) that takes a checkpoint of the machine while Hero is standing on the throne and then has her sit down. If she doesn't get a wish, the program rewinds the machine to that same checkpoint and asks her to search one more time than on the previous attempt before sitting down again.
 
-Incidentally, if you look at the table above, you'll notice that although we asked Hero to search 27 times, only 20 turns went by. NetHack can interrupt a search, so asking Hero to search 26 times and then 27 could very well have her sitting down on the same turn both times. We therefore had to read the turn number off the screen to see how far she'd actually got and, of course, make sure nobody was trying to kill her while she was busy searching for something she'd already found.
+Incidentally, if you look at the table above, you'll notice that although we asked Hero to search 27 times, only 20 turns went by. This is because NetHack can interrupt a search, so asking Hero to search 26 times and then 27 could very well have her sitting down on the same turn both times. We therefore had to read the turn number off the screen to see how far she'd actually got and, of course, make sure nobody was trying to kill her while she was busy searching for something she'd already found.
 
 So how lucky were we? Well, with a deterministic hypervisor, as lucky as we wanted to be.
 
 ## Playing the game
 
-Once the agent had decided to try for a wish, we could leave the program to do all that searching, sitting down and rewinding on its own, but how much of the rest of the game could we leave to it?
+With our luck sorted out, we began to wonder how much of the rest of the game we could leave to the program. After all, once the agent had decided to try for a wish, the program did all the searching, sitting down and rewinding on its own.
 
 Take something as ordinary as walking down a corridor. In our first article, just to move Hero one square we had to issue three Machine commands, one to send a key, another to run the machine and a third to read the screen. Imagine asking the agent which way to go next at every square of every corridor on the way down to dungeon level 47 and back.
 
@@ -90,7 +88,7 @@ Suppose there's a monster immediately to the west of Hero. Our very first `h` ma
 
 Just as we had to check the turn number after a search, we now have to check Hero's position after each move to see whether she's actually moved. We do this inside the machine, where [our driver](https://github.com/testflows/Machine/blob/main/examples/nethack/disk/driver.py) runs an unmodified copy of [NetHack 3.6.7](https://github.com/NetHack/NetHack/tree/ed600d9f0f3c37677418f0150f59363ca641f3dc) in a pseudo-terminal. The driver receives orders over `ttyS2`, sends keystrokes to the game and reads the screen after each command. It also copies the terminal output to `ttyS1`, allowing us to watch the game as it progresses and to make the recordings you see in this article.
 
-As we'll see in a moment, we had one agent playing eight branches of the same game at once. Here's how an order from the agent makes its way through the harness to one of those branches.
+As we'll see in a moment, we went from playing one branch at a time to having a single agent play eight branches of the same game at once. Here's how our order to walk down the corridor makes its way through the harness to one of them.
 
 <figure class="post-figure">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 432" role="img" aria-labelledby="nh-title nh-desc" style="display:block;width:100%;height:auto;max-width:457.5px;min-width:0;margin:auto;font-family:inherit">
@@ -140,19 +138,15 @@ As we'll see in a moment, we had one agent playing eight branches of the same ga
 <figcaption>In branch 4, the agent has asked the driver to move four squares west and two north. While the driver plays out those moves, the agent can decide what to do in the other seven branches.</figcaption>
 </figure>
 
-So how does the driver know when to turn north? We gave it an [advance task](https://github.com/testflows/Machine/blob/main/examples/nethack/actions/tasks.py#L977-L1134) that works out the coordinates of the next square and keeps trying to get Hero there, opening a door or fighting a monster along the way if necessary. Only when Hero reaches that square does the driver move on to the next letter in the route.
+But how does the driver know when to turn north? For this, we gave it an [advance task](https://github.com/testflows/Machine/blob/main/examples/nethack/actions/tasks.py#L977-L1134) that works out the coordinates of the next square and keeps trying to get Hero there, opening a door or fighting a monster along the way if necessary. Only when Hero reaches that square does the driver move on to the next letter in the route.
 
-Of course, having given the driver permission to fight monsters on our behalf, we were left with the question of how long we should let it keep fighting. After all, there's little point in getting Hero to the right square if she arrives there dead.
-
-In our example we set `hp_below` to `0.7`, so the driver stops when Hero has 70% or less of her maximum hit points left. It also stops if she loses at least a fifth of her maximum hit points in a single move or ends up on an unexpected square. In each case, it's up to the agent to decide whether to press on.
+Of course, having given the driver permission to fight monsters on our behalf, we were left with the question of how long we should let it keep fighting. After all, there's little point in getting Hero to the right square if she arrives there dead. So after some experimentation we set `hp_below` to `0.7`, so the driver stops when Hero has 70% or less of her maximum hit points left. It also stops if she loses at least a fifth of her maximum hit points in a single move or ends up on an unexpected square. In each case, it's up to the agent to decide whether or not to press on.
 
 ## Which game do we keep playing?
 
 Suppose the agent decides to press on and gets Hero through the passage with only a few hit points left. At the throne we were quite happy to rewind after an unsuccessful attempt. Here we'd like to go back and see if we can get her through in better shape, but what if we never get her through again?
 
-This is where the hypervisor's ability to `fork` a running game came in handy. We could keep the game in which Hero made it through and [start a branch](https://github.com/testflows/Machine/blob/main/examples/nethack/actions/game.py#L734-L773) just before the fight.
-
-To do that, we need to know where in the machine's execution the fight began. So for every command, even in the middle of an `advance`, the program saves the name of the run and the entry in its log at which the command ended. If we choose an entry where there's no checkpoint, Machine restores an earlier one and replays the recorded execution up to that entry. We can now try a different move on the branch, knowing that if we make a mess of it, we still have Hero waiting for us at the other end of the passage.
+This is where the deterministic hypervisor's ability to `fork` a running game came in handy because we could keep the game in which Hero made it through and [start a branch](https://github.com/testflows/Machine/blob/main/examples/nethack/actions/game.py#L734-L773) just before the fight. But to do that, we need to know where in the machine's execution the fight began. So for every command, even in the middle of an `advance`, the program saves the name of the run and the entry in its log at which the command ended. If we choose an entry where there's no checkpoint, Machine restores an earlier one and replays the recorded execution up to that entry. We can now try a different move on the branch, knowing that if we make a mess of it, we still have Hero waiting for us at the other end of the passage.
 
 And why stop at two games? By the time we won, [one Codex agent was directing eight branches](https://github.com/testflows/Machine/blob/main/examples/nethack/actions/parallel_agent.py), with one worker running each branch. The agent could see all eight screens together and issue one order per branch in a single call, leaving the healthier Valkyries to keep exploring while it thought about a difficult position in one of the other games.
 
@@ -188,11 +182,11 @@ To see what advice the agent gets when the game mentions that mysterious force, 
 ./run.py strategy amulet-movement
 ```
 
-If you have a better idea of what to do about that mysterious force, you can change the guide, fork the run just before Hero climbs the stairs and let the agent try your suggestion. Think of how much playing we'd have to do just to try out one idea if we had to start a new game, find the Amulet and get back to those stairs.
+So if you have a better idea of what to do about that mysterious force, you can change the guide, fork the run just before Hero climbs the stairs and let the agent try your suggestion. Think of how much playing we'd have to do just to try out one idea if we had to start a new game, find the Amulet and get back to those stairs. With a deterministic execution environment, we can start right there on the stairs.
 
 ## An open door predicament
 
-Once we reached the Astral Plane, even our preference for a healthy Valkyrie got us into trouble. It could cost Hero so many hit points to fight her way into a temple that, as soon as she got in, the program would prefer to carry on playing from the position just outside. Since the altar we needed was inside, we kept one of those badly injured Valkyries and let the agent play one move at a time.
+Of course, knowing where to go didn't always help. Once we reached the Astral Plane, even our preference for a healthy Valkyrie got us into trouble. It could cost Hero so many hit points to fight her way into a temple that, as soon as she got in, the program would prefer to carry on playing from the position just outside. Since the altar we needed was inside, we kept one of those badly injured Valkyries and let the agent play one move at a time.
 
 On turn 20,668, Hero was blind, levitating and down to 33 hit points. We sent `b` three times to move her southwest through the open door of the west temple, and there she was, still at (14, 10). We hadn't even spent a turn. So why couldn't she get through the open door?
 
@@ -221,7 +215,7 @@ The voice of Tyr thunders: "Mortal, thou hast done well!"
 You ascend to the status of Demigoddess...
 ```
 
-And there it was, the moment we'd been waiting for. You can watch the whole winning path below, from character creation to the offering on turn 20,675, or select *West temple* to go straight to the door.
+And there it was, the moment we'd been waiting for. You can watch the whole game below, from character creation to the offering on turn 20,675, or select *West temple* to go straight to the door.
 
 {% html div data-term-frames="/casts/using-ai-to-beat-nethack-with-a-deterministic-hypervisor-full.json" data-term-title="NetHack · Full winning path" data-term-poster="610.458" %}
 The recording plays with JavaScript enabled.
@@ -290,12 +284,10 @@ Using our deterministic hypervisor, we can fork the machine at that very moment 
 
 When we asked the AI agent to find a way to the altar, it never occurred to us that the first 16,628 commands the harness issued in the winning game would make such a convenient setup for a test. Yet getting a program into the state we want to test often accounts for much of the work of writing the test in the first place.
 
-In our case, the agent had already done that work for us on its way to the altar. And the door was just one of thousands of places along the way where we could pick up the game and set off in a different direction.
+Luckily, in our case, the agent had already done that work for us on its way to the altar. And the door was just one of thousands of places along the way where we could pick up the game and set off in a different direction.
 
 ## Summing it up
 
 We had a lot of fun playing NetHack, and we used it to show just how far we can go in exploring the state space of a complex program when we combine an AI agent with a deterministic execution environment.
 
-In NetHack, we got all the way to ascension. Along the way, whenever we learned something we wished we'd known earlier, we could take the agent back to the very point where it could put that knowledge to use. And we did it all without changing a single line of the code under test!
-
-Of course, when we test software, the goal doesn't have to be to win a game. We might know exactly what we want the agent to accomplish and still have very little idea of what it'll find along the way. With [the Machine](/machine.md), we can give it that goal, let it explore and go back to any point in the recorded execution to take a closer look at what it found.
+In NetHack, we got all the way to ascension. Along the way, whenever we learned something we wished we'd known earlier, we could take the agent back to the very point where it could put that knowledge to use. And we did it all without changing a single line of the code under test! But of course, you don't have to be playing NetHack to do this. With [the Machine](/machine.md), you can give your AI agent a goal and start exploring the state space of your own software. And if, like us, you only think of a test after the agent has reached its goal, you can go back to the very point where you'd like that test to begin.
