@@ -74,7 +74,7 @@
 <meta property="article:author" content="Vitaliy Zakaznikov">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Using AI to Beat NetHack with a Deterministic Hypervisor: The Road to Ascension","description":"How we used Codex and TestFlows Machine to explore NetHack's state space, reach ascension and replay all 20,675 turns in a deterministic hypervisor.","image":"https://testflows.com/images/using-ai-to-beat-nethack-with-a-deterministic-hypervisor-card.jpg","datePublished":"2026-12-24T09:00:00-05:00","dateModified":"2026-12-26T15:44:20-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/using-ai-to-beat-nethack-with-a-deterministic-hypervisor/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Using AI to Beat NetHack with a Deterministic Hypervisor: The Road to Ascension","description":"How we used Codex and TestFlows Machine to explore NetHack's state space, reach ascension and replay all 20,675 turns in a deterministic hypervisor.","image":"https://testflows.com/images/using-ai-to-beat-nethack-with-a-deterministic-hypervisor-card.jpg","datePublished":"2026-12-24T09:00:00-05:00","dateModified":"2026-12-26T16:18:21-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/using-ai-to-beat-nethack-with-a-deterministic-hypervisor/"}</script>
 
   
   
@@ -93,40 +93,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1798317865204" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1798319906172" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1798317865204" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1798319906172" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1798317865204" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1798319906172" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1798317865204" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1798319906172" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1798317865204" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1798319906172" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1798317865204" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1798319906172" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1798317865204" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1798319906172" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1798317865204" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1798319906172" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1798317865204" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1798319906172" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1798317865204" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1798319906172" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1798317865204" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1798319906172" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1798317865204" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1798319906172" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1798317865204" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1798319906172" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1798317865204" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1798319906172" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1798317865204" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1798319906172" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1798317865204" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1798319906172" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -380,7 +380,7 @@
         </nav>
         
         <div class="post-content col-lg-9">
-            <p>When we <a href="/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment/#agent-first-but-for-the-human-in-the-loop">introduced the Machine</a>, we drew a little picture to show how you and an AI agent could use a deterministic simulation environment to explore the state space of a program together. “Every run is one path through the state space of your software,” we wrote under the picture. In this article, we’ll put that idea to the test and see if, together with an AI agent, we can find a path through a rather complicated state space on which we actually win a game of <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.nethack.org/">NetHack</a>.<span id="more"></span> To explore more than one path through the same game, we wrote a <strong><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples/nethack">NetHack harness</a></strong> that let the agent try several moves from exactly the same position and see where each one led. As we played, we put what we learned into a <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/blob/main/examples/nethack/STRATEGY.md">strategy guide</a> the agent could consult along the way.</p>
+            <p>When we <a href="/blog/introducing-testflows-machine-self-service-deterministic-simulation-testing-environment/#agent-first-but-for-the-human-in-the-loop">introduced the Machine</a>, we drew a little picture to show how you and an AI agent could use a deterministic simulation environment to explore the state space of a program together. “Every run is one path through the state space of your software,” we wrote under the picture. In this article, we’ll put that idea to the test and see if, together with an AI agent, we can find a winning path through <a target="_blank" rel="noopener external nofollow noreferrer" href="https://www.nethack.org/">NetHack</a>‘s rather complicated state space without modifying a single line of NetHack’s source code in the process.<span id="more"></span> To explore more than one path through the same game, we wrote a <strong><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/tree/main/examples/nethack">NetHack harness</a></strong> that let the agent try several moves from exactly the same position and see where each one led. As we played, we put what we learned into a <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/blob/main/examples/nethack/STRATEGY.md">strategy guide</a> the agent could consult along the way.</p>
 <p>So, why NetHack? Give a Valkyrie, one of the characters you can play in NetHack, a wand and put her in a room with a monster. Should she use the wand? That depends on the monster, what the wand does, whether she knows what it does and whether it has any charges left. And that’s just one monster and one wand.</p>
 <p>In the course of a game she’ll have to make quite a few such decisions on her way down into the dungeon to retrieve the Amulet of Yendor, and more on her way back up. Even then, she still has to cross the four Elemental Planes and offer the Amulet to her god on the Astral Plane. That’s how you win the game, or ascend, as it’s called in NetHack. And if you die along the way, you get to start all over in a new dungeon.</p>
 <p>Given this complexity, it’s no wonder people have used NetHack to study <a target="_blank" rel="noopener external nofollow noreferrer" href="https://arxiv.org/html/2403.00690v1">how well a language model can play it</a>. The team at Antithesis also described how they <a target="_blank" rel="noopener external nofollow noreferrer" href="https://antithesis.com/blog/2026/nethack/">used a fuzzer to find a path to ascension</a>, and <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/kenforthewin/nethack_astra">GPT-6 Astra had already won</a> playing NetHack 3.6.7 through a remote terminal on Hardfought in 37,140 turns.</p>
@@ -1261,15 +1261,15 @@ In many cases, writing a good te...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1798317865205"></script>
-<script src="/js/download-platforms.js?v=1798317865205"></script>
-<script src="/js/anchor-case.js?v=1798317865205"></script>
+<script src="/js/machine-hero-type.js?v=1798319906173"></script>
+<script src="/js/download-platforms.js?v=1798319906173"></script>
+<script src="/js/anchor-case.js?v=1798319906173"></script>
 
 
 
 
 
-<script src="/js/term-player.js?v=1798317865205"></script>
+<script src="/js/term-player.js?v=1798319906173"></script>
 
 
 <script defer src="/js/vendor/cloudflare-beacon-2026.10.1.min.js" data-cf-beacon='{"token": "ab95920418b1480e9f8458e94fe40615"}'></script>
