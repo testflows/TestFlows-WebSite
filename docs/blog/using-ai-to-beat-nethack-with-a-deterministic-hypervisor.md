@@ -16,7 +16,7 @@ We were curious to see what an agent could do with a second chance. Suppose it d
 
 We'd already tried something of the sort in [our first adventure](/blog/playing-nethack-in-a-deterministic-hypervisor-changing-fates.md), when a snake killed our Valkyrie, Hero. We let Claude go back and try three other ways of dealing with the snake, and by the time we finished the article, Hero was alive in all three timelines.
 
-What we left unanswered was which of the three games to keep playing. This time we wanted the program to make that choice and keep making it until we found a path to ascension.
+What we left unanswered was which of the three games to keep playing. This time we wanted to find a way for the program to keep making that choice throughout the game, until we found a path to ascension.
 
 <figure class="post-figure game-quote">
 <a href="/images/using-ai-to-beat-nethack-with-a-deterministic-hypervisor.webp"><img loading="eager" src="/images/using-ai-to-beat-nethack-with-a-deterministic-hypervisor.webp" width="1254" height="1254" alt="Hero raises the Amulet of Yendor in the golden light of the Astral Plane."></a>
@@ -88,9 +88,9 @@ Each `h` takes Hero one square west and each `k` one square north, or so we'd li
 
 Suppose there's a monster immediately to the west of Hero. Our very first `h` may get her into a fight, and even if she hits the monster, she'll still have all four squares to go. If we blindly send the remaining five keys, she'll turn north at least one square too soon, assuming she gets past the monster at all.
 
-So, much as we had to check the turn number after a search, we also have to check Hero's position after each move to see whether she's actually moved. We do this inside the machine, where [our driver](https://github.com/testflows/Machine/blob/main/examples/nethack/disk/driver.py) runs an unmodified copy of [NetHack 3.6.7](https://github.com/NetHack/NetHack/tree/ed600d9f0f3c37677418f0150f59363ca641f3dc) in a pseudo-terminal. The driver receives orders over `ttyS2`, sends keystrokes to the game and reads the screen after each command. It also copies the terminal output to `ttyS1`, allowing us to watch the game as it progresses and to make the recordings you see in this article.
+Just as we had to check the turn number after a search, we now have to check Hero's position after each move to see whether she's actually moved. We do this inside the machine, where [our driver](https://github.com/testflows/Machine/blob/main/examples/nethack/disk/driver.py) runs an unmodified copy of [NetHack 3.6.7](https://github.com/NetHack/NetHack/tree/ed600d9f0f3c37677418f0150f59363ca641f3dc) in a pseudo-terminal. The driver receives orders over `ttyS2`, sends keystrokes to the game and reads the screen after each command. It also copies the terminal output to `ttyS1`, allowing us to watch the game as it progresses and to make the recordings you see in this article.
 
-Here's how that order makes its way through the harness when the agent is playing eight branches of the same game at once.
+As we'll see in a moment, we had one agent playing eight branches of the same game at once. Here's how an order from the agent makes its way through the harness to one of those branches.
 
 <figure class="post-figure">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 432" role="img" aria-labelledby="nh-title nh-desc" style="display:block;width:100%;height:auto;max-width:457.5px;min-width:0;margin:auto;font-family:inherit">
@@ -171,6 +171,8 @@ def exploration_chance(plateaus):
 ```
 
 When we start a batch of games in parallel, the first worker takes the highest-ranked path. For each of the others, the chance of trying a lower-ranked path starts at 5% and goes up by nine percentage points for every batch in which we fail to improve on our best position. After five such batches the probability increases to 50%, and as soon as we make progress it drops back to 5%.
+
+Of course, this still leaves us with the question of what we consider progress in the first place.
 
 ## Determining what counts as progress
 
@@ -286,7 +288,7 @@ Now let's stop the replay six turns before Hero ascends, just after her [first a
 
 Using our deterministic hypervisor, we can fork the machine at that very moment and try something different without disturbing our winning game. Let's zap the door with `zfb` and try to walk through it diagonally with `b`. If we read NetHack's source correctly, the door should still be there and Hero should be right where we left her, at (14, 10). That's a fairly simple test once you have a blind, levitating Valkyrie standing diagonally across from an open door on the Astral Plane, with a wand of digging in her inventory.
 
-When we asked the AI agent to find a way to the altar, it never occurred to us that the first 16,628 steps of the winning game would make such a convenient setup for a test. Yet getting a program into the state we want to test often accounts for much of the work of writing the test in the first place.
+When we asked the AI agent to find a way to the altar, it never occurred to us that the first 16,628 commands the harness issued in the winning game would make such a convenient setup for a test. Yet getting a program into the state we want to test often accounts for much of the work of writing the test in the first place.
 
 In our case, the agent had already done that work for us on its way to the altar. And the door was just one of thousands of places along the way where we could pick up the game and set off in a different direction.
 
@@ -296,4 +298,4 @@ We had a lot of fun playing NetHack, and we used it to show just how far we can 
 
 In NetHack, we got all the way to ascension. Along the way, whenever we learned something we wished we'd known earlier, we could take the agent back to the very point where it could put that knowledge to use. And we did it all without changing a single line of the code under test!
 
-Until recently, exploring software this way was largely the privilege of teams with access to specialized simulation systems. Now, with [the Machine](/machine.md), you can give your AI agent a goal and start exploring the state space of your own software today.
+Of course, when we test software, the goal doesn't have to be to win a game. We might know exactly what we want the agent to accomplish and still have very little idea of what it'll find along the way. With [the Machine](/machine.md), we can give it that goal, let it explore and go back to any point in the recorded execution to take a closer look at what it found.

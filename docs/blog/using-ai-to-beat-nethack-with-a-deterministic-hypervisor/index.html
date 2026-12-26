@@ -74,7 +74,7 @@
 <meta property="article:author" content="Vitaliy Zakaznikov">
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Using AI to Beat NetHack with a Deterministic Hypervisor: The Road to Ascension","description":"How we used Codex and TestFlows Machine to explore NetHack's state space, reach ascension and replay all 20,675 turns in a deterministic hypervisor.","image":"https://testflows.com/images/using-ai-to-beat-nethack-with-a-deterministic-hypervisor-card.jpg","datePublished":"2026-12-24T09:00:00-05:00","dateModified":"2026-12-26T13:44:07-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/using-ai-to-beat-nethack-with-a-deterministic-hypervisor/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Using AI to Beat NetHack with a Deterministic Hypervisor: The Road to Ascension","description":"How we used Codex and TestFlows Machine to explore NetHack's state space, reach ascension and replay all 20,675 turns in a deterministic hypervisor.","image":"https://testflows.com/images/using-ai-to-beat-nethack-with-a-deterministic-hypervisor-card.jpg","datePublished":"2026-12-24T09:00:00-05:00","dateModified":"2026-12-26T13:53:58-05:00","author":{"@type":"Person","name":"Vitaliy Zakaznikov"},"publisher":{"@type":"Organization","name":"TestFlows","url":"https://testflows.com/","logo":{"@type":"ImageObject","url":"https://testflows.com/img/logo.png"}},"mainEntityOfPage":"https://testflows.com/blog/using-ai-to-beat-nethack-with-a-deterministic-hypervisor/"}</script>
 
   
   
@@ -93,40 +93,40 @@
   
   
   <link rel="stylesheet" href="/css/bootstrap/bootstrap.css" type="text/css">
-  <link rel="stylesheet" href="/css/highlight.css?v=1798310651761" type="text/css">
+  <link rel="stylesheet" href="/css/highlight.css?v=1798311242904" type="text/css">
   <link rel="stylesheet" href="/css/fontawesome/css/all.css?v=1.0" type="text/css">
   
   
   
-  <link rel="stylesheet" href="/css/tf/tokens.css?v=1798310651761" type="text/css">
+  <link rel="stylesheet" href="/css/tf/tokens.css?v=1798311242904" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/base.css?v=1798310651761" type="text/css">
+  <link rel="stylesheet" href="/css/tf/base.css?v=1798311242904" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/nav.css?v=1798310651761" type="text/css">
+  <link rel="stylesheet" href="/css/tf/nav.css?v=1798311242904" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/footer.css?v=1798310651761" type="text/css">
+  <link rel="stylesheet" href="/css/tf/footer.css?v=1798311242904" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/hero.css?v=1798310651761" type="text/css">
+  <link rel="stylesheet" href="/css/tf/hero.css?v=1798311242904" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/index.css?v=1798310651761" type="text/css">
+  <link rel="stylesheet" href="/css/tf/index.css?v=1798311242904" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/machine.css?v=1798310651761" type="text/css">
+  <link rel="stylesheet" href="/css/tf/machine.css?v=1798311242904" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/blog.css?v=1798310651761" type="text/css">
+  <link rel="stylesheet" href="/css/tf/blog.css?v=1798311242904" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/contact.css?v=1798310651761" type="text/css">
+  <link rel="stylesheet" href="/css/tf/contact.css?v=1798311242904" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/legal.css?v=1798310651761" type="text/css">
+  <link rel="stylesheet" href="/css/tf/legal.css?v=1798311242904" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/docs.css?v=1798310651761" type="text/css">
+  <link rel="stylesheet" href="/css/tf/docs.css?v=1798311242904" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/home.css?v=1798310651761" type="text/css">
+  <link rel="stylesheet" href="/css/tf/home.css?v=1798311242904" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/portal.css?v=1798310651761" type="text/css">
+  <link rel="stylesheet" href="/css/tf/portal.css?v=1798311242904" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/content.css?v=1798310651761" type="text/css">
+  <link rel="stylesheet" href="/css/tf/content.css?v=1798311242904" type="text/css">
   
-  <link rel="stylesheet" href="/css/tf/misc.css?v=1798310651761" type="text/css">
+  <link rel="stylesheet" href="/css/tf/misc.css?v=1798311242904" type="text/css">
   
 <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -386,7 +386,7 @@
 <p>Given this complexity, it’s no wonder people have used NetHack to study <a target="_blank" rel="noopener external nofollow noreferrer" href="https://arxiv.org/html/2403.00690v1">how well a language model can play it</a>. The team at Antithesis described how they <a target="_blank" rel="noopener external nofollow noreferrer" href="https://antithesis.com/blog/2026/nethack/">used a fuzzer to find a path to ascension</a>. We also knew that <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/kenforthewin/nethack_astra">GPT-6 Astra had already won</a> playing NetHack 3.6.7 through a remote terminal on Hardfought in 37,140 turns.</p>
 <p>We were curious to see what an agent could do with a second chance. Suppose it decides to zap the monster with that wand and, in the process, gets our Valkyrie killed. By the time the agent finds out what the wand does, it’s a little late to make use of that knowledge. Or is it? With a deterministic hypervisor we can put our Valkyrie back in the same room with the same monster and the same wand. Only now the agent knows what the wand does.</p>
 <p>We’d already tried something of the sort in <a href="/blog/playing-nethack-in-a-deterministic-hypervisor-changing-fates/">our first adventure</a>, when a snake killed our Valkyrie, Hero. We let Claude go back and try three other ways of dealing with the snake, and by the time we finished the article, Hero was alive in all three timelines.</p>
-<p>What we left unanswered was which of the three games to keep playing. This time we wanted the program to make that choice and keep making it until we found a path to ascension.</p>
+<p>What we left unanswered was which of the three games to keep playing. This time we wanted to find a way for the program to keep making that choice throughout the game, until we found a path to ascension.</p>
 <figure class="post-figure game-quote">
 <a href="/images/using-ai-to-beat-nethack-with-a-deterministic-hypervisor.webp"><img loading="eager" src="/images/using-ai-to-beat-nethack-with-a-deterministic-hypervisor.webp" width="1254" height="1254" alt="Hero raises the Amulet of Yendor in the golden light of the Astral Plane."></a>
 <figcaption>
@@ -447,8 +447,8 @@ So we gave the agent a <a target="_blank" rel="noopener external nofollow norefe
 
 <p>Each <code>h</code> takes Hero one square west and each <code>k</code> one square north, or so we’d like to think. But why allow 40 commands to move six squares?</p>
 <p>Suppose there’s a monster immediately to the west of Hero. Our very first <code>h</code> may get her into a fight, and even if she hits the monster, she’ll still have all four squares to go. If we blindly send the remaining five keys, she’ll turn north at least one square too soon, assuming she gets past the monster at all.</p>
-<p>So, much as we had to check the turn number after a search, we also have to check Hero’s position after each move to see whether she’s actually moved. We do this inside the machine, where <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/blob/main/examples/nethack/disk/driver.py">our driver</a> runs an unmodified copy of <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/NetHack/NetHack/tree/ed600d9f0f3c37677418f0150f59363ca641f3dc">NetHack 3.6.7</a> in a pseudo-terminal. The driver receives orders over <code>ttyS2</code>, sends keystrokes to the game and reads the screen after each command. It also copies the terminal output to <code>ttyS1</code>, allowing us to watch the game as it progresses and to make the recordings you see in this article.</p>
-<p>Here’s how that order makes its way through the harness when the agent is playing eight branches of the same game at once.</p>
+<p>Just as we had to check the turn number after a search, we now have to check Hero’s position after each move to see whether she’s actually moved. We do this inside the machine, where <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/blob/main/examples/nethack/disk/driver.py">our driver</a> runs an unmodified copy of <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/NetHack/NetHack/tree/ed600d9f0f3c37677418f0150f59363ca641f3dc">NetHack 3.6.7</a> in a pseudo-terminal. The driver receives orders over <code>ttyS2</code>, sends keystrokes to the game and reads the screen after each command. It also copies the terminal output to <code>ttyS1</code>, allowing us to watch the game as it progresses and to make the recordings you see in this article.</p>
+<p>As we’ll see in a moment, we had one agent playing eight branches of the same game at once. Here’s how an order from the agent makes its way through the harness to one of those branches.</p>
 <figure class="post-figure">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 432" role="img" aria-labelledby="nh-title nh-desc" style="display:block;width:100%;height:auto;max-width:457.5px;min-width:0;margin:auto;font-family:inherit">
 <title id="nh-title">How one Codex agent plays eight branches of NetHack</title>
@@ -511,6 +511,7 @@ So we gave the agent a <a target="_blank" rel="noopener external nofollow norefe
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">exploration_chance</span>(<span class="params">plateaus</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Increase exploration after each batch without a new best position.&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">min</span>(<span class="number">50</span>, <span class="number">5</span> + <span class="number">9</span> * <span class="built_in">max</span>(<span class="number">0</span>, plateaus)) / <span class="number">100</span></span><br></pre></td></tr></table></figure>
 
 <p>When we start a batch of games in parallel, the first worker takes the highest-ranked path. For each of the others, the chance of trying a lower-ranked path starts at 5% and goes up by nine percentage points for every batch in which we fail to improve on our best position. After five such batches the probability increases to 50%, and as soon as we make progress it drops back to 5%.</p>
+<p>Of course, this still leaves us with the question of what we consider progress in the first place.</p>
 <h2 id="determining-what-counts-as-progress"><a href="#determining-what-counts-as-progress" class="headerlink" title="Determining what counts as progress"></a>Determining what counts as progress</h2><p>Just what we meant by progress changed considerably on turn 16,541, when Hero picked up the Amulet of Yendor on dungeon level 47. Up to that point we’d have been quite pleased to see her get from level 46 to level 47, and now the very first thing we wanted her to do was get back to level 46.</p>
 <p>To decide <strong>which game to continue</strong>, we modified the program to compare only those Valkyries who have the Amulet and give preference to the ones who’ve made it further up the dungeon. But how does the agent decide <strong>what to do in that game</strong>? To help it, we wrote a <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/blob/main/examples/nethack/STRATEGY.md">strategy guide</a> and <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/blob/main/examples/nethack/actions/strategy.py#L245-L257">a little Python code</a> to select passages from the guide based on what NetHack prints.</p>
 <p>Fortunately, on the way down we’d kept track of the stairs leading back up. You’d think that once we knew where the stairs were, we’d at least know which level we’d be on after climbing them. But in Gehennom, the lower part of the dungeon, a “mysterious force” can send you elsewhere on the same level or even further down when you try to climb the stairs with the Amulet. So the strategy guide tells the agent to check both the level and the square before following the next part of the route. And if it decides to rewind and try the stairs again, it should vary the timing, just as we did when we were trying to get a wish out of the throne.</p>
@@ -558,11 +559,11 @@ So we gave the agent a <a target="_blank" rel="noopener external nofollow norefe
 <p>When we compared the terminal output from the two runs at entry <code>3984583</code>, it was identical down to the last byte.</p>
 <h2 id="the-road-to-a-test-we-wouldn’t-have-thought-of-writing"><a href="#the-road-to-a-test-we-wouldn’t-have-thought-of-writing" class="headerlink" title="The road to a test we wouldn’t have thought of writing"></a>The road to a test we wouldn’t have thought of writing</h2><p>Now let’s stop the replay six turns before Hero ascends, just after her <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/testflows/Machine/blob/main/examples/nethack/ascension/p30431.tsv#L16629-L16633">first attempt to close the door of the west temple</a>. What happens if we zap the door while it’s still open?</p>
 <p>Using our deterministic hypervisor, we can fork the machine at that very moment and try something different without disturbing our winning game. Let’s zap the door with <code>zfb</code> and try to walk through it diagonally with <code>b</code>. If we read NetHack’s source correctly, the door should still be there and Hero should be right where we left her, at (14, 10). That’s a fairly simple test once you have a blind, levitating Valkyrie standing diagonally across from an open door on the Astral Plane, with a wand of digging in her inventory.</p>
-<p>When we asked the AI agent to find a way to the altar, it never occurred to us that the first 16,628 steps of the winning game would make such a convenient setup for a test. Yet getting a program into the state we want to test often accounts for much of the work of writing the test in the first place.</p>
+<p>When we asked the AI agent to find a way to the altar, it never occurred to us that the first 16,628 commands the harness issued in the winning game would make such a convenient setup for a test. Yet getting a program into the state we want to test often accounts for much of the work of writing the test in the first place.</p>
 <p>In our case, the agent had already done that work for us on its way to the altar. And the door was just one of thousands of places along the way where we could pick up the game and set off in a different direction.</p>
 <h2 id="summing-it-up"><a href="#summing-it-up" class="headerlink" title="Summing it up"></a>Summing it up</h2><p>We had a lot of fun playing NetHack, and we used it to show just how far we can go in exploring the state space of a complex program when we combine an AI agent with a deterministic execution environment.</p>
 <p>In NetHack, we got all the way to ascension. Along the way, whenever we learned something we wished we’d known earlier, we could take the agent back to the very point where it could put that knowledge to use. And we did it all without changing a single line of the code under test!</p>
-<p>Until recently, exploring software this way was largely the privilege of teams with access to specialized simulation systems. Now, with <a href="/machine/">the Machine</a>, you can give your AI agent a goal and start exploring the state space of your own software today.</p>
+<p>Of course, when we test software, the goal doesn’t have to be to win a game. We might know exactly what we want the agent to accomplish and still have very little idea of what it’ll find along the way. With <a href="/machine/">the Machine</a>, we can give it that goal, let it explore and go back to any point in the recorded execution to take a closer look at what it found.</p>
 
         </div>
         
@@ -1264,15 +1265,15 @@ In many cases, writing a good te...
   <script src="/js/jquery-3.4.1.slim.js"></script>
 <script src="/js/popper.min.js"></script>
 <script src="/js/bootstrap/bootstrap.min.js"></script>
-<script src="/js/machine-hero-type.js?v=1798310651762"></script>
-<script src="/js/download-platforms.js?v=1798310651762"></script>
-<script src="/js/anchor-case.js?v=1798310651762"></script>
+<script src="/js/machine-hero-type.js?v=1798311242905"></script>
+<script src="/js/download-platforms.js?v=1798311242905"></script>
+<script src="/js/anchor-case.js?v=1798311242905"></script>
 
 
 
 
 
-<script src="/js/term-player.js?v=1798310651762"></script>
+<script src="/js/term-player.js?v=1798311242905"></script>
 
 
 <script defer src="/js/vendor/cloudflare-beacon-2026.10.1.min.js" data-cf-beacon='{"token": "ab95920418b1480e9f8458e94fe40615"}'></script>
