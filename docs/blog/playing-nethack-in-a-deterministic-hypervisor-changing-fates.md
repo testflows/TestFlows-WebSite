@@ -8,6 +8,15 @@ We spend much of our time using a deterministic hypervisor to test software, but
 
 But first we must confess that we are not good at playing NetHack. So we let Claude Opus 5.5 play NetHack for us inside [TestFlows Machine](/machine.md). There was no special interface for the agent. It played from the terminal using our machine CLI client, sending keys to the game and reading the screen as text, much as we would read it ourselves. To play, Claude chose a dwarven Valkyrie, took her down into the Gnomish Mines, and, as often happens in NetHack, got her killed on dungeon level 9. But instead of starting another game, having a deterministic hypervisor with full time travel at its disposal, it went back to where she had one last choice to make and explored three other ways in which things could have turned out.
 
+<figure class="post-figure game-quote">
+<a href="/images/playing-nethack-in-a-deterministic-hypervisor-changing-fates.webp"><img loading="eager" src="/images/playing-nethack-in-a-deterministic-hypervisor-changing-fates.webp" width="1254" height="1254" alt="A terminal in a blue stone dungeon displays the end of Hero’s game beside a sword and dice."></a>
+<figcaption>
+<span>Gnomish Mines · Level 9</span>
+<q>You die...</q>
+<em>Canst thou yet change thy fate?</em>
+</figcaption>
+</figure>
+
 The nice thing about playing a game this way is that going back in time, replaying a game and exploring different paths are all things we get from the machine, whether the game itself lets us save and restore a particular moment or not. Among other things, we can even play the same game from the beginning by giving a new run the same commands, with the same initial conditions and repeatable recording enabled. We tried that too: the game played out exactly the same, and we can repeat it as many times as we want.
 
 In a real-world test, we often need to go back to find out why a program failed or to see what else could have happened. In NetHack, we might simply want to see what is behind the next door without losing our character in the attempt. Both are a matter of exploration, of making choices and seeing where they lead. And who says we cannot have a little fun while exploring software? Multiverse NetHack, here we come! 

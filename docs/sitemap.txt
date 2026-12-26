@@ -1,5 +1,9 @@
+https://testflows.com/blog/using-ai-to-beat-nethack-with-a-deterministic-hypervisor/
+https://testflows.com/blog/using-ai-to-beat-nethack-with-a-deterministic-hypervisor.md
 https://testflows.com/blog/playing-nethack-in-a-deterministic-hypervisor-changing-fates/
 https://testflows.com/blog/playing-nethack-in-a-deterministic-hypervisor-changing-fates.md
+https://testflows.com/casts/using-ai-to-beat-nethack-with-a-deterministic-hypervisor.json
+https://testflows.com/casts/using-ai-to-beat-nethack-with-a-deterministic-hypervisor-full.json
 https://testflows.com/docs/machine/
 https://testflows.com/docs/machine.md
 https://testflows.com/blog/why-run-bombadil-in-a-deterministic-hypervisor/

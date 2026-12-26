@@ -8,6 +8,8 @@ In the articles, `{% katex %}` and `{% endkatex %}` wrap LaTeX math, `{% html %}
 
 ## Articles, newest first
 
+- [Using AI to Beat NetHack with a Deterministic Hypervisor: The Road to Ascension](https://testflows.com/blog/using-ai-to-beat-nethack-with-a-deterministic-hypervisor.md): How we explored NetHack's state space with an AI agent and deterministic simulation, reached ascension and replayed the winning run. (2026-12-24)
+- [Playing NetHack in a Deterministic Hypervisor: Changing Fates](https://testflows.com/blog/playing-nethack-in-a-deterministic-hypervisor-changing-fates.md): Going back to try three ways of saving a Valkyrie from a snake in the Gnomish Mines. (2026-12-09)
 - [How Fast Can Bombadil Run in a Deterministic Hypervisor?](https://testflows.com/blog/how-fast-can-bombadil-run-in-a-deterministic-hypervisor.md): An investigation story on how to run Bombadil almost as fast inside a deterministic hypervisor as on a laptop with one CPU. (2026-12-08)
 - [Many Paths From One Run: Exploring Bombadil's Choices](https://testflows.com/blog/many-paths-from-one-run-exploring-bombadils-choices.md): Exploring Bombadil's choices without knowing where to go: one action at a time, reseeded branches and new coverage, in the TestFlows Machine hypervisor. (2026-12-07)
 - [Taking the Wheel: Steering Bombadil Through libvoidstar](https://testflows.com/blog/taking-the-wheel-steering-bombadil-through-libvoidstar.md): Part 2: we go back to a state before a failure, answer two of Bombadil's decisions differently through libvoidstar in TestFlows Machine, and steer it. (2026-12-06)

@@ -750,3 +750,41 @@
 @media (max-width: 767.98px) {
     .post-head-card { float: none; width: 100%; margin: 0 0 2.1rem; }
 }
+
+/* Keep the entire square painting visible alongside the words from the game. */
+.post-body .game-quote {
+    display: grid;
+    grid-template-columns: 55% 1fr;
+    align-items: center;
+    overflow: hidden;
+    border-radius: var(--tf-radius);
+    background: var(--tf-ghost-hover-bg);
+    border: 1px solid var(--tf-card-border);
+}
+.post-body .game-quote img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+}
+.post-body .game-quote figcaption {
+    margin: 0;
+    padding: 1.5rem 8%;
+    text-align: left;
+}
+.game-quote figcaption span, .game-quote figcaption cite {
+    display: block;
+    font: 500 0.8rem/1.5 var(--tf-mono, monospace);
+}
+.game-quote figcaption q {
+    display: block;
+    margin-top: 0.5rem;
+    color: var(--tf-text-strong);
+    font: italic 1.4rem/1.4 Georgia, serif;
+    text-wrap: pretty;
+}
+.game-quote figcaption q + * { margin-top: 1.25rem; }
+@media (max-width: 767.98px) {
+    .post-body .game-quote { grid-template-columns: 1fr; }
+    .game-quote figcaption q { font-size: 1.2rem; }
+}
